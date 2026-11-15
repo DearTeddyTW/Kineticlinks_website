@@ -2868,10 +2868,10 @@
       "u3": "https://www.rfc-editor.org/rfc/rfc7208"
     },
     "cta": {
-      "href": "blog/domain-name-guide/",
-      "title": "DNS 管理能力該怎麼納入註冊商比較？",
-      "desc": "API 支援、ALIAS 功能與 DNS 託管品質都會影響後續維運成本。我們在網域註冊指南裡逐項說明該看什麼。",
-      "button": "閱讀網域註冊指南"
+      "href": "ssl/",
+      "title": "DNS 服務商沒有 API，憑證就得手動換？",
+      "desc": "Kineticlinks SSL 憑證自動化平台整合 DNS 自動驗證與多節點推播，驗證用的 TXT 不必每次自己動手。",
+      "button": "了解 SSL 自動化平台"
     },
     "related": {
       "title": "延伸閱讀與相關服務",
@@ -4322,6 +4322,7 @@
   "company": {
     "label": "公司資訊",
     "legal_name": "一隻小貓貓數位科技有限公司",
+    "alt_name": "Kineticlinks Digital Technology CO., LTD.",
     "tax_id": "統一編號 61933373",
     "address": "臺北市松山區南京東路四段 180 號 5 樓之 4"
   }
