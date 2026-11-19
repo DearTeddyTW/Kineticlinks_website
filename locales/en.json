@@ -723,15 +723,15 @@
       },
       "p2": {
         "name": "Pro",
-        "price": "US$29",
+        "price": "US$20",
         "unit": "/month",
-        "desc": "CDN deployment, DNS validation and edge checks, with up to 5 team members. US$319 billed yearly."
+        "desc": "CDN deployment, DNS validation and edge checks, with up to 5 team members. US$200 billed yearly — two months free."
       },
       "p3": {
         "name": "Enterprise",
-        "price": "US$149",
+        "price": "US$100",
         "unit": "/month",
-        "desc": "Everything in Pro, plus the on-premise agent and unlimited team members. US$1,639 billed yearly."
+        "desc": "Everything in Pro, plus the on-premise agent and unlimited team members. US$1,000 billed yearly — two months free."
       },
       "includes_title": "Certificates are charged separately, at the same rate on every plan",
       "i1": "Single-domain certificates from US$30/year, wildcards from US$90/year, drawn from your account balance",
@@ -754,7 +754,7 @@
       "q5": "Who issues the certificate, and will browsers trust it?",
       "a5": "Certificates are issued by the GoGetSSL DV CA, chaining up through USERTrust to a publicly trusted Sectigo root. That root ships in the trust stores of every mainstream browser and operating system, so nobody has to install anything.",
       "q6": "How does billing work? Is there a monthly fee?",
-      "a6": "Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$29/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$149/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically."
+      "a6": "Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$20/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$100/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically."
     },
     "cta": {
       "title": "Need it to pass your audit?",
