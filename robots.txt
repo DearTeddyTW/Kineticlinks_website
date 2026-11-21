@@ -1,4 +1,46 @@
 User-agent: *
 Allow: /
 
+# AI 助理的爬蟲，明確列出。
+#
+# 上面的 * 本來就允許全部，所以這幾段不改變任何現在的行為。寫出來是因為
+# robots.txt 的規則不會繼承：一個 user-agent 只要有自己的區塊，就完全不看
+# * 那一段。日後若為了擋某個行為不良的爬蟲而在 * 底下加 Disallow，這些
+# 爬蟲不會被一起掃到——而被 AI 助理引用正是我們要的流量來源。
+#
+# 下面前六個對應的是「有人問了問題」當下的檢索，不是訓練語料。
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# 以下三個與模型訓練有關。允許的理由是我們要模型知道這間公司存在；
+# 不想被用於訓練的話，把這三段改成 Disallow: / 即可，不影響上面的引用。
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://www.kineticlinks.net/sitemap.xml
+
+# 給語言模型的站台地圖（llmstxt.org 格式，由 build_i18n.py 產生）：
+# https://www.kineticlinks.net/llms.txt
+# https://www.kineticlinks.net/en/llms.txt
+# https://www.kineticlinks.net/zh-cn/llms.txt

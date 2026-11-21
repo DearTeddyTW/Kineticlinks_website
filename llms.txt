@@ -1,0 +1,57 @@
+# Kineticlinks
+
+> Kineticlinks 專注跨境網路基礎架構：全球 CDN 節點加速、NVMe SSD 高效能 VPS、IDC 機房建置與公有雲規劃，並自營 SSL 憑證自動化與中國三網測速平台。
+
+一隻小貓貓數位科技有限公司 / Kineticlinks Digital Technology CO., LTD.
+統一編號 61933373
+臺北市松山區南京東路四段 180 號 5 樓之 4
+sales@kineticlinks.net
+https://www.kineticlinks.net/
+
+以下為本站主要頁面。
+
+## 自營平台
+
+- [SSL 憑證自動化平台](https://www.kineticlinks.net/ssl/): 三種私鑰模式由你決定金鑰放哪裡，整合 10 家 DNS 自動驗證與 7 家 CDN 自動部署，部署後再由節點巡檢確認裝對了沒有。含兩步驟驗證、角色權限與稽核紀錄。
+- [全球三網測速平台](https://www.kineticlinks.net/speedtest/): Kineticlinks 測速平台專為亞太區與中國三大電信商（電信、聯通、移動）打造，提供免費即時測速與商業版 API，協助企業掌握跨境連線品質。
+- [ICP 備案查詢工具](https://www.kineticlinks.net/icp-check/): 即時查詢與驗證網域在中國工信部（MIIT）的 ICP 備案狀態。提供網域名稱、主體名稱、備案號與審核時間即時檢測，協助排查備案有效性與跨境合規風險。
+
+## 代理服務
+
+- [CDN 內容傳遞網路](https://www.kineticlinks.net/cdn/): 解決跨境訪問延遲與流量突發：上游全球節點加速、智慧路由與 T 級 DDoS 清洗，支援境外部署不觸發備案要求。適合電商、串流與遊戲服務。
+- [VPS 虛擬專屬主機服務](https://www.kineticlinks.net/vps/): Kineticlinks VPS 虛擬主機採用 NVMe SSD 與頂級 CPU，提供彈性擴充、獨立資源與自動備份快照，適合網站、遊戲伺服器與應用程式部署。
+- [IDC 機房建置與主機代管](https://www.kineticlinks.net/idc/): 機房建置從硬體採購、網路架構規劃到實體部署；主機代管是把你自己的伺服器放進機櫃。機櫃與機房來自上游，規劃、簽約、佈線與中文窗口由我們負責。
+- [公有雲架構解決方案](https://www.kineticlinks.net/cloud/): Kineticlinks 提供 AWS、GCP、Azure 公有雲架構規劃、混合雲設計、無縫雲端搬遷與成本最佳化顧問服務，協助企業安全完成雲端轉型。
+
+## 技術文章
+
+- [技術文章](https://www.kineticlinks.net/blog/): Kineticlinks 技術團隊分享 CDN 加速、VPS 選購、IDC 機房建置、雲端搬遷與 SSL 憑證自動化的實務經驗與產業趨勢。
+- [批量查詢 ICP 備案狀態：幾百個網域怎麼查才不會被擋](https://www.kineticlinks.net/blog/bulk-icp-filing-lookup/): 備案狀態會無預警消失，所以要定期查。但網域一多，逐一手動查就不可行了——這篇講速率限制、快取策略，以及真正該偵測的其實是「變動」而不是「狀態」。
+- [備案域名購買前，先自己查這六件事](https://www.kineticlinks.net/blog/buying-a-pre-filed-domain/): 備案域名的價差多半不在域名本身，在那筆備案的狀態。有些已經是空殼、有些主體早就失效——這些賣家的截圖看不出來，但大多可以在付款前自己查完。
+- [查得到百度，不代表查得到你要查的那個網域](https://www.kineticlinks.net/blog/icp-lookup-api-accuracy/): 用 19 個狀態已知的網域實測 ICP 備案查詢 API。最危險的失敗不是查不到，而是回報成功、並在每個欄位裡填進「查詢失敗」四個字——連沒有備案的網域也一樣。
+- [備案被註銷最常見的原因不是違規，是你換了主機](https://www.kineticlinks.net/blog/icp-filing-cancelled/): 換了主機、原接入商取消接入、而你沒在新服務商辦理接入——備案就成了空殼，會在核查時被註銷。而網站全程照常運作，完全沒有徵兆。
+- [香港伺服器要備案嗎：免備案的邊界不在你買在哪](https://www.kineticlinks.net/blog/hong-kong-server-icp-filing/): 香港屬境外，確實不適用大陸的備案規定。但「免備案」免的是手續而不是所有規範，而且那道豁免最常在為了加速而開啟大陸節點時失效。
+- [no-cache 不是「不要快取」：HTTP 快取標頭的實際語意](https://www.kineticlinks.net/blog/http-caching-headers/): 用 no-cache 想擋住快取的人，其實允許了儲存——它要求的是每次使用前驗證。真正禁止儲存的是 no-store，而兩者的差別會直接影響敏感資料與 CDN 效能。
+- [GeoDNS 為什麼會把使用者導到錯的節點：它看的是解析器，不是你](https://www.kineticlinks.net/blog/geodns-resolver-location/): 地理路由聽起來很直觀：誰在哪裡就導到哪個節點。但權威伺服器看到的是遞迴解析器的位置——使用者用了 8.8.8.8，你就不知道他在哪。
+- [免費憑證與付費憑證差在哪：不是加密強度，也不是萬用字元](https://www.kineticlinks.net/blog/free-vs-paid-ssl-certificates/): 「付費憑證比較安全」和「付費憑證是智商稅」兩種說法都不對。真正的分界在驗證層級與營運限制——而萬用字元免費就有，這點很多人不知道。
+- [nginx -t 通過不代表憑證正確：三個讓設定與實際脫鉤的機制](https://www.kineticlinks.net/blog/nginx-certificate-configuration/): 設定檔改好了、測試也通過了，使用者卻拿到舊憑證或別的網域的憑證。問題不在憑證本身，而在 Nginx 載入與挑選憑證的方式。
+- [還在設定 OCSP 裝訂？Let's Encrypt 已經關掉它了](https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/): 大量設定教學仍教人開啟 ssl_stapling，但 Let's Encrypt 在 2025 年 8 月就關閉了 OCSP 服務，憑證裡連網址都沒有了——那行設定現在什麼也沒做。
+- [瀏覽器打得開不代表憑證沒問題：中繼憑證缺失的完整排查](https://www.kineticlinks.net/blog/incomplete-certificate-chain/): 「我這邊看都正常啊」——但 App 連不上、API 報憑證錯誤。兩邊都沒說謊：桌面瀏覽器會自己把缺失的中繼憑證補回來，而你的程式不會。
+- [ICP 備案與備案域名交易：規定、時程與實際風險](https://www.kineticlinks.net/blog/icp-filing-explained/): 備案要等，所以市面上有備案域名交易。這篇說明備案的實際規則、主體變更的規定、核查的運作方式，以及完全不需備案的部署條件——讓您自己判斷。
+- [改了 DNS 為什麼沒生效：記錄類型、TTL 與根網域的硬限制](https://www.kineticlinks.net/blog/dns-record-types/): 「還在傳播中」是最常見的說法，但多數情況不是傳播慢，是 TTL 沒先調低——而 TTL 要在變更之前調整才有用。另外根網域不能用 CNAME，這是協定層面的限制。
+- [你開的轉移鎖定擋不住劫持：網域安全設定的實際效力](https://www.kineticlinks.net/blog/domain-hijacking-protection/): 多數人開了「轉移鎖定」就覺得安全了，但那個鎖存在你的註冊商帳號裡——攻擊者拿到帳號就能自己關掉。這篇說明四種防護各自擋得住什麼、擋不住什麼。
+- [單次測速證明不了什麼：跨境連線品質為什麼需要長期監控](https://www.kineticlinks.net/blog/connection-quality-monitoring/): 跨境線路的問題絕大多數是時段性的。使用者抱怨時你去測，往往一切正常——不是他們搞錯了，是你測的時間點不對。這篇說明為什麼需要持續監控，以及該監控什麼。
+- [測速數字怎麼讀：為什麼頻寬夠了，跨境連線還是很慢](https://www.kineticlinks.net/blog/reading-speed-test-results/): 多數人看測速只看下載速度幾 Mbps，但那個數字對跨境服務最沒參考價值。真正決定體感的是延遲與丟包——而且它們的影響是相乘的，不是相加。
+- [憑證自動化真正的卡關點：三種 ACME 驗證方式該怎麼選](https://www.kineticlinks.net/blog/acme-challenge-types/): 多數人以為裝了 Certbot 就等於自動化完成，實際上卡住的幾乎都是驗證方式選錯。HTTP-01 在有 CDN 的架構下會失敗，而萬用字元憑證根本不能用它——這篇說明三種驗證方式的實際限制。
+- [憑證到期監控：自動續簽成功，不代表使用者拿到的是新憑證](https://www.kineticlinks.net/blog/certificate-expiry-monitoring/): 多數團隊監控的是「續簽有沒有跑成功」，但真正造成事故的是「續簽成功了、憑證卻沒送到所有端點」。這兩件事差很多，而且只有一種監控方式能抓到後者。
+- [網域轉移不會讓網站下線：完整流程、授權碼與時程說明](https://www.kineticlinks.net/blog/domain-transfer-guide/): 很多人不敢換註冊商，是擔心轉移過程網站會斷線。這個擔心是多餘的——轉移改變的是「誰管理這筆註冊」，不是「網站放在哪」。這篇說明實際流程、授權碼怎麼拿，以及哪些時機不該轉。
+- [網域不是買斷：續約價、轉移鎖定與到期贖回的完整指南](https://www.kineticlinks.net/blog/domain-name-guide/): 多數人把註冊網域當成「買一個名字」，但它其實是租約。真正會出事的地方幾乎都不在第一年的價格，而在續約價、轉移鎖定規則，以及到期後動輒數千元的贖回費。
+- [中國連線為什麼那麼慢？不只是「牆」的問題](https://www.kineticlinks.net/blog/china-network-latency/): 提到連中國很慢，多數人第一個想到防火長城。但實務上造成延遲與丟包的，往往是三網互聯互通瓶頸、國際出口集中、以及回程路由品質這三個與審查無關的結構性因素。
+- [VPS 選購指南：規格怎麼看、預算怎麼抓、哪些坑要避開](https://www.kineticlinks.net/blog/vps-buying-guide/): 共享主機、VPS、獨立主機到底差在哪？CPU 與記憶體該配多少？為什麼續約時帳單會突然翻三倍？這篇把選購 VPS 時真正該問的問題整理成一份可執行的檢查流程。
+- [IDC 是什麼？主機代管、機櫃租賃與自建機房的差異一次說清楚](https://www.kineticlinks.net/blog/idc-explained/): IDC、主機代管、Colocation 常被混著用，但它們的責任範圍其實差很多。這篇說明 IDC 的定義、Uptime Tier 分級怎麼看，以及什麼情況下企業該考慮機房而不是公有雲。
+- [SSL 憑證效期縮短至 200 天：2029 年只剩 47 天，企業該如何因應？](https://www.kineticlinks.net/blog/ssl-certificate-validity-200-days/): 2026 年 3 月 15 日起，公開信任的 TLS 憑證最長效期已從 398 天縮短為 200 天，並將在 2027 與 2029 年再縮短兩次。這篇文章說明時程、背後原因，以及為什麼手動管理流程撐不過下一階段。
+
+## 其他語言
+
+- English: https://www.kineticlinks.net/en/llms.txt
+- 简体中文: https://www.kineticlinks.net/zh-cn/llms.txt

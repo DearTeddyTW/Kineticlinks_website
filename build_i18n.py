@@ -657,6 +657,23 @@ CREDIT_LABELS = {
     'en': 'Pictures: ',
 }
 
+# llms.txt 的區塊標題。這個檔案是寫給語言模型讀的，不是頁面文案，所以
+# 標籤跟 CREDIT_LABELS 一樣留在建置腳本裡——翻譯檔不必為五個結構性
+# 字串多開欄位，而且這些字永遠不會出現在任何人看得到的頁面上。
+LLMS_LABELS = {
+    'zh-TW': {'platforms': '自營平台', 'services': '代理服務',
+              'articles': '技術文章', 'other': '其他語言',
+              'intro': '以下為本站主要頁面。'},
+    'en':    {'platforms': 'Platforms we operate', 'services': 'Services we resell',
+              'articles': 'Articles', 'other': 'Other languages',
+              'intro': 'The main pages of this site.'},
+    'zh-CN': {'platforms': '自营平台', 'services': '代理服务',
+              'articles': '技术文章', 'other': '其他语言',
+              'intro': '以下为本站主要页面。'},
+}
+
+LANG_NAMES = {'zh-TW': '繁體中文', 'en': 'English', 'zh-CN': '简体中文'}
+
 _CREDITS_INDEX = None
 
 
@@ -954,6 +971,8 @@ def build():
         with open(f"locales/{lang['file']}", 'r', encoding='utf-8') as f:
             translations = json.load(f)
 
+        build_llms_txt(lang, translations, page_urls)
+
         base_flat = flatten_dict(translations)
         base_flat['lang_code'] = lang['lang_code']
         base_flat['lang_path'] = lang['lang_path']
@@ -1107,6 +1126,87 @@ def build():
             })
 
     build_sitemap(sitemap_urls)
+
+
+def _llms_title(seo_title):
+    """The page's own title, without the SEO tail.
+
+    seo.title is written for a search result: a name, a separator, a second
+    phrase of keywords, then the brand. A model reading llms.txt wants the
+    name; the keywords are already in the description on the same line.
+    """
+    head = re.split(r'[｜|]', seo_title)[0]
+    return re.sub(r'\s*[-–]\s*Kineticlinks\s*$', '', head).strip()
+
+
+def build_llms_txt(lang, translations, page_urls):
+    """A map of the site for language models, built from the same lists as
+    the sitemap.
+
+    A hand-written llms.txt goes stale the first time an article is added.
+    This one is generated from PAGES and ARTICLES, so it cannot disagree with
+    sitemap.xml, and every title and description comes from the locale file
+    the page itself is built from. One file per language, each listing that
+    language's own URLs — a model answering in English should be given the
+    English pages, not asked to guess the prefix.
+    """
+    code = lang['lang_code']
+    lab = LLMS_LABELS[code]
+    t = translations
+
+    def url(slug):
+        return page_urls[slug][code]
+
+    def entry(title, href, desc):
+        desc = ' '.join(str(desc).split())
+        return f'- [{title}]({href}): {desc}' if desc else f'- [{title}]({href})'
+
+    out = ['# Kineticlinks', '']
+    out += ['> ' + ' '.join(t['seo']['description'].split()), '']
+
+    c = t['company']
+    out += [f"{c['legal_name']} / {c['alt_name']}",
+            c['tax_id'],
+            c['address'],
+            'sales@kineticlinks.net',
+            f"{BASE_URL}{lang['lang_path']}",
+            '']
+    out += [lab['intro'], '']
+
+    out += [f"## {lab['platforms']}", '']
+    for slug, key in (('ssl', 'ssl_page'),
+                      ('speedtest', 'speedtest_page'),
+                      ('icp-check', 'icp_check_page')):
+        seo = t[key]['seo']
+        out.append(entry(_llms_title(seo['title']), url(slug), seo['description']))
+    out.append('')
+
+    out += [f"## {lab['services']}", '']
+    for slug, key in (('cdn', 'cdn_page'), ('vps', 'vps_page'),
+                      ('idc', 'idc_page'), ('cloud', 'cloud_page')):
+        seo = t[key]['seo']
+        out.append(entry(_llms_title(seo['title']), url(slug), seo['description']))
+    out.append('')
+
+    out += [f"## {lab['articles']}", '']
+    blog_seo = t['blog']['seo']
+    out.append(entry(_llms_title(blog_seo['title']), url('blog'), blog_seo['description']))
+    for article in ARTICLES:
+        a = t[article['content_key']]
+        out.append(entry(a['title'], url(f"blog/{article['slug']}"), a.get('excerpt', '')))
+    out.append('')
+
+    out += [f"## {lab['other']}", '']
+    for other in LANGS:
+        if other['lang_code'] == code:
+            continue
+        out.append(f"- {LANG_NAMES[other['lang_code']]}: "
+                   f"{BASE_URL}{other['lang_path']}llms.txt")
+
+    path = f"{lang['lang_path'].lstrip('/')}llms.txt"
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out).rstrip('\n') + '\n')
+    print(f'Generated {path}')
 
 
 def build_sitemap(urls):
