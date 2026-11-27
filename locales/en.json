@@ -1,8 +1,8 @@
 {
   "seo": {
-    "title": "Cross-Border Infrastructure | CDN, VPS & Data Centers - Kineticlinks",
-    "description": "Cross-border network infrastructure: global CDN acceleration, NVMe SSD VPS, data center build-out and cloud architecture, plus SSL and speed test platforms.",
-    "keywords": "Kineticlinks, CDN, VPS, IDC, Public Cloud, IT Infrastructure, Network Acceleration, Web Hosting, Hybrid Cloud, SSL Certificate"
+    "title": "SSL Certificate Automation & ICP Filing Lookup - Kineticlinks",
+    "description": "Automate SSL certificate issuance and deployment, check China ICP filings in real time, and run free domain security checks with Kineticlinks.",
+    "keywords": "Kineticlinks, SSL certificate automation, ICP filing lookup, domain security check, China network speed test, CDN, cross-border networks"
   },
   "nav": {
     "home": "Home",
@@ -84,15 +84,15 @@
   "about": {
     "title1": "Technology-Driven",
     "title2": "IT Team",
-    "desc": "Kineticlinks works on cross-border network infrastructure. CDN, VPS, IDC and public cloud are resold from upstream providers, with the planning and integration done by us; certificate automation, the three-network speed test and the ICP filing lookup are built and operated in-house. We are small, so the person you reach is the person who handles it.",
+    "desc": "Kineticlinks focuses on SSL certificate automation and ICP filing lookup. We also build and run domain security checks and a three-network speed test. For CDN, VPS, data centers and public cloud, we work with upstream providers and handle planning, integration and Chinese-language support.",
     "stat1": "Reach a person, not a ticket queue",
     "stat2": "DNS and CDN providers integrated",
-    "stat3": "Platforms we build and run ourselves",
+    "stat3": "Platforms and tools we build and run",
     "stat4": "Chinese networks measured directly",
     "code_support": "a person, not a queue",
     "stat1_num": "24/7",
     "stat2_num": "17",
-    "stat3_num": "3",
+    "stat3_num": "4",
     "stat4_num": "3"
   },
   "contact": {
@@ -4239,7 +4239,7 @@
     "title": "Frequently Asked Questions",
     "desc": "If your question isn't answered here, get in touch directly",
     "q1": "What services does Kineticlinks provide?",
-    "a1": "Four core services: CDN content delivery, VPS hosting, IDC data center buildout, and public cloud architecture solutions. We also operate two platforms of our own: an SSL certificate automation platform and a global 3-network speed test platform.",
+    "a1": "We focus on SSL certificate automation and ICP filing lookup. We also offer a free domain security check and a global speed test covering China’s three major networks. Businesses can contact us for CDN, VPS, data center buildouts and public cloud planning.",
     "q2": "Which regions do you cover?",
     "a2": "Primarily Taiwan and Asia-Pacific, with CDN nodes also across North America and Europe. Node density is deliberately strongest around Taiwan, Hong Kong, and mainland China, which suits businesses with cross-border visitors.",
     "q3": "I'm not sure whether I need a VPS or my own facility. Can I consult first?",
@@ -4256,16 +4256,18 @@
     "view_all": "View all articles"
   },
   "board": {
-    "name_line": "Cross-border network infrastructure",
-    "statement": "Some of this we write and run ourselves. Some we resell from upstream and take responsibility for planning and integrating. This page keeps the two apart.",
-    "action": "Talk to us",
+    "hero_title": "SSL certificate automation",
+    "hero_title_accent": "and ICP filing lookup",
+    "hero_desc": "Automate website certificate issuance and deployment. Check a domain’s ICP filing status in China in real time.",
+    "hero_ssl": "Explore SSL automation",
+    "hero_icp": "Check ICP filing",
     "map_alt": "A white cable landing station under a blue sky, a nameplate on its wall and a microwave relay tower beside it",
-    "map_cap": "KDDI’s Chikura cable landing station. Cross-border traffic comes ashore in places like this; the connection was always a physical thing.",
+    "map_cap": "KDDI’s Chikura cable landing station in Japan",
     "rack_alt": "A data centre aisle lined with black racks on a white raised floor",
-    "run_label": "Written and run by us",
-    "run_note": "The three below show what these platforms actually return.",
-    "resell_label": "Resold from upstream, planned and integrated by us",
-    "resell_note": "The capability is upstream; the planning, integration and contact are ours.",
+    "run_label": "Platforms and online tools",
+    "run_note": "Manage certificates, check filings, audit domains and test connections.",
+    "resell_label": "Business network and cloud services",
+    "resell_note": "We integrate upstream services and provide architecture planning and Chinese-language support.",
     "ssl_name": "SSL certificate automation",
     "ssl_line": "You decide where the private key lives",
     "ssl_ui_label": "Edge checks",
@@ -4317,7 +4319,10 @@
     "sw_alt": "A 1940s wooden telephone exchange, its panel a row of labelled switches: night extension, hold, ring, operator's telephone",
     "sw_cap": "A 1940s telephone exchange. A row of labelled switches, each deciding where a line goes. That has not changed; it just runs in software now.",
     "fm_alt": "A 1640 Dutch chart of Formosa (Taiwan) and the Pescadores, hand-coloured, with rhumb lines radiating from two compass roses",
-    "fm_cap": "Formosa and the Pescadores, drawn by the Dutch in 1640. Those radiating lines are sailing routes: someone had to cross first. We are on this island."
+    "fm_cap": "Formosa and the Pescadores, drawn by the Dutch in 1640. Those radiating lines are sailing routes: someone had to cross first. We are on this island.",
+    "audit_name": "Free domain security check",
+    "audit_desc": "Enter a domain to get a report that ranks its publicly visible security risks by severity.",
+    "audit_action": "Open domain security check"
   },
   "company": {
     "label": "Company",

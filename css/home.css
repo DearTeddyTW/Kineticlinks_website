@@ -1,8 +1,4 @@
-/* Home — direction "The well-kept board" (dense-tiles), palette and type kept
-   from the brand. The page's argument is the line between what this company
-   runs and what it resells, so the board is two fields: the platforms it
-   operates each carry a working fragment of themselves, the services it
-   resells carry their name. The difference is shown, not asserted. */
+/* Homepage hero, product tiles and infrastructure service tiles. */
 
 .b-page {
     --b-bg:     #070b14;
@@ -34,14 +30,9 @@
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: var(--b-gap);
-    grid-auto-rows: var(--b-unit);
 }
 
-/* four tile widths, no others */
 .b-w3  { grid-column: span 3; }
-.b-w4  { grid-column: span 4; }
-.b-w6  { grid-column: span 6; }
-.b-w8  { grid-column: span 8; }
 .b-w12 { grid-column: span 12; }
 
 .b-tile {
@@ -58,27 +49,51 @@
 
 /* --- first screen --- */
 
-.b-name { grid-row: span 2; justify-content: flex-end; }
-.b-wordmark {
+.b-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--b-gap);
+}
+.b-hero-copy {
+    justify-content: center;
+    padding: clamp(20px, 4vw, 64px);
+}
+.b-hero h1 {
+    margin: 0;
     font-size: var(--b-disp);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    margin: 0 0 0.35em;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-wrap: balance;
 }
-.b-wordmark span { color: var(--b-accent); }
-.b-name-line { font-size: var(--b-body); color: var(--b-muted); margin: 0; }
-
-.b-statement {
-    grid-row: span 2;
-    background: var(--b-tile-2);
-    font-size: var(--b-lead);
-    line-height: 1.5;
-    justify-content: flex-end;
+.b-hero h1 span { display: block; color: var(--b-accent); }
+.b-hero-copy p {
+    max-width: 44ch;
+    margin: 16px 0 24px;
+    color: var(--b-muted);
+    font-size: var(--b-body);
 }
-
-.b-pic { grid-row: span 2; padding: 0; position: relative; }
-.b-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.b-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.b-hero-actions .btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    white-space: normal;
+}
+.b-hero-actions .btn:focus-visible,
+.b-run:focus-visible {
+    outline: 2px solid var(--b-accent);
+    outline-offset: 3px;
+}
+.b-pic { min-height: 240px; padding: 0; position: relative; }
+.b-pic img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .b-pic figcaption {
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -90,34 +105,28 @@
 .b-pic-rack { grid-row: span 3; }
 .b-pic-rack img { object-position: 50% 62%; }
 
-.b-act {
-    grid-row: span 2;
-    background: var(--b-accent);
-    color: var(--b-accent-ink);
-    font-size: var(--b-lead);
-    font-weight: 500;
-    justify-content: flex-end;
-    transition: background-color 160ms;
-}
-.b-act:hover { background: #5ef7ff; }
-
 /* --- the two fields --- */
 
-.b-label { grid-row: span 1; justify-content: center; background: transparent; padding-inline: var(--b-pad); }
+.b-label { min-height: var(--b-unit); justify-content: center; background: transparent; }
 .b-label h2 { font-size: var(--b-head); font-weight: 500; letter-spacing: -0.03em; margin: 0; }
 .b-label p { font-size: var(--b-small); color: var(--b-muted); margin: 6px 0 0; }
 
-/* what we run: each tile carries the thing working */
-.b-run { grid-row: span 3; background: var(--b-tile-2); }
+.b-run { min-height: clamp(205px, 20vw, 280px); background: var(--b-tile-2); }
 .b-run:hover { background: #162033; }
 
 /* what we resell: name and what it is, no fragment — that is the difference */
-.b-resell { grid-row: span 2; }
+.b-resell { min-height: calc(2 * var(--b-unit) + var(--b-gap)); }
 .b-resell:hover { background: var(--b-tile-2); }
 
 .b-kicker { font-size: var(--b-body); font-weight: 500; margin: 0 0 6px; }
 .b-line { font-size: var(--b-small); color: var(--b-muted); margin: 0 0 14px; line-height: 1.5; }
 .b-line-sm { margin-bottom: 0; }
+.b-audit-action {
+    margin: auto 0 0;
+    color: var(--b-accent);
+    font-size: var(--b-small);
+    font-weight: 600;
+}
 
 .b-ui {
     margin-top: 0;
@@ -175,15 +184,18 @@
 .b-page .code-snippet { border: 0; background: var(--b-tile); }
 
 @media (max-width: 900px) {
-    .b-w3, .b-w4, .b-w6, .b-w8 { grid-column: span 12; }
-    .b-name, .b-statement, .b-act { grid-row: span 2; }
-    .b-pic { grid-row: span 2; }
-    .b-run { grid-row: span 4; }
-    .b-resell { grid-row: span 2; }
+    .b-hero { grid-template-columns: minmax(0, 1fr); }
+    .b-pic { min-height: clamp(144px, 28vw, 200px); }
+    .b-w3 { grid-column: span 6; }
+}
+
+@media (max-width: 600px) {
+    .b-w3 { grid-column: span 12; }
+    .b-hero-actions .btn { flex: 1 1 132px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .b-act, .b-run, .b-resell { transition: none; }
+    .b-run, .b-resell { transition: none; }
 }
 
 /* ---------- second look: what the screenshots and the meter showed ---------- */
@@ -263,23 +275,10 @@
 }
 .b-page .b-enter.b-in { opacity: 1; transform: none; }
 
-@media (prefers-reduced-motion: no-preference) {
-    .b-name, .b-statement, .b-board .b-pic, .b-act {
-        animation: b-rise 760ms cubic-bezier(.16,.84,.32,1) both;
-    }
-    .b-statement { animation-delay: 80ms; }
-    .b-board > .b-grid > .b-pic { animation-delay: 160ms; }
-    .b-act { animation-delay: 240ms; }
-}
-@keyframes b-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-
 @media (prefers-reduced-motion: reduce) {
     .b-page .b-enter { opacity: 1; transform: none; transition: none; }
 }
 
-/* The run field's tiles vary: the flagship takes a wide tile and its fragment
-   is readable at real size, the other two are narrow. Four widths, as dealt. */
-.b-run { grid-row: span 4; }
 .b-run .b-ui { flex: 1; display: flex; flex-direction: column; }
 .b-run .b-ui-list { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .b-pic-sw { grid-row: span 4; }
@@ -302,10 +301,6 @@
    bar was lying over the first row of tiles. */
 .b-board { padding-top: calc(var(--b-frame) + 64px); }
 
-/* The sheet is explicit that text inside a tile is top-left aligned. The name,
-   statement and action tiles were bottom-anchored. */
-.b-name, .b-statement, .b-act { justify-content: flex-start; }
-
 /* The fragment's rows were spread to fill the tile, leaving a gap under the
    label. Let them sit together under it. */
 .b-run .b-ui-list { flex: 0 1 auto; justify-content: flex-start; }
@@ -315,10 +310,6 @@
 .b-pic-fm { grid-row: span 4; }
 .b-pic-fm img { object-position: 50% 42%; }
 
-/* The fragment follows its own line rather than being pushed to the floor of
-   the tile, which left a hole under the heading. The tile ends where its
-   content ends. */
-.b-run { grid-row: span 3; }
 .b-run .b-ui { margin-top: 4px; }
 
 .b-page .credits { font-size: var(--b-small); color: var(--b-muted); line-height: 1.6; margin: 0 0 12px; }

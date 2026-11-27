@@ -185,7 +185,7 @@
                     <div class="tech-circle"></div>
                     <div class="code-snippet">
                         <pre><code>const kineticlinks = {
-  operates: ['SSL', 'Speedtest', 'ICP-Check'],
+  operates: ['SSL', 'ICP-Check', 'Audit', 'Speedtest'],
   resells: ['CDN', 'VPS', 'IDC', 'Cloud'],
   integrations: 17,
   support: () => '{{ about.code_support }}'
@@ -334,8 +334,9 @@
                     <a href="{{ lang_path }}idc/">{{ services.idc.title }}</a>
                     <a href="{{ lang_path }}cloud/">{{ services.cloud.title }}</a>
                     <a href="{{ lang_path }}ssl/">{{ platforms.ssl.title }}</a>
-                    <a href="{{ lang_path }}speedtest/">{{ platforms.speedtest.title }}</a>
                     <a href="{{ lang_path }}icp-check/">{{ platforms.icp_check.title }}</a>
+                    <a href="{{ audit_url }}">{{ board.audit_name }}</a>
+                    <a href="{{ lang_path }}speedtest/">{{ platforms.speedtest.title }}</a>
                     <a href="{{ lang_path }}blog/">{{ nav.blog }}</a>
                     <a href="#contact">{{ nav.contact }}</a>
                 </div>

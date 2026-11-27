@@ -7,6 +7,7 @@ import subprocess
 import unicodedata
 
 BASE_URL = "https://www.kineticlinks.net"
+AUDIT_URL = "https://audit.kineticlinks.net/"
 
 # GA4 評估 ID。留空字串則完全不輸出追蹤腳本——沒有 ID 時不該讓
 # 空的 gtag 呼叫散落在頁面上。填入後所有頁面自動帶上。
@@ -513,14 +514,7 @@ def build_customers_section(page_content):
 
 
 def build_board(translations, lang_path):
-    """The home page as one board of tiles.
-
-    The page's argument is the line between what this company runs and what it
-    resells, so the board is built in two fields and the difference is shown
-    rather than stated: the three platforms it operates each carry a working
-    fragment of themselves, and the four services it resells carry their name
-    and what they are. A reader sees which is which before reading a word.
-    """
+    """Render the homepage hero, in-house tools and infrastructure services."""
     b = translations.get('board')
     if not b:
         return ''
@@ -533,21 +527,19 @@ def build_board(translations, lang_path):
             '<span class="b-ok">%s</span></li>' % (e(a), e(c), e(d))
             for a, c, d in rows)
 
-    def run_tile(key, name, line, ui_label, body, width='b-w4'):
+    def run_tile(key, name, line, ui_label, body):
         return (
-            '<a class="b-tile b-run %s" href="%s%s/">\n'
+            '<a class="b-tile b-run b-w3" href="%s%s/">\n'
             '                <p class="b-kicker">%s</p>\n'
             '                <p class="b-line">%s</p>\n'
             '                <div class="b-ui" data-ui>\n'
             '                    <p class="b-ui-label">%s</p>\n%s\n'
             '                </div>\n'
-            '            </a>' % (width, lang_path, key, e(name), e(line), e(ui_label), body))
+            '            </a>' % (lang_path, key, e(name), e(line), e(ui_label), body))
 
     listed = lambda rows: ('                    <ul class="b-ui-list">\n%s\n'
                            '                    </ul>' % ui_rows(rows))
 
-    # 三格同寬，排成一列。SSL 原本是 b-w8，8+4 把第一列排滿，第三格
-    # 就被推到下一列，右邊空著一大塊。
     ssl_t = run_tile('ssl', b['ssl_name'], b['ssl_line'], b['ssl_ui_label'], listed(b['ssl_ui_rows']))
     spd_t = run_tile('speedtest', b['spd_name'], b['spd_line'], b['spd_ui_label'], listed(b['spd_ui_rows']))
     icp_body = ('                    <p class="b-ui-dom">%s</p>\n'
@@ -567,21 +559,20 @@ def build_board(translations, lang_path):
 
     parts = [
         '\n    <section class="b-board" id="home" aria-labelledby="b-h1">',
-        '        <div class="b-grid">',
-        '            <div class="b-tile b-name b-w6">',
-        '                <h1 class="b-wordmark" id="b-h1">Kinetic<span>links</span></h1>',
-        '                <p class="b-name-line">%s</p>' % e(b['name_line']),
+        '        <div class="b-hero">',
+        '            <div class="b-tile b-hero-copy">',
+        f'                <h1 id="b-h1">{e(b["hero_title"])} <span>{e(b["hero_title_accent"])}</span></h1>',
+        f'                <p>{e(b["hero_desc"])}</p>',
+        '                <div class="b-hero-actions">',
+        f'                    <a class="btn btn-primary" href="{lang_path}ssl/">{e(b["hero_ssl"])}</a>',
+        f'                    <a class="btn btn-secondary" href="{lang_path}icp-check/">{e(b["hero_icp"])}</a>',
+        '                </div>',
         '            </div>',
-        '            <p class="b-tile b-statement b-w6">%s</p>' % e(b['statement']),
-        # 板子只留這一張：海底電纜登陸站，跨境流量實際上岸的地方。
-        # 原本是 1917 年的航線圖，換成現代照片——古董圖在這個站上讀起來
-        # 像比喻，而比喻需要一行字解釋才成立。
-        '            <figure class="b-tile b-pic b-w8">',
+        '            <figure class="b-tile b-pic">',
         '                <img src="/assets/kddi-chikura-cable-landing-station.jpg" width="1920" height="1440"',
         '                     alt="%s" decoding="async">' % e(b['map_alt']),
         '                <figcaption>%s</figcaption>' % e(b['map_cap']),
         '            </figure>',
-        '            <a class="b-tile b-act b-w4" href="#contact">%s</a>' % e(b['action']),
         '        </div>',
         '        <div class="b-field b-field-run" id="platforms">',
         '            <div class="b-grid">',
@@ -590,8 +581,13 @@ def build_board(translations, lang_path):
         '                    <p>%s</p>' % e(b['run_note']),
         '                </div>',
         '                ' + ssl_t,
-        '                ' + spd_t,
         '                ' + icp_t,
+        f'                <a class="b-tile b-run b-w3" href="{AUDIT_URL}">',
+        f'                    <p class="b-kicker">{e(b["audit_name"])}</p>',
+        f'                    <p class="b-line">{e(b["audit_desc"])}</p>',
+        f'                    <p class="b-audit-action">{e(b["audit_action"])} <span aria-hidden="true">↗</span></p>',
+        '                </a>',
+        '                ' + spd_t,
         '            </div>',
         '        </div>',
         '        <div class="b-field b-field-resell" id="services">',
@@ -995,6 +991,7 @@ def build():
             flat['article_lead'] = ''
             flat['board'] = (build_board(translations, lang['lang_path'])
                              if page['template'] == 'src/index.html' else '')
+            flat['audit_url'] = AUDIT_URL
             flat['home_css_v'] = asset_version('css/home.css')
             flat['pages_css_v'] = asset_version('css/pages.css')
             flat['page_pics'] = ''
@@ -1175,10 +1172,11 @@ def build_llms_txt(lang, translations, page_urls):
 
     out += [f"## {lab['platforms']}", '']
     for slug, key in (('ssl', 'ssl_page'),
-                      ('speedtest', 'speedtest_page'),
-                      ('icp-check', 'icp_check_page')):
+                      ('icp-check', 'icp_check_page'),
+                      ('speedtest', 'speedtest_page')):
         seo = t[key]['seo']
         out.append(entry(_llms_title(seo['title']), url(slug), seo['description']))
+    out.append(entry(t['board']['audit_name'], AUDIT_URL, t['board']['audit_desc']))
     out.append('')
 
     out += [f"## {lab['services']}", '']
