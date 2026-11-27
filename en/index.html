@@ -115,7 +115,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=f5269ac5">
-    <link rel="stylesheet" href="/css/home.css?v=08439b0a">
+    <link rel="stylesheet" href="/css/home.css?v=7838f04c">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -167,11 +167,11 @@
     <section class="b-board" id="home" aria-labelledby="b-h1">
         <div class="b-hero">
             <div class="b-tile b-hero-copy">
-                <h1 id="b-h1">SSL certificate automation <span>and ICP filing lookup</span></h1>
-                <p>Automate website certificate issuance and deployment. Check a domain’s ICP filing status in China in real time.</p>
+                <h1 id="b-h1">SSL certificate automation</h1>
+                <p>Automate website certificate issuance and deployment, with the option to keep private keys on your own network.</p>
                 <div class="b-hero-actions">
                     <a class="btn btn-primary" href="/en/ssl/">Explore SSL automation</a>
-                    <a class="btn btn-secondary" href="/en/icp-check/">Check ICP filing</a>
+                    <a class="btn btn-secondary" href="#contact">Contact</a>
                 </div>
             </div>
             <figure class="b-tile b-pic">
@@ -427,17 +427,21 @@
                     <div class="form-group">
                         <select id="service" name="Service" required aria-label="Select a Service of Interest">
                             <option value="" disabled selected>Select a Service of Interest</option>
+                            <option value="ssl">SSL Certificate Automation</option>
+                            <option value="icp-check">ICP Filing Lookup</option>
                             <option value="cdn">Content Delivery Network (CDN)</option>
                             <option value="vps">Virtual Private Server (VPS)</option>
                             <option value="idc">IDC Construction</option>
                             <option value="cloud">Public Cloud Solutions</option>
                             <option value="icp">Pre-filed domains & cross-border deployment</option>
+                            <option value="assessment">Not sure yet, please advise</option>
                             <option value="other">Other</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" name="Message" rows="4" required placeholder=" "></textarea>
+                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
                         <label for="message">Your Requirements</label>
+                        <p id="message-hint" class="contact-form-hint">You can include your domain (for example, example.com) and the issue you’re experiencing.</p>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Send Message</button>
                 </form>

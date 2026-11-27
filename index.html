@@ -115,7 +115,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=f5269ac5">
-    <link rel="stylesheet" href="/css/home.css?v=08439b0a">
+    <link rel="stylesheet" href="/css/home.css?v=7838f04c">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -167,11 +167,11 @@
     <section class="b-board" id="home" aria-labelledby="b-h1">
         <div class="b-hero">
             <div class="b-tile b-hero-copy">
-                <h1 id="b-h1">SSL 憑證自動化 <span>與 ICP 備案查詢</span></h1>
-                <p>自動簽發與部署網站憑證，也能即時查詢網域在中國的 ICP 備案狀態。</p>
+                <h1 id="b-h1">SSL 憑證自動化</h1>
+                <p>自動簽發與部署網站憑證，可選擇讓私鑰留在自己的內網。</p>
                 <div class="b-hero-actions">
                     <a class="btn btn-primary" href="/ssl/">了解 SSL 自動化</a>
-                    <a class="btn btn-secondary" href="/icp-check/">查詢 ICP 備案</a>
+                    <a class="btn btn-secondary" href="#contact">聯絡我們</a>
                 </div>
             </div>
             <figure class="b-tile b-pic">
@@ -427,17 +427,21 @@
                     <div class="form-group">
                         <select id="service" name="Service" required aria-label="請選擇您感興趣的服務">
                             <option value="" disabled selected>請選擇您感興趣的服務</option>
+                            <option value="ssl">SSL 憑證自動化</option>
+                            <option value="icp-check">ICP 備案查詢</option>
                             <option value="cdn">CDN 內容傳遞網路</option>
                             <option value="vps">VPS 虛擬主機</option>
                             <option value="idc">IDC 機房建置</option>
                             <option value="cloud">公有雲架構解決方案</option>
                             <option value="icp">備案域名與跨境部署</option>
+                            <option value="assessment">還不確定，想先請你們評估</option>
                             <option value="other">其他</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" name="Message" rows="4" required placeholder=" "></textarea>
+                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
                         <label for="message">您的需求說明</label>
+                        <p id="message-hint" class="contact-form-hint">可填寫您的網域（例如 example.com）和目前遇到的問題。</p>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">發送訊息</button>
                 </form>

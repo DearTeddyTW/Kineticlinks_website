@@ -115,7 +115,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=f5269ac5">
-    <link rel="stylesheet" href="/css/home.css?v=08439b0a">
+    <link rel="stylesheet" href="/css/home.css?v=7838f04c">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -167,11 +167,11 @@
     <section class="b-board" id="home" aria-labelledby="b-h1">
         <div class="b-hero">
             <div class="b-tile b-hero-copy">
-                <h1 id="b-h1">SSL 证书自动化 <span>与 ICP 备案查询</span></h1>
-                <p>自动签发与部署网站证书，也能实时查询域名在中国的 ICP 备案状态。</p>
+                <h1 id="b-h1">SSL 证书自动化</h1>
+                <p>自动签发和部署网站证书，可选择将私钥保留在自己的内网。</p>
                 <div class="b-hero-actions">
                     <a class="btn btn-primary" href="/zh-cn/ssl/">了解 SSL 自动化</a>
-                    <a class="btn btn-secondary" href="/zh-cn/icp-check/">查询 ICP 备案</a>
+                    <a class="btn btn-secondary" href="#contact">联系我们</a>
                 </div>
             </div>
             <figure class="b-tile b-pic">
@@ -427,17 +427,21 @@
                     <div class="form-group">
                         <select id="service" name="Service" required aria-label="请选择您感兴趣的服务">
                             <option value="" disabled selected>请选择您感兴趣的服务</option>
+                            <option value="ssl">SSL 证书自动化</option>
+                            <option value="icp-check">ICP 备案查询</option>
                             <option value="cdn">CDN 内容分发网络</option>
                             <option value="vps">VPS 虚拟主机</option>
                             <option value="idc">IDC 机房建置</option>
                             <option value="cloud">公有云架构解决方案</option>
                             <option value="icp">备案域名与跨境部署</option>
+                            <option value="assessment">还不确定，想先请你们评估</option>
                             <option value="other">其他</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" name="Message" rows="4" required placeholder=" "></textarea>
+                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
                         <label for="message">您的需求说明</label>
+                        <p id="message-hint" class="contact-form-hint">可填写您的域名（例如 example.com）和目前遇到的问题。</p>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">发送信息</button>
                 </form>
