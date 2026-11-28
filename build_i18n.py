@@ -527,26 +527,34 @@ def build_board(translations, lang_path):
             '<span class="b-ok">%s</span></li>' % (e(a), e(c), e(d))
             for a, c, d in rows)
 
-    def run_tile(key, name, line, ui_label, body):
+    def run_tile(href, name, line, ui_label, body):
         return (
-            '<a class="b-tile b-run b-w3" href="%s%s/">\n'
+            '<a class="b-tile b-run b-w3" href="%s">\n'
             '                <p class="b-kicker">%s</p>\n'
             '                <p class="b-line">%s</p>\n'
             '                <div class="b-ui" data-ui>\n'
             '                    <p class="b-ui-label">%s</p>\n%s\n'
             '                </div>\n'
-            '            </a>' % (lang_path, key, e(name), e(line), e(ui_label), body))
+            '            </a>' % (e(href), e(name), e(line), e(ui_label), body))
+
+    def result_preview(domain, result, note):
+        return (
+            f'                    <p class="b-ui-dom">{e(domain)}</p>\n'
+            f'                    <p class="b-ui-verdict">{e(result)}</p>\n'
+            f'                    <p class="b-ui-note">{e(note)}</p>'
+        )
 
     listed = lambda rows: ('                    <ul class="b-ui-list">\n%s\n'
                            '                    </ul>' % ui_rows(rows))
 
-    ssl_t = run_tile('ssl', b['ssl_name'], b['ssl_line'], b['ssl_ui_label'], listed(b['ssl_ui_rows']))
-    spd_t = run_tile('speedtest', b['spd_name'], b['spd_line'], b['spd_ui_label'], listed(b['spd_ui_rows']))
-    icp_body = ('                    <p class="b-ui-dom">%s</p>\n'
-                '                    <p class="b-ui-verdict">%s</p>\n'
-                '                    <p class="b-ui-note">%s</p>'
-                % (e(b['icp_ui_domain']), e(b['icp_ui_verdict']), e(b['icp_ui_note'])))
-    icp_t = run_tile('icp-check', b['icp_name'], b['icp_line'], b['icp_ui_label'], icp_body)
+    ssl_t = run_tile(f'{lang_path}ssl/', b['ssl_name'], b['ssl_line'],
+                     b['ssl_ui_label'], listed(b['ssl_ui_rows']))
+    spd_t = run_tile(f'{lang_path}speedtest/', b['spd_name'], b['spd_line'],
+                     b['spd_ui_label'], listed(b['spd_ui_rows']))
+    icp_t = run_tile(f'{lang_path}icp-check/', b['icp_name'], b['icp_line'], b['icp_ui_label'],
+                     result_preview(b['icp_ui_domain'], b['icp_ui_verdict'], b['icp_ui_note']))
+    audit_t = run_tile(AUDIT_URL, b['audit_name'], b['audit_line'], b['audit_ui_label'],
+                       result_preview('example.com', b['audit_ui_result'], b['audit_ui_note']))
 
     resold = []
     for key in ('cdn', 'vps', 'idc', 'cloud'):
@@ -582,11 +590,7 @@ def build_board(translations, lang_path):
         '                </div>',
         '                ' + ssl_t,
         '                ' + icp_t,
-        f'                <a class="b-tile b-run b-w3" href="{AUDIT_URL}">',
-        f'                    <p class="b-kicker">{e(b["audit_name"])}</p>',
-        f'                    <p class="b-line">{e(b["audit_desc"])}</p>',
-        f'                    <p class="b-audit-action">{e(b["audit_action"])} <span aria-hidden="true">↗</span></p>',
-        '                </a>',
+        '                ' + audit_t,
         '                ' + spd_t,
         '            </div>',
         '        </div>',

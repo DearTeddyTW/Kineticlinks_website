@@ -4324,7 +4324,10 @@
     "fm_cap": "Formosa and the Pescadores, drawn by the Dutch in 1640. Those radiating lines are sailing routes: someone had to cross first. We are on this island.",
     "audit_name": "Free domain security check",
     "audit_desc": "Enter a domain to get a report that ranks its publicly visible security risks by severity.",
-    "audit_action": "Open domain security check"
+    "audit_line": "Check a domain’s public exposure",
+    "audit_ui_label": "Sample report",
+    "audit_ui_result": "Public exposure",
+    "audit_ui_note": "Findings grouped by severity"
   },
   "company": {
     "label": "Company",

@@ -113,6 +113,15 @@
 .b-run { min-height: clamp(205px, 20vw, 280px); background: var(--b-tile-2); }
 .b-run:hover { background: #162033; }
 
+@supports (grid-template-rows: subgrid) {
+    .b-run {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+}
+
 /* what we resell: name and what it is, no fragment — that is the difference */
 .b-resell { min-height: calc(2 * var(--b-unit) + var(--b-gap)); }
 .b-resell:hover { background: var(--b-tile-2); }
@@ -120,13 +129,6 @@
 .b-kicker { font-size: var(--b-body); font-weight: 500; margin: 0 0 6px; }
 .b-line { font-size: var(--b-small); color: var(--b-muted); margin: 0 0 14px; line-height: 1.5; }
 .b-line-sm { margin-bottom: 0; }
-.b-audit-action {
-    margin: auto 0 0;
-    color: var(--b-accent);
-    font-size: var(--b-small);
-    font-weight: 600;
-}
-
 .b-ui {
     margin-top: 0;
     background: var(--b-bg);
