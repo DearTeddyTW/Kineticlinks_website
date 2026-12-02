@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>China 3-Network Speed Test | Telecom, Unicom, Mobile</title>
+    <meta name="title" content="China 3-Network Speed Test | Telecom, Unicom, Mobile">
+    <meta name="description" content="Free web speed test with China Telecom, Unicom and Mobile measured separately. Diagnose TTFB, DNS and CDN bottlenecks, with a commercial API for scheduling.">
+    <meta name="keywords" content="speed test platform, China 3-network speed test, Telecom Unicom Mobile testing, cross-border network testing, network speed API, Asia-Pacific connection quality">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/en-sg/speedtest/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/speedtest/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/speedtest/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/speedtest/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/speedtest/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/speedtest/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/speedtest/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/speedtest/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/speedtest/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/speedtest/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/speedtest/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/en-sg/speedtest/">
+    <meta property="og:title" content="China 3-Network Speed Test | Telecom, Unicom, Mobile">
+    <meta property="og:description" content="Free web speed test with China Telecom, Unicom and Mobile measured separately. Diagnose TTFB, DNS and CDN bottlenecks, with a commercial API for scheduling.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/en-sg/speedtest/">
+    <meta property="twitter:title" content="China 3-Network Speed Test | Telecom, Unicom, Mobile">
+    <meta property="twitter:description" content="Free web speed test with China Telecom, Unicom and Mobile measured separately. Diagnose TTFB, DNS and CDN bottlenecks, with a commercial API for scheduling.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Latency by Network",
+      "name": "China 3-Network Speed Test | Telecom, Unicom, Mobile",
+      "description": "Free web speed test with China Telecom, Unicom and Mobile measured separately. Diagnose TTFB, DNS and CDN bottlenecks, with a commercial API for scheduling.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/en-sg/speedtest/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): WebApplication -->
+    <script type="application/ld+json">
+    {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "Latency by Network",
+          "url": "https://speedtest.kineticlinks.net/",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Free web speed test with China Telecom, Unicom and Mobile measured separately. Diagnose TTFB, DNS and CDN bottlenecks, with a commercial API for scheduling.",
+          "publisher": {
+                "@type": "Organization",
+                "name": "Kineticlinks",
+                "url": "https://www.kineticlinks.net/"
+          },
+          "mainEntityOfPage": "https://www.kineticlinks.net/en-sg/speedtest/"
+    }
+    </script>
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.kineticlinks.net/en-sg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Platforms",
+          "item": "https://www.kineticlinks.net/en-sg/#platforms"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Latency by Network",
+          "item": "https://www.kineticlinks.net/en-sg/speedtest/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are there limits on the free speed test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free tier offers real-time web-based testing, suited for individual, infrequent checks. If you need scheduled automated tests or high query volume, consider the commercial API plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the commercial API integrate with our own monitoring system?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The commercial API is designed to plug directly into your existing monitoring dashboard or alerting system, making it easy to track connection quality trends for specific nodes over time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does testing only cover China's three carriers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The platform's core focus is China's Telecom, Unicom, and Mobile networks, but it also covers connection quality testing across other major Asia-Pacific markets — it isn't limited to China."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test a specific server or domain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can enter the server address or domain you want to test and get real measured connection data against all three major carriers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often is the test data updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Results are measured in real time — every test returns the current actual connection status. Scheduled calls through the API let you set your own testing frequency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is TTFB, and how do you improve time to first byte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TTFB is the time from sending a request to receiving the first byte, covering DNS resolution, TCP and TLS handshakes, and the server generating a response. Cross-border, high TTFB usually comes from physical distance and routing rather than server performance — so a bigger server won't help, while shortening the path with a nearby CDN node will."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is access between China and overseas particularly slow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three causes compound: shared international gateway capacity congesting at peak, uneven international link quality across the three carriers, and cross-border routes sometimes detouring via a third location. All raise latency and packet loss together, and loss damages real throughput far more than limited bandwidth does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The results look poor — where should optimisation start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read three numbers in order. Check packet loss first; above 1% it must be fixed before anything else, since added bandwidth won't help. Then latency, improved by shortening the path rather than upgrading hardware. Bandwidth last. Where latency comes from cross-border distance, a CDN serving users from nearby nodes is the most direct fix."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a single test result reliable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single test reflects only that second. Cross-border problems are overwhelmingly time-of-day — evening congestion and routing changes make the same link behave completely differently at different hours. Judging real quality needs continuous checks spanning a full day-night cycle."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/pages.css?v=820116a6">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="p-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/en-sg/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/en-sg/#home">Home</a>
+                <a href="/en-sg/#services">Services</a>
+                <a href="/en-sg/#platforms">Platforms</a>
+                <a href="/en-sg/blog/">Blog</a>
+                <a href="/en-sg/#about">About</a>
+                <a href="/en-sg/#contact" class="btn btn-outline">Contact</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">English (Singapore) ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/speedtest/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/speedtest/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/speedtest/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/speedtest/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/speedtest/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/speedtest/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/speedtest/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/speedtest/" lang="en-SG" hreflang="en-SG" aria-current="page">English (Singapore)</a>
+                        <a href="/ms-my/speedtest/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="Open menu"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/en-sg/">Home</a>
+            <span>/</span>
+            <a href="/en-sg/#platforms">Platforms</a>
+            <span>/</span>
+            <span class="current">Latency by Network</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content glass-panel">
+                <h1>Latency by Network</h1>
+                <p class="page-hero-subtitle">Diagnose TTFB, DNS resolution and CDN cache bottlenecks, with Telecom, Unicom and Mobile measured separately</p>
+                <p>The Kineticlinks speed test platform is purpose-built for Asia-Pacific and China's three major carriers (Telecom, Unicom, Mobile), offering free real-time node testing plus a commercial API for enterprises to integrate into their own monitoring systems and track real-world cross-border user experience.</p>
+                <div class="hero-actions">
+                    <a href="https://speedtest.kineticlinks.net/" target="_blank" rel="noopener" class="btn btn-primary">Run a Free Test</a>
+                    <a href="/en-sg/#platforms" class="btn btn-secondary">View Other Platforms</a>
+                </div>
+
+            </div>
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Taipei → Shanghai (example)</div>
+            <div class="f-row"><span class="f-k">China Telecom</span><span class="f-v"><code>68 ms · 0.0%</code></span></div>
+            <div class="f-row"><span class="f-k">China Unicom</span><span class="f-v"><code>91 ms · 0.2%</code></span></div>
+            <div class="f-row"><span class="f-k">China Mobile</span><span class="f-v"><code>77 ms · 0.0%</code></span></div>
+        </div>
+        <figcaption>Read the three networks separately. An average hides a problem on one of them, and a visitor only ever meets their own. Example values.</figcaption>
+    </figure>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="section prose-section">
+        <div class="container">
+            <div class="section-header" style="text-align:left; margin-bottom: 2rem;">
+                <h2>What Is a 3-Network Speed Test Platform?</h2>
+            </div>
+            <div class="prose glass-panel">
+                <p>China's network landscape is operated by three separate carriers — Telecom, Unicom, and Mobile — each running its own network with inconsistent interconnection quality between them. As a result, the same server can show very different speed and latency depending on which carrier a user is on. Without carrier-specific test data, it's difficult for a business serving cross-border users to accurately assess or improve the connection quality users actually experience.</p>
+                <p>Kineticlinks addresses this by deploying test nodes across China's three major carriers plus other Asia-Pacific regions, letting you test a server's speed, latency, and packet loss separately for Telecom, Unicom, and Mobile users — replacing the old approach of estimating from a single node or an overseas facility.</p>
+                <p>Beyond the free real-time web-based test, the platform also offers a commercial API so enterprises can pull test results into their own monitoring dashboards or alerting systems and track connection quality trends for specific nodes or routes over time.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <figure class="p-band">
+        <img src="/assets/kddi-chikura-cable-landing-station.jpg" width="1920" height="1440" loading="lazy"
+             decoding="async" alt="A white cable landing station under a blue sky, a nameplate on its wall and a microwave relay tower beside it">
+        <figcaption>KDDI’s Chikura cable landing station. The floor under your latency is the time light takes to run that path; a cross-border speed test measures it.</figcaption>
+    </figure>
+
+    <!-- Use Cases: a definition list. Three card grids in a row was the
+         template showing; each of these three sections now takes the shape
+         of what it actually holds. A scene and what it is, so: a term and
+         its definition. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Use Cases</h2>
+                <p>Useful whether you're evaluating a new facility location or monitoring an existing service</p>
+            </div>
+            <dl class="p-defs">
+                <div class="p-def">
+                    <dt>Cross-Border Service Quality Assessment</dt>
+                    <dd>Sites or apps serving users in China that need to verify real-world performance across all three carriers.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Facility & CDN Node Site Selection</dt>
+                    <dd>Test candidate locations against each carrier's network before committing to a new facility or CDN node.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Monitoring & Alerting Integration</dt>
+                    <dd>Feed test data into an existing monitoring system via API and set thresholds for anomaly alerts.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Sales & Marketing Material</dt>
+                    <dd>Use real test data to back up connection-quality claims in sales conversations or marketing.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- Differentiators: the heading holds one column and stays with the
+         reader while the reasons scroll past in the other. The dark band
+         this section used to carry is gone -- the rows tint themselves, and
+         both at once muddied each other. -->
+    <section class="section">
+        <div class="container p-why">
+            <div class="p-why-head">
+                <h2>Why Choose Kineticlinks Speed Test</h2>
+                <p>Compared to generic speed test tools limited to one region or unable to separate carrier-specific results</p>
+            </div>
+            <div class="p-why-list">
+                <div class="p-why-item">
+                    <h3>Carrier-Specific Results</h3>
+                    <p>Reports Telecom, Unicom, and Mobile results separately instead of one blended average.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>Free and Commercial Tiers</h3>
+                    <p>Individuals can test for free, while businesses can integrate systematically through the paid API.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>Broad Asia-Pacific Coverage</h3>
+                    <p>Testing isn't limited to China's three carriers — it also covers connection quality across other major Asia-Pacific markets.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>Cross-Validated With Our CDN</h3>
+                    <p>Part of the same Kineticlinks product line, so it can directly validate the real-world performance of our own CDN service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Customer Types -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Who It's For</h2>
+                <p>The following types of teams commonly rely on the 3-network speed test platform</p>
+            </div>
+            <ul class="p-who">
+                <li>
+                    <h3>Cross-Border E-commerce & Content Platforms</h3>
+                    <p>Site operators serving users in China or Asia-Pacific who need ongoing connection quality monitoring.</p>
+                </li>
+                <li>
+                    <h3>Network Engineering & Ops Teams</h3>
+                    <p>Technical staff evaluating facility site selection or diagnosing cross-border connection issues.</p>
+                </li>
+                <li>
+                    <h3>CDN & Hosting Providers</h3>
+                    <p>Peers who need real test data to validate and back up their own service quality claims.</p>
+                </li>
+                <li>
+                    <h3>Game & Real-Time App Developers</h3>
+                    <p>Teams highly sensitive to latency that need to assess target-market connection quality in advance.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Related Pages (contextual internal links) -->
+    <section class="section related-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Related Services & Reading</h2>
+                <p>These pages connect directly to the topic above</p>
+            </div>
+            <div class="related-grid">
+                <a href="/en-sg/cdn/" class="related-card glass-panel">
+                    <span class="related-kicker">Service</span>
+                    <h3>CDN Content Delivery Network</h3>
+                    <p>Global edge acceleration and terabit DDoS protection that pairs with this service.</p>
+                </a>
+                <a href="/en-sg/idc/" class="related-card glass-panel">
+                    <span class="related-kicker">Service</span>
+                    <h3>IDC Data Center Buildout</h3>
+                    <p>When scale demands a dedicated physical environment, evaluate a purpose-built facility.</p>
+                </a>
+                <a href="/en-sg/cloud/" class="related-card glass-panel">
+                    <span class="related-kicker">Service</span>
+                    <h3>Public Cloud Architecture</h3>
+                    <p>Multi-cloud and hybrid planning that bridges on-premises and public cloud resources.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" style="background-color: var(--bg-darker);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item glass-panel">
+                    <summary>Are there limits on the free speed test?</summary>
+                    <p>The free tier offers real-time web-based testing, suited for individual, infrequent checks. If you need scheduled automated tests or high query volume, consider the commercial API plan.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Can the commercial API integrate with our own monitoring system?</summary>
+                    <p>Yes. The commercial API is designed to plug directly into your existing monitoring dashboard or alerting system, making it easy to track connection quality trends for specific nodes over time.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Does testing only cover China's three carriers?</summary>
+                    <p>The platform's core focus is China's Telecom, Unicom, and Mobile networks, but it also covers connection quality testing across other major Asia-Pacific markets — it isn't limited to China.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Can I test a specific server or domain?</summary>
+                    <p>Yes. You can enter the server address or domain you want to test and get real measured connection data against all three major carriers.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>How often is the test data updated?</summary>
+                    <p>Results are measured in real time — every test returns the current actual connection status. Scheduled calls through the API let you set your own testing frequency.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>What is TTFB, and how do you improve time to first byte?</summary>
+                    <p>TTFB is the time from sending a request to receiving the first byte, covering DNS resolution, TCP and TLS handshakes, and the server generating a response. Cross-border, high TTFB usually comes from physical distance and routing rather than server performance — so a bigger server won't help, while shortening the path with a nearby CDN node will.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Why is access between China and overseas particularly slow?</summary>
+                    <p>Three causes compound: shared international gateway capacity congesting at peak, uneven international link quality across the three carriers, and cross-border routes sometimes detouring via a third location. All raise latency and packet loss together, and loss damages real throughput far more than limited bandwidth does.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>The results look poor — where should optimisation start?</summary>
+                    <p>Read three numbers in order. Check packet loss first; above 1% it must be fixed before anything else, since added bandwidth won't help. Then latency, improved by shortening the path rather than upgrading hardware. Bandwidth last. Where latency comes from cross-border distance, a CDN serving users from nearby nodes is the most direct fix.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Is a single test result reliable?</summary>
+                    <p>A single test reflects only that second. Cross-border problems are overwhelmingly time-of-day — evening congestion and routing changes make the same link behave completely differently at different hours. Judging real quality needs continuous checks spanning a full day-night cycle.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section cta-banner-section">
+        <div class="container">
+            <div class="cta-banner glass-panel">
+                <h2>How fast are you on all three networks?</h2>
+                <p>Run a free test now, or contact our team to learn about the commercial API integration options.</p>
+                <a href="https://speedtest.kineticlinks.net/" target="_blank" rel="noopener" class="btn btn-primary">Go to the Speed Test Platform</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Building the digital infrastructure of tomorrow.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/en-sg/cdn/">Content Delivery Network (CDN)</a>
+                    <a href="/en-sg/vps/">Virtual Private Server (VPS)</a>
+                    <a href="/en-sg/idc/">IDC Construction</a>
+                    <a href="/en-sg/cloud/">Public Cloud Solutions</a>
+                    <a href="/en-sg/ssl/">Automated SSL Platform</a>
+                    <a href="/en-sg/speedtest/">Global 3-Network Speed Test</a>
+                    <a href="/en-sg/icp-check/">Live ICP filing lookup</a>
+                    <a href="/en-sg/blog/">Blog</a>
+                    <a href="/en-sg/#contact">Contact</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="credits">Pictures: <a href="https://commons.wikimedia.org/w/index.php?curid=170135418">&ldquo;KDDI CHIKURA Cable Landing Station&rdquo;</a> by 妖精書士, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>, via Wikimedia Commons.</p>
+                <p>&copy; 2026 Kineticlinks. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

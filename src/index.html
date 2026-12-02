@@ -16,10 +16,7 @@
     <link rel="canonical" href="https://www.kineticlinks.net{{ lang_path }}">
 
     <!-- Hreflang Tags for SEO -->
-    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/" />
-    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/" />
-    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/" />
+{{ hreflang_links }}
 
     <!-- Open Graph / Facebook / Line -->
     <meta property="og:type" content="website">
@@ -135,9 +132,7 @@
                 <div class="lang-switcher">
                     <button class="lang-btn">{{ current_lang_name }} ▼</button>
                     <div class="lang-dropdown">
-                        <a href="/">繁體中文</a>
-                        <a href="/en/">English</a>
-                        <a href="/zh-cn/">简体中文</a>
+{{ language_links }}
                     </div>
                 </div>
             </div>
@@ -284,7 +279,11 @@
                         {{ company.address }}
                     </address>
                 </div>
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
+                    data-sending="{{ contact.status.sending }}"
+                    data-success="{{ contact.status.success }}"
+                    data-failed="{{ contact.status.failed }}"
+                    data-network-error="{{ contact.status.network_error }}">
                     <input type="hidden" name="access_key" value="fdd610df-9f38-4956-950c-a92d51f485e2">
                     <input type="hidden" name="subject" value="來自 Kineticlinks 官網的新聯絡信件">
                     <input type="hidden" name="from_name" value="Kineticlinks 官網系統">
@@ -341,7 +340,7 @@
                     <a href="{{ lang_path }}cloud/">{{ services.cloud.title }}</a>
                     <a href="{{ lang_path }}ssl/">{{ platforms.ssl.title }}</a>
                     <a href="{{ lang_path }}icp-check/">{{ platforms.icp_check.title }}</a>
-                    <a href="{{ audit_url }}">{{ board.audit_name }}</a>
+                    <a href="{{ lang_path }}easm/">{{ board.audit_name }}</a>
                     <a href="{{ lang_path }}speedtest/">{{ platforms.speedtest.title }}</a>
                     <a href="{{ lang_path }}blog/">{{ nav.blog }}</a>
                     <a href="#contact">{{ nav.contact }}</a>

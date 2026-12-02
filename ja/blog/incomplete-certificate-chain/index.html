@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>未完成の証明チェーンは、なぜ一部の顧客だけが失敗するのかを説明します。</title>
+    <meta name="title" content="未完成の証明チェーンは、なぜ一部の顧客だけが失敗するのかを説明します。">
+    <meta name="description" content="ブラウザは欠けている中間証明書を修理し、アプリ、クルール、モニタリングは行わない。 チェーンがどのように機能し、サーバーが実際に何を送信しているかを見る方法。">
+    <meta name="keywords" content="未完成の証明チェーン、中間証明書、AIAの捕獲、フルチェーン、証明書の認証が失敗、SSLチェーンエラー">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/blog/incomplete-certificate-chain/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/incomplete-certificate-chain/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/incomplete-certificate-chain/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/blog/incomplete-certificate-chain/">
+    <meta property="og:title" content="未完成の証明チェーンは、なぜ一部の顧客だけが失敗するのかを説明します。">
+    <meta property="og:description" content="ブラウザは欠けている中間証明書を修理し、アプリ、クルール、モニタリングは行わない。 チェーンがどのように機能し、サーバーが実際に何を送信しているかを見る方法。">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-11">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/blog/incomplete-certificate-chain/">
+    <meta property="twitter:title" content="未完成の証明チェーンは、なぜ一部の顧客だけが失敗するのかを説明します。">
+    <meta property="twitter:description" content="ブラウザは欠けている中間証明書を修理し、アプリ、クルール、モニタリングは行わない。 チェーンがどのように機能し、サーバーが実際に何を送信しているかを見る方法。">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "ブラウザで開きますので、証明書は良いですか? 欠席中間者診断",
+      "description": "ブラウザは欠けている中間証明書を修理し、アプリ、クルール、モニタリングは行わない。 チェーンがどのように機能し、サーバーが実際に何を送信しているかを見る方法。",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-11",
+      "dateModified": "2026-09-11",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ja/blog/incomplete-certificate-chain/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術記事",
+          "item": "https://www.kineticlinks.net/ja/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ブラウザで開きますので、証明書は良いですか? 欠席中間者診断",
+          "item": "https://www.kineticlinks.net/ja/blog/incomplete-certificate-chain/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/#home">ホーム</a>
+                <a href="/ja/#services">サービス</a>
+                <a href="/ja/#platforms">プラットフォーム</a>
+                <a href="/ja/blog/">技術記事</a>
+                <a href="/ja/#about">会社情報</a>
+                <a href="/ja/#contact" class="btn btn-outline">お問い合わせ</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">日本語 ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/incomplete-certificate-chain/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/incomplete-certificate-chain/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/incomplete-certificate-chain/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/incomplete-certificate-chain/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/blog/incomplete-certificate-chain/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/incomplete-certificate-chain/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/incomplete-certificate-chain/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/incomplete-certificate-chain/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/incomplete-certificate-chain/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="メニューを開く"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ja/">ホーム</a>
+            <span>/</span>
+            <a href="/ja/blog/">技術記事</a>
+            <span>/</span>
+            <span class="current">未完成の証明チェーン</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">証明チェーン(例)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3 を参照</code></span></div>
+            <div class="f-row"><span class="f-k">発行された</span><span class="f-v"><code>グーグスル DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">介入</span><span class="f-v"><code>ラストラストRSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">信頼の根</span><span class="f-v"><code>セクティゴ(AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">終了</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>チェーンは完成したときにのみ信頼される。 間接とデスクトップブラウザを失うことは、電話やコマンドラインツールができない間に、あなたのためにしばしばそれを捕まえる - 「それは私の機械で動作する」から来る。 例値</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>ブラウザで開きますので、証明書は良いですか? 欠席中間者診断</h1>
+                <div class="article-meta">
+                    <span class="a-cat">認証管理</span>
+                    <span>·</span>
+                    <time datetime="2026-09-11">2026年9月11日</time>
+                    <span>·</span>
+                    <span>約9分で読めます</span>
+                </div>
+                <p class="article-lead">症状は特徴的です: <strong>サイトはブラウザで完璧に充電しますが、モバイルアプリは接続できない、サークルは証明書エラーを報告し、モニタリングは警告を続けます。</strong>. 「それは私にとってうまく機能している」と「それはただつながらない」の間のストーブになる。 両方正しい。 デスクトップブラウザは、サーバーの無視の中間証明書に満たされる自己修理メカニズムを持っています; ほとんど非ブラウザクライアントが行います。</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>チェーンとは何ですか?そして誰が送るか?</h2>
+                <p>ウェブサイトの証明書は一人では立っていません。 信頼の連鎖を上に導く: <strong>あなたの証明書(軽い) → 中間 → 根</strong>. 認証する当事者は、証明書を受け入れる前にすでに信頼している根源へのその道を歩むことができる必要があります。</p>
+                <p>重要な部分は、それぞれのパーツがどこから来るかです。 <strong>ルーツはオペレーティングシステムまたはブラウザの信頼ストアに事前にインストールされています。</strong> 送る必要もない。 <strong>介入者はいないし、サーバーはそれらを葉のそばに送る必要があります。</strong> 葉だけを送り、真ん中が欠けているので、チェーンは集められない。</p>
+
+                <!-- Timeline table -->
+                <p>なぜ、いくつかのデバイスが接続するのか? なぜなら、一部の顧客が自分で修理するからです。 テーブルはどこが違うかを示しています。</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>クライアント</th>
+                                    <th>介入者が欠けているとき</th>
+                                    <th>ユーザーが見ているもの</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>デスクトップブラウザ</td>
+                                    <td>通常、AIAフィールドを通じて接続するか、またはカッシュされた中間を再利用する。</td>
+                                    <td>すべてがうまくいく、問題の兆候なし</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>モバイルアプリとWebビュー</td>
+                                    <td>一般的に修理しない。</td>
+                                    <td>接続故障または証明書の警告</td>
+                                </tr>
+                                <tr class="">
+                                    <td>クルー、ウィッツ</td>
+                                    <td>しないで</td>
+                                    <td>証明書の検証が失敗</td>
+                                </tr>
+                                <tr class="">
+                                    <td>言語 HTTP クライアント(Python、Node.js、Java)</td>
+                                    <td>しないで</td>
+                                    <td>認証認証例外</td>
+                                </tr>
+
+                                <tr>
+                                    <td>健康監視・検査</td>
+                                    <td>しないで</td>
+                                    <td>常時警告、あるいは偽のウォッチ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>異なるクライアントがサーバーが中間を無視したときにどのように反応するか。 この違いは、症状が中断的なもののように見える理由です。</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>チェーンが不完全になる3つの方法</h2>
+                <p>ほぼすべてのケースはこれらのうちの1つから来ており、そのうちのいずれも当時間違いを犯さない。</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>単なる証明書ファイルのインストール</strong>
+                        <span>最も一般的な原因です。 CAは通常、複数のファイルを手に入れます:一つはあなたの証明書のみを含み、もう一つは完全なチェーンを含みます。 暗号化されたので、 <code>cert.pem</code> たった一日で、 <code>fullchain.pem</code> 完全です。 間違った設定を指定し、サービスが正常に始まります - エラーは特定のタイプのクライアントが接続するときにのみ表面を表します。</span>
+                    </li>
+                    <li>
+                        <strong>中間フィールドを空に残す</strong>
+                        <span>証明書を要求するコントロールパネルと、ホスティングプロバイダーと負荷バランスと共通の間隔で、中間ボックスの空白を残すことは、まだ成功して保存されます。 パネルの視点から、このフィールドは常に選択肢であったため、何もあなたを警告しません。</span>
+                    </li>
+                    <li>
+                        <strong>認証局が中間証明書を更新した</strong>
+                        <span>自分たちの仲介者を回す。 更新後、新しいページは新しい仲介者によって署名される可能性があり、サーバーはまだ古いページを保持し、チェーンは再び破壊されます。 この1つは、最後に機能し、あなたが何も変わらなかった間にこの時点で壊れたため、診断するのは難しいです。</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>なぜ症状が来て去るのか</h2>
+                <p>デスクトップブラウザには2つの修理メカニズムがあります。 第一は証明書の <strong>エアフィールド</strong> (権威情報アクセス) 発行者の証明書のURLを持ち、壊れたチェーンを検索すると、ブラウザはそこから中間をダウンロードし、それを完了します。 2つ目は <strong>キャッシュ</strong> ブラウザは他のサイトで会った仲介者を保持し、再利用します。</p>
+                <p>これらは、ブラウザで問題をほとんど目に見えないものにする。 さらに悪いのは、行動が <strong>不一致</strong>: AIAのサポートはブラウザとバージョンの間で異なり、カッシュされているものは、ユーザーが訪問したサイトに依存します。 したがって、同じマシンは異なるブラウザで異なる結果を提供し、同じブラウザは異なる人々に対して異なる行動を起こします。</p>
+
+                <aside class="callout">
+                    <p>「それは私の機械で動作する」という理由は、証拠ではありません。 あなたのブラウザは単に別のサイトから中間を数日前にカッシュしたかもしれません。 確信する方法は一つしかない―― <strong>サーバーが実際に送信するものを確認する</strong>ある顧客が接続できるかどうかは、</p>
+                </aside>
+
+                <p>非ブラウザのクライアントは、一般的にメカニズムを持っていません。 彼らは正確に受け取るものを確認し、欠けている中間がすぐに失敗する。 したがって、最初のレポートは通常、アプリ、APIインテグラター、またはモニタリングから来る - 普通のウェブ訪問者から来るわけではありません。</p>
+
+                <!-- Why manual fails -->
+                <h2>サーバーが何を送るかを見る方法</h2>
+                <p>直接的な方法は、 <code>openssl s_client -connect domain:443 -servername domain -showcerts</code>実際のサーバーが提供するすべての証明書をリストします。 各 <code>s:</code> (主題)と <code>i:</code> 出力の(出力)カップルはチェーンに1つのリンクがあります - 証明書が1つしか表示されていない場合、サーバーは単独で紙を送信しています。</p>
+                <p>健康なチェーンでは、葉の発行者は次の証明書の対象と一致し、根または知られている中間まで続きます。 <strong>外からチェックを走る</strong>実際の住所に到達するユーザーに対して、 前面のCDNで、どの層がテストされているかを決定するため、端ノードと起源は異なる証明書を持ち込むことができます。</p>
+
+                <!-- How to respond -->
+                <h2>3 レベルの修正</h2>
+                <p>問題を確認した後、これらの方法を通して働く:</p>
+
+                <h3>1. 完全チェーンファイルにスイッチ</h3>
+                <p>ファイルの設定を中間者に表示する(<code>fullchain.pem</code> 暗号化するか、コントロールパネルの中間フィールドを記入します。 根を含むことは選択肢です - 数百の追加バイト、そして無害です。 サービスを後で再充電:再充電なしに変更されたファイルは何も変わらない - <a href="/ja/blog/nginx-certificate-configuration/">Nginx が証明書を充電する方法</a> なぜかをカバーする。</p>
+
+                <h3>2. 各 TLS ターミナリング エンドポイントを修正</h3>
+                <p>起源、CDNノードおよび負荷バランスはそれぞれ独自の証明書を保有しています。 CDN ノードが古い構成に機能している間の起源を固定すると、ユーザーは正確にどこにいたかを残します。 これらの鏡の処理が終了する - 証明書の問題は、ほとんど常に「いくつかの場所が更新され、他の人はなかった」と報告されています。</p>
+
+                <h3>3. チェーンチェックを更新の一部にする</h3>
+                <p>CAsは、中間を回転するときにあなたに通知しない。 信頼性の高い防衛は、ユーザーのレポートを待つ代わりに、毎回更新と導入後に自動的にチェーン完全性を確認することです。 終了期限の監視と同じメカニズムであり、別の財産をチェックする。</p>
+
+                <!-- Checklist -->
+                <h2>診断する際に確認するべき3つのこと</h2>
+                <p>これらは、設定を変更する前にかなり時間を節約します:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>確かに、それはチェーンだ。</strong>
+                        <span>終了証明書、ホスト名の不一致、時計スケーブルはすべて類似のエラーを生み出します。 オープンスルを使用して、サーバーがどれだけの証明書を送信するかを確認し、何を修正するかを決定する前に。</span>
+                    </li>
+                    <li>
+                        <strong>どの層をチェックしているか確認する</strong>
+                        <span>CDNの後ろには、外部チェックが端ノードの証明書を測定します。 エラーが端と起源の間にある場合、起源は別々にテストする必要があります。 層を間違えることは、逆の結論に至る。</span>
+                    </li>
+                    <li>
+                        <strong>どのクライアントが失敗するかを確認する</strong>
+                        <span>デスクトップがうまくいくつかのモバイルデバイスだけが失敗した場合、間隔が欠けている可能性が高い。 デスクトップブラウザも失敗した場合、それは通常別のものなので、ブラウザは不完全なチェーンを自分で修理することができます。</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>まとめに</h2>
+                <p>「私のブラウザで開きます」は、ブラウザがあなたのために欠けている中間を修理するため、証明書の問題に対する有効なテストではありませんが、アプリケーション、APIクライアント、モニタリングはそうではありません。 信頼できる方法はある: <strong>サーバーが何を送信しているかをチェックし、特定のクライアントが接続されているかどうかを確認する。</strong>.</p>
+                <p>これらの欠陥は、ほとんど常に手動の実行から生じる - 間違ったファイル、空っぽのフィールド、または中間を無意識に回転するCA。 あなたがそれを手動で確認しないならば、私たちのSSL自動化プラットフォームは、発行時に各ノードに完全なチェーンを配置し、中間人が落ちるステップを削除します。</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>源泉</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc5280#section-4.2.2.1" target="_blank" rel="noopener">IETF RFC 5280 - 権限情報へのアクセス(第 4.2.2.1 セクション)</a></li>
+                        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=399324" target="_blank" rel="noopener">Mozilla Bugzilla #399324 — フェッチが欠けている中間セルツ(AIA)</a></li>
+                        <li><a href="https://letsencrypt.org/certificates/" target="_blank" rel="noopener">信頼の連鎖(Chain of Trust)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>関連サービス&読書</h2>
+                <p class="article-related-desc">これらのページは、上記のテーマに直接リンクします。</p>
+                <div class="related-grid">
+                    <a href="/ja/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>証明書終了監視</h3>
+                        <p>同じ原則:ユーザーが受信するもの、ファイルに何があるかではなくチェックします。</p>
+                    </a>
+                    <a href="/ja/blog/acme-challenge-types/" class="related-card">
+                        <h3>ACME チャレンジを選択</h3>
+                        <p>発行の自動化に関する最初の決定、発行の前に。</p>
+                    </a>
+                    <a href="/ja/ssl/" class="related-card">
+                        <h3>SSL証明書自動化</h3>
+                        <p>完全なチェーンは複数のCDNノードに自動的に押します。</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>手順を引っ張り出して、仕事から抜け出します。</h2>
+                <p>Kineticlinks SSL 自動化プラットフォームは、発行時にすべてのノードに完全なチェーンを押し付けるので、中間人は決して落とされません。</p>
+                <div class="hero-actions">
+                    <a href="/ja/ssl/" class="btn btn-primary">SSLプラットフォームを検索する</a>
+                    <a href="/ja/blog/" class="btn btn-secondary">すべての記事に戻る</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/#contact">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

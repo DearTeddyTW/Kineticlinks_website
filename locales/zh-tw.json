@@ -116,7 +116,13 @@
       "message_hint": "可填寫您的網域（例如 example.com）和目前遇到的問題。",
       "submit": "發送訊息"
     },
-    "telegram": "Telegram：@Kineticlinks"
+    "telegram": "Telegram：@Kineticlinks",
+    "status": {
+      "sending": "傳送中…",
+      "success": "感謝您的來信，我們將盡快與您聯繫！",
+      "failed": "傳送失敗，請稍後再試或直接發送信件給我們。",
+      "network_error": "網路錯誤，請稍後再試。"
+    }
   },
   "cdn_page": {
     "seo": {
@@ -4239,6 +4245,97 @@
     "brand_desc": "Building the digital infrastructure of tomorrow.",
     "rights": "&copy; 2026 Kineticlinks. All rights reserved."
   },
+  "easm_page": {
+    "platform_url": "https://audit.kineticlinks.net/",
+    "seo": {
+      "title": "EASM 曝險評估｜免費網域資安健檢 - Kineticlinks",
+      "description": "免費 EASM 網域資安健檢，使用公開資訊檢查子網域、TLS 憑證、HTTP 安全標頭與郵件驗證。輸入已獲授權的網域，取得依風險等級整理的對外曝險報告。",
+      "keywords": "EASM 曝險評估, 網域資安健檢, 外部攻擊面, 子網域接管風險, SSL 憑證檢查, 安全標頭, 郵件驗證"
+    },
+    "hero": {
+      "title": "EASM 曝險評估",
+      "subtitle": "免費網域資安健檢",
+      "desc": "用公開資訊盤點網域對外可見的曝險。從子網域、TLS 憑證、HTTP 安全標頭到郵件驗證，依風險等級整理成一份報告。",
+      "cta_primary": "開始免費健檢",
+      "cta_secondary": "查看其他工具"
+    },
+    "overview": {
+      "title": "如何開始免費網域健檢",
+      "p1": "EASM 是 External Attack Surface Management（外部攻擊面管理）。這項免費評估聚焦網域對外可見的風險，透過公開資訊進行被動檢查。",
+      "p2": "開啟工具，輸入你已獲授權評估的主網域（例如 example.com）與聯絡 Email，再確認授權和同意條款。公司名稱可選填。",
+      "p3": "送出後，瀏覽器會前往報告頁。你可在該頁查看評估結果。聯絡 Email 用於後續聯繫。"
+    },
+    "use_cases": {
+      "title": "健檢會看哪些對外訊號",
+      "desc": "檢查範圍以公開資訊可觀察到的網域曝險為限。",
+      "item1": {
+        "title": "子網域與接管風險",
+        "desc": "盤點公開可見的子網域，標示值得確認的接管風險。"
+      },
+      "item2": {
+        "title": "TLS 與網站憑證",
+        "desc": "檢視公開可見的 TLS 與 SSL 憑證資訊，協助找出需要複核的項目。"
+      },
+      "item3": {
+        "title": "HTTP 安全標頭",
+        "desc": "檢查對外 HTTP 回應中的安全標頭，協助確認網站的安全設定。"
+      },
+      "item4": {
+        "title": "郵件驗證",
+        "desc": "檢查網域公開的郵件驗證資訊，找出需要核對的 DNS 設定。"
+      }
+    },
+    "differentiators": {
+      "title": "如何閱讀曝險報告",
+      "desc": "把分級結果轉成網域維運團隊可以逐項確認的修正清單。",
+      "item1": {
+        "title": "先看風險分級",
+        "desc": "從高風險項目開始，先確認哪些發現涉及對外提供服務的網域。"
+      },
+      "item2": {
+        "title": "再核對受影響的資產",
+        "desc": "確認報告提到的子網域、憑證或 DNS 設定，並比對目前的實際配置。"
+      },
+      "item3": {
+        "title": "交給負責維運的人",
+        "desc": "依發現的類型，交由網站、DNS 或郵件管理人員確認並處理。"
+      },
+      "item4": {
+        "title": "修正後再做一次評估",
+        "desc": "設定生效後重新健檢，確認相關的公開訊號已更新。"
+      }
+    },
+    "related": {
+      "title": "和網域健檢相關的工具與文章",
+      "desc": "依照報告發現，了解憑證管理和 DNS 設定。",
+      "l1_slug": "ssl/",
+      "l1_kicker": "平台",
+      "l1_title": "SSL 憑證自動化",
+      "l1_desc": "了解如何自動簽發、部署憑證並確認部署結果。",
+      "l2_slug": "blog/certificate-expiry-monitoring/",
+      "l2_kicker": "技術文章",
+      "l2_title": "憑證到期監控",
+      "l2_desc": "從使用者實際連線取得的憑證確認效期。",
+      "l3_slug": "blog/dns-record-types/",
+      "l3_kicker": "技術文章",
+      "l3_title": "DNS 記錄類型與 TTL",
+      "l3_desc": "了解子網域、郵件與驗證記錄的設定方式。"
+    },
+    "faq": {
+      "title": "EASM 曝險評估常見問題",
+      "q1": "網域健檢要付費嗎？",
+      "a1": "這項網域資安健檢免費。開啟工具後即可填寫已獲授權評估的網域。",
+      "q2": "健檢採用什麼方式？",
+      "a2": "工具使用公開資訊進行被動檢查，評估範圍限於網域的對外曝險。請填寫你已獲授權評估的網域。",
+      "q3": "在哪裡看報告？",
+      "a3": "成功送出後，瀏覽器會前往報告頁，報告會按風險等級整理對外曝險。聯絡 Email 用於後續聯繫。"
+    },
+    "cta": {
+      "title": "開始網域資安健檢",
+      "desc": "準備已獲授權的主網域和聯絡 Email，即可開啟免費健檢。",
+      "button": "開始免費健檢"
+    }
+  },
   "home_faq": {
     "title": "關於 Kineticlinks 的常見問題",
     "desc": "如果以下沒有回答到您的疑問，歡迎直接與我們聯繫",
@@ -4323,7 +4420,6 @@
     "fm_alt": "1640 年荷蘭人繪製的福爾摩沙（臺灣）與澎湖海圖，手工上色，羅盤線自兩個方位玫瑰放射而出",
     "fm_cap": "1640 年，荷蘭人畫的福爾摩沙與澎湖。那些放射線是航線——有人得先渡過去，才畫得出來。我們在這座島上。",
     "audit_name": "EASM 曝險評估",
-    "audit_desc": "免費網域健檢，透過公開資訊檢查對外曝險，提供分級報告。",
     "audit_line": "免費網域健檢，使用公開資訊評估對外曝險。",
     "audit_ui_label": "健檢報告範例",
     "audit_ui_result": "對外暴露風險",

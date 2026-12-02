@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>HTTP キャッシュ ヘッドウェア ノーカッシュ ノーカッシュ ノーカッシュ</title>
+    <meta name="title" content="HTTP キャッシュ ヘッドウェア ノーカッシュ ノーカッシュ ノーカッシュ">
+    <meta name="description" content="保管は無し、再確認を必要とし、保管は無し。 マックス年齢と s マッサージがどのように分け、Vary のキーは何ですか、そして ETag 認証がどのように機能するか。">
+    <meta name="keywords" content="キャッシュコントロール、キャッシュなし、ストアなし、マックス年齢、sマッサージ、Vary、ETag、CDNキャッシュ、HTTPキャッシュ">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/blog/http-caching-headers/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/http-caching-headers/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/blog/http-caching-headers/">
+    <meta property="og:title" content="HTTP キャッシュ ヘッドウェア ノーカッシュ ノーカッシュ ノーカッシュ">
+    <meta property="og:description" content="保管は無し、再確認を必要とし、保管は無し。 マックス年齢と s マッサージがどのように分け、Vary のキーは何ですか、そして ETag 認証がどのように機能するか。">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-13">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/blog/http-caching-headers/">
+    <meta property="twitter:title" content="HTTP キャッシュ ヘッドウェア ノーカッシュ ノーカッシュ ノーカッシュ">
+    <meta property="twitter:description" content="保管は無し、再確認を必要とし、保管は無し。 マックス年齢と s マッサージがどのように分け、Vary のキーは何ですか、そして ETag 認証がどのように機能するか。">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "no-cache はキャッシュしないことを意味しません: HTTP キャッシュヘッダーが実際に言っていること",
+      "description": "保管は無し、再確認を必要とし、保管は無し。 マックス年齢と s マッサージがどのように分け、Vary のキーは何ですか、そして ETag 認証がどのように機能するか。",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-13",
+      "dateModified": "2026-09-13",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ja/blog/http-caching-headers/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術記事",
+          "item": "https://www.kineticlinks.net/ja/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "no-cache はキャッシュしないことを意味しません: HTTP キャッシュヘッダーが実際に言っていること",
+          "item": "https://www.kineticlinks.net/ja/blog/http-caching-headers/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/#home">ホーム</a>
+                <a href="/ja/#services">サービス</a>
+                <a href="/ja/#platforms">プラットフォーム</a>
+                <a href="/ja/blog/">技術記事</a>
+                <a href="/ja/#about">会社情報</a>
+                <a href="/ja/#contact" class="btn btn-outline">お問い合わせ</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">日本語 ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/http-caching-headers/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/http-caching-headers/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/http-caching-headers/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/http-caching-headers/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/blog/http-caching-headers/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/http-caching-headers/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/http-caching-headers/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/http-caching-headers/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/http-caching-headers/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="メニューを開く"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ja/">ホーム</a>
+            <span>/</span>
+            <a href="/ja/blog/">技術記事</a>
+            <span>/</span>
+            <span class="current">HTTP キャッチヘッド</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">台湾 → 上海 (例)</div>
+            <div class="f-row"><span class="f-k">中国電信</span><span class="f-v"><code>68 ms · 0.0%</code></span></div>
+            <div class="f-row"><span class="f-k">中国ユニコム</span><span class="f-v"><code>レベル: 91 ms · 0.2%</code></span></div>
+            <div class="f-row"><span class="f-k">中国モバイル</span><span class="f-v"><code>マス 77 マス 0.0%</code></span></div>
+        </div>
+        <figcaption>3つのネットワークを別々に読む 平均的な問題はそのうちの1つに隠され、訪問者は常に自分の問題にしか会わない。 例値</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>no-cache はキャッシュしないことを意味しません: HTTP キャッシュヘッダーが実際に言っていること</h1>
+                <div class="article-meta">
+                    <span class="a-cat">ネットワーク品質</span>
+                    <span>·</span>
+                    <time datetime="2026-09-13">2026年9月13日</time>
+                    <span>·</span>
+                    <span>約10分で読めます</span>
+                </div>
+                <p class="article-lead"><code>Cache-Control: no-cache</code> 名が悪い。 やっぱり <strong>ない</strong> 「キャッシュしない」という意味で、キャッシュが回答を保存することを可能にし、それぞれ再利用前に起源をチェックする必要があります。 保管禁止の規定は、 <code>no-store</code>. 混乱は実践的な結果をもたらす:敏感なデータのアクセスを保護する人々は、キャッシュなしで、まだディスクに落ちているが、リスクを避ける人々は、どこでもノーストアを適用し、パフォーマンスを完全に放棄する。</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>6 指示と実際に意味するもの</h2>
+                <p>HTTPキャッシングは、RFC 9111で定義され、それぞれの指令が正確な定義を持っています。 問題は、いくつかは直感に反して名付けられ、ほとんどの人々はスペックを読んでいない他人の構成からそれらをコピーしているということです。</p>
+                <p>重要な区別は、 <strong>保存</strong> で、 <strong>使用する</strong>キャッシュは回答を保持する可能性がありますが、サービスする前に確認する必要があります。 <code>no-cache</code> 2番目が支配する。 <code>no-store</code> 最初の - 名によって簡単に混乱し、行動において全く異なる。</p>
+
+                <!-- Timeline table -->
+                <p>表には6つの最もよく使われている指令が含まれています。 最初の1つは、最も誤解されたものです。</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>指令</th>
+                                    <th>現実の意味</th>
+                                    <th>共通の誤解</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="is-current">
+                                    <td>ノーカッシュ</td>
+                                    <td>保存可能ですが、再利用前に再確認する必要があります。</td>
+                                    <td>「隠さない」という言葉を読んで、それはそうではない。</td>
+                                </tr>
+                                <tr class="">
+                                    <td>ノーストア</td>
+                                    <td>保管は必要ありません、ヘッドが含まれています。</td>
+                                    <td>これが「隠さない」という意味です。</td>
+                                </tr>
+                                <tr class="">
+                                    <td>マックス年齢=N</td>
+                                    <td>毎秒新鮮で、カッシュに適用</td>
+                                    <td>CDNにも十分に</td>
+                                </tr>
+                                <tr class="">
+                                    <td>マクサージ=N</td>
+                                    <td>共有キャッシュのみ; max-age を超え、終了</td>
+                                    <td>知らないこと、マックス年齢を超える</td>
+                                </tr>
+
+                                <tr>
+                                    <td>再現する必要</td>
+                                    <td>固定回答は無効に提供することはできません; オフラインの場合のエラー</td>
+                                    <td>落下としてのコンテンツを期待する</td>
+                                </tr>
+                                <tr>
+                                    <td>プライベート</td>
+                                    <td>ブラウザは保存できます; 共有キャッシュは保存されません。</td>
+                                    <td>無店で混乱したので防御的に使われている。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>6つの一般的なキャッシュコントロールガイドラインとRFC 9111が実際に何を意味しているかを説明します。</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 混乱の本当の結果</h2>
+                <p>名称の問題は学術的ではない。 これらの3つが起こる:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>敏感なデータを保護するための無キャッシュを使用することは機能しません。</strong>
+                        <span>請求ページや個人情報を残すために、足跡を残さないようにしたい人は、設定 <code>no-cache</code> 扱われていると考える。 仕様に基づき、カッシュ <strong>ディスクに全回答を書くことができます。</strong> 再利用する前に、確認するだけです。 共有機械や企業プロキシのブラウザキャッシュは、そのコンテンツを保存することができます。 保管を防ぐには、本当に必要 <code>no-store</code>.</span>
+                    </li>
+                    <li>
+                        <strong>どこでもノーストアのアプリケーションコストパフォーマンス</strong>
+                        <span>ノーストアがより安全であることを知った後、一部はサイト全体でそれを適用します。 それぞれのリクエストは完全に起源に戻り、CDNは装飾的になり、静的資産はブラウザによって再利用されるのをやめる。 正しいアプローチは、どのような回答が本質的に個人データを含んでいるかを特定することです - 通常は単に認証されたダイナミックページのみ - 残りを正常にカッシュすることです。</span>
+                    </li>
+                    <li>
+                        <strong>知らない s-maxage 結びつき CDN とブラウザを一緒に</strong>
+                        <span><code>max-age</code> ブラウザやCDNにも同じように適用されますので、一つの指令はブラウザよりも長くカッシュできません。 <code>s-maxage</code> 正確にそれに存在する:それは共有キャッシュだけに影響し、最大年齢を超える。 設定 <code>max-age=60, s-maxage=86400</code> ブラウザで1分、端に1日を意味する - 最も基本的なCDNトゥーニングツール、そして最も無視されているものの1つ。</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>タイトル:The Header That Sets the Cache Key</h2>
+                <p>URL キーをデフォルトで隠す しかし、URLが要求ヘッダーに依存して異なるコンテンツを返す場合 - 圧縮または非圧縮によって <code>Accept-Encoding</code>言いなさい、キャッシュは知るべきか、それともそれを読むことができないクライアントに圧縮された反応を渡すことになる。 <code>Vary</code> どの要請の主人公が回答に影響するかを明らかにします。</p>
+                <p>仕様によると、キャッシュは、すべてのタイトルが名付けられていない限り、保存された回答を再利用することはできません。 <code>Vary</code> 最初の要請に合致する。 <strong>だから、Varyリストが多くなるほど、ヒット率が低くなる。</strong> 名付けられたヘッダーは、カッシュキーを再び分割します。</p>
+
+                <aside class="callout">
+                    <p>クラシックな災害は、 <code>Vary: User-Agent</code>. ユーザー・エージェントは数十万に数をストレージするので、ブラウザのバージョンごとに別々のコピーを保存します - 効果的にキャッシュを無効にするが、構成は完璧に良く見えるし、ヒット率は説明できないほど低い。 <code>Vary: Accept-Encoding</code>逆に、それは合理的で必要である、それは価値の数だけを必要とするからです。</p>
+                </aside>
+
+                <p>CDNのヒット率が不合理に低い場合は、 <code>Vary</code> チェックするのが最初のこと。 問題は全くエラーを生み出さない――それはただ静かにすべての要請を起源に送るだけだ。</p>
+
+                <!-- Why manual fails -->
+                <h2>終了後:ETAGと条件要求</h2>
+                <p>終了したキャッシュエントリーは、コンテンツが変更されたことを意味しません。 キャッシュはAを発行できる <strong>条件要求</strong>運ぶことによって、 <code>ETag</code> 受信(コンテンツ指紋)または <code>Last-Modified</code>原産地に、これがまだ現状であるかどうかを問う。 何も変わらないと、原産地が答える。 <code>304 Not Modified</code> 頭だけ、体もない。</p>
+                <p>これが何 <code>no-cache</code> 真実に言うと、それは、速い304パスを維持しながら、毎回その認証を強制します。 内容は現在のものですが、稀に変更される場合 - ホームページ、通常 - <code>no-cache</code> ETAGは、より効率的である。 <code>no-store</code> すべてを再送信し、ユーザーが決してストールコンテンツを見ることを保証します。</p>
+
+                <!-- How to respond -->
+                <h2>3 設定レベル</h2>
+                <p>実践では、コンテンツを3つのカテゴリに分類します。</p>
+
+                <h3>1. 印刷または印刷された静的資産</h3>
+                <p>JS、CSS、ファイル名のハッシュを含む画像は決して変更されません - 変更によって新しいファイル名が生成されます。 長い年齢を増やし、 <code>immutable</code>ブラウザは完全に認証を無効にする。 最高のパフォーマンス、最低のリスク</p>
+
+                <h3>2. 変化するが非敏感なコンテンツ</h3>
+                <p>HTMLページと公共のAPI回答 適合 <code>no-cache</code> ETag で短い最大年齢(常に現在の年齢ですが、変更されていない場合に 304 しか費用がかかっていません。 s マッサージを追加して、CDNが最大のトラフィックを吸収することを望む場合、それを長く横に保つ。</p>
+
+                <h3>3. 個人データを含む回答</h3>
+                <p>正確なページ、請求情報、身元を持ち込むもの。 これらの必要性 <code>no-store</code>で、ノー <code>no-cache</code>. もし目的がCDNからそれを保存するだけで、ブラウザがそれを保存する場合、それは何ですか。 <code>private</code> だからです。 3つに争わないでください。</p>
+
+                <!-- Checklist -->
+                <h2>3 ケッチが間違っているときにチェックするべきこと</h2>
+                <p>ヒット率が失望する場合、またはコンテンツが更新されない場合、これらは通常の原因です:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>何のリスト</strong>
+                        <span>開発者ツールまたはカールで実際の反応ヘッダーをチェックします。 ユーザーエージェントまたはクッキーを名付けると、巨大な価値スペースを持つヘッダーは、ヒットがほとんど不可能になり、何もあなたに警告することはありません。</span>
+                    </li>
+                    <li>
+                        <strong>s マクサージは max 年齢と関係する</strong>
+                        <span>CDNキャッシュ期間が設定した最大年齢に合わない場合は、 s-maxage を検索する - 最大年齢を超え、共有されたキャッシュだけに影響します。 両方とも、誤解が容易です。</span>
+                    </li>
+                    <li>
+                        <strong>あなたが見ているキャッシュレイヤー</strong>
+                        <span>ブラウザー、CDNの配信拠点、リバースプロキシはそれぞれ別にキャッシュを保存します。どこから配信されたかを推測するより、応答ヘッダーの <code>Age</code> でキャッシュ内の経過時間を確かめる方が確実です。</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>まとめに</h2>
+                <p><code>no-cache</code> 保管許可を取得し、有効化が必要です。 <code>no-store</code> 保管禁止 名称混乱は、一方でディスクに敏感なデータを書き込み、もう一方でキャッシュ層全体を排除します。 <strong>費用は異なりますが、原因は同じです。</strong></p>
+                <p>CDNの効率性が通常決定するものは、これらの指令ではなく、 <code>Vary</code> で、 <code>s-maxage</code> 最も少ない2つを話し合う。 国境を越える交通がCDN吸収起源要件に依存している場合、これらの2つはノード数よりも重要です。</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>源泉</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc9111.html" target="_blank" rel="noopener">IETF RFC 9111 - HTTP キャッシング</a></li>
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener">MDN - Cache コントロールヘッダー</a></li>
+                        <li><a href="https://developers.cloudflare.com/cache/concepts/cache-control/" target="_blank" rel="noopener">Cloudflare - オリジナルキャッシュコントロール</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>関連サービス&読書</h2>
+                <p class="article-related-desc">これらのページは、上記のテーマに直接リンクします。</p>
+                <div class="related-grid">
+                    <a href="/ja/blog/geodns-resolver-location/" class="related-card">
+                        <h3>地理的管理と交通管理</h3>
+                        <p>ノードがどのように選ばれるか、そしてなぜそれがユーザーではなく解決者を見るのか。</p>
+                    </a>
+                    <a href="/ja/blog/reading-speed-test-results/" class="related-card">
+                        <h3>レッスン速度テスト結果</h3>
+                        <p>キャッシュヒット、損失、遅延を超えて、国境を越えるボトルネックです。</p>
+                    </a>
+                    <a href="/ja/cdn/" class="related-card">
+                        <h3>CDNコンテンツ配達ネットワーク</h3>
+                        <p>国境を越える加速、キャッシュポリシーが起源比率を決定する。</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>CDNが実際に起源トラフィックを吸収する</h2>
+                <p>Kineticlinks CDNは、中国大陸のノードなしで実行可能な国境を越えるノード加速を提供し、キャッシュ戦略を検討するのに役立ちます。</p>
+                <div class="hero-actions">
+                    <a href="/ja/cdn/" class="btn btn-primary">CDNサービスの検索結果</a>
+                    <a href="/ja/blog/" class="btn btn-secondary">すべての記事に戻る</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/#contact">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

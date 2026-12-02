@@ -116,7 +116,13 @@
       "message_hint": "You can include your domain (for example, example.com) and the issue you’re experiencing.",
       "submit": "Send Message"
     },
-    "telegram": "Telegram: @Kineticlinks"
+    "telegram": "Telegram: @Kineticlinks",
+    "status": {
+      "sending": "Sending…",
+      "success": "Thanks for your message. We’ll get back to you soon.",
+      "failed": "Your message could not be sent. Please try again or email us directly.",
+      "network_error": "Network error. Please try again shortly."
+    }
   },
   "cdn_page": {
     "seo": {
@@ -4239,6 +4245,97 @@
     "brand_desc": "Building the digital infrastructure of tomorrow.",
     "rights": "&copy; 2026 Kineticlinks. All rights reserved."
   },
+  "easm_page": {
+    "platform_url": "https://audit.kineticlinks.net/",
+    "seo": {
+      "title": "EASM Exposure Assessment | Free Domain Check - Kineticlinks",
+      "description": "Run a free EASM domain security check. Review public subdomains, TLS certificates, HTTP security headers and email authentication in a risk-ranked report.",
+      "keywords": "EASM exposure assessment, free domain security check, external attack surface, subdomain takeover risk, TLS certificates, email authentication"
+    },
+    "hero": {
+      "title": "EASM Exposure Assessment",
+      "subtitle": "Free domain security check",
+      "desc": "Use public information to see what your domain exposes. Get a risk-ranked report covering subdomains, TLS certificates, HTTP security headers and email authentication.",
+      "cta_primary": "Start the free check",
+      "cta_secondary": "Explore other tools"
+    },
+    "overview": {
+      "title": "How to run a free domain check",
+      "p1": "EASM stands for External Attack Surface Management. This assessment uses public information to passively review the risks visible from outside your network.",
+      "p2": "Open the assessment form, which is in Traditional Chinese. Enter a root domain you are authorized to assess, such as example.com, and a contact email. Provide a company name if you wish, then confirm your authorization and accept the terms.",
+      "p3": "After you submit, your browser takes you to the report page, where you can view the results. The contact email is used for follow-up."
+    },
+    "use_cases": {
+      "title": "What the assessment checks",
+      "desc": "The assessment covers external exposure visible in public information.",
+      "item1": {
+        "title": "Subdomains and takeover risk",
+        "desc": "Identify publicly visible subdomains and flag potential takeover risks for review."
+      },
+      "item2": {
+        "title": "TLS and website certificates",
+        "desc": "Review publicly visible TLS and SSL certificate details for items that need a closer look."
+      },
+      "item3": {
+        "title": "HTTP security headers",
+        "desc": "Review security headers in public HTTP responses to help check website settings."
+      },
+      "item4": {
+        "title": "Email authentication",
+        "desc": "Review publicly available email authentication information and identify DNS settings to check."
+      }
+    },
+    "differentiators": {
+      "title": "How to read the exposure report",
+      "desc": "Use the risk levels to build a list of findings your team can verify and fix.",
+      "item1": {
+        "title": "Start with risk level",
+        "desc": "Review higher-risk items first and identify findings that affect domains serving customers."
+      },
+      "item2": {
+        "title": "Verify the affected asset",
+        "desc": "Check the subdomain, certificate or DNS setting in the report against your current configuration."
+      },
+      "item3": {
+        "title": "Assign the finding",
+        "desc": "Send each item to the person responsible for the website, DNS or email configuration."
+      },
+      "item4": {
+        "title": "Check again after a fix",
+        "desc": "Once the change takes effect, rerun the assessment to verify the updated public signals."
+      }
+    },
+    "related": {
+      "title": "Related tools and guides",
+      "desc": "Read more about certificate and DNS settings relevant to the assessment.",
+      "l1_slug": "ssl/",
+      "l1_kicker": "Platform",
+      "l1_title": "SSL certificate automation",
+      "l1_desc": "Automate certificate issuance, deployment and post-deployment checks.",
+      "l2_slug": "blog/certificate-expiry-monitoring/",
+      "l2_kicker": "Technical guide",
+      "l2_title": "Certificate expiry monitoring",
+      "l2_desc": "Check the certificate real users receive when they connect.",
+      "l3_slug": "blog/dns-record-types/",
+      "l3_kicker": "Technical guide",
+      "l3_title": "DNS record types and TTL",
+      "l3_desc": "Understand the records used for subdomains, email and verification."
+    },
+    "faq": {
+      "title": "EASM assessment FAQs",
+      "q1": "Is the domain security check free?",
+      "a1": "Yes. Open the tool and enter a domain you are authorized to assess.",
+      "q2": "How is the assessment performed?",
+      "a2": "The tool uses public information to perform a passive check of external exposure. Enter a domain you are authorized to assess.",
+      "q3": "Where can I see the report?",
+      "a3": "After you submit the form, your browser opens the report page. It groups findings by risk level. The contact email is used for follow-up."
+    },
+    "cta": {
+      "title": "Check your domain’s external exposure",
+      "desc": "Have an authorized root domain and a contact email ready. The assessment form is in Traditional Chinese.",
+      "button": "Start the free check"
+    }
+  },
   "home_faq": {
     "title": "Frequently Asked Questions",
     "desc": "If your question isn't answered here, get in touch directly",
@@ -4323,7 +4420,6 @@
     "fm_alt": "A 1640 Dutch chart of Formosa (Taiwan) and the Pescadores, hand-coloured, with rhumb lines radiating from two compass roses",
     "fm_cap": "Formosa and the Pescadores, drawn by the Dutch in 1640. Those radiating lines are sailing routes: someone had to cross first. We are on this island.",
     "audit_name": "EASM Exposure Assessment",
-    "audit_desc": "A free domain security check that uses public information to report external exposure by severity.",
     "audit_line": "Free domain security check using public information.",
     "audit_ui_label": "Sample report",
     "audit_ui_result": "Public exposure",

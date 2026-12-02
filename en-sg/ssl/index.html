@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>SSL Certificate Automation for Singapore Teams - Kineticlinks</title>
+    <meta name="title" content="SSL Certificate Automation for Singapore Teams - Kineticlinks">
+    <meta name="description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <meta name="keywords" content="SSL certificate automation, certificate management, automated renewal, DV SSL, CDN SSL deployment, SSL API, certificate audit, private key management">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/en-sg/ssl/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/ssl/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/ssl/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/ssl/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/ssl/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/ssl/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/ssl/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/ssl/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/ssl/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/ssl/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/ssl/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/en-sg/ssl/">
+    <meta property="og:title" content="SSL Certificate Automation for Singapore Teams - Kineticlinks">
+    <meta property="og:description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/en-sg/ssl/">
+    <meta property="twitter:title" content="SSL Certificate Automation for Singapore Teams - Kineticlinks">
+    <meta property="twitter:description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "SSL automation. Keep your key.",
+      "name": "SSL Certificate Automation for Singapore Teams - Kineticlinks",
+      "description": "Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/en-sg/ssl/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): WebApplication -->
+    <script type="application/ld+json">
+    {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "SSL automation. Keep your key.",
+          "url": "https://app.kineticlinks.net/register",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.",
+          "publisher": {
+                "@type": "Organization",
+                "name": "Kineticlinks",
+                "url": "https://www.kineticlinks.net/"
+          },
+          "mainEntityOfPage": "https://www.kineticlinks.net/en-sg/ssl/"
+    }
+    </script>
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.kineticlinks.net/en-sg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Platforms",
+          "item": "https://www.kineticlinks.net/en-sg/#platforms"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SSL automation. Keep your key.",
+          "item": "https://www.kineticlinks.net/en-sg/ssl/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can the platform see my private key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends which mode you pick. Platform-managed keys are generated and stored encrypted, cannot be downloaded by default, and need an administrator to enable it for that account — after which every download is written to the audit log. With bring-your-own-CSR the key never reaches the platform at all. In agent mode the key is generated by the agent in your own racks and stays on your machine; it is never uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which DNS providers can be validated automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ten at present: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix and Akamai Edge DNS. The list keeps growing — if yours is not on it you can validate manually, or talk to us about adding it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which CDNs can certificates be deployed to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seven at present: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext and CDN5. Once deployment finishes the platform connects from several edge nodes to confirm the chain and that the certificate is actually live, rather than just reporting that an API call succeeded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it deploy to servers that are not reachable from the internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, using the on-premise agent. One Linux machine runs the agent as a hub and installs certificates over SSH onto the machines you list. Linux hosts (nginx, haproxy, Apache) and IIS on Windows Server 2022 are both tested; earlier Windows versions are not yet verified, so try one you can afford to break first. The key is generated on the hub and only ever travels inside your network; the platform cannot see it. Agent packages are signed, so you can verify them with ssh-keygen -Y verify. This feature requires the Enterprise plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who issues the certificate, and will browsers trust it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Certificates are issued by the GoGetSSL DV CA, chaining up through USERTrust to a publicly trusted Sectigo root. That root ships in the trust stores of every mainstream browser and operating system, so nobody has to install anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does billing work? Is there a monthly fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$20/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$100/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/ssl.css?v=e5d9515f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="s-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/en-sg/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/en-sg/#home">Home</a>
+                <a href="/en-sg/#services">Services</a>
+                <a href="/en-sg/#platforms">Platforms</a>
+                <a href="/en-sg/blog/">Blog</a>
+                <a href="/en-sg/#about">About</a>
+                <a href="/en-sg/#contact" class="btn btn-outline">Contact</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">English (Singapore) ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/ssl/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/ssl/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/ssl/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/ssl/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/ssl/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/ssl/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/ssl/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/ssl/" lang="en-SG" hreflang="en-SG" aria-current="page">English (Singapore)</a>
+                        <a href="/ms-my/ssl/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="Open menu"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- Hero: the control that shows where the key lives -->
+    <header class="s-hero">
+        <div class="s-hero-said">
+            <h1 class="s-hero-title"><span>SSL automation.</span><span>Keep your key.</span></h1>
+            <p class="s-hero-sentence">Most certificate platforms ask you to hand the private key over. Here there are three modes, and in one of them the key is generated in your own racks and never uploaded.</p>
+            <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action">Create an account</a>
+            <p class="s-hero-note">Your first certificate is fully refundable if it does not suit</p>
+        </div>
+
+        <div class="s-hero-stage">
+            <div class="s-key" data-ui data-key-picker>
+                <p class="s-key-label" id="s-key-label">Pick a mode and see where the key actually lives</p>
+
+                <div class="s-key-modes" role="radiogroup" aria-labelledby="s-key-label">
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m1" checked
+                               data-where="Generated by the platform, stored in encrypted fields" data-path="Platform to your server, over TLS"
+                               data-reach="Not downloadable by default. An administrator must enable it for the account, after which every download is written to the audit log" data-verdict="Platform holds it">
+                        <span>Platform-managed</span>
+                    </label>
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m2"
+                               data-where="You generate it; only the CSR reaches us" data-path="Never transmitted. The key never leaves you"
+                               data-reach="Never reaches the platform at all" data-verdict="Platform cannot see it">
+                        <span>Bring your own CSR</span>
+                    </label>
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m3"
+                               data-where="Generated by the agent in your own racks and kept there" data-path="Inside your network only, over SSH to the machines you list"
+                               data-reach="Never uploaded" data-verdict="Platform cannot see it">
+                        <span>Agent</span>
+                    </label>
+                </div>
+
+                <dl class="s-key-out" aria-live="polite">
+                    <div class="s-key-row">
+                        <dt>Where the key is generated</dt>
+                        <dd data-key-where>Generated by the platform, stored in encrypted fields</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>Where the key travels</dt>
+                        <dd data-key-path>Platform to your server, over TLS</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>Can the platform read it</dt>
+                        <dd data-key-reach>Not downloadable by default. An administrator must enable it for the account, after which every download is written to the audit log</dd>
+                    </div>
+                </dl>
+
+                <p class="s-key-verdict" data-key-verdict>Platform holds it</p>
+                <p class="s-key-plan">Agent mode requires the Enterprise plan</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- how-it-works: call and response -->
+    <section class="s-flow" aria-labelledby="s-flow-h">
+        <div class="s-wrap">
+            <h2 id="s-flow-h">What one deployment actually does</h2>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">First, give it a domain.</p>
+                <div class="s-call"><span class="s-call-label">you type</span>example.com</div>
+                <div class="s-resp" data-ui><p>DNS provider detected: Cloudflare. _acme-challenge TXT record created, waiting to propagate.</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">Then it validates and issues on its own.</p>
+                <div class="s-call"><span class="s-call-label">you do nothing</span>waiting</div>
+                <div class="s-resp" data-ui><p>Certificate issued (GoGetSSL DV CA). Chain: leaf to USERTrust to Sectigo. Valid 2026-10-25 through 2027-05-13.</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">Last, it deploys and checks its own work.</p>
+                <div class="s-call"><span class="s-call-label">the targets you ticked</span>Alibaba Cloud, Tencent Cloud CDN, Apeiro8</div>
+                <div class="s-resp s-resp-wide" data-ui>
+                    <p class="s-resp-title">Edge checks</p>
+                    <ul class="s-edges">
+                        <li><span class="s-edge-cc">TW</span><span class="s-edge-n">台北</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">JP</span><span class="s-edge-n">東京</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">DE</span><span class="s-edge-n">法蘭克福</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">US</span><span class="s-edge-n">弗吉尼亞</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">SG</span><span class="s-edge-n">新加坡</span><span class="s-edge-ok">OK</span></li>
+                    </ul>
+                    <p class="s-resp-note">A successful push is not proof it works. The platform connects from several edge nodes to confirm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- the chain of trust, in the material it used to be made of -->
+    <section class="s-chain" aria-labelledby="s-chain-h">
+        <div class="s-wrap">
+            <h2 id="s-chain-h">What a certificate actually looks like</h2>
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Certificate chain (example)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">Issued by</span><span class="f-v"><code>GoGetSSL DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">Intermediate</span><span class="f-v"><code>USERTrust RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">Trust root</span><span class="f-v"><code>Sectigo (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">Expires</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>A chain is trusted only when it is complete. Miss an intermediate and desktop browsers often fetch it for you while phones and command-line tools do not — which is where “it works on my machine” comes from. Example values.</figcaption>
+    </figure>
+        </div>
+    </section>
+
+    <!-- proof: the integrations as large tiles -->
+    <section class="s-int" aria-labelledby="s-int-h">
+        <div class="s-wrap">
+            <div class="s-int-head">
+                <h2 id="s-int-h">It reaches what you already use</h2>
+                <p>DNS providers complete domain validation, CDN targets receive deployments, with no API keys to distribute by hand.</p>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">DNS validation <span class="s-int-count">10</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">GoDaddy</li>
+                    <li class="s-tile">NS1</li>
+                    <li class="s-tile">Namecheap</li>
+                    <li class="s-tile">Cloudflare</li>
+                    <li class="s-tile">AWS Route 53</li>
+                    <li class="s-tile">Tencent DNSPod</li>
+                    <li class="s-tile">Google Cloud DNS</li>
+                    <li class="s-tile">UltraDNS</li>
+                    <li class="s-tile">Constellix</li>
+                    <li class="s-tile">Akamai Edge DNS</li>
+                </ul>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">CDN deployment <span class="s-int-count">7</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">Apeiro8 CDN</li>
+                    <li class="s-tile">Skycloud CDNRay</li>
+                    <li class="s-tile">CDNetworks</li>
+                    <li class="s-tile">Alibaba Cloud</li>
+                    <li class="s-tile">Tencent Cloud / EdgeOne</li>
+                    <li class="s-tile">EdgeNext</li>
+                    <li class="s-tile">CDN5</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Security -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Security and governance</h2>
+                <p>What the platform does today. The full write-up, including what is still missing, is published on the platform's security page</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass-panel interactive">
+                    <h3>MFA and sign-in protection</h3>
+                    <p>Authenticator apps and recovery codes; an owner can require it team-wide, and can set idle timeout and which networks may sign in.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>Five roles, itemised permissions</h3>
+                    <p>Owner, admin, operator, billing and viewer. Every API route must declare the permission it needs or an automated test fails the build.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>Scoped API keys</h3>
+                    <p>Limited to what you tick and never beyond their creator's permissions; they take an expiry and a source IP range, and die when their creator leaves the team.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>Order approval and audit log</h3>
+                    <p>Orders from operators and API keys can require approval first. Sign-ins, permission changes and key downloads are recorded, exportable as CSV or over the API.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pricing -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Plans and pricing</h2>
+                <p>Certificates are priced per certificate; automation comes with a subscription</p>
+            </div>
+            <div class="services-grid pricing-grid">
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Basic</h3>
+                    <p class="price"><span class="price-amount">Free</span> <span class="price-unit"></span></p>
+                    <p>Request and manage certificates as normal; automation not included. This is where accounts land when the trial ends.</p>
+                </div>
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Pro</h3>
+                    <p class="price"><span class="price-amount">US$20</span> <span class="price-unit">/month</span></p>
+                    <p>CDN deployment, DNS validation and edge checks, with up to 5 team members. US$200 billed yearly — two months free.</p>
+                </div>
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Enterprise</h3>
+                    <p class="price"><span class="price-amount">US$100</span> <span class="price-unit">/month</span></p>
+                    <p>Everything in Pro, plus the on-premise agent and unlimited team members. US$1,000 billed yearly — two months free.</p>
+                </div>
+            </div>
+            <div class="glass-panel price-includes">
+                <h3>Certificates are charged separately, at the same rate on every plan</h3>
+                <ul class="feature-list">
+                    <li>Single-domain certificates from US$30/year, wildcards from US$90/year, drawn from your account balance</li>
+                    <li>Issued by the GoGetSSL DV CA, chaining to a publicly trusted Sectigo root</li>
+                    <li>Expiry tracking, with reissues inside the validity period at no extra charge</li>
+                    <li>Multi-domain (SAN) and 12/24/36-month terms quoted on request, with volume discounts</li>
+                    <li>No cap on the number of certificates on any plan</li>
+                </ul>
+                <p class="price-note">The 14-day Pro trial drops to Basic when it ends; nothing is charged automatically. Your first certificate is fully refundable if it does not suit. Top-ups accept bank transfer in TWD or USD, with the sender covering transfer fees, or cryptocurrency; Taiwanese uniform invoices (統一發票) are issued. Card payment is being set up.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- faq: question index, one answer -->
+    <section class="s-faq" aria-labelledby="s-faq-h">
+        <div class="s-wrap">
+            <h2 id="s-faq-h">Frequently asked questions</h2>
+            <div class="s-faq-grid" data-faq>
+                <details class="s-q" open>
+                    <summary>Can the platform see my private key?</summary>
+                    <div class="s-a"><p>That depends which mode you pick. Platform-managed keys are generated and stored encrypted, cannot be downloaded by default, and need an administrator to enable it for that account — after which every download is written to the audit log. With bring-your-own-CSR the key never reaches the platform at all. In agent mode the key is generated by the agent in your own racks and stays on your machine; it is never uploaded.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Which DNS providers can be validated automatically?</summary>
+                    <div class="s-a"><p>Ten at present: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix and Akamai Edge DNS. The list keeps growing — if yours is not on it you can validate manually, or talk to us about adding it.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Which CDNs can certificates be deployed to?</summary>
+                    <div class="s-a"><p>Seven at present: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext and CDN5. Once deployment finishes the platform connects from several edge nodes to confirm the chain and that the certificate is actually live, rather than just reporting that an API call succeeded.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Can it deploy to servers that are not reachable from the internet?</summary>
+                    <div class="s-a"><p>Yes, using the on-premise agent. One Linux machine runs the agent as a hub and installs certificates over SSH onto the machines you list. Linux hosts (nginx, haproxy, Apache) and IIS on Windows Server 2022 are both tested; earlier Windows versions are not yet verified, so try one you can afford to break first. The key is generated on the hub and only ever travels inside your network; the platform cannot see it. Agent packages are signed, so you can verify them with ssh-keygen -Y verify. This feature requires the Enterprise plan.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Who issues the certificate, and will browsers trust it?</summary>
+                    <div class="s-a"><p>Certificates are issued by the GoGetSSL DV CA, chaining up through USERTrust to a publicly trusted Sectigo root. That root ships in the trust stores of every mainstream browser and operating system, so nobody has to install anything.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>How does billing work? Is there a monthly fee?</summary>
+                    <div class="s-a"><p>Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$20/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$100/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically.</p></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- cta -->
+    <section class="s-cta">
+        <div class="s-wrap s-cta-grid">
+            <div class="s-cta-said">
+                <h2>Need it to pass your audit?</h2>
+                <p>The platform's security write-up is public, including what we have not built. Create an account to request your first certificate — fully refundable if it does not suit — or just send us the questionnaire.</p>
+            </div>
+            <div class="s-cta-act">
+                <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">Create an account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Building the digital infrastructure of tomorrow.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/en-sg/cdn/">Content Delivery Network (CDN)</a>
+                    <a href="/en-sg/vps/">Virtual Private Server (VPS)</a>
+                    <a href="/en-sg/idc/">IDC Construction</a>
+                    <a href="/en-sg/cloud/">Public Cloud Solutions</a>
+                    <a href="/en-sg/ssl/">Automated SSL Platform</a>
+                    <a href="/en-sg/speedtest/">Global 3-Network Speed Test</a>
+                    <a href="/en-sg/icp-check/">Live ICP filing lookup</a>
+                    <a href="/en-sg/blog/">Blog</a>
+                    <a href="/en-sg/#contact">Contact</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>&copy; 2026 Kineticlinks. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

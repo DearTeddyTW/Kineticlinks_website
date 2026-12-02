@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>証明書の終了期限の監視 なぜ自動更新がまだ破壊されているのか</title>
+    <meta name="title" content="証明書の終了期限の監視 なぜ自動更新がまだ破壊されているのか">
+    <meta name="description" content="成功した更新は、ユーザーが新しい証明書を受け取ることを意味するものではありません。 まだ3つの方法で、警戒の限界を高め、それを証明する唯一のチェックです。">
+    <meta name="keywords" content="証明書の有効期限監視、SSL証明書監視、証明書警告、自動再生失敗、証明書の実施、TLS監視">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/blog/certificate-expiry-monitoring/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/certificate-expiry-monitoring/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/certificate-expiry-monitoring/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/blog/certificate-expiry-monitoring/">
+    <meta property="og:title" content="証明書の終了期限の監視 なぜ自動更新がまだ破壊されているのか">
+    <meta property="og:description" content="成功した更新は、ユーザーが新しい証明書を受け取ることを意味するものではありません。 まだ3つの方法で、警戒の限界を高め、それを証明する唯一のチェックです。">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-08-28">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/blog/certificate-expiry-monitoring/">
+    <meta property="twitter:title" content="証明書の終了期限の監視 なぜ自動更新がまだ破壊されているのか">
+    <meta property="twitter:description" content="成功した更新は、ユーザーが新しい証明書を受け取ることを意味するものではありません。 まだ3つの方法で、警戒の限界を高め、それを証明する唯一のチェックです。">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "証明書監視:成功した更新は、ユーザーが新しい証明書を取得することを意味しません",
+      "description": "成功した更新は、ユーザーが新しい証明書を受け取ることを意味するものではありません。 まだ3つの方法で、警戒の限界を高め、それを証明する唯一のチェックです。",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-08-28",
+      "dateModified": "2026-08-28",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ja/blog/certificate-expiry-monitoring/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術記事",
+          "item": "https://www.kineticlinks.net/ja/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "証明書監視:成功した更新は、ユーザーが新しい証明書を取得することを意味しません",
+          "item": "https://www.kineticlinks.net/ja/blog/certificate-expiry-monitoring/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/#home">ホーム</a>
+                <a href="/ja/#services">サービス</a>
+                <a href="/ja/#platforms">プラットフォーム</a>
+                <a href="/ja/blog/">技術記事</a>
+                <a href="/ja/#about">会社情報</a>
+                <a href="/ja/#contact" class="btn btn-outline">お問い合わせ</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">日本語 ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/certificate-expiry-monitoring/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/certificate-expiry-monitoring/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/certificate-expiry-monitoring/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/certificate-expiry-monitoring/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/blog/certificate-expiry-monitoring/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/certificate-expiry-monitoring/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/certificate-expiry-monitoring/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/certificate-expiry-monitoring/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/certificate-expiry-monitoring/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="メニューを開く"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ja/">ホーム</a>
+            <span>/</span>
+            <a href="/ja/blog/">技術記事</a>
+            <span>/</span>
+            <span class="current">証明書終了監視</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">証明チェーン(例)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3 を参照</code></span></div>
+            <div class="f-row"><span class="f-k">発行された</span><span class="f-v"><code>グーグスル DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">介入</span><span class="f-v"><code>ラストラストRSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">信頼の根</span><span class="f-v"><code>セクティゴ(AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">終了</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>チェーンは完成したときにのみ信頼される。 間接とデスクトップブラウザを失うことは、電話やコマンドラインツールができない間に、あなたのためにしばしばそれを捕まえる - 「それは私の機械で動作する」から来る。 例値</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>証明書監視:成功した更新は、ユーザーが新しい証明書を取得することを意味しません</h1>
+                <div class="article-meta">
+                    <span class="a-cat">認証管理</span>
+                    <span>·</span>
+                    <time datetime="2026-08-28">2026年8月28日</time>
+                    <span>·</span>
+                    <span>約8分で読めます</span>
+                </div>
+                <p class="article-lead">ACME自動化が実施された後、ほとんどの人は証明書について考えるのをやめます。 証明事件は消えていませんが、形状を変える:更新記録は成功を示し、CAポータルは発行され、ユーザーはまだブラウザの警告を受けています。 理由は、これ <strong>成功した更新と実際に提供される証明書は、独立した2つの事柄です。</strong>ほとんどの監視は、最初の監視だけです。</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>「再生成功」と「すべての素晴らしさ」は異なる主張です。</h2>
+                <p>完全な証明書更新には、CAからの要請、完全なドメイン認証、新しい証明書を各 TLS ターミットに配置し、ユーザーが実際に受け取ることを確認する4つのステップがあります。 ACMEツールの手作り <strong>最初の2</strong>第三はあなたの設定に依存し、ほぼ何も、第4は自動的にあなたのためにする。</p>
+                <p>そこで、その格差が開かれる。 更新記録読書 <code>success</code> 証明書が取得され、サービスされているというわけではない。 再起動と再充電はまだ間隔にあり、再起動のログに失敗が決して現れません。</p>
+
+                <!-- Timeline table -->
+                <p>下の表では、4つの一般的な監視アプローチを示しています。 重要なコラムは第3のもの――それぞれのもの <strong>欠けている</strong> 事故が起こる場所は正確だ。</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>アプローチ</th>
+                                    <th>キャッチ</th>
+                                    <th>欠点</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>日程の記述 / 終了リスト</td>
+                                    <td>行動が義務付けられたとき</td>
+                                    <td>再生が成功したか、実施されたか。</td>
+                                </tr>
+                                <tr class="">
+                                    <td>ACME リニューアル ロゴ</td>
+                                    <td>証明書が発行されたか</td>
+                                    <td>新しい証明書が使われているか</td>
+                                </tr>
+                                <tr class="">
+                                    <td>証明書の地元チェック</td>
+                                    <td>何がこの機械に</td>
+                                    <td>CDNノード、負荷バランス、その他の端点</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>外部接続チェック</td>
+                                    <td>実際にユーザーが受け取るもの</td>
+                                    <td>(唯一、何も証明しない方法は間違っている)</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>4 監視方法がどのようなものか ユーザーが影響を受けていないことを証明するのは、最後の証拠だけです。</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>再生の3つの方法が成功し、物事はまだ壊れています。</h2>
+                <p>すべての3つは、更新ログが成功を示し、ユーザーがまだ警告を見た現実的な状況です:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>新しい証明書は、すべての最終点に到達しませんでした。</strong>
+                        <span>トラフィックがCDN、負荷バランス、または複数のバックエンダを通過する場合、証明書はTLS終了のあらゆる場所で更新する必要があります。 CDNノードが古い証明書にサービスを提供する間、起源を更新することは、最も一般的なバージョンです。 いくつかのノードだけが影響を受けているため、「一部の人々はそれが壊れたと言い、他の人々はそれがうまくいった」と報告するので、診断が難しくなります。</span>
+                    </li>
+                    <li>
+                        <strong>証明書とプライベートキーが合わない</strong>
+                        <span>証明書は置き換えられますが、プライベートキーはステップアップデートされていません(または逆に)、サービスはそれを充電することを拒否します。 これは通常、再充電のエラーですが、誰もログを見ていない場合は、エラーが浸透し、サービスは古い証明書が記憶に保管されているまで実行されます。</span>
+                    </li>
+                    <li>
+                        <strong>ファイル更新ですが、サービスは再充電されていません。</strong>
+                        <span>これが一番不思議な一つです。 ディスク上の証明書ファイルは新しい、地元のチェックは良いように見えますが、Nginx、Apache、またはアプリケーションはまだスタートアップでメモリに充電された古い証明書を使用しています。 サーバーからすべてが正しく見える、外から接続し、有効期限の証明書が届きます。</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>何を監視し、いつ警告するか</h2>
+                <p>この3つの状況は、一つの原則を指します: <strong>監視は、ネットワークの外から起源する必要があります、実際にアクセスするアドレスユーザーに対して</strong>. 施設内または同じ機械のチェックは、公共道路の各層が新しい証明書を受けたことを証明することはできません。</p>
+                <p>チェックするものは、終了日にも限定されないはずです。 最低限のカバー:終了時間、チェーンが完了しているかどうか(一部のクライアントに欠席する中間が失敗するか)、サービスされた証明書が予想されるドメインと一致しているかどうか、複数のノードを実行する場合、各ノードが同じ証明書を提供しているかどうか。</p>
+
+                <aside class="callout">
+                    <p>警報限を一つ設定しないでください。 実践では、60日、30日、14日、7日、1日前に警戒してください。 最初の言葉は「注意を払い始める」、最後の言葉は「今すぐこれを処理する」と言います。 単一の限界は、騒音として放棄されるほど早く燃え尽きるか、あるいは遅くに失敗を診断する時間がないか、短期証明書はすでにその診断ウィンドウを圧縮している。</p>
+                </aside>
+
+                <p>地上警報の場所も確認します。 見ていない入力ボックスへのメール、あるいは誰も開かないダッシュボードの赤い点は、全く警告しないと同等です。 チームが実際に読むチャンネルに移動し、責任者を指定します。</p>
+
+                <!-- Why manual fails -->
+                <h2>短寿命は、選択肢から必要性に移動します。</h2>
+                <p>証明書が398日間続いたとき、あなたは年に一度処理し、不完全な監視は限られたリスクをもたらしました。 寿命は2026年3月に200日まで減少し、2027年には100日まで減少し、2029年には47日まで減少した。</p>
+                <p>すべての再生は失敗するもう一つのチャンスです。 1年に1回から8回まで、 <strong>同じ失敗率は事故の8倍を生み出します。</strong>. だからモニタリングは短期に優しくないし、自動化の必要な対戦相手となっている:自動化は周波数を生存させ、モニタリングはこれらの自動アップデートが実際に効力を得たことを確認するものです。</p>
+
+                <!-- How to respond -->
+                <h2>3 実施の層</h2>
+                <p>基本から、これをステージで構築することができます:</p>
+
+                <h3>1. 外部接続チェックの予定</h3>
+                <p>基本版は、各公共ドメインに TLS 接続を開き、実際に提供された証明書を読み、終了日を比較する予定の作業です。 コマンドラインで、 <code>openssl s_client -connect <domain>:443 -servername <domain></code> サーバーが何を返すかを正確に示す。 限界警告でスケジュールにそれを組み立て、あなたはすでにほとんどの事故を防ぐことができました。</p>
+
+                <h3>2. 各TLSエンドポイントをカバー</h3>
+                <p>リストはどこでも TLS が終了する - 起源、各 CDN ノード、負荷バランス、API ドメイン、メール サーバー。 主なドメインだけをチェックすると、残りは欠けます。 CDN が複数のノードを持っている場合は、ノード証明書の更新プログラムが常にステップで広がるわけではありませんので、複数の地域からチェックを実行するのが最適です。</p>
+
+                <h3>3. 自動化への実施検証</h3>
+                <p>より完全なアプローチは、再生流自体の検証の一部となります:発行と配布後、新しい証明書が提供されていることを外側から自動的に確認し、失敗した確認を全流の失敗として扱います。 実際には「再生が成功した」という意味では、「ユーザーは新しい証明書を持っている」ではなく「ダウンロードされたファイル」を意味します。</p>
+
+                <!-- Checklist -->
+                <h2>まず3つのことを確立する</h2>
+                <p>何でも設定する前に、これらのものを記録してください:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>各TLSエンドポイントをリストする</strong>
+                        <span>メインドメイン、サブドメイン、API、メール、および各CDNまたはロードバランスノード。 リストから欠けている端点は監視されず、ユーザーの警告も同じように表示されます。</span>
+                    </li>
+                    <li>
+                        <strong>外部から実行するチェックを確認</strong>
+                        <span>監視ホストは、ネットワークの外に座り、ユーザーが行う道を取る必要があります。 内部チェックはCDNと外部負荷バランスを切り離す――最も頻繁に欠けている層です。</span>
+                    </li>
+                    <li>
+                        <strong>警告を見る人がいることを確認する</strong>
+                        <span>チャンネルとオーナーの名前 限界が設定された後、テスト警告を燃やし、配達を確認します - 多くの監視設定が事故の日に通知パスが長い間破壊されたことを発見します。</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>まとめに</h2>
+                <p>証明書自動化は「再生は退屈だ」と解決します。 監視の解決策は「再生が実際に効果を発揮した」としている。 両方の必要性は存在する - 監視手のない自動化は、高周波数プロセス全体で誰もチェックしないメカニズムにあり、短縮寿命は、その周波数を年間8回に押し付ける。</p>
+                <p>あなたの監視が十分であるかどうかを教えてくれる単一の質問があります: <strong>証明書ファイルをチェックするか、実際にユーザーが受け取るものか?</strong> もしそれが前者であるならば、上記の3つの状況のいずれも捕まえません。</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>源泉</h3>
+                    <ul>
+                        <li><a href="https://csrc.nist.gov/pubs/sp/1800/16/final" target="_blank" rel="noopener">NIST SP 1800-16 - セキュリティウェブ取引: TLS サーバー証明書管理</a></li>
+                        <li><a href="https://blog.kodu.cloud/ssl-certificate-renewal-mistakes/" target="_blank" rel="noopener">Kodu Cloud - 7 SSL 証明書更新エラーを回避する</a></li>
+                        <li><a href="https://uptimerobot.com/ssl-monitoring/" target="_blank" rel="noopener">アップタイムロボット - SSL モニタリング</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>関連サービス&読書</h2>
+                <p class="article-related-desc">これらのページは、上記のテーマに直接リンクします。</p>
+                <div class="related-grid">
+                    <a href="/ja/blog/ssl-certificate-validity-200-days/" class="related-card">
+                        <h3>SSL寿命を200日まで削減</h3>
+                        <p>なぜ2029年までに再生が8年に達するのか - 監視の理由は今重要です。</p>
+                    </a>
+                    <a href="/ja/blog/incomplete-certificate-chain/" class="related-card">
+                        <h3>未完成の証明チェーン</h3>
+                        <p>ブラウザで開くことは何も証明しません - 欠けている中間者を診断します。</p>
+                    </a>
+                    <a href="/ja/blog/acme-challenge-types/" class="related-card">
+                        <h3>ACME チャレンジを選択</h3>
+                        <p>自動化の前に最初の決定: HTTP-01, DNS-01, または TLS-ALPN-01.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>問題と流れを一流で解体する</h2>
+                <p>Kineticlinks SSL自動化プラットフォームは、発行時にCDNノードに証明書を押し付け、「再開されたが、実装されていない」格差を取り除きます。</p>
+                <div class="hero-actions">
+                    <a href="/ja/ssl/" class="btn btn-primary">SSLプラットフォームを検索する</a>
+                    <a href="/ja/blog/" class="btn btn-secondary">すべての記事に戻る</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/#contact">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

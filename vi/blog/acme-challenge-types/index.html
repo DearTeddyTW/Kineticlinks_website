@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>HTTP-01 vs DNS-01 vs TLS-ALPN-01: Chọn một ACME Challenge</title>
+    <meta name="title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01: Chọn một ACME Challenge">
+    <meta name="description" content="HTTP-01 thất bại sau một CDN, và các thẻ hoang dã chỉ có thể được phát hành thông qua DNS-01.">
+    <meta name="keywords" content="ACME Challenge, HTTP-01, DNS-01, TLS-ALPN-01, chứng nhận Wildcard, Certbot, tự động chứng nhận đổi mới, Let's Encrypt">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/blog/acme-challenge-types/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/acme-challenge-types/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/blog/acme-challenge-types/">
+    <meta property="og:title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01: Chọn một ACME Challenge">
+    <meta property="og:description" content="HTTP-01 thất bại sau một CDN, và các thẻ hoang dã chỉ có thể được phát hành thông qua DNS-01.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-06">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/blog/acme-challenge-types/">
+    <meta property="twitter:title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01: Chọn một ACME Challenge">
+    <meta property="twitter:description" content="HTTP-01 thất bại sau một CDN, và các thẻ hoang dã chỉ có thể được phát hành thông qua DNS-01.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Tại sao tự động hóa chứng chỉ thực sự phá vỡ: Chọn loại ACME Challenge",
+      "description": "HTTP-01 thất bại sau một CDN, và các thẻ hoang dã chỉ có thể được phát hành thông qua DNS-01.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-09-06",
+      "inLanguage": "vi",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/vi/blog/acme-challenge-types/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bài viết",
+          "item": "https://www.kineticlinks.net/vi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tại sao tự động hóa chứng chỉ thực sự phá vỡ: Chọn loại ACME Challenge",
+          "item": "https://www.kineticlinks.net/vi/blog/acme-challenge-types/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/#home">Trang chủ</a>
+                <a href="/vi/#services">Dịch vụ</a>
+                <a href="/vi/#platforms">Nền tảng</a>
+                <a href="/vi/blog/">Bài viết</a>
+                <a href="/vi/#about">Giới thiệu</a>
+                <a href="/vi/#contact" class="btn btn-outline">Liên hệ</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">Tiếng Việt ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/acme-challenge-types/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/acme-challenge-types/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/acme-challenge-types/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/acme-challenge-types/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/acme-challenge-types/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/acme-challenge-types/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/acme-challenge-types/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/blog/acme-challenge-types/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/acme-challenge-types/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="Mở menu"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/blog/">Bài viết</a>
+            <span>/</span>
+            <span class="current">Chọn ACME Challenge</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Chế độ chứng nhận (example)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">phát hành bởi</span><span class="f-v"><code>Góc Đã Đã</code></span></div>
+            <div class="f-row"><span class="f-k">trung gian</span><span class="f-v"><code>Đánh giá RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">Tin tưởng root</span><span class="f-v"><code>Đánh giá (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">trễ</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>Một chuỗi chỉ được tin tưởng khi nó hoàn thành. Mất một trình duyệt giữa và máy tính để bàn thường thu hút nó cho bạn trong khi điện thoại và các công cụ dòng lệnh không — đó là nơi “được làm việc trên máy của tôi” đến từ. Giá trị ví dụ</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Tại sao tự động hóa chứng chỉ thực sự phá vỡ: Chọn loại ACME Challenge</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Quản lý chứng chỉ</span>
+                    <span>·</span>
+                    <time datetime="2026-09-06">6 tháng 9, 2026</time>
+                    <span>·</span>
+                    <span>9 phút đọc</span>
+                </div>
+                <p class="article-lead">”Hãy cài đặt Certbot” là một trong những sai lầm phổ biến nhất về tự động hóa chứng chỉ. Công cụ không phải là phần khó khăn. Điều gì thực sự chặn người <strong>Chọn loại thách thức sai</strong> - và vấn đề thường không xuất hiện tại thời gian cài đặt. Nó xuất hiện khi bạn đặt dịch vụ sau một CDN, hoặc lần đầu tiên bạn yêu cầu chứng chỉ Wildcard. Mỗi trong ba loại thách thức có những hạn chế khó khăn đáng biết trước khi bạn cam kết.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>Blockker là loại thách thức, không phải công cụ</h2>
+                <p>ACME yêu cầu bạn chứng minh rằng bạn kiểm soát một miền trước khi nó phát hành một chứng chỉ. Sự chứng minh đó là thách thức, và có ba loại chính, mỗi loại yêu cầu bạn đặt nội dung cụ thể ở một nơi khác nhau: một con đường trên trang web của bạn, một bản ghi DNS TXT, hoặc bản thân TLS.</p>
+                <p>Hầu hết các hướng dẫn cung cấp cho bạn một lệnh Certbot duy nhất, mặc định là HTTP-01. Trên một máy duy nhất trực tiếp đối mặt với Internet, nó hoạt động. Nhưng thêm bất kỳ sự phức tạp kiến trúc nào - một CDN ở phía trước, một vài điểm sau, hoặc một nhu cầu cho các bản đồ hoang dã - và HTTP-01 bắt đầu thất bại, thường không có lỗi nói ”bạn nên sử dụng một loại thách thức khác”.</p>
+
+                <!-- Timeline table -->
+                <p>Bảng dưới đây cho thấy làm thế nào mỗi người hoạt động và những gì hạn chế nó. Mục thứ ba là điều cần thúc đẩy quyết định.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Thách thức</th>
+                                    <th>Làm thế nào nó hoạt động</th>
+                                    <th>Mối quan hệ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>HTTP-01</td>
+                                    <td>Dịch một tập tin trên một con đường cụ thể cho CA để bắt</td>
+                                    <td>Cần cổng 80 mở; thất bại sau CDN và cài đặt đa nút; không có thẻ hoang dã</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>DNS-01</td>
+                                    <td>Tạo một bản ghi TXT cụ thể dưới tên miền</td>
+                                    <td>Chỉ có tùy chọn cho các bản đồ hoang dã; cần truy cập API DNS và chờ phát triển</td>
+                                </tr>
+                                <tr class="">
+                                    <td>TLS-ALPN-01</td>
+                                    <td>Dịch vụ chứng chỉ đặc biệt trong quá trình cài đặt tay TLS</td>
+                                    <td>Cần kiểm soát trực tiếp của cổng 443; không thể sử dụng đằng sau một CDN; không có bản đồ hoang dã</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Đánh giá DNS-PERSIST-01</td>
+                                    <td>Một hồ sơ giấy phép vĩnh viễn, không có bản cập nhật lặp lại</td>
+                                    <td>Dự án IETF; xem Let's Encrypt cho khả năng sản xuất hiện tại</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Làm thế nào các loại ACME thách thức hoạt động và hạn chế cứng của họ. Dòng thứ tư là một loại mới hơn chưa được sản xuất.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 tình huống mà HTTP-01 thất bại</h2>
+                <p>HTTP-01 yêu cầu CA đọc một tệp cụ thể từ máy chủ của bạn qua Internet công cộng. Ba kiến trúc này phá vỡ giả định đó:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Dịch vụ đứng đằng sau một CDN</strong>
+                        <span>Yêu cầu của CA đầu tiên đánh vào một nút CDN, trong khi tệp xác thực sống trên nguồn gốc. Trừ khi CDN được cấu hình để thông qua <code>/.well-known/acme-challenge/</code> thông qua đến nguồn gốc, CA nhận được một phản ứng cache hoặc 404. Đây là trường hợp phổ biến nhất đối với các đội ở Đài Loan và Hồng Kông, vì các dịch vụ xuyên biên giới hầu như luôn luôn phải đối mặt với một CDN.</span>
+                    </li>
+                    <li>
+                        <strong>Có nhiều máy chủ backend</strong>
+                        <span>Tính cân bằng tải dẫn hướng yêu cầu của CA đến một máy ngẫu nhiên, nhưng tệp xác thực chỉ tồn tại trên bất kỳ máy nào khởi động yêu cầu. Đó là tỷ lệ 1 trong N, và mỗi lần rút có thể hạ cánh ở một nơi khác nhau. Sự thất bại này đặc biệt gây khó chịu bởi vì nó tạm thời – đôi khi nó qua đi, đôi khi nó không.</span>
+                    </li>
+                    <li>
+                        <strong>Port 80 không mở rộng công khai</strong>
+                        <span>Khi chính sách bảo mật đóng cửa port 80, hoặc dịch vụ chỉ được cung cấp bên trong, HTTP-01 đơn giản là không thể hoạt động. Điều này bao gồm các tên miền API mà bạn chỉ muốn có thể truy cập từ các nguồn cụ thể.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>DNS-01 có giá gì</h2>
+                <p>DNS-01 giải quyết tất cả những điều trên - nó không bao giờ cần CA để truy cập máy chủ của bạn, chỉ để giải quyết một bản ghi DNS. Vì vậy, không có vấn đề nếu bạn đang ở phía sau một CDN, bao nhiêu máy bạn chạy, hoặc nếu cổng 80 mở. Đó là lý do tại sao các kiến trúc đa nút gần như luôn kết thúc trên DNS-01.</p>
+                <p>Tuy nhiên, nó chịu chi phí riêng của mình. Mỗi phát hành yêu cầu thêm một bản ghi TXT, có nghĩa là tự động hóa của bạn phải giữ <strong>DNS API xác nhận</strong>. Những tín hiệu này phải đạt đến mọi máy hoặc môi trường CI thực hiện đổi mới - và truy cập DNS là rủi ro cao, vì giữ nó có nghĩa là có thể đặt tên miền của bạn. (nếu bạn muốn không phân phối khóa đó cho chính mình, <a href="/vi/ssl/">Có nền tảng thực hiện xác thực DNS</a> Đây là một lựa chọn thay thế.)</p>
+
+                <aside class="callout">
+                    <p>Một nỗi đau thực tế khác là sự chậm trễ của việc lan truyền. Một bản ghi TXT không ngay lập tức có thể nhìn thấy trên mỗi máy chủ DNS, vì vậy tự động hóa phải chờ đợi, và không có câu trả lời tiêu chuẩn cho bao lâu. quá ngắn và xác thực thất bại; quá dài và mỗi phát hành kéo dài. Khi thời gian sống ngắn và sự đổi mới tăng lên, sự chờ đợi tích lũy trở nên đáng kể.</p>
+                </aside>
+
+                <p>Cần lưu ý: vào tháng 2 năm 2026 Let's Encrypt đề xuất <strong>Đánh giá DNS-PERSIST-01</strong>, thay thế các bản cập nhật lặp đi lặp lại với một hồ sơ giấy phép duy nhất liên kết với tài khoản ACME cụ thể - được nhắm mục tiêu bốn chiều ở cả hai điểm đau trên. Nó vẫn là một dự án IETF; mục tiêu sản xuất được công bố là Q2 2026, vì vậy hãy xem thông báo của Let's Encrypt cho khả năng hiện tại. Lưu ý rằng một khi ủy quyền là vĩnh viễn, bảo vệ tài khoản ACME là điều quan trọng hơn.</p>
+
+                <!-- Why manual fails -->
+                <h2>Những sự cố khó khăn trên Wildcards</h2>
+                <p>Nếu bạn cần một thẻ wild như <code>*.example.com</code>Quyết định đã được đưa ra: <strong>Chỉ có DNS-01 mới có thể phát hành một</strong>. Không HTTP-01 hay TLS-ALPN-01 có thể sản xuất chứng chỉ thẻ hoang dã. Đây không phải là vấn đề cấu hình; đó là một hạn chế về mức protocol.</p>
+                <p>Nó đáng để biết sớm, bởi vì nó hoạt động trở lại trong sự lựa chọn của bạn về nhà cung cấp DNS. Nếu đăng ký hoặc dịch vụ DNS của bạn không cung cấp API, bạn không thể tự động hóa DNS-01, có nghĩa là không có thẻ tự động được tái tạo - bạn sẽ thêm bản ghi TXT bằng tay mỗi lần. Với tuổi thọ đã ở 200 ngày và hướng đến 47, xử lý thủ công không phải là một kế hoạch lâu dài có thể thực hiện.</p>
+
+                <!-- How to respond -->
+                <h2>3 Quyết định thực hiện</h2>
+                <p>Trong thực tế, sự lựa chọn được giảm xuống còn ba câu hỏi:</p>
+
+                <h3>1. Có một CDN hoặc cân bằng tải ở phía trước?</h3>
+                <p>Nếu vậy, hãy tắt HTTP-01 và TLS-ALPN-01 và sử dụng DNS-01. Bạn có thể buộc HTTP-01 để làm việc bằng cách cấu hình CDN để vượt qua con đường xác thực qua đến nguồn gốc, nhưng đó là một quy tắc đặc biệt bổ sung để duy trì, và nó dễ dàng bị phá vỡ bởi những thay đổi CDN không liên quan.</p>
+
+                <h3>2. Bạn cần chứng chỉ Wildcard?</h3>
+                <p>Nếu có, DNS-01 là lựa chọn duy nhất. Nếu các miền phụ của bạn ít và ổn định, một chứng chỉ SAN liệt kê tất cả chúng tránh thẻ hoang dã - nhưng mỗi miền phụ mới sau đó yêu cầu tái phân loại, vì vậy cân nặng rằng chống lại bao nhiêu lần họ thay đổi.</p>
+
+                <h3>3. Nhà cung cấp DNS của bạn có thể tiếp xúc với API không?</h3>
+                <p>Đây là điều kiện cần thiết cho DNS-01. Khi chọn một đăng ký hoặc dịch vụ DNS, hãy xem hỗ trợ API như một yêu cầu chứ không phải là tiền thưởng (tương tự như trả tiền cho bản chứng chỉ, xem: <a href="/vi/blog/free-vs-paid-ssl-certificates/">miễn phí vs chứng chỉ trả tiền</a>). Kế hoạch lưu trữ xác nhận cũng - đặt chìa khóa API DNS trực tiếp trong các tệp cấu hình trên mỗi máy chủ làm cho tự động hóa chứng chỉ của bạn trở thành một điểm yếu về bảo mật.</p>
+
+                <!-- Checklist -->
+                <h2>3 điều cần thiết để đặt ra trước</h2>
+                <p>Trước khi thiết lập bất cứ thứ gì, hãy thiết lập những điều này:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Danh sách mỗi miền và subdomain cần phải có chứng chỉ</strong>
+                        <span>Điều này xác định xem bạn có cần thẻ hoang dã hay không, điều này xác định loại thách thức. Khám phá yêu cầu thẻ hoang dã sau đó có nghĩa là xây dựng lại toàn bộ dòng chảy.</span>
+                    </li>
+                    <li>
+                        <strong>Kiểm tra API và độ phân giải của nhà cung cấp DNS của bạn</strong>
+                        <span>Ngoài việc có API hay không, hãy kiểm tra xem nó có thể phát hành token bị phân tán giới hạn vào hồ sơ TXT trên các miền cụ thể hay không. Các khóa truy cập đầy đủ được phân phối trên các máy mang lại quá nhiều rủi ro.</span>
+                    </li>
+                    <li>
+                        <strong>Nhận ra rằng việc xác thực và triển khai được phân biệt</strong>
+                        <span>Nhận được chứng chỉ là bước một. Nó vẫn phải đạt đến mỗi điểm kết thúc kết thúc của TLS và có hiệu lực, mà công cụ ACME thường không xử lý. Hãy quyết định ai sở hữu nửa đó trước khi bạn bắt đầu.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>trong tổng kết</h2>
+                <p>Phần khó khăn của tự động hóa chứng chỉ là không bao giờ cài đặt Certbot; nó là chọn thách thức phù hợp cho kiến trúc thực sự của bạn. Lý luận ngắn gọn: <strong>CDN trước hoặc yêu cầu thẻ hoang dã có nghĩa là DNS-01</strong> - và cam kết với DNS-01 có nghĩa là trước tiên xác nhận nhà cung cấp DNS của bạn có một API, sau đó quản lý khóa đó cẩn thận.</p>
+                <p>Nếu bạn không thích tự xử lý phân phối khóa API DNS và triển khai nhiều nút, nền tảng tự động SSL của chúng tôi kết hợp xác thực và giao hàng trong một dòng: nền tảng thực hiện xác thực DNS và đẩy các chứng chỉ được phát hành trực tiếp đến các nút CDN.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Nguồn</h3>
+                    <ul>
+                        <li><a href="https://letsencrypt.org/docs/challenge-types/" target="_blank" rel="noopener">Lời bài hát: Challenge Types</a></li>
+                        <li><a href="https://letsencrypt.org/2026/02/18/dns-persist-01" target="_blank" rel="noopener">Chúng ta mã hóa — DNS-PERSIST-01: Một mô hình mới cho xác thực thách thức dựa trên DNS</a></li>
+                        <li><a href="https://www.ietf.org/archive/id/draft-ietf-acme-dns-persist-00.html" target="_blank" rel="noopener">IETF – ACME Dung lượng DNS Thách thức (Internet-Draft)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Dịch vụ & Reading</h2>
+                <p class="article-related-desc">Các trang này liên kết trực tiếp với chủ đề trên</p>
+                <div class="related-grid">
+                    <a href="/vi/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>Giấy chứng nhận kết thúc giám sát</h3>
+                        <p>Một khi tự động hóa chạy, làm thế nào bạn xác nhận nó thực sự có hiệu lực.</p>
+                    </a>
+                    <a href="/vi/blog/ssl-certificate-validity-200-days/" class="related-card">
+                        <h3>SSL Lời Sống Cắt Đến 200 Ngày</h3>
+                        <p>Tại sao việc xử lý giấy chứng nhận bằng tay đã ngừng có thể thực hiện.</p>
+                    </a>
+                    <a href="/vi/ssl/" class="related-card">
+                        <h3>SSL chứng chỉ tự động hóa</h3>
+                        <p>DNS xác thực và nhiều nút đẩy mà không phân phối các khóa API cho riêng bạn.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Thay vào đó, không quản lý các khóa API DNS và triển khai nhiều nút?</h2>
+                <p>Các nền tảng tự động hóa SSL của Kineticlinks kết hợp xác thực DNS với nhiều thương hiệu CDN push – xác thực thông qua triển khai trong một dòng.</p>
+                <div class="hero-actions">
+                    <a href="/vi/ssl/" class="btn btn-primary">Khám phá nền tảng SSL</a>
+                    <a href="/vi/blog/" class="btn btn-secondary">Trở lại tất cả các bài viết</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/#contact">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

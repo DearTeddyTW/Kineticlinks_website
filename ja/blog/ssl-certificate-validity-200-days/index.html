@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>SSL ライフタイムを 200 日まで削減する 2026 スケジュール&ガイド</title>
+    <meta name="title" content="SSL ライフタイムを 200 日まで削減する 2026 スケジュール&ガイド">
+    <meta name="description" content="TLS証明書の寿命は2026年、2027年、2029年までに100日、2029年までに47日まで減少します。 スケジュールは、更新周波数と手動プロセスのために何を意味します。">
+    <meta name="keywords" content="SSL証明書の寿命、証明書の有効性の減少、200日間の証明書、47日間の証明書、SC-081、ACMEプロトコル、自動証明書更新、SSL証明書管理">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/blog/ssl-certificate-validity-200-days/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/ssl-certificate-validity-200-days/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/blog/ssl-certificate-validity-200-days/">
+    <meta property="og:title" content="SSL ライフタイムを 200 日まで削減する 2026 スケジュール&ガイド">
+    <meta property="og:description" content="TLS証明書の寿命は2026年、2027年、2029年までに100日、2029年までに47日まで減少します。 スケジュールは、更新周波数と手動プロセスのために何を意味します。">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-08-15">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/blog/ssl-certificate-validity-200-days/">
+    <meta property="twitter:title" content="SSL ライフタイムを 200 日まで削減する 2026 スケジュール&ガイド">
+    <meta property="twitter:description" content="TLS証明書の寿命は2026年、2027年、2029年までに100日、2029年までに47日まで減少します。 スケジュールは、更新周波数と手動プロセスのために何を意味します。">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "SSL証明書の寿命は現在200日(2029年まで47日)です。 チームは何をすべきか?",
+      "description": "TLS証明書の寿命は2026年、2027年、2029年までに100日、2029年までに47日まで減少します。 スケジュールは、更新周波数と手動プロセスのために何を意味します。",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-08-15",
+      "dateModified": "2026-08-15",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ja/blog/ssl-certificate-validity-200-days/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術記事",
+          "item": "https://www.kineticlinks.net/ja/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SSL証明書の寿命は現在200日(2029年まで47日)です。 チームは何をすべきか?",
+          "item": "https://www.kineticlinks.net/ja/blog/ssl-certificate-validity-200-days/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/#home">ホーム</a>
+                <a href="/ja/#services">サービス</a>
+                <a href="/ja/#platforms">プラットフォーム</a>
+                <a href="/ja/blog/">技術記事</a>
+                <a href="/ja/#about">会社情報</a>
+                <a href="/ja/#contact" class="btn btn-outline">お問い合わせ</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">日本語 ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/ssl-certificate-validity-200-days/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/ssl-certificate-validity-200-days/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/ssl-certificate-validity-200-days/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/ssl-certificate-validity-200-days/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/blog/ssl-certificate-validity-200-days/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/ssl-certificate-validity-200-days/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/ssl-certificate-validity-200-days/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/ssl-certificate-validity-200-days/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/ssl-certificate-validity-200-days/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="メニューを開く"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ja/">ホーム</a>
+            <span>/</span>
+            <a href="/ja/blog/">技術記事</a>
+            <span>/</span>
+            <span class="current">SSL証明書の寿命を200日まで削減</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">証明チェーン(例)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3 を参照</code></span></div>
+            <div class="f-row"><span class="f-k">発行された</span><span class="f-v"><code>グーグスル DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">介入</span><span class="f-v"><code>ラストラストRSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">信頼の根</span><span class="f-v"><code>セクティゴ(AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">終了</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>チェーンは完成したときにのみ信頼される。 間接とデスクトップブラウザを失うことは、電話やコマンドラインツールができない間に、あなたのためにしばしばそれを捕まえる - 「それは私の機械で動作する」から来る。 例値</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>SSL証明書の寿命は現在200日(2029年まで47日)です。 チームは何をすべきか?</h1>
+                <div class="article-meta">
+                    <span class="a-cat">認証管理</span>
+                    <span>·</span>
+                    <time datetime="2026-08-15">2026年8月15日</time>
+                    <span>·</span>
+                    <span>約8分で読めます</span>
+                </div>
+                <p class="article-lead">2026年3月15日以降、公に信頼されるTLS/SSL証明書の最大寿命は398日から200日まで減少した。 これは、その政策を調整する証明書機関ではなく、CA/Browser Forumによって批准された業界全体の要件であり、2つの削減がすでに計画されている。 証明書を手動で管理しているチームの場合、運用負担は今後3年間に増加する予定です。</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>何が変わった</h2>
+                <p>CA/Browser Forumは、公に信頼される証明書のための共有ルールを定める証明書当局およびブラウザプロバイダーの業界機関です。 2025年4月、Ballot SC-081v3を承認し、TLS証明書の寿命を短縮するための段階的なスケジュールを設定した。</p>
+                <p>これを意味するのは、それは単一の証明書機関による商業決定ではないということです - それはすべての公に信頼されるCAが従わなければならない要件です。 言い換えれば、タイムラインは、現在誰から証明書を購入しているかに関係なく適用されます、Let's Encryptなどの無料サービスを含む。</p>
+
+                <!-- Timeline table -->
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>効率的な日付</th>
+                                    <th>マックス 寿命</th>
+                                    <th>何を意味する</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>2026年3月15日まで</td>
+                                    <td class="num">398日間</td>
+                                    <td>旧規則:年間約1回の更新</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>2026年3月15日</td>
+                                    <td class="num">200日間</td>
+                                    <td>現行規則 - 年間約2回</td>
+                                </tr>
+                                <tr class="">
+                                    <td>2027年3月15日</td>
+                                    <td class="num">100日間</td>
+                                    <td>毎年4回の再生</td>
+                                </tr>
+                                <tr class="">
+                                    <td>2029年3月15日</td>
+                                    <td class="num">47日間</td>
+                                    <td>約8回の新規事業</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>段階削減スケジュールは、Ballot SC-081v3によって設定されています。 現在、200日間の段階にあります。</figcaption>
+                </figure>
+
+                <p>注:証明書の寿命に加えて、ドメインコントロール認証(DCV)の再利用期間も短縮しています。 つまり、ドメイン所有権自体がより頻繁に再発する必要がある証明書だけではなく、2029年までに10日まで減少することを意味します。</p>
+
+
+                <!-- Why -->
+                <h2>なぜ、証明書の寿命が短縮されるのか。</h2>
+                <p>より短い寿命は、明らかに作業チームのためのより多くの仕事を意味しますが、変化の背後にはいくつかの具体的なセキュリティ論点があります:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>キー・コンパクトのための窓をスイッチする</strong>
+                        <span>プライベートキーが漏れ、または証明書が誤用された場合、攻撃者がそれをどれだけ利用できるかは、証明書の残りの寿命に直接依存します。 398日から47日まで、最悪のケースの曝露窓を約8分の1に圧縮します。</span>
+                    </li>
+                    <li>
+                        <strong>撤回への依存度の低下</strong>
+                        <span>理論的には、妥協した証明書はCRLまたはOCSPを通じて撤回することができますが、実践ではこれらのメカニズムは完全に信頼性がありません - チェックが完了しないときにソフトウェアが失敗し、ネットワークの条件がタイムアウトを引き起こす可能性があります。 短期証明書は単に終了し、撤回に依存しないで正しく動作します。</span>
+                    </li>
+                    <li>
+                        <strong>強制自動化と暗号アジリティ</strong>
+                        <span>頻繁な更新により、業界全体が自動化された作業流に向かう。 これは現在のルールだけではなく、次数暗号化への潜在的な移行の準備であり、業界が証明書やアルゴリズムを迅速に回転させる必要がある。</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>実際に何があなたにかかるのか。</h2>
+                <p>作業負担の影響は各段階で増加する。 旧規則では、証明書は年に1回ごとに更新されました。 年に約2回になる200日間の段階では、2027年の100日間の段階は4回、2029年の47日間の段階は年間約8回に押します。</p>
+                <p>多分数を多分数で管理する。 組織が20のドメインとサブドメインを処理するには、古いルールは年間約20の証明書作業を意味します。 47日間の段階では、年間約160日になります - 手動で行われることは、数日ごとに証明の課題です。</p>
+
+                <aside class="callout">
+                    <p>実践では、証明書当局は通常、安全の範囲を放棄するためにカップの下で少し(例えば200日制限に対して199日)を発行します。 また、最後の日まで待たない価値があります:生涯の約3分の1が残っているときに再生を開始すると、失敗した承認やその他の驚きに対処するのに十分なスペースを残します。</p>
+                </aside>
+
+                <p>最大のリスクは人間の過ちです。 証明書管理はクラシックな低周波数、高連続性の課題です:更新が欠けているまで注意を払う必要はありません - サイトがブラウザのセキュリティ警告を投げ出し、API通話が失敗し始め、支払い統合が破壊される可能性があります。 周波数を8倍に増加させることは、間違ったチャンスを増加させます。</p>
+
+                <!-- Why manual fails -->
+                <h2>なぜ手動プロセスが続かないのか</h2>
+                <p>完全な手動更新は、通常、CAポータルにログインしてリクエストを提出し、DNSの認証のためにTXTまたはCNAMEレコードを追加し、認証の通過を待つ、証明書ファイルをダウンロードし、それぞれのサーバーまたはCDNノードに一度にアップロードし、サービス構成を再ロードし、最終的に新しい証明書が実際に提供されていることを確認します。 すべてが順調に進むと、それは約20〜40分です。</p>
+                <p>ドメイン数と更新周波数によって増加し、コストが急速に増加します。 さらに悪いことに、この作業は固定的なリズムに耐えられます - 各証明書には年末期限がそれぞれのものなので、誰かがそれらを追跡し続ける必要があります。 一度チームが数十のドメインを管理するだけで、どの証明書が終了するかは、自分の権利で維持する必要があるリストになるときに知るだけです。</p>
+
+                <!-- How to respond -->
+                <h2>答え:自動化の3層</h2>
+                <p>方向は明確で、人間をループから取り出しなさい。 しかし、自動化は一歩ではない、それはあなたが徐々に採用できる3つの層です:</p>
+
+                <h3>レベル1:自動発行および更新</h3>
+                <p>ACMEプロトコル(自動証明書管理環境)は、サーバーが直接証明書当局に会話して、自動的に要求、認証、更新を可能にします。 Certbot で暗号化することは、最も一般的なパイリングであり、ほとんどのホスティングコントロールパネルは現在、同等のものを送信しています。 この層は、証明書がどこから来たかを解決します。</p>
+
+                <h3>レイヤー2:自動ドメイン認証</h3>
+                <p>ACMEの認証方法のうち、HTTP認証は特定のパスを公に公開する必要があり、これは常に便利ではありません。 これらのレコードを自動的に DNS プロバイダーの API を通じて作成すると、手動ログインステップが完全に削除され、ワイルドカード証明書の自動化が可能になります。 DCVの再使用期間も短縮しているので、この層は重要性だけを高めています。</p>
+
+                <h3>レベル3:自動運用</h3>
+                <p>証明書を取得することは仕事の半分に過ぎない。 本当に時間の消費部分は、デポレーションです - 同じ証明書を複数のサーバー、複数のCDNノード、時には異なるCDNプロバイダーに押す。 ここでは自動化なしで、最初の2層に保存された時間は、開発段階で食べられます。 理想的には、新しく発行された証明書は、それを必要とするすべてのノードに広がり、その状態は自動的に確認されます。</p>
+
+                <!-- Checklist -->
+                <h2>今行うべき3つのこと</h2>
+                <p>もしあなたのチームがまだこの変化に対する暴露を監査していない場合は、以下の3つのステップから始める。</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>あなたの証明書をインベント</strong>
+                        <span>使用中のすべての証明書をリストし、ドメインを含む、CA発行、終了日、どこに配置されているか(どのサーバー、どのCDN)、そして現在更新を所有しているか。 このリストを構築するだけで、忘れられた証明書がいくつか表れます。</span>
+                    </li>
+                    <li>
+                        <strong>自動化できるものとできないものを分離する</strong>
+                        <span>現代の環境のほとんどはACMEを採用することができますが、いくつかの遺産システム、空気のネットワーク、または専門的なハードウェアはそれを直接サポートすることはできません。 これらの例外を早期に発見することは、追加の処理コストを推定するか、建築自体が変更されるかどうかを決定することを可能にします。</span>
+                    </li>
+                    <li>
+                        <strong>終了期限の監視と警告を設定する</strong>
+                        <span>自動化が実施されている場合でも、更新が実際に成功したことを確認するために独立した監視が必要です。 終了前の警告は、静かに失敗する自動運転管道に対する最後の防御線です。</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>まとめに</h2>
+                <p>旅行の方向が定められて、日付は知られています。 200日間の段階は手動の努力で生き残ることができるが、2027年の100日間の段階と2029年の47日間の段階は手動管理を効果的に支配する。 作業負荷がすでに倍増するまで待つ代わりに、自動化を開始するために残りのルートを使用する価値があります。</p>
+                <p>証明書自動化を評価している場合、またはデポジションと発行を自動化する方法を理解したい場合は、当社のテクニカルチームはあなたの特定の設定を通じて話すことを喜んでいます。</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>源泉</h3>
+                    <ul>
+                        <li><a href="https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days" target="_blank" rel="noopener">DigiCert - TLS証明書の寿命は公式に47日まで短縮されます</a></li>
+                        <li><a href="https://www.sectigo.com/47-day-ssl" target="_blank" rel="noopener">Sectigo — 47日間のSSL証明書 Lifespan 承認:自動化する時が来た</a></li>
+                        <li><a href="https://www.globalsign.com/en/blog/navigating-the-47-day-ssl-tls-certificate-validity-era" target="_blank" rel="noopener">グローバルシグン - 完全な47日間のSSL/TLS証明書有効性Q&A</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>関連サービス&読書</h2>
+                <p class="article-related-desc">これらのページは、上記のテーマに直接リンクします。</p>
+                <div class="related-grid">
+                    <a href="/ja/ssl/" class="related-card">
+                        <h3>SSL証明書自動化</h3>
+                        <p>DNS 認証と多CDN プッシュ - 実践における3つの自動化層。</p>
+                    </a>
+                    <a href="/ja/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>証明書終了監視</h3>
+                        <p>成功した更新は証拠ではありません - 三つの方法はまだ破壊され、何をチェックするか。</p>
+                    </a>
+                    <a href="/ja/cdn/" class="related-card">
+                        <h3>CDNコンテンツ配達ネットワーク</h3>
+                        <p>発行された証明書はCDNノードに直接押し付けるが、手動の配置なし。</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>暦の思い出に依存するのをやめる</h2>
+                <p>Kineticlinks SSL 自動化プラットフォームは、自動 DNS 認証と複数のブランド CDN デポレーションを組み合わせます - 発行、認証、および 1 つのパスでローラーロード。</p>
+                <div class="hero-actions">
+                    <a href="/ja/ssl/" class="btn btn-primary">SSLプラットフォームを検索する</a>
+                    <a href="/ja/blog/" class="btn btn-secondary">すべての記事に戻る</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/#contact">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

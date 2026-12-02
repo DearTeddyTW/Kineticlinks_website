@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>퍼블릭 클라우드 설계 및 마이그레이션</title>
+    <meta name="title" content="퍼블릭 클라우드 설계 및 마이그레이션">
+    <meta name="description" content="AWS, GCP, Azure 아키텍처와 하이브리드 클라우드 설계를 지원합니다. 시스템 간의 의존 관계를 파악해 마이그레이션을 계획합니다.">
+    <meta name="keywords" content="공공 클라우드 아키텍처, 하이브리드 클라우드, 클라우드 이주, AWS 컨설팅, GCP 컨설팅, Azure 컨설팅, 클라우드 비용 최적화">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ko/cloud/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/cloud/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/cloud/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/cloud/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/cloud/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/cloud/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/cloud/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/cloud/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/cloud/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/cloud/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/cloud/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/ko/cloud/">
+    <meta property="og:title" content="퍼블릭 클라우드 설계 및 마이그레이션">
+    <meta property="og:description" content="AWS, GCP, Azure 아키텍처와 하이브리드 클라우드 설계를 지원합니다. 시스템 간의 의존 관계를 파악해 마이그레이션을 계획합니다.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ko/cloud/">
+    <meta property="twitter:title" content="퍼블릭 클라우드 설계 및 마이그레이션">
+    <meta property="twitter:description" content="AWS, GCP, Azure 아키텍처와 하이브리드 클라우드 설계를 지원합니다. 시스템 간의 의존 관계를 파악해 마이그레이션을 계획합니다.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "퍼블릭 클라우드 아키텍처",
+      "name": "퍼블릭 클라우드 설계 및 마이그레이션",
+      "description": "AWS, GCP, Azure 아키텍처와 하이브리드 클라우드 설계를 지원합니다. 시스템 간의 의존 관계를 파악해 마이그레이션을 계획합니다.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/ko/cloud/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://www.kineticlinks.net/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "서비스",
+          "item": "https://www.kineticlinks.net/ko/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "퍼블릭 클라우드 아키텍처",
+          "item": "https://www.kineticlinks.net/ko/cloud/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "나는 0 클라우드 경험이있다 - 당신은 이것을 스크래치에서 계획 할 수 있습니까?",
+          "acceptedAnswer": { "@type": "Answer", "text": "예 예 우리는 현재의 건축과 비즈니스 요구를 이해하여 시작하여 초기 클라우드 서비스 선택에서 건축 디자인 및 진행 중인 운영을 통해 완전한 컨설팅 및 실용적인 지원을 제공합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "클라우드 이주가 서비스 중단 시간을 일으킬 것인가?",
+          "acceptedAnswer": { "@type": "Answer", "text": "우리는 시스템 의존성에 기초한 단계 이민 전략을 계획하고 공식 절단 전에 모든 것을 테스트하고 검증하며, 중단 시간을 최소화합니다 - 중요한 시스템은 또한 전환 기간 동안 동시에 실행하여 부드러운 납치를 보장 할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "하이브리드 클라우드는 언제 공공 클라우드를 완전히 통과하는 것보다 더 의미가 있습니까?",
+          "acceptedAnswer": { "@type": "Answer", "text": "조직이 데이터를 예상 상태로 유지하기위한 규제 요구 사항을 가지고 있다면, 기존 하드웨어 투자를 완료하지 못하거나, 매우 늦게 감각하는 시스템이 있다면, 하이브리드 아키텍처는 공공 클라우드와 자신의 시설이 서로 보완 할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "기존 클라우드 계산을 최적화하는 데 도움이 될 수 있습니까?",
+          "acceptedAnswer": { "@type": "Answer", "text": "예 예 현재 자원 사용을 검토하여 비밀 리소스, 과도한 사례 또는 비용을 줄이는 예비 사례와 같은 기회를 확인하고 구체적인 최적화 권장 사항을 제공합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "클라우드 아키텍처는 한 번의 프로젝트 또는 지속적인 참여를 상담합니까?",
+          "acceptedAnswer": { "@type": "Answer", "text": "두 모델 모두 이용 가능하다. 당신은 단일 건축 계획 및 이주 프로젝트를 선택할 수 있습니다, 또는 우리가 계속 건축 건강과 비용 효율성을 모니터링하는 지속적인 컨설팅 조정." }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/pages.css?v=820116a6">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="p-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ko/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ko/#home">홈</a>
+                <a href="/ko/#services">서비스</a>
+                <a href="/ko/#platforms">플랫폼</a>
+                <a href="/ko/blog/">기술 문서</a>
+                <a href="/ko/#about">회사 소개</a>
+                <a href="/ko/#contact" class="btn btn-outline">문의하기</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">한국어 ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/cloud/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/cloud/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/cloud/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/cloud/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/cloud/" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+                        <a href="/th/cloud/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/cloud/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/cloud/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/cloud/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ko/">홈</a>
+            <span>/</span>
+            <a href="/ko/#services">서비스</a>
+            <span>/</span>
+            <span class="current">퍼블릭 클라우드 아키텍처</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content glass-panel">
+                <h1>퍼블릭 클라우드 아키텍처</h1>
+                <p class="page-hero-subtitle">안전하고 비용 효율적인 건축을 위한 주요 공공 클라우드와의 깊은 통합</p>
+                <p>AWS, GCP, Azure 아키텍처와 하이브리드 클라우드 설계를 지원합니다. 시스템 간의 의존 관계를 파악해 마이그레이션을 계획합니다.</p>
+                <div class="hero-actions">
+                    <a href="/ko/#contact" class="btn btn-primary">클라우드 아키텍처 컨설팅</a>
+                    <a href="/ko/#services" class="btn btn-secondary">다른 서비스 보기</a>
+                </div>
+            </div>
+            <figure class="p-hero-pic">
+                <img src="/assets/a-system-administrator-s-workstation-within-a.jpg" width="1365" height="2048" decoding="async"
+                     alt="데이터 센터에있는 좌석, 양쪽에 검은 층 사무실과 흰색 상승 바닥">
+            </figure>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="section prose-section">
+        <div class="container">
+            <div class="section-header" style="text-align:left; margin-bottom: 2rem;">
+                <h2>공공 클라우드 아키텍처 솔루션은 무엇입니까?</h2>
+            </div>
+            <div class="prose glass-panel">
+                <p>공공 클라우드 아키텍처 솔루션은 AWS, GCP 및 Azure와 같은 공급 업체의 컴퓨터, 저장 및 네트워크 자원을 사용하여 비즈니스 요구에 맞게 시스템 아키텍처를 설계하는 것을 의미합니다. 자신의 시설을 구축하는 것과 비교하여, 공공 클라우드는 빠른 배치, 탄력적인 스케일링 및 지불-당신처럼 가격을 제공하지만, 조심스러운 건축 계획없이, 그것은 쉽게 가짜 자원, 거리 비용, 또는 보안 오류 구성으로 이어질 수 있습니다.</p>
+                <p>Kineticlinks의 클라우드 컨설턴트는 실용적인 멀티 클라우드 통합 경험을 제공하여 단일 클라우드, 멀티 클라우드 또는 하이브리드 클라우드 접근 방식이 상황에 맞는지 여부를 평가하고 높은 가용성, 재해 복구 및 데이터 주권 요구 사항을 위해 설계하는 데 도움이되며 보안 그룹, 신원 허가 및 네트워크 분할과 같은 기본 보안 제어를 설정합니다.</p>
+                <p>이민 프로젝트를 위해, 우리는 시스템 의존성에 기초한 단계 이민 전략을 계획하여 퇴근 시간과 비즈니스 위험을 최소화합니다. 이민 후, 우리는 계속해서 사용 분석 및 비용 최적화 권장 사항을 제공하여 불필요한 클라우드 지출을 피하고 실제로 비즈니스 성장을 촉진하는 자원에 집중하는 것을 유지합니다.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Use Cases: a two-column list. Three card grids in a row was the
+         template showing; each of these three sections now takes the shape
+         of what it actually holds. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>사용자 사례</h2>
+                <p>클라우드에 첫 번째 움직임이든 기존 환경을 최적화하든 전문가 상담은 위험을 줄일 수 있습니다.</p>
+            </div>
+            <dl class="p-defs">
+                <div class="p-def">
+                    <dt>On-Premises에서 이주하는 사람들</dt>
+                    <dd>조직은 기존의 자율주행 시설에서 공공 클라우드로 시스템을 이동할 계획이며, 전체 평가 및 이민 계획이 필요합니다.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>하이브리드 클라우드 아키텍처 디자인</dt>
+                    <dd>일부 시스템은 규제 또는 성능 이유로 사전에 유지되어야하며 공공 클라우드 자원과 통합해야합니다.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>멀티 클라우드 Redundancy & DR</dt>
+                    <dd>중요한 시스템을 위한 크로스 공급자 회수를 설계하여 단일 공급자의 오타이의 운영 위험을 줄이기 위해.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Runaway Cloud 비용 최적화</dt>
+                    <dd>클라우드 계산은 체계적인 검토없이 계속 상승하며, 전문가 팀이 자원 효율성을 검토해야합니다.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- Differentiators: the heading holds one column, the reasons the
+         other. This is the section with the most to say, so it gets the
+         widest measure on the page. -->
+    <section class="section p-why-section">
+        <div class="container p-why">
+            <div class="p-why-head">
+                <h2>왜 클라우드에 대한 Kineticlinks</h2>
+                <p>실제 아키텍처 계획 능력이없는 단일 클라우드 플랫폼만 운영하는 공급 업체와 비교</p>
+            </div>
+            <div class="p-why-list">
+                <div class="p-why-item">
+                    <h3>실제 멀티 클라우드 통합 경험</h3>
+                    <p>AWS, GCP 및 Azure를 통한 손으로 구성된 아키텍처 및 통합 경험은 단일 판매자의 스택을 밀어 넣는 것이 아니라 필요에 맞는 올바른 플랫폼 혼합물을 추천 할 수 있습니다.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>하이브리드 클라우드 IDC 서비스로 지불</h3>
+                    <p>우리는 또한 IDC 시설 건설을 제공하여 공공 클라우드와 자신의 시설을 진정으로 통합하는 하이브리드 아키텍처를 설계할 수 있습니다.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>위험을 줄이기 위한 단계 이민</h3>
+                    <p>이민 명령은 시스템 중독 주위에 계획되어 있으며, 긴 퇴근 시간과 데이터 위험을 방지하기 위해 한 번의 절단을 할당합니다.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>비용 최적화</h3>
+                    <p>우리는 한 번의 프로젝트가 일어날 때 멈추는 대신 이민 후 자원 사용을 계속 검토합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Types: four names and a line each, read across. No box
+         around them — they are an index of who this is for, not four
+         separate things to compare. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>누구를 위한 것인가</h2>
+                <p>다음 유형의 조직은 대부분 공공 클라우드 아키텍처 컨설팅이 필요합니다.</p>
+            </div>
+            <ul class="p-who">
+                <li>
+                    <h3>클라우드 변환을 계획하는 전통적인 기업</h3>
+                    <p>조직은 여전히 클라우드로 이동하는 가용성과 이점을 평가하고자하는 자체 관리 시설을 운영하고 있습니다.</p>
+                </li>
+                <li>
+                    <h3>이미 멀티 클라우드 또는 하이브리드 클라우드에 있는 조직</h3>
+                    <p>팀은 이미 통합된 건축 계획 및 비용 관리가 필요한 하나 이상의 클라우드 서비스를 사용하고 있습니다.</p>
+                </li>
+                <li>
+                    <h3>빠르게 성장하는 스타트업</h3>
+                    <p>회사는 급속히 확장되어, 융통성, 비용 통제 클라우드 아키텍처가 필요합니다.</p>
+                </li>
+                <li>
+                    <h3>준수 및 주권 민감한 산업</h3>
+                    <p>금융 또는 의료 분야의 조직은 규제 요구 사항에 따라 데이터 거주 및 액세스 통제를 계획해야합니다.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Related Pages (contextual internal links) -->
+    <section class="section related-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>관련 서비스 & 읽기</h2>
+                <p>이 페이지는 위의 주제에 직접 연결됩니다.</p>
+            </div>
+            <div class="related-grid">
+                <a href="/ko/idc/" class="related-card glass-panel">
+                    <span class="related-kicker">서비스</span>
+                    <h3>IDC 데이터 센터 건설</h3>
+                    <p>스케일이 헌신적인 물리적 환경을 요구할 때, 목적을 위해 건설된 시설을 평가하십시오.</p>
+                </a>
+                <a href="/ko/vps/" class="related-card glass-panel">
+                    <span class="related-kicker">서비스</span>
+                    <h3>VPS 호스팅</h3>
+                    <p>높은 성능의 NVMe SSD 컴퓨터, 초기 또는 전환 배치에 적합합니다.</p>
+                </a>
+                <a href="/ko/ssl/" class="related-card glass-panel">
+                    <span class="related-kicker">플랫폼</span>
+                    <h3>SSL 인증서 자동화</h3>
+                    <p>발행 된 인증서는 CDN 노드에 자동으로 밀어 넣고, 수동 업로드 및 갱신 추적을 제거합니다.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" style="background-color: var(--bg-darker);">
+        <div class="container">
+            <div class="section-header">
+                <h2>자주 묻는 질문들</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item glass-panel">
+                    <summary>나는 0 클라우드 경험이있다 - 당신은 이것을 스크래치에서 계획 할 수 있습니까?</summary>
+                    <p>예 예 우리는 현재의 건축과 비즈니스 요구를 이해하여 시작하여 초기 클라우드 서비스 선택에서 건축 디자인 및 진행 중인 운영을 통해 완전한 컨설팅 및 실용적인 지원을 제공합니다.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>클라우드 이주가 서비스 중단 시간을 일으킬 것인가?</summary>
+                    <p>우리는 시스템 의존성에 기초한 단계 이민 전략을 계획하고 공식 절단 전에 모든 것을 테스트하고 검증하며, 중단 시간을 최소화합니다 - 중요한 시스템은 또한 전환 기간 동안 동시에 실행하여 부드러운 납치를 보장 할 수 있습니다.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>하이브리드 클라우드는 언제 공공 클라우드를 완전히 통과하는 것보다 더 의미가 있습니까?</summary>
+                    <p>조직이 데이터를 예상 상태로 유지하기위한 규제 요구 사항을 가지고 있다면, 기존 하드웨어 투자를 완료하지 못하거나, 매우 늦게 감각하는 시스템이 있다면, 하이브리드 아키텍처는 공공 클라우드와 자신의 시설이 서로 보완 할 수 있습니다.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>기존 클라우드 계산을 최적화하는 데 도움이 될 수 있습니까?</summary>
+                    <p>예 예 현재 자원 사용을 검토하여 비밀 리소스, 과도한 사례 또는 비용을 줄이는 예비 사례와 같은 기회를 확인하고 구체적인 최적화 권장 사항을 제공합니다.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>클라우드 아키텍처는 한 번의 프로젝트 또는 지속적인 참여를 상담합니까?</summary>
+                    <p>두 모델 모두 이용 가능하다. 당신은 단일 건축 계획 및 이주 프로젝트를 선택할 수 있습니다, 또는 우리가 계속 건축 건강과 비용 효율성을 모니터링하는 지속적인 컨설팅 조정.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section cta-banner-section">
+        <div class="container">
+            <div class="cta-banner glass-panel">
+                <h2>당신의 클라우드 아키텍처를 계획 할 준비가되어 있습니까?</h2>
+                <p>클라우드 컨설턴트와 클라우드 목표에 대해 이야기하고 사용자 지정 아키텍처 권장 사항을 얻으십시오.</p>
+                <a href="/ko/#contact" class="btn btn-primary">상담을 작성하십시오</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>웹 서비스 운영을 위한 네트워크 기반.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ko/cdn/">콘텐츠 배달 네트워크 (CDN)</a>
+                    <a href="/ko/vps/">가상 개인 서버 (VPS)</a>
+                    <a href="/ko/idc/">IDC 건설</a>
+                    <a href="/ko/cloud/">공공 클라우드 솔루션</a>
+                    <a href="/ko/ssl/">SSL 인증서 자동화</a>
+                    <a href="/ko/speedtest/">중국 3대 통신사 속도 측정</a>
+                    <a href="/ko/icp-check/">ICP 등록 조회</a>
+                    <a href="/ko/blog/">기술 문서</a>
+                    <a href="/ko/#contact">문의하기</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="credits">이미지 출처: <a href="https://wordpress.org/photos/photo/61563ef3d9/">&ldquo;A system administrator’s workstation within a data processing centre with rack cabinets and servers inside.&rdquo;</a> by Javier Salinas, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via WordPress Photo Directory.</p>
+                <p>© 2026 Kineticlinks. 모든 권리 보유.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

@@ -116,7 +116,13 @@
       "message_hint": "可填写您的域名（例如 example.com）和目前遇到的问题。",
       "submit": "发送信息"
     },
-    "telegram": "Telegram：@Kineticlinks"
+    "telegram": "Telegram：@Kineticlinks",
+    "status": {
+      "sending": "正在发送…",
+      "success": "感谢您的来信，我们会尽快与您联系！",
+      "failed": "发送失败，请稍后再试或直接发送电子邮件给我们。",
+      "network_error": "网络错误，请稍后再试。"
+    }
   },
   "cdn_page": {
     "seo": {
@@ -4239,6 +4245,97 @@
     "brand_desc": "Building the digital infrastructure of tomorrow.",
     "rights": "&copy; 2026 Kineticlinks. All rights reserved."
   },
+  "easm_page": {
+    "platform_url": "https://audit.kineticlinks.net/",
+    "seo": {
+      "title": "EASM 曝险评估｜免费域名安全体检 - Kineticlinks",
+      "description": "免费 EASM 域名安全体检，使用公开信息检查子域名、TLS 证书、HTTP 安全响应头和邮件验证。输入已获授权的域名，获取按风险等级整理的对外暴露风险报告。",
+      "keywords": "EASM 曝险评估, 域名安全体检, 外部攻击面, 子域名接管风险, SSL 证书检查, 安全响应头, 邮件验证"
+    },
+    "hero": {
+      "title": "EASM 曝险评估",
+      "subtitle": "免费域名安全体检",
+      "desc": "利用公开信息盘点域名对外可见的暴露风险。涵盖子域名、TLS 证书、HTTP 安全响应头和邮件验证，并按风险等级整理报告。",
+      "cta_primary": "开始免费体检",
+      "cta_secondary": "查看其他工具"
+    },
+    "overview": {
+      "title": "如何开始免费域名体检",
+      "p1": "EASM 是 External Attack Surface Management（外部攻击面管理）。本次免费评估聚焦域名的外部暴露风险，利用公开信息进行被动检查。",
+      "p2": "打开工具的繁体中文表单，输入你已获授权评估的主域名（例如 example.com）和联系邮箱。公司名称选填，并请确认授权、同意条款。",
+      "p3": "提交后，浏览器会跳转至报告页，你可以在那里查看评估结果。联系邮箱用于后续联系。"
+    },
+    "use_cases": {
+      "title": "体检会检查哪些对外信号",
+      "desc": "检查范围限于通过公开信息可观察到的域名对外暴露风险。",
+      "item1": {
+        "title": "子域名及接管风险",
+        "desc": "盘点公开可见的子域名，标记值得核查的接管风险。"
+      },
+      "item2": {
+        "title": "TLS 和网站证书",
+        "desc": "检查公开可见的 TLS 和 SSL 证书信息，帮助找出需要复核的项目。"
+      },
+      "item3": {
+        "title": "HTTP 安全响应头",
+        "desc": "检查对外 HTTP 响应中的安全响应头，协助核对网站的安全设置。"
+      },
+      "item4": {
+        "title": "邮件验证",
+        "desc": "检查域名公开的邮件验证信息，找出需要核对的 DNS 设置。"
+      }
+    },
+    "differentiators": {
+      "title": "如何阅读曝险评估报告",
+      "desc": "根据风险等级列出检查项，让负责域名运维的团队逐项确认。",
+      "item1": {
+        "title": "先看风险等级",
+        "desc": "从高风险项目开始，确认哪些发现涉及正在对外提供服务的域名。"
+      },
+      "item2": {
+        "title": "再核对受影响的资产",
+        "desc": "确认报告提到的子域名、证书或 DNS 设置，并核对当前实际配置。"
+      },
+      "item3": {
+        "title": "交给对应的运维人员",
+        "desc": "将发现按类型交给网站、DNS 或邮件管理员确认并处理。"
+      },
+      "item4": {
+        "title": "修复后重新评估",
+        "desc": "设置生效后再次体检，确认相关的公开信号已经更新。"
+      }
+    },
+    "related": {
+      "title": "与域名体检相关的工具和文章",
+      "desc": "根据报告发现，进一步了解证书管理和 DNS 设置。",
+      "l1_slug": "ssl/",
+      "l1_kicker": "平台",
+      "l1_title": "SSL 证书自动化",
+      "l1_desc": "了解如何自动签发和部署证书，并确认部署结果。",
+      "l2_slug": "blog/certificate-expiry-monitoring/",
+      "l2_kicker": "技术文章",
+      "l2_title": "证书到期监控",
+      "l2_desc": "核对用户实际连接时拿到的证书及有效期。",
+      "l3_slug": "blog/dns-record-types/",
+      "l3_kicker": "技术文章",
+      "l3_title": "DNS 记录类型和 TTL",
+      "l3_desc": "了解子域名、邮件和验证记录的设置方式。"
+    },
+    "faq": {
+      "title": "EASM 曝险评估常见问题",
+      "q1": "域名体检需要付费吗？",
+      "a1": "这项域名安全体检免费。打开工具后即可填写已获授权评估的域名。",
+      "q2": "体检采用什么方式？",
+      "a2": "工具使用公开信息进行被动检查，评估范围限于域名的对外暴露风险。请填写你已获授权评估的域名。",
+      "q3": "在哪里查看报告？",
+      "a3": "成功提交后，浏览器会跳转至报告页。报告按风险等级整理发现，联系邮箱用于后续联系。"
+    },
+    "cta": {
+      "title": "开始域名安全体检",
+      "desc": "准备已获授权的主域名和联系邮箱，即可打开繁体中文表单开始免费体检。",
+      "button": "开始免费体检"
+    }
+  },
   "home_faq": {
     "title": "关于 Kineticlinks 的常见问题",
     "desc": "如果以下没有回答到您的疑问，欢迎直接与我们联系",
@@ -4323,7 +4420,6 @@
     "fm_alt": "1640 年荷兰人绘制的福尔摩沙（台湾）与澎湖海图，手工上色，罗盘线自两个方位玫瑰放射而出",
     "fm_cap": "1640 年，荷兰人画的福尔摩沙与澎湖。那些放射线是航线——有人得先渡过去，才画得出来。我们在这座岛上。",
     "audit_name": "EASM 曝险评估",
-    "audit_desc": "免费域名安全体检，通过公开信息检查对外暴露风险，并提供分级报告。",
     "audit_line": "免费域名安全体检，使用公开信息评估对外暴露风险。",
     "audit_ui_label": "体检报告示例",
     "audit_ui_result": "对外暴露风险",

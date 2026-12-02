@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Pengepala Cache HTTP dan Maksud no-cache</title>
+    <meta name="title" content="Pengepala Cache HTTP dan Maksud no-cache">
+    <meta name="description" content="tiada cache membenarkan penyimpanan dan memerlukan pengesahan semula; tiada kedai melarangnya.">
+    <meta name="keywords" content="Cache-Control, tiada cache, tiada kedai, max-age, s-maxage, Vary, ETag, CDN caching, HTTP caching">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ms-my/blog/http-caching-headers/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/http-caching-headers/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ms-my/blog/http-caching-headers/">
+    <meta property="og:title" content="Pengepala Cache HTTP dan Maksud no-cache">
+    <meta property="og:description" content="tiada cache membenarkan penyimpanan dan memerlukan pengesahan semula; tiada kedai melarangnya.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-13">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ms-my/blog/http-caching-headers/">
+    <meta property="twitter:title" content="Pengepala Cache HTTP dan Maksud no-cache">
+    <meta property="twitter:description" content="tiada cache membenarkan penyimpanan dan memerlukan pengesahan semula; tiada kedai melarangnya.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "no-cache Tidak Bermakna Tidak Cache: Apa Headers Caching HTTP Sebenarnya Katakan",
+      "description": "tiada cache membenarkan penyimpanan dan memerlukan pengesahan semula; tiada kedai melarangnya.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-13",
+      "dateModified": "2026-09-13",
+      "inLanguage": "ms-MY",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ms-my/blog/http-caching-headers/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman utama",
+          "item": "https://www.kineticlinks.net/ms-my/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artikel",
+          "item": "https://www.kineticlinks.net/ms-my/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "no-cache Tidak Bermakna Tidak Cache: Apa Headers Caching HTTP Sebenarnya Katakan",
+          "item": "https://www.kineticlinks.net/ms-my/blog/http-caching-headers/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ms-my/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ms-my/#home">Laman utama</a>
+                <a href="/ms-my/#services">Perkhidmatan</a>
+                <a href="/ms-my/#platforms">Platform</a>
+                <a href="/ms-my/blog/">Artikel</a>
+                <a href="/ms-my/#about">Tentang kami</a>
+                <a href="/ms-my/#contact" class="btn btn-outline">Hubungi kami</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">Bahasa Melayu (Malaysia) ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/http-caching-headers/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/http-caching-headers/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/http-caching-headers/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/http-caching-headers/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/http-caching-headers/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/http-caching-headers/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/http-caching-headers/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/http-caching-headers/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/http-caching-headers/" lang="ms-MY" hreflang="ms-MY" aria-current="page">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="Buka menu"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ms-my/">Laman utama</a>
+            <span>/</span>
+            <a href="/ms-my/blog/">Artikel</a>
+            <span>/</span>
+            <span class="current">Pengenalan kepada HTTP Caching Headers</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Malaysia ke Shanghai (contoh)</div>
+            <div class="f-row"><span class="f-k">China Telekomunikasi</span><span class="f-v"><code>68 ms · 0.0%</code></span></div>
+            <div class="f-row"><span class="f-k">China Unicom</span><span class="f-v"><code>1 juta · 0.2%</code></span></div>
+            <div class="f-row"><span class="f-k">China Perkhidmatan Mobile</span><span class="f-v"><code>7 ms · 0.0%</code></span></div>
+        </div>
+        <figcaption>Baca 3 rangkaian secara berasingan. Seorang purata menyembunyikan masalah pada salah satu daripada mereka, dan pengunjung hanya pernah bertemu sendiri. nilai contoh yang</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>no-cache Tidak Bermakna Tidak Cache: Apa Headers Caching HTTP Sebenarnya Katakan</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Kualiti rangkaian</span>
+                    <span>·</span>
+                    <time datetime="2026-09-13">13 September 2026</time>
+                    <span>·</span>
+                    <span>10 min bacaan</span>
+                </div>
+                <p class="article-lead"><code>Cache-Control: no-cache</code> Nama yang buruk. Ia telah <strong>Tidak</strong> bermaksud ”jangan cache” - ia membolehkan cache untuk menyimpan jawapan dan memerlukan ia untuk memeriksa dengan asal sebelum setiap penggunaan semula. Undang-undang yang melarang penyimpanan <code>no-store</code>. Kekeliruan ini mempunyai kesan praktikal: orang yang melindungi data sensitif jangkauan untuk tidak-cache dan ia masih mendarat pada cakera, manakala orang yang mengelakkan risiko menggunakan non-store di mana-mana dan meninggalkan prestasi sepenuhnya.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>6 Peraturan dan Apa yang Mereka Bermakna</h2>
+                <p>HTTP caching ditentukan dalam RFC 9111, di mana setiap direktif mempunyai definisi yang tepat. Masalahnya ialah beberapa nama menentang intuisi, dan kebanyakan orang menyalin mereka daripada konfigurasi orang lain tanpa membaca spec.</p>
+                <p>Perbezaan utama ialah antara <strong>Penyimpanan</strong> dan <strong>Penggunaan</strong>: cache mungkin mempunyai jawapan tetapi mungkin perlu mengesahkan sebelum berkhidmat. <code>no-cache</code> yang menguasai yang kedua, <code>no-store</code> yang pertama - mudah dicampur oleh nama, sama sekali berbeza dalam tingkah laku.</p>
+
+                <!-- Timeline table -->
+                <p>Jadual ini merangkumi enam arahan yang paling banyak digunakan. Yang pertama ialah yang paling salah faham.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Direktif</th>
+                                    <th>Makna sebenar</th>
+                                    <th>Kesilapan yang biasa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="is-current">
+                                    <td>Tiada penjagaan</td>
+                                    <td>Boleh disimpan, tetapi perlu dikemaskini semula sebelum setiap penggunaan semula</td>
+                                    <td>Baca sebagai ”tidak menyembunyikan” - ia tidak</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Tiada kedai</td>
+                                    <td>Tidak boleh disimpan sama sekali, tajuk termasuk</td>
+                                    <td>Ini yang bermaksud ”tidak menyembunyikan”</td>
+                                </tr>
+                                <tr class="">
+                                    <td>umur max = n</td>
+                                    <td>Segar selama N saat, digunakan untuk setiap cache</td>
+                                    <td>Terdapat juga CDN yang</td>
+                                </tr>
+                                <tr class="">
+                                    <td>S-max = N</td>
+                                    <td>Cache yang dikongsi hanya; melebihi umur max dan Tamat tempoh</td>
+                                    <td>Tidak tahu ia melebihi max-age</td>
+                                </tr>
+
+                                <tr>
+                                    <td>perlu dikembalikan</td>
+                                    <td>Jawapan tetap tidak boleh disajikan tidak sah; kesilapan jika offline</td>
+                                    <td>Menunggu kandungan keluli sebagai runtuh</td>
+                                </tr>
+                                <tr>
+                                    <td>Peribadi</td>
+                                    <td>Browser boleh menyimpan; cache berkongsi tidak boleh</td>
+                                    <td>Berkonflik dengan tiada kedai, jadi digunakan terlalu pertahanan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Enam arahan Cache-Control yang biasa dan apa yang RFC 9111 sebenarnya katakan mereka bermaksud.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 Kesan sebenar daripada kekeliruan</h2>
+                <p>Masalah nama bukan akademik. Ketiga-tiga perkara ini berlaku :</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Menggunakan no-cache untuk melindungi data sensitif tidak berfungsi</strong>
+                        <span>Menginginkan halaman pengiraan atau maklumat peribadi untuk tidak meninggalkan jejak, orang set <code>no-cache</code> dan pertimbangkan ia telah diuruskan. Menurut spesifikasi, cache <strong>boleh menulis keseluruhan jawapan kepada cakera</strong> - ia hanya perlu mengesahkan sebelum digunakan semula. Cache pelayar pada mesin kongsi dan proxy korporat boleh kedua-duanya menyimpan kandungan itu. Mencegah penyimpanan yang diperlukan <code>no-store</code>.</span>
+                    </li>
+                    <li>
+                        <strong>Permohonan tiada kedai di mana-mana kos prestasi</strong>
+                        <span>Selepas mengetahui tiada kedai lebih selamat, sesetengah menggunakannya di seluruh laman. Setiap permintaan kemudian kembali sepenuhnya ke asal, CDN menjadi hiasan, dan aset statik berhenti digunakan semula oleh pelayar. Pendekatan yang betul ialah mengenal pasti jawapan yang benar-benar mengandungi data peribadi - biasanya hanya halaman dinamik yang disahkan - dan menyembunyikan selebihnya secara normal.</span>
+                    </li>
+                    <li>
+                        <strong>Tidak tahu s-maxage menghubungkan CDN dan pelayar bersama-sama</strong>
+                        <span><code>max-age</code> terpakai kepada pelayar dan CDN sama, jadi satu direktif tidak boleh disimpan lebih lama di tepi daripada dalam pelayar. <code>s-maxage</code> wujud untuk apa yang tepat: ia hanya menjejaskan cache yang dikongsi dan melebihi umur maksimum. menetapkan <code>max-age=60, s-maxage=86400</code> bermakna satu minit dalam pelayar dan satu hari di tepi - alat penyempurnaan CDN yang paling asas, dan di antara yang paling terabaikan.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Vary: tajuk yang meletakkan kunci cache</h2>
+                <p>Menutup kunci pada URL secara lalai. Tetapi apabila satu URL mengembalikan kandungan yang berbeza bergantung kepada tajuk permintaan - dikompresi atau tidak dikompresi oleh <code>Accept-Encoding</code>, katakan - cache mesti tahu, atau ia akan menyampaikan jawapan yang dikompresi kepada pelanggan yang tidak boleh membacanya. <code>Vary</code> mengisytiharkan permintaan mana yang dipanggil kepala mempengaruhi jawapan.</p>
+                <p>Menurut spesifikasi, cache tidak boleh menggunakan semula jawapan yang disimpan melainkan setiap tajuk yang dinamakan dalam <code>Vary</code> sesuai dengan permintaan asal. <strong>Jadi semakin banyak senarai Vary, semakin rendah kadar hit</strong> Setiap tajuk yang dinamakan membahagikan kunci cache lagi.</p>
+
+                <aside class="callout">
+                    <p>Kemalangan klasik ialah <code>Vary: User-Agent</code>. User-Agent menggaris nombor dalam puluhan ribu, jadi ini menyimpan salinan berasingan per varian pelayar - secara berkesan mematikan caching manakala konfigurasi kelihatan sempurna dan kadar hit tidak dapat dijelaskan buruk. <code>Vary: Accept-Encoding</code>, sebaliknya, ia adalah munasabah dan perlu, kerana ia hanya memerlukan sedikit nilai.</p>
+                </aside>
+
+                <p>Jika kadar pukulan CDN anda tidak munasabah rendah, <code>Vary</code> Ini merupakan perkara pertama yang perlu diperiksa. Masalah ini tidak menghasilkan sebarang kesilapan sama sekali - ia hanya diam-diam menghantar setiap permintaan ke asal.</p>
+
+                <!-- Why manual fails -->
+                <h2>Selepas tamat tempoh: ETag dan Permintaan Terma</h2>
+                <p>Kemasukan cache yang tamat tempoh tidak bermakna kandungan berubah. Cache boleh mengeluarkan a <strong>Permintaan Terma</strong>dan membawa kepada <code>ETag</code> yang diterima (jendela kandungan) atau <code>Last-Modified</code>Tanya asal-usul sama ada perkara ini masih berlaku. Jika tiada perubahan, asal-usul menjawab <code>304 Not Modified</code> Hanya kepala sahaja, tiada badan.</p>
+                <p>Ini ialah apa <code>no-cache</code> benar-benar untuk: ia memaksa pengesahan itu setiap kali sambil mengekalkan laluan 304 yang cepat. Untuk kandungan yang perlu terkini tetapi jarang berubah - halaman utama, biasanya - <code>no-cache</code> plus ETag jauh lebih cekap daripada <code>no-store</code> menyiarkan semula segala-galanya, sementara masih menjamin pengguna tidak pernah melihat kandungan stale.</p>
+
+                <!-- How to respond -->
+                <h2>3 Tahap Konfigurasi</h2>
+                <p>Dalam amalan, mengurutkan kandungan ke dalam tiga kategori:</p>
+
+                <h3>1. Aset statik versi atau cetakan jari</h3>
+                <p>JS, CSS dan imej dengan hash dalam nama fail tidak pernah berubah - perubahan menghasilkan nama fail baru. Ini mengambil masa yang panjang max-age plus <code>immutable</code>, jadi pelayar melarikan diri validasi sepenuhnya. Kadar prestasi yang paling tinggi, risiko yang paling rendah.</p>
+
+                <h3>2. Perubahan tetapi tidak sensitif kandungan</h3>
+                <p>Halaman HTML dan jawapan API awam. sesuai untuk <code>no-cache</code> atau umur maksimum pendek dengan ETag - sentiasa semasa, tetapi hanya kos 304 apabila tidak berubah. Tambah s-maxage untuk mengekalkannya lebih lama di tepi jika anda mahu CDN menyerap trafik yang paling banyak.</p>
+
+                <h3>3. Jawapan yang mengandungi data peribadi</h3>
+                <p>Halaman yang disahkan, maklumat pengiraan, apa-apa identiti-mengekalkan. keperluan ini <code>no-store</code>Tidak <code>no-cache</code>. Jika niatnya ialah hanya untuk menyimpannya daripada CDN sementara pelayar boleh menyimpannya, itu adalah apa yang <code>private</code> Ia untuk . Jangan berdebat dengan ketiga-tiga</p>
+
+                <!-- Checklist -->
+                <h2>3 Perkara Yang Perlu Diperiksa Apabila Caching Salah Berkelakuan</h2>
+                <p>Apabila kadar hit kecewa atau kandungan tidak akan dikemas kini, ini adalah sebab-sebab biasa:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Apa yang disenaraikan</strong>
+                        <span>Memeriksa tajuk tindak balas sebenar dengan alat pemaju atau curl. Jika ia menamakan User-Agent atau Cookie - headers dengan ruang nilai yang besar - hits menjadi hampir mustahil, dan tiada apa yang memberi amaran kepada anda.</span>
+                    </li>
+                    <li>
+                        <strong>Bagaimana s-maxage berkaitan dengan max-age</strong>
+                        <span>Jika tempoh caching CDN tidak sepadan dengan umur maksimum yang anda tetapkan, cari s-maxage - ia melebihi umur maksimum dan hanya menjejaskan cache yang dikongsi. Dengan kedua-dua yang hadir, ia mudah untuk salah baca.</span>
+                    </li>
+                    <li>
+                        <strong>Cache layer mana yang anda lihat</strong>
+                        <span>Browser, CDN edge dan reverse proxy setiap kedai secara berasingan. yang <code>Age</code> tajuk tindak balas melaporkan berapa lama kandungan telah diletakkan dalam cache - lebih boleh dipercayai daripada meneka lapisan mana yang berkhidmat.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>dalam ringkasan</h2>
+                <p><code>no-cache</code> membenarkan penyimpanan dan memerlukan pengesahan; <code>no-store</code> dilarang penyimpanan Perbezaan nama menulis data sensitif ke cakera di satu sisi sambil menyingkirkan keseluruhan lapisan caching di sisi lain. <strong>Kos berbeza, tetapi sebabnya sama.</strong></p>
+                <p>Apa yang biasanya menentukan keberkesanan CDN, bagaimanapun, bukan arahan ini tetapi <code>Vary</code> dan <code>s-maxage</code> Kedua-dua yang paling kurang dibincangkan. Jika trafik antarabangsa bergantung kepada permintaan asal yang diserap CDN, kedua-duanya lebih penting daripada mengira nod.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Sumber</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc9111.html" target="_blank" rel="noopener">IETF RFC 9111 - Pengenalan kepada HTTP</a></li>
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener">MDN - Pengawal Cache</a></li>
+                        <li><a href="https://developers.cloudflare.com/cache/concepts/cache-control/" target="_blank" rel="noopener">Cloudflare - Pengawal Cache Asal</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Perkhidmatan & Pembacaan</h2>
+                <p class="article-related-desc">Halaman ini menghubungkan secara langsung kepada topik di atas</p>
+                <div class="related-grid">
+                    <a href="/ms-my/blog/geodns-resolver-location/" class="related-card">
+                        <h3>GeoDNS dan Pengurusan lalu lintas</h3>
+                        <p>Bagaimana nod dipilih, dan mengapa ia melihat penyelesai daripada pengguna.</p>
+                    </a>
+                    <a href="/ms-my/blog/reading-speed-test-results/" class="related-card">
+                        <h3>Hasil ujian kelajuan bacaan</h3>
+                        <p>Di luar hits cache, kerugian dan latensi adalah botol yang melintasi sempadan.</p>
+                    </a>
+                    <a href="/ms-my/cdn/" class="related-card">
+                        <h3>Rangkaian Penghantaran Kandungan CDN</h3>
+                        <p>Kelajuan lintas sempadan, di mana dasar cache menentukan nisbah asal.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Membuat CDN Sebenarnya Menyerap Traffic Asal</h2>
+                <p>Kineticlinks CDN menyediakan kelajuan nod rentas sempadan, boleh digunakan tanpa nod China daratan, dengan bantuan untuk meninjau strategi cache.</p>
+                <div class="hero-actions">
+                    <a href="/ms-my/cdn/" class="btn btn-primary">Menjelajahi perkhidmatan CDN</a>
+                    <a href="/ms-my/blog/" class="btn btn-secondary">Kembali ke semua artikel</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Infrastruktur untuk perkhidmatan web rentas sempadan.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ms-my/cdn/">Rangkaian Penghantaran Kandungan (CDN)</a>
+                    <a href="/ms-my/vps/">Pelayan Peribadi Virtual (VPS)</a>
+                    <a href="/ms-my/idc/">Pembinaan IDC</a>
+                    <a href="/ms-my/cloud/">Penyelesaian awan awam</a>
+                    <a href="/ms-my/ssl/">Automasi sijil SSL</a>
+                    <a href="/ms-my/speedtest/">Ujian kelajuan tiga rangkaian China</a>
+                    <a href="/ms-my/icp-check/">Semakan pendaftaran ICP</a>
+                    <a href="/ms-my/blog/">Artikel</a>
+                    <a href="/ms-my/#contact">Hubungi kami</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Hak cipta terpelihara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

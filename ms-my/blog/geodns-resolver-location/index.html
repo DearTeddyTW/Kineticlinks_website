@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Had GeoDNS | Lokasi Resolver dan Subnet Klien EDNS</title>
+    <meta name="title" content="Had GeoDNS | Lokasi Resolver dan Subnet Klien EDNS">
+    <meta name="description" content="Rute GeoDNS pada resolusi lokasi, bukan pengguna. Apa yang digunakan oleh setiap kaedah pengurusan, bagaimana DNS awam memecahkannya, dan apa yang dilakukan…">
+    <meta name="keywords" content="GeoDNS, laluan geografi, Subnet Pelanggan EDNS, ECS, pengurusan trafik DNS, laluan latensi, pemeriksaan kesihatan, kegagalan">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ms-my/blog/geodns-resolver-location/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/geodns-resolver-location/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ms-my/blog/geodns-resolver-location/">
+    <meta property="og:title" content="Had GeoDNS | Lokasi Resolver dan Subnet Klien EDNS">
+    <meta property="og:description" content="Rute GeoDNS pada resolusi lokasi, bukan pengguna. Apa yang digunakan oleh setiap kaedah pengurusan, bagaimana DNS awam memecahkannya, dan apa yang dilakukan…">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-13">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ms-my/blog/geodns-resolver-location/">
+    <meta property="twitter:title" content="Had GeoDNS | Lokasi Resolver dan Subnet Klien EDNS">
+    <meta property="twitter:description" content="Rute GeoDNS pada resolusi lokasi, bukan pengguna. Apa yang digunakan oleh setiap kaedah pengurusan, bagaimana DNS awam memecahkannya, dan apa yang dilakukan…">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Mengapa GeoDNS menghantar pengguna ke nod yang salah: ia melihat penyelesai, bukan anda",
+      "description": "Rute GeoDNS pada resolusi lokasi, bukan pengguna. Apa yang digunakan oleh setiap kaedah pengurusan, bagaimana DNS awam memecahkannya, dan apa yang dilakukan…",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-13",
+      "dateModified": "2026-09-13",
+      "inLanguage": "ms-MY",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ms-my/blog/geodns-resolver-location/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman utama",
+          "item": "https://www.kineticlinks.net/ms-my/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artikel",
+          "item": "https://www.kineticlinks.net/ms-my/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mengapa GeoDNS menghantar pengguna ke nod yang salah: ia melihat penyelesai, bukan anda",
+          "item": "https://www.kineticlinks.net/ms-my/blog/geodns-resolver-location/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ms-my/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ms-my/#home">Laman utama</a>
+                <a href="/ms-my/#services">Perkhidmatan</a>
+                <a href="/ms-my/#platforms">Platform</a>
+                <a href="/ms-my/blog/">Artikel</a>
+                <a href="/ms-my/#about">Tentang kami</a>
+                <a href="/ms-my/#contact" class="btn btn-outline">Hubungi kami</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">Bahasa Melayu (Malaysia) ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/geodns-resolver-location/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/geodns-resolver-location/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/geodns-resolver-location/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/geodns-resolver-location/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/geodns-resolver-location/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/geodns-resolver-location/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/geodns-resolver-location/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/geodns-resolver-location/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/geodns-resolver-location/" lang="ms-MY" hreflang="ms-MY" aria-current="page">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="Buka menu"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ms-my/">Laman utama</a>
+            <span>/</span>
+            <a href="/ms-my/blog/">Artikel</a>
+            <span>/</span>
+            <span class="current">GeoDNS dan Pengurusan lalu lintas</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Kumpulan rekod ( contoh )</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>Perbezaan : Db8 : 10</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>www.com dan contoh</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 maklum balas daripada ”sectigo.com”</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAA memutuskan mana CA boleh mengeluarkan untuk domain; dengan tiada set, mana-mana daripada mereka boleh. Alamat-alamat yang berasal daripada rangkaian RFCs cadangan untuk dokumentasi.</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Mengapa GeoDNS menghantar pengguna ke nod yang salah: ia melihat penyelesai, bukan anda</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Kualiti rangkaian</span>
+                    <span>·</span>
+                    <time datetime="2026-09-13">13 September 2026</time>
+                    <span>·</span>
+                    <span>10 min bacaan</span>
+                </div>
+                <p class="article-lead">Sebuah skrin konfigurasi GeoDNS membuatnya kelihatan seolah-olah sistem tahu di mana pengguna berada. dalam kenyataan <strong>Pelayan yang diberi kuasa tidak pernah melihat pengguna</strong> - hanya penyelesaian yang dipanggil untuk meminta bagi pihak mereka. Apabila kedua-duanya disertakan ia berfungsi dengan baik; apabila mereka tidak, pengguna di Taiwan menjadi terbalik ke nod AS dan tiada apa-apa dalam log anda kelihatan salah. Berikut adalah apa yang setiap kaedah pengurusan sebenarnya menggunakan, apabila ia salah menilai, dan mengapa ECS bukan penyelesaian lengkap.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>DNS boleh melakukan lebih daripada mengembalikan alamat</h2>
+                <p>Perilaku DNS asas ialah ”memberi nama, dapatkan alamat”. Perkhidmatan DNS yang dikendalikan - NS1, UltraDNS dan serupa - mengubah jawapan itu menjadi titik keputusan yang boleh diprogramkan: nama yang sama boleh mengembalikan alamat yang berbeza bergantung kepada di mana pertanyaan itu berasal, latensi yang diukur pada setiap titik akhir, dan kesihatan semasa.</p>
+                <p>Ini benar-benar berguna untuk seni bina rentas sempadan: pengguna Asia ke nodus Asia, Eropah ke Eropah, dengan apa-apa yang diperlukan pada lapisan aplikasi. <strong>Tetapi keseluruhan mekanisme berbaring pada asumsi yang sering tidak</strong> - baris ketiga di bawah ialah di mana ia pecah.</p>
+
+                <!-- Timeline table -->
+                <p>Pertama, apa yang mana setiap kaedah pengurusan sebenarnya memutuskan.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Kaedah</th>
+                                    <th>Apa yang diputuskan oleh</th>
+                                    <th>Pembatasan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>Perbincangan Robin</td>
+                                    <td>Mengembalikan setiap alamat pada</td>
+                                    <td>Mengabaikan lokasi dan kesihatan sepenuhnya</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Pengedaran berat</td>
+                                    <td>Perbandingan trafik yang telah ditetapkan</td>
+                                    <td>Kawalan yang boleh dibahagikan, masih mengabaikan lokasi</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>Pengurusan Geografi (GeoDNS)</td>
+                                    <td>Lokasi penyelesaian permintaan</td>
+                                    <td>Bukan lokasi pengguna - kecuali ECS hadir</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Berdasarkan latar belakang</td>
+                                    <td>Latensi yang diukur pada setiap titik akhir</td>
+                                    <td>Mengukur daripada penyelesai, bukan pengguna</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Kesihatan-Check gagal</td>
+                                    <td>Adakah titik akhir melepasi pemeriksaan kesihatan</td>
+                                    <td>Peralihan terikat oleh TTL, bukan segera</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Kaedah pengurusan DNS yang biasa dan apa keputusan setiap berasaskan.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 Perkara Yang Mengganggu</h2>
+                <p>Ketiga-tiga adalah biasa, dan semua berkongsi satu sifat: pengguna dan penyelesai tidak berada di tempat yang sama.</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Pengguna beralih kepada penyelesaian awam</strong>
+                        <span>Resolusi awam seperti 8.8.8.8 dan 1.1.1.1 berjalan pada manacast, didistribusikan secara global. Pengguna di Taiwan yang bertanya 8.8.8 mungkin benar-benar dijawab dari Singapura atau Hong Kong, dan itulah lokasi pelayan yang diberi kuasa anda melihat. Satu baris yang berubah dalam tetapan rangkaian mereka mengalahkan laluan geografi anda, sepenuhnya di luar kawalan anda.</span>
+                    </li>
+                    <li>
+                        <strong>Penyelesai korporat yang berpusat di ibu pejabat</strong>
+                        <span>Banyak organisasi mencari DNS melalui penyelesai dalaman di pejabat utama. Jadi kakitangan di cawangan Tokyo menghasilkan pertanyaan yang berasal dari Taipei, dan GeoDNS menghantar semua mereka ke nod Taipei. Tiada apa-apa yang kelihatan salah dalam log, kerana dari sudut pandang pelayan yang berkuasa, soalan-soalan itu sebenarnya adalah daripada Taipei.</span>
+                    </li>
+                    <li>
+                        <strong>Pengangkut dan rangkaian mudah alih menyelesaikan penempatan</strong>
+                        <span>Penyelesai pengendali tidak semestinya didistribusikan di rantau pengguna mereka yang menduduki, yang menunjukkan kebanyakan dalam senario lintas sempadan. Tiga pengangkut China masing-masing mengatur resolusi mereka berbeza, yang merupakan satu sebab laman web yang sama berfungsi secara tidak konsisten antara pengguna Telecom dan Mobile.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Apa yang ECS Tetap, dan Apa Yang Tidak Melakukannya</h2>
+                <p>Subnet klien EDNS (ECS, ditentukan dalam RFC 7871) wujud untuk masalah ini: penyelesaian berulang di hadapan <strong>Bahagian daripada subnet IP pengguna</strong> Di samping pertanyaan, membiarkan pelayan yang berkuasa memutuskan pengguna daripada penyelesai. Dokumen NS1 mengatakan begitu banyak - penapis geografi berfungsi dengan baik apabila penyelesai menyokong ECS.</p>
+                <p>Ia mempunyai tiga had. Pertama sekali, <strong>Bukan semua penyelesai menghantar</strong> - kebimbangan privasi bermakna sesetengah sengaja tidak, dan anda tidak boleh memaksa mereka. Kedua, ia membawa subnet daripada alamat penuh, jadi ketepatan terhad. Ketiga, ia meningkatkan beban caching di sisi yang berkuasa, kerana satu nama kini memerlukan jawapan yang berbeza bagi setiap subnet.</p>
+
+                <aside class="callout">
+                    <p>Kesan praktikal : <strong>Ketepatan GeoDNS adalah probabilistik, tidak dijamin</strong>. Ia berfungsi untuk kebanyakan pengguna, tetapi sebahagian daripada fraction sentiasa mencapai nod suboptimal, dan log anda sendiri tidak boleh memberitahu anda yang mana atau proporsi. Memperlakukan ia sebagai optimisasi yang terbaik adalah munasabah; memperlakukan ia sebagai kawalan lalu lintas yang tepat membiarkan anda tidak dapat menjelaskan kes-kes yang salah.</p>
+                </aside>
+
+                <p>Apabila ketepatan geografi benar-benar penting, <strong>manacast lebih baik secara struktur daripada GeoDNS</strong>. Routing Anycast berlaku di lapisan rangkaian di sepanjang laluan BGP sebenar, mencerminkan di mana pengguna benar-benar tidak mempunyai penyelesaian di antara. Itulah sebabnya CDN biasanya tidak bergantung kepada GeoDNS untuk pemilihan nod.</p>
+
+                <!-- Why manual fails -->
+                <h2>Kesan Kesihatan Kegagalan Lebih Lambat Daripada Ia Kelihatan</h2>
+                <p>Pemeriksaan kesihatan DNS yang dikendalikan mendeteksi titik akhir yang gagal dan mula mengembalikan alamat sandaran. Tetapi pertukaran itu hanya berkesan sekali sahaja. <strong>jawapan pengguna yang sudah mempunyai tamat tempoh</strong> - rekod yang TTL. Pada TTL 300-sekundar, pengguna boleh terus mencapai titik akhir yang gagal selama sehingga lima minit.</p>
+                <p>Jadi failover peringkat DNS sesuai dengan kekurangan yang berterusan minit atau lebih, bukan skala kedua ketersediaan tinggi. Untuk itu, sebuah balancer beban atau rangkaian anycast melakukan kerja sebaliknya. Ini berpunca secara langsung daripada tingkah laku TTL, mekanisme yang sama yang mengawal sebarang perubahan DNS.</p>
+
+                <!-- How to respond -->
+                <h2>3 Tahap Penilaian</h2>
+                <p>Apabila menilai GeoDNS, bekerja melalui ini untuk:</p>
+
+                <h3>1. Apakah penyelesaian yang digunakan oleh pengguna anda?</h3>
+                <p>Ini menentukan betapa tepatnya GeoDNS akan menjadi untuk anda. Pengguna menggunakan DNS awam dengan berat; pengguna korporat sering melalui penyelesai dalaman - kedua-duanya mengurangkan ketepatan. Jika pengguna berkonsentrasi di beberapa kawasan dan kebanyakannya menggunakan penyelesai pengangkut tempatan, ketepatan adalah jauh lebih tinggi.</p>
+
+                <h3>2. Berapa serius anda mencapai nod yang salah?</h3>
+                <p>Jika akibatnya agak lebih tinggi latensi, ketepatan probabilistik boleh diterima. Jika ia melibatkan kediaman data atau pemisahan peraturan - data tertentu yang tidak meninggalkan bidang kuasa - GeoDNS tidak boleh dipercayai. Ini memerlukan keputusan yang jelas dalam aplikasi, bukan mekanisme yang tidak pernah dilihat oleh pengguna.</p>
+
+                <h3>3. Adakah anda selepas optimisasi atau kegagalan?</h3>
+                <p>Kedua-dua pihak mahu TTL yang berlawanan. Optimisasi lebih suka TTL yang lebih panjang untuk mengurangkan pertanyaan; kegagalan lebih suka yang pendek untuk menukar lebih cepat. Melakukan kedua-duanya bermakna mengganggu, atau menyerahkan kegagalan kepada lapisan yang lebih rendah.</p>
+
+                <!-- Checklist -->
+                <h2>3 Perkara Yang Perlu Diperahkan Sebelum Mengkonfigurasi</h2>
+                <p>Ini memutuskan sama ada ia boleh memenuhi jangkaan anda sama sekali:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>bahawa pembekal anda menyokong ECS dan ia diaktifkan</strong>
+                        <span>Sokongan dan pemberian adalah berasingan; sesetengah perkhidmatan memerlukan penukaran secara eksplisit. Tanpa itu, setiap pertanyaan dihakimi pada lokasi penyelesaian.</span>
+                    </li>
+                    <li>
+                        <strong>TTL memenuhi keperluan pemindahan anda</strong>
+                        <span>Tentukan apa yang penundaan menukar adalah boleh diterima, kemudian bekerja kembali kepada TTL. Menemui kemudian bahawa ia terlalu lama tidak membantu - jawapan yang telah diserahkan tidak tamat kerana anda mengubah seting.</span>
+                    </li>
+                    <li>
+                        <strong>yang boleh mengesahkan perilaku sebenar</strong>
+                        <span>Cari daripada pelbagai rantau dan resolusi yang berbeza dan lihat alamat mana yang datang kembali. Ujian hanya daripada rangkaian anda sendiri sentiasa memberikan jawapan yang sama, yang tidak membuktikan apa-apa tentang sama ada laluan geografi berfungsi.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>dalam ringkasan</h2>
+                <p>Batas utama geodesi ialah <strong>pelayan yang diberi kuasa tidak boleh melihat pengguna, hanya penyelesai</strong>. ECS melonggarkan ini tanpa menghapuskannya, kerana sama ada ECS dihantar adalah keputusan penyelesai, bukan milik anda. Sebagai optimisasi yang terbaik, ia adalah munasabah; kerana kawalan trafik yang tepat, ia akan membiarkan anda tidak dapat menjelaskan kegagalan.</p>
+                <p>Jika apa yang anda perlukan ialah kedekatan yang boleh dipercayai daripada anggapan kebarangkalian, anycast sesuai secara struktural lebih baik - keputusan routing berlaku di lapisan rangkaian, di sepanjang laluan sebenar pengguna daripada lokasi penyelesai. CDN kami berfungsi dengan cara ini, dan boleh digunakan tanpa menghubungkan nod China daratan.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Sumber</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc7871.html" target="_blank" rel="noopener">IETF RFC 7871 - Subnet Pelanggan dalam Soalan DNS</a></li>
+                        <li><a href="https://www.ibm.com/products/ns1-connect/addons/dns-traffic-steering" target="_blank" rel="noopener">IBM NS1 Connect – Pengurusan trafik DNS</a></li>
+                        <li><a href="https://docs.ultradns.com/Content/MSP_User_Guide/Content/User%20Guides/MSP_User_Guide/Pools/Directional%20Pool.htm" target="_blank" rel="noopener">UltraDNS - Kolam renang</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Perkhidmatan & Pembacaan</h2>
+                <p class="article-related-desc">Halaman ini menghubungkan secara langsung kepada topik di atas</p>
+                <div class="related-grid">
+                    <a href="/ms-my/blog/dns-record-types/" class="related-card">
+                        <h3>Rekod DNS dan TTL</h3>
+                        <p>Perilaku TTL menentukan berapa lama kegagalan sebenarnya mengambil masa.</p>
+                    </a>
+                    <a href="/ms-my/blog/china-network-latency/" class="related-card">
+                        <h3>Mengapa Perhubungan China Terlambat</h3>
+                        <p>Menyelesaikan perbezaan seni bina antara tiga pengangkut.</p>
+                    </a>
+                    <a href="/ms-my/cdn/" class="related-card">
+                        <h3>Rangkaian Penghantaran Kandungan CDN</h3>
+                        <p>Pemilihan nod pada lapisan rangkaian, bebas daripada lokasi penyelesaian.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Adakah anda memerlukan persekitaran yang boleh dipercayai daripada teka-teki?</h2>
+                <p>Kineticlinks CDN memilih nod di lapisan rangkaian, tidak terjejas oleh penyelesaian lokasi, dan melancarkan tanpa benua China nod.</p>
+                <div class="hero-actions">
+                    <a href="/ms-my/cdn/" class="btn btn-primary">Menjelajahi perkhidmatan CDN</a>
+                    <a href="/ms-my/blog/" class="btn btn-secondary">Kembali ke semua artikel</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Infrastruktur untuk perkhidmatan web rentas sempadan.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ms-my/cdn/">Rangkaian Penghantaran Kandungan (CDN)</a>
+                    <a href="/ms-my/vps/">Pelayan Peribadi Virtual (VPS)</a>
+                    <a href="/ms-my/idc/">Pembinaan IDC</a>
+                    <a href="/ms-my/cloud/">Penyelesaian awan awam</a>
+                    <a href="/ms-my/ssl/">Automasi sijil SSL</a>
+                    <a href="/ms-my/speedtest/">Ujian kelajuan tiga rangkaian China</a>
+                    <a href="/ms-my/icp-check/">Semakan pendaftaran ICP</a>
+                    <a href="/ms-my/blog/">Artikel</a>
+                    <a href="/ms-my/#contact">Hubungi kami</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Hak cipta terpelihara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

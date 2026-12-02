@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>CSP Stapling vẫn cần thiết? Sau khi chúng ta mã hóa hỗ trợ kết thúc</title>
+    <meta name="title" content="CSP Stapling vẫn cần thiết? Sau khi chúng ta mã hóa hỗ trợ kết thúc">
+    <meta name="description" content="Chúng ta sẽ mã hóa đóng OCSP vào tháng 8 năm 2025 và CA/Browser Forum đã làm cho nó tùy chọn trước đó. 4 cơ chế hủy bỏ và những gì để kiểm tra.">
+    <meta name="keywords" content="OCSP stapling, ssl_stapling, OCSP Must-Staple, CRL, giấy chứng nhận rút lại, Let's Encrypt, CRLSets">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/">
+    <meta property="og:title" content="CSP Stapling vẫn cần thiết? Sau khi chúng ta mã hóa hỗ trợ kết thúc">
+    <meta property="og:description" content="Chúng ta sẽ mã hóa đóng OCSP vào tháng 8 năm 2025 và CA/Browser Forum đã làm cho nó tùy chọn trước đó. 4 cơ chế hủy bỏ và những gì để kiểm tra.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-12">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/">
+    <meta property="twitter:title" content="CSP Stapling vẫn cần thiết? Sau khi chúng ta mã hóa hỗ trợ kết thúc">
+    <meta property="twitter:description" content="Chúng ta sẽ mã hóa đóng OCSP vào tháng 8 năm 2025 và CA/Browser Forum đã làm cho nó tùy chọn trước đó. 4 cơ chế hủy bỏ và những gì để kiểm tra.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Cài đặt OCSP Stapling? Lời bài hát: Let's Encrypt Switched It Off",
+      "description": "Chúng ta sẽ mã hóa đóng OCSP vào tháng 8 năm 2025 và CA/Browser Forum đã làm cho nó tùy chọn trước đó. 4 cơ chế hủy bỏ và những gì để kiểm tra.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-12",
+      "dateModified": "2026-09-12",
+      "inLanguage": "vi",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bài viết",
+          "item": "https://www.kineticlinks.net/vi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cài đặt OCSP Stapling? Lời bài hát: Let's Encrypt Switched It Off",
+          "item": "https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/#home">Trang chủ</a>
+                <a href="/vi/#services">Dịch vụ</a>
+                <a href="/vi/#platforms">Nền tảng</a>
+                <a href="/vi/blog/">Bài viết</a>
+                <a href="/vi/#about">Giới thiệu</a>
+                <a href="/vi/#contact" class="btn btn-outline">Liên hệ</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">Tiếng Việt ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/ocsp-stapling-deprecated/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/ocsp-stapling-deprecated/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/ocsp-stapling-deprecated/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/ocsp-stapling-deprecated/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/ocsp-stapling-deprecated/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/ocsp-stapling-deprecated/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/ocsp-stapling-deprecated/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/blog/ocsp-stapling-deprecated/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/ocsp-stapling-deprecated/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="Mở menu"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/blog/">Bài viết</a>
+            <span>/</span>
+            <span class="current">CĐVS Sắp Tạm</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Chế độ chứng nhận (example)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">phát hành bởi</span><span class="f-v"><code>Góc Đã Đã</code></span></div>
+            <div class="f-row"><span class="f-k">trung gian</span><span class="f-v"><code>Đánh giá RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">Tin tưởng root</span><span class="f-v"><code>Đánh giá (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">trễ</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>Một chuỗi chỉ được tin tưởng khi nó hoàn thành. Mất một trình duyệt giữa và máy tính để bàn thường thu hút nó cho bạn trong khi điện thoại và các công cụ dòng lệnh không — đó là nơi “được làm việc trên máy của tôi” đến từ. Giá trị ví dụ</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Cài đặt OCSP Stapling? Lời bài hát: Let's Encrypt Switched It Off</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Quản lý chứng chỉ</span>
+                    <span>·</span>
+                    <time datetime="2026-09-12">12 tháng 9, 2026</time>
+                    <span>·</span>
+                    <span>9 phút đọc</span>
+                </div>
+                <p class="article-lead">Nếu Nginx Config của bạn chứa <code>ssl_stapling on;</code> và chứng chỉ của bạn đến từ Let's Encrypt, <strong>Lớp này đã không làm gì kể từ tháng 5 năm 2025</strong>. Các chứng chỉ không còn mang một URL OCSP, vì vậy máy chủ không có gì để yêu cầu và không có gì để vẽ. Đây không phải là một sự cấu hình sai - cơ chế đã được nghỉ hưu. Đây là những gì đã xảy ra, những gì để kiểm tra, và làm thế nào việc hủy bỏ hoạt động bây giờ.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>Cách kiểm tra lệnh rút tiền thực sự hoạt động</h2>
+                <p>Một chứng chỉ có thể được hủy bỏ trước khi nó hết hạn - một khóa riêng bị trượt, một tay thay đổi tên miền, hoặc một sai lầm là tất cả các lý do. Điều này đặt ra một câu hỏi đơn giản: làm thế nào người xác nhận biết chứng chỉ trước đó đã bị hủy bỏ? Câu hỏi này đã có nhiều câu trả lời khác nhau trong hơn 20 năm qua.</p>
+                <p>OCSP là một trong những chủ chốt: khi kết nối, khách hàng hỏi máy chủ của CA liệu chứng chỉ này vẫn có hiệu lực hay không. Nó mang lại một vấn đề cấu trúc, mặc dù - <strong>CA thông qua đó tìm ra địa chỉ IP nào đang truy cập trang web nào</strong>, nhập một người quan sát bên thứ ba vào mỗi kết nối.</p>
+
+                <!-- Timeline table -->
+                <p>Bảng đặt ra bốn cơ chế và nơi mỗi đứng. Dòng thứ hai là một trong những hướng dẫn nhiều nhất vẫn dạy và không còn hoạt động nữa.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Cơ chế</th>
+                                    <th>Làm thế nào nó hoạt động</th>
+                                    <th>trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>Cung cấp OCSP Query</td>
+                                    <td>Khách hàng yêu cầu CA trong thời gian thực về kết nối</td>
+                                    <td>Vấn đề riêng tư rõ ràng; chủ yếu bị bỏ rơi bởi trình duyệt</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>OCSP Đánh giá</td>
+                                    <td>Server truy vấn thay mặt cho khách hàng và gắn kết kết quả</td>
+                                    <td>Chúng ta mã hóa đóng cửa dịch vụ vào tháng 8 năm 2025</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Danh sách CRL</td>
+                                    <td>CA xuất bản danh sách các nhà phê bình tự nhận</td>
+                                    <td>Cần bởi CA/B Forum kể từ tháng 3 năm 2024</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Chrome CRLSets Đánh giá</td>
+                                    <td>Google sửa chữa một thiết bị phụ và vận chuyển nó với trình duyệt</td>
+                                    <td>Điều mà Chrome luôn thực sự sử dụng</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Bốn cơ chế hủy bỏ và trạng thái của họ vào năm 2026.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 ngày trong Let's Encrypt's Shutdown</h2>
+                <p>Nó không bị tắt ngay lập tức. Ba giai đoạn, tất cả trong quá khứ:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>30 tháng 1 năm 2025: Các yêu cầu mới của Must-Staple bị ngừng</strong>
+                        <span>Must-Staple là một lá cờ trong chứng chỉ yêu cầu khách hàng nhìn thấy một phản ứng được vạch hợp lệ trước khi chấp nhận kết nối. Nó được thiết kế để đóng cửa khoảng cách ”sự sụp đổ thất bại, thực hiện bất cứ điều gì”, với chi phí mà bất kỳ sự sụp đổ nào sẽ đưa trang web xuống bên ngoài. Từ thời điểm này, hầu hết các tài khoản không còn có thể yêu cầu chứng chỉ mang lá cờ.</span>
+                    </li>
+                    <li>
+                        <strong>7 tháng 5 năm 2025: URL OCSP bị loại khỏi chứng chỉ</strong>
+                        <span>bước chân cảm nhận rộng rãi nhất. Với không có URL OCSP trong chứng chỉ, máy chủ không có gì để hỏi, và hướng dẫn như <code>ssl_stapling on;</code> ngừng có bất kỳ hiệu quả nào - không có lỗi, chỉ là im lặng. Nhiều tập tin cấu hình vẫn mang theo những dòng này ngày nay.</span>
+                    </li>
+                    <li>
+                        <strong>6 tháng 8 năm 2025: Các ứng viên OCSP bị tắt</strong>
+                        <span>Các máy chủ phản hồi đã đi offline, vì vậy ngay cả các chứng chỉ cũ hơn vẫn mang một URL OCSP bắt đầu thất bại trong việc tìm kiếm của họ. Trong thời gian sống của chứng chỉ hiện tại, những người đã từ lâu hết hạn và đã được thay thế.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Tại sao phải rút lại một cơ chế an ninh</h2>
+                <p>Lý do đầu tiên được nêu là <strong>Tính riêng tư</strong>. Chúng ta mã hóa đặt nó rõ ràng: khi một khách truy cập vào một trang web, CA hoạt động OCSP phản ứng ngay lập tức tìm hiểu trang web nào đang được truy cập từ địa chỉ IP cụ thể của khách truy cập đó. Đối với một cơ quan đã phát hành hàng trăm triệu chứng chỉ, đó là một hồ sơ duyệt web cực kỳ lớn.</p>
+                <p>Thứ hai là <strong>Chi phí hoạt động</strong> – Thực hiện dịch vụ tìm kiếm thời gian thực trên toàn cầu tiêu thụ các nguồn lực đáng kể có thể được chi tiêu ở nơi khác.</p>
+
+                <aside class="callout">
+                    <p>Cần lưu ý: OCSP stapling đã tồn tại chính xác để giải quyết vấn đề bảo mật đó, bằng cách có máy chủ yêu cầu thay mặt cho khách hàng. Nhưng việc cài đặt đòi hỏi mỗi trang web phải cấu hình nó đúng cách, và tỷ lệ triển khai không bao giờ cao - vì vậy vấn đề bảo mật vẫn còn cho hầu hết các trang web chưa bao giờ cài đặt nó. CRL, trái ngược lại, bảo vệ mỗi trang web một cách bình đẳng và không cần cấu hình máy chủ.</p>
+                </aside>
+
+                <p>Hướng đã được thiết lập sớm hơn. Năm 2023 Hội nghị CA/Browser đã bỏ phiếu <strong>làm cho OCSP tùy chọn và CRL bắt buộc</strong>hiệu quả vào tháng 3 năm 2024. Hãy để quyết định của Encrypt theo sau đó, thay vì đứng một mình.</p>
+
+                <!-- Why manual fails -->
+                <h2>Điều gì để kiểm tra bây giờ</h2>
+                <p>Bắt đầu với các leftovers trong cấu hình của bạn. Nginx của <code>ssl_stapling on;</code> và <code>ssl_stapling_verify on;</code>của Apache <code>SSLUseStapling on</code> - không có URL OCSP trong chứng chỉ, những điều này không gây ra lỗi, nhưng họ không còn làm gì nữa. Để họ không có hại gì; họ chỉ đơn giản là vô nghĩa bây giờ.</p>
+                <p>Cũng xác nhận rằng <strong>Giấy chứng nhận thương mại hành xử khác nhau</strong>. Đây là quyết định của Let's Encrypt, và một số CAs thương mại vẫn còn chạy các dịch vụ OCSP. Nếu bạn quản lý cả chứng chỉ miễn phí và thương mại, hai sẽ hành xử khác nhau - kiểm tra xem một chứng chỉ cụ thể có thực sự mang một URL OCSP trước khi kết thúc bất cứ điều gì.</p>
+
+                <!-- How to respond -->
+                <h2>3 Tỷ lệ phản ứng</h2>
+                <p>Giải quyết từng trường hợp theo các điều khoản riêng:</p>
+
+                <h3>1. Đặt ra liệu chứng chỉ có một URL OCSP hay không</h3>
+                <p>Điều này xác định tất cả mọi thứ khác. Không có URL có nghĩa là cấu hình cài đặt là mút; một URL hiện tại (thường là chứng chỉ thương mại) có nghĩa là cài đặt vẫn hoạt động và có thể ở lại. Đừng giả định nó vẫn hoạt động bởi vì nó đã được cấu hình một lần.</p>
+
+                <h3>2. Tắt cấu hình chết, không cần khẩn cấp</h3>
+                <p>Các hướng dẫn đứng lên bên trái không gây ra bất kỳ thất bại nào, vì vậy không có gì cần được sửa chữa ngày hôm nay. Nhưng loại bỏ chúng lần tiếp theo bạn chạm vào tệp – để lại chúng khiến bất cứ ai thừa kế hệ thống tin rằng cài đặt là hoạt động, và trượt khỏi một giả định giả mạo lãng phí rất nhiều thời gian.</p>
+
+                <h3>3. Hiểu rõ việc hủy bỏ thực sự bao gồm gì</h3>
+                <p>Đừng giả định việc hủy bỏ sẽ có hiệu lực ngay lập tức. CRL và CRLSets đều có chu kỳ cập nhật, và CRLSets của Chrome là một phần phụ được chữa lành chứ không phải là một danh sách đầy đủ. Đây là một phần của nền tảng để cắt giảm tuổi thọ chứng chỉ - tuổi thọ càng ngắn, việc rút lại càng ít phải được thực hiện.</p>
+
+                <!-- Checklist -->
+                <h2>3 điều cần thiết để đặt ra trước</h2>
+                <p>Khi có điều gì đó liên quan đến việc hủy bỏ hoặc cài đặt sai, hãy giải quyết điều này trước bất cứ điều gì khác:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Ai đã cấp giấy chứng nhận này</strong>
+                        <span>Hãy Crypto và thương mại CAs bây giờ hành xử hoàn toàn khác ở đây. Nhận được người phát hành sai sẽ gửi toàn bộ cuộc điều tra ra ngoài.</span>
+                    </li>
+                    <li>
+                        <strong>Liệu stapling có thực sự hoạt động</strong>
+                        <span>Configured không giống như làm việc. Nginx đăng ký một cảnh báo thay vì từ chối bắt đầu khi nó không thể nhận được phản ứng OCSP, vì vậy dịch vụ trông hoàn toàn khỏe mạnh. Đọc các sổ ghi chép, không phải tệp cấu hình.</span>
+                    </li>
+                    <li>
+                        <strong>Nếu vấn đề liên quan đến việc hủy bỏ tất cả</strong>
+                        <span>Các chuỗi không hoàn chỉnh, kết thúc và các lỗi tên chủ tạo ra những sai lầm tương tự và phổ biến hơn nhiều. Đặt ra những người đó trước khi theo đuổi việc hủy bỏ.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>trong tổng kết</h2>
+                <p>”Hãy nhớ để cho phép OCSP stapling” là một lần lời khuyên chính xác và không còn áp dụng cho chứng chỉ Lời mã hóa - <strong>không có URL OCSP trong chứng chỉ, vì vậy các hướng dẫn không gây ra lỗi và im lặng không làm gì cả</strong>. Hướng dẫn quá khứ như thế này lưu thông rộng rãi, và thiệt hại của nó không bị phá vỡ dịch vụ; nó là để mọi người thuyết phục một bảo vệ đang chạy khi nó không.</p>
+                <p>Việc rút lui đang chuyển sang CRL và tuổi thọ chứng chỉ ngắn hơn. Nếu bạn không thích theo dõi các thay đổi hệ sinh thái như thế này, nền tảng tự động SSL của chúng tôi xử lý việc phát hành và triển khai để quản lý chứng chỉ tuân theo các tiêu chuẩn mà không cần phải theo dõi mỗi thay đổi.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Nguồn</h3>
+                    <ul>
+                        <li><a href="https://letsencrypt.org/2024/12/05/ending-ocsp/" target="_blank" rel="noopener">Hãy mã hóa – Kết thúc hỗ trợ OCSP vào năm 2025</a></li>
+                        <li><a href="https://cabforum.org/2023/07/14/ballot-sc063v4-make-ocsp-optional-require-crls-and-incentivize-automation/" target="_blank" rel="noopener">CA/Browser Forum — Ballot SC-063: Làm OCSP tùy chọn, yêu cầu CRL</a></li>
+                        <li><a href="https://www.chromium.org/Home/chromium-security/crlsets/" target="_blank" rel="noopener">Các dự án Chromium - CRLSets</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Dịch vụ & Reading</h2>
+                <p class="article-related-desc">Các trang này liên kết trực tiếp với chủ đề trên</p>
+                <div class="related-grid">
+                    <a href="/vi/blog/ssl-certificate-validity-200-days/" class="related-card">
+                        <h3>SSL Lời Sống Cắt Đến 200 Ngày</h3>
+                        <p>Tuổi thọ ngắn hơn là một phần của lý do tại sao việc hủy bỏ có thể được đơn giản hóa.</p>
+                    </a>
+                    <a href="/vi/blog/incomplete-certificate-chain/" class="related-card">
+                        <h3>Chứng chỉ chuỗi không hoàn chỉnh</h3>
+                        <p>Một lớp chứng chỉ thất bại phổ biến hơn nhiều so với việc hủy bỏ.</p>
+                    </a>
+                    <a href="/vi/ssl/" class="related-card">
+                        <h3>SSL chứng chỉ tự động hóa</h3>
+                        <p>Xử lý, xác thực và triển khai nhiều nút trong một dòng.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Hãy để Quản lý chứng chỉ tuân theo các tiêu chuẩn</h2>
+                <p>Các nền tảng tự động hóa SSL của Kineticlinks xử lý việc phát hành, xác thực và triển khai đa nút, vì vậy các chuyển đổi hệ sinh thái không phải là của bạn để theo dõi.</p>
+                <div class="hero-actions">
+                    <a href="/vi/ssl/" class="btn btn-primary">Khám phá nền tảng SSL</a>
+                    <a href="/vi/blog/" class="btn btn-secondary">Trở lại tất cả các bài viết</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/#contact">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

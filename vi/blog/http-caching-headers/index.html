@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Header bộ nhớ đệm HTTP và ý nghĩa của no-cache</title>
+    <meta name="title" content="Header bộ nhớ đệm HTTP và ý nghĩa của no-cache">
+    <meta name="description" content="No-cache cho phép lưu trữ và yêu cầu tái cấp; No-store cấm nó. Làm thế nào max-age và s-maxage chia, những gì Vary chìa khóa trên, và làm thế nào ETag xác thực…">
+    <meta name="keywords" content="Cache-Control, no-cache, no-store, max-age, s-maxage, Vary, ETag, CDN caching, HTTP caching">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/blog/http-caching-headers/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/http-caching-headers/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/http-caching-headers/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/blog/http-caching-headers/">
+    <meta property="og:title" content="Header bộ nhớ đệm HTTP và ý nghĩa của no-cache">
+    <meta property="og:description" content="No-cache cho phép lưu trữ và yêu cầu tái cấp; No-store cấm nó. Làm thế nào max-age và s-maxage chia, những gì Vary chìa khóa trên, và làm thế nào ETag xác thực…">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-13">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/blog/http-caching-headers/">
+    <meta property="twitter:title" content="Header bộ nhớ đệm HTTP và ý nghĩa của no-cache">
+    <meta property="twitter:description" content="No-cache cho phép lưu trữ và yêu cầu tái cấp; No-store cấm nó. Làm thế nào max-age và s-maxage chia, những gì Vary chìa khóa trên, và làm thế nào ETag xác thực…">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "no-cache không có nghĩa là không cache: những gì các headers caching HTTP thực sự nói",
+      "description": "No-cache cho phép lưu trữ và yêu cầu tái cấp; No-store cấm nó. Làm thế nào max-age và s-maxage chia, những gì Vary chìa khóa trên, và làm thế nào ETag xác thực…",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-13",
+      "dateModified": "2026-09-13",
+      "inLanguage": "vi",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/vi/blog/http-caching-headers/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bài viết",
+          "item": "https://www.kineticlinks.net/vi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "no-cache không có nghĩa là không cache: những gì các headers caching HTTP thực sự nói",
+          "item": "https://www.kineticlinks.net/vi/blog/http-caching-headers/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/#home">Trang chủ</a>
+                <a href="/vi/#services">Dịch vụ</a>
+                <a href="/vi/#platforms">Nền tảng</a>
+                <a href="/vi/blog/">Bài viết</a>
+                <a href="/vi/#about">Giới thiệu</a>
+                <a href="/vi/#contact" class="btn btn-outline">Liên hệ</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">Tiếng Việt ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/http-caching-headers/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/http-caching-headers/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/http-caching-headers/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/http-caching-headers/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/http-caching-headers/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/http-caching-headers/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/http-caching-headers/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/blog/http-caching-headers/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/http-caching-headers/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="Mở menu"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/blog/">Bài viết</a>
+            <span>/</span>
+            <span class="current">HTTP Caching Headers</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Taipei → Thượng Hải (ví dụ)</div>
+            <div class="f-row"><span class="f-k">Trung Quốc Telecom</span><span class="f-v"><code>68 ms · 0.0%</code></span></div>
+            <div class="f-row"><span class="f-k">Trung Quốc Unicom</span><span class="f-v"><code>91 ms · 0.2%</code></span></div>
+            <div class="f-row"><span class="f-k">Trung Quốc Mobile</span><span class="f-v"><code>77 ms · 0.0%</code></span></div>
+        </div>
+        <figcaption>Đọc 3 mạng riêng biệt. Một người trung bình ẩn một vấn đề trên một trong số họ, và một du khách chỉ gặp lại bản thân. Giá trị ví dụ</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>no-cache không có nghĩa là không cache: những gì các headers caching HTTP thực sự nói</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Chất lượng mạng</span>
+                    <span>·</span>
+                    <time datetime="2026-09-13">13 tháng 9, 2026</time>
+                    <span>·</span>
+                    <span>10 phút đọc</span>
+                </div>
+                <p class="article-lead"><code>Cache-Control: no-cache</code> được đặt tên xấu. Nó làm <strong>Không</strong> nghĩa là ”không cache” - nó cho phép một cache để lưu trữ câu trả lời và yêu cầu nó kiểm tra với nguồn gốc trước khi mỗi lần tái sử dụng. Luật cấm lưu trữ là <code>no-store</code>. Sự nhầm lẫn có hậu quả thực tế: những người bảo vệ tầm truy cập dữ liệu nhạy cảm cho không bị cắm và nó vẫn rơi trên đĩa, trong khi những người tránh rủi ro áp dụng không có cửa hàng ở khắp mọi nơi và bỏ qua hiệu suất hoàn toàn.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>6 hướng dẫn và những gì chúng thực sự có nghĩa là</h2>
+                <p>HTTP caching được xác định trong RFC 9111, nơi mỗi hướng dẫn có một định nghĩa chính xác. Vấn đề là một số người được đặt tên chống lại trực giác, và hầu hết mọi người sao chép chúng từ cấu hình của người khác mà không đọc spec.</p>
+                <p>Sự khác biệt chính là giữa <strong>Lưu trữ</strong> và <strong>Sử dụng</strong>: một cache có thể giữ một phản hồi nhưng có thể cần xác nhận nó trước khi phục vụ. <code>no-cache</code> Chính phủ thứ hai, <code>no-store</code> đầu tiên - dễ dàng nhầm lẫn theo tên, hoàn toàn khác nhau trong hành vi.</p>
+
+                <!-- Timeline table -->
+                <p>Bảng bao gồm 6 hướng dẫn được sử dụng nhiều nhất. Đầu tiên là những người hiểu lầm nhất.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>hướng dẫn</th>
+                                    <th>Ý nghĩa hiện tại</th>
+                                    <th>Lỗi lầm chung</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="is-current">
+                                    <td>Không cache</td>
+                                    <td>Có thể được lưu trữ, nhưng phải được tái xác thực trước mỗi lần sử dụng</td>
+                                    <td>Đọc như “không che giấu” – nó không phải là</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Không bán</td>
+                                    <td>Không nên lưu trữ, đầu bao gồm</td>
+                                    <td>Đây là cái mà có nghĩa là “không che giấu”</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Max tuổi = N</td>
+                                    <td>Tốt trong N giây, áp dụng cho mỗi cache</td>
+                                    <td>Đáng chú ý với CDN</td>
+                                </tr>
+                                <tr class="">
+                                    <td>s-maxage = n</td>
+                                    <td>Chia sẻ cache chỉ; vượt quá tuổi max và hết hạn</td>
+                                    <td>Không biết nó vượt quá tuổi max</td>
+                                </tr>
+
+                                <tr>
+                                    <td>phải tái thực hiện</td>
+                                    <td>Các phản hồi không ổn định không thể được phục vụ không xác thực; lỗi nếu offline</td>
+                                    <td>Tính đến nội dung thép như một sự sụp đổ</td>
+                                </tr>
+                                <tr>
+                                    <td>tư nhân</td>
+                                    <td>Browser có thể lưu trữ; chia sẻ cache không nên</td>
+                                    <td>Mối quan hệ với không có cửa hàng, vì vậy sử dụng quá bảo vệ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Sáu hướng dẫn Cache-Control phổ biến và những gì RFC 9111 thực sự nói họ có nghĩa là.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 hậu quả thực sự của sự lừa đảo</h2>
+                <p>Vấn đề đặt tên không phải là học thuật. Tất cả ba điều này xảy ra:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Sử dụng không giữ cache để bảo vệ dữ liệu nhạy cảm không hoạt động</strong>
+                        <span>Muốn trang tính hoặc thông tin cá nhân để không để lại dấu vết, người đặt <code>no-cache</code> và xem xét nó được xử lý. Theo thông tin, một cache <strong>Có thể viết toàn bộ phản ứng vào đĩa</strong> - Chỉ cần xác nhận trước khi sử dụng lại. Các cache trình duyệt trên máy tính được chia sẻ và các proxy doanh nghiệp có thể giữ lại nội dung đó. Đảm bảo bảo quản thực sự cần <code>no-store</code>.</span>
+                    </li>
+                    <li>
+                        <strong>Ứng dụng không có cửa hàng ở mọi nơi chi phí hiệu suất</strong>
+                        <span>Sau khi biết không có cửa hàng an toàn hơn, một số người áp dụng nó trên khắp trang web. Mỗi yêu cầu sau đó đi hoàn toàn trở lại nguồn gốc, CDN trở nên trang trí, và tài sản tĩnh ngừng được tái sử dụng bởi trình duyệt. Cách tiếp cận đúng đắn là xác định những phản ứng nào thực sự chứa dữ liệu cá nhân - thường chỉ có các trang năng động được xác thực - và cache phần còn lại bình thường.</span>
+                    </li>
+                    <li>
+                        <strong>Không biết s-maxage liên kết CDN và trình duyệt cùng nhau</strong>
+                        <span><code>max-age</code> áp dụng cho các trình duyệt và CDN cũng vậy, vì vậy một hướng dẫn không thể lưu trữ lâu hơn trên cạnh của trình duyệt. <code>s-maxage</code> tồn tại cho chính xác điều đó: nó chỉ ảnh hưởng đến cache chia sẻ và vượt quá tuổi max. thiết lập <code>max-age=60, s-maxage=86400</code> nghĩa là một phút trong trình duyệt và một ngày ở cạnh – công cụ đúc CDN cơ bản nhất, và trong số những công cụ bị bỏ qua nhiều nhất.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Vary: Header That Set the Cache Key (Tên đầu)</h2>
+                <p>ẩn khóa trên URL theo mặc định. Nhưng khi một URL trả về nội dung khác nhau tùy thuộc vào tiêu đề yêu cầu - bị nén hoặc không nén bởi <code>Accept-Encoding</code>, nói - cache phải biết, hoặc nó sẽ cung cấp một phản ứng bị nén cho một khách hàng không thể đọc nó. <code>Vary</code> tuyên bố những yêu cầu mà người đứng đầu ảnh hưởng đến câu trả lời.</p>
+                <p>Theo thông số kỹ thuật, một cache không được sử dụng lại một phản ứng được lưu trữ trừ khi mỗi tiêu đề được đặt tên trong <code>Vary</code> đáp ứng yêu cầu ban đầu. <strong>Vì vậy, càng nhiều danh sách Vary, càng thấp tỷ lệ hit</strong> - Mỗi tiêu đề được đặt tên sẽ phân chia lại khóa cache.</p>
+
+                <aside class="callout">
+                    <p>Thảm họa cổ điển là <code>Vary: User-Agent</code>. Người dùng-Công ty dòng số trong hàng chục ngàn, vì vậy điều này lưu trữ một bản sao riêng biệt cho mỗi biến thể trình duyệt - hiệu quả vô hiệu hóa caching trong khi cấu hình trông hoàn hảo và tỷ lệ hit là không thể giải thích kém. <code>Vary: Accept-Encoding</code>, trái ngược lại, nó là hợp lý và cần thiết, bởi vì nó chỉ cần một vài giá trị.</p>
+                </aside>
+
+                <p>Nếu tỷ lệ tấn công CDN của bạn là không hợp lý thấp, <code>Vary</code> Đây là điều đầu tiên cần kiểm tra. Vấn đề không gây ra bất kỳ lỗi nào - nó chỉ trông yên tĩnh gửi mọi yêu cầu đến nguồn gốc.</p>
+
+                <!-- Why manual fails -->
+                <h2>Sau khi hết hạn: ETag và yêu cầu điều kiện</h2>
+                <p>Một cache entry đã hết hạn không có nghĩa là nội dung đã thay đổi. Cache có thể phát hành một <strong>yêu cầu điều kiện</strong>, mang theo các <code>ETag</code> nhận được (một dấu vân tay nội dung) hoặc <code>Last-Modified</code>hỏi nguồn gốc, liệu điều này vẫn còn hiện tại hay không. Nếu không có gì thay đổi, nguồn gốc trả lời <code>304 Not Modified</code> - Chỉ có đầu, không có thân thể.</p>
+                <p>Đây là những gì <code>no-cache</code> thực sự là cho: nó buộc phải xác nhận mỗi lần trong khi duy trì con đường nhanh 304. Đối với nội dung cần phải hiện tại nhưng hiếm khi thay đổi — một trang chủ, thường — <code>no-cache</code> ETAG là hiệu quả hơn nhiều so với <code>no-store</code> truyền lại mọi thứ, trong khi vẫn đảm bảo người dùng không bao giờ nhìn thấy nội dung vỏ.</p>
+
+                <!-- How to respond -->
+                <h2>3 Tỷ lệ cấu hình</h2>
+                <p>Trong thực tế, phân loại nội dung thành ba loại:</p>
+
+                <h3>1. Tài sản static phiên bản hoặc in ngón tay</h3>
+                <p>JS, CSS và hình ảnh với hash trong tên file không bao giờ thay đổi – một thay đổi tạo ra một tên file mới. + Thời gian dài max-age plus <code>immutable</code>, do đó trình duyệt lỡ xác thực hoàn toàn. Tăng hiệu suất cao nhất, rủi ro thấp nhất.</p>
+
+                <h3>2. Thay đổi nhưng không nhạy cảm nội dung</h3>
+                <p>HTML và các câu trả lời API công cộng. phù hợp với <code>no-cache</code> hoặc một tuổi tối đa ngắn với ETag - luôn hiện tại, nhưng chỉ chi phí 304 khi không thay đổi. Thêm s-maxage để giữ nó lâu hơn ở cạnh nếu bạn muốn CDN hấp thụ lưu lượng truy cập nhiều nhất.</p>
+
+                <h3>3. Trả lời chứa dữ liệu cá nhân</h3>
+                <p>Trang xác thực, thông tin hóa đơn, bất cứ điều gì có danh tính. Những nhu cầu này <code>no-store</code>Không <code>no-cache</code>. Nếu mục đích chỉ là giữ nó ra khỏi CDN trong khi trình duyệt có thể lưu trữ nó, đó là những gì <code>private</code> là cho . Đừng tranh cãi với ba người.</p>
+
+                <!-- Checklist -->
+                <h2>3 điều cần kiểm tra khi caching lầm</h2>
+                <p>Khi tỷ lệ thất vọng hoặc nội dung sẽ không được cập nhật, đây là những nguyên nhân thường gặp:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Những gì Vary Danh sách</strong>
+                        <span>Kiểm tra các đầu phản ứng thực tế với công cụ nhà phát triển hoặc curl. Nếu nó đặt tên Người dùng-Công ty hoặc Cookie - các tiêu đề với không gian giá trị khổng lồ - các cú đánh trở nên gần như không thể, và không có gì cảnh báo bạn.</span>
+                    </li>
+                    <li>
+                        <strong>Làm thế nào s-maxage liên quan đến max-age</strong>
+                        <span>Nếu thời gian caching CDN không phù hợp với tuổi max mà bạn đặt, hãy tìm kiếm s-maxage – nó vượt quá tuổi max và chỉ ảnh hưởng đến cache được chia sẻ. Với cả hai hiện tại, nó dễ dàng để lầm đọc.</span>
+                    </li>
+                    <li>
+                        <strong>Cache Layer nào bạn đang xem</strong>
+                        <span>Browser, CDN edge và reverse proxy mỗi cửa hàng riêng biệt. Cái <code>Age</code> Tiêu đề phản ứng báo cáo bao lâu nội dung đã được đặt trong cache - đáng tin cậy hơn là đoán lớp nào phục vụ nó.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>trong tổng kết</h2>
+                <p><code>no-cache</code> - Cho phép lưu trữ và yêu cầu xác thực; <code>no-store</code> Cấm lưu trữ Sự nhầm lẫn đặt tên viết dữ liệu nhạy cảm vào đĩa ở một bên trong khi phân tán toàn bộ lớp caching trên mặt khác. <strong>Chi phí khác nhau, nhưng nguyên nhân là tương tự.</strong></p>
+                <p>Điều thường quyết định hiệu quả của CDN, tuy nhiên, không phải là những hướng dẫn này nhưng <code>Vary</code> và <code>s-maxage</code> Hai điều ít được thảo luận. Nếu lưu lượng truy cập xuyên biên giới phụ thuộc vào yêu cầu nguồn gốc CDN hấp thụ, hai yêu cầu đó có nhiều hơn so với số điểm.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Nguồn</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc9111.html" target="_blank" rel="noopener">IETF RFC 9111 - Caching HTTP</a></li>
+                        <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" target="_blank" rel="noopener">MDN - Cache Control Header (Điểm soát cache)</a></li>
+                        <li><a href="https://developers.cloudflare.com/cache/concepts/cache-control/" target="_blank" rel="noopener">Cloudflare - Kiểm soát cache nguồn</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Dịch vụ & Reading</h2>
+                <p class="article-related-desc">Các trang này liên kết trực tiếp với chủ đề trên</p>
+                <div class="related-grid">
+                    <a href="/vi/blog/geodns-resolver-location/" class="related-card">
+                        <h3>GeoDNS và giao thông quản lý</h3>
+                        <p>Làm thế nào các nút được chọn, và tại sao nó nhìn thấy giải quyết thay vì người dùng.</p>
+                    </a>
+                    <a href="/vi/blog/reading-speed-test-results/" class="related-card">
+                        <h3>Đọc kết quả kiểm tra tốc độ</h3>
+                        <p>Ngoài các cuộc tấn công cache, mất mát và latency là dấu chấm chấm hàng xuyên biên giới.</p>
+                    </a>
+                    <a href="/vi/cdn/" class="related-card">
+                        <h3>CDN Content Delivery Network - Mạng giao hàng nội dung</h3>
+                        <p>Tốc độ xuyên biên giới, nơi chính sách cache quyết định tỷ lệ nguồn gốc.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Làm cho CDN thực sự hấp thụ lưu lượng truy cập nguồn gốc</h2>
+                <p>Kineticlinks CDN cung cấp tốc độ nút xuyên biên giới, có thể triển khai mà không có nút Trung Quốc lục địa, với sự giúp đỡ trong việc xem xét chiến lược cache.</p>
+                <div class="hero-actions">
+                    <a href="/vi/cdn/" class="btn btn-primary">Tìm hiểu Dịch vụ CDN</a>
+                    <a href="/vi/blog/" class="btn btn-secondary">Trở lại tất cả các bài viết</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/#contact">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

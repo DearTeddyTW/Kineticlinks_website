@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Ralat Sijil Nginx yang Tidak Dikesan oleh nginx -t</title>
+    <meta name="title" content="Ralat Sijil Nginx yang Tidak Dikesan oleh nginx -t">
+    <meta name="description" content="nginx -t hanya mengesahkan sintaks dan pasangan kunci. Sijil keluli yang disimpan dalam ingatan, bagaimana SNI dan default_server memilih sijil, dan mengapa…">
+    <meta name="keywords" content="konfigurasi sijil nginx, nginx -t, ssl_certificate, default_server, SNI, nginx reload, pesanan sijil">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/nginx-certificate-configuration/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/">
+    <meta property="og:title" content="Ralat Sijil Nginx yang Tidak Dikesan oleh nginx -t">
+    <meta property="og:description" content="nginx -t hanya mengesahkan sintaks dan pasangan kunci. Sijil keluli yang disimpan dalam ingatan, bagaimana SNI dan default_server memilih sijil, dan mengapa…">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-12">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/">
+    <meta property="twitter:title" content="Ralat Sijil Nginx yang Tidak Dikesan oleh nginx -t">
+    <meta property="twitter:description" content="nginx -t hanya mengesahkan sintaks dan pasangan kunci. Sijil keluli yang disimpan dalam ingatan, bagaimana SNI dan default_server memilih sijil, dan mengapa…">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "nginx -t melepasi tidak bermakna sijil itu betul: Tiga mekanisme yang memecah konfig dari realiti",
+      "description": "nginx -t hanya mengesahkan sintaks dan pasangan kunci. Sijil keluli yang disimpan dalam ingatan, bagaimana SNI dan default_server memilih sijil, dan mengapa…",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-12",
+      "dateModified": "2026-09-12",
+      "inLanguage": "ms-MY",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman utama",
+          "item": "https://www.kineticlinks.net/ms-my/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artikel",
+          "item": "https://www.kineticlinks.net/ms-my/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "nginx -t melepasi tidak bermakna sijil itu betul: Tiga mekanisme yang memecah konfig dari realiti",
+          "item": "https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ms-my/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ms-my/#home">Laman utama</a>
+                <a href="/ms-my/#services">Perkhidmatan</a>
+                <a href="/ms-my/#platforms">Platform</a>
+                <a href="/ms-my/blog/">Artikel</a>
+                <a href="/ms-my/#about">Tentang kami</a>
+                <a href="/ms-my/#contact" class="btn btn-outline">Hubungi kami</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">Bahasa Melayu (Malaysia) ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/nginx-certificate-configuration/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/nginx-certificate-configuration/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/nginx-certificate-configuration/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/nginx-certificate-configuration/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/nginx-certificate-configuration/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/nginx-certificate-configuration/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/nginx-certificate-configuration/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/nginx-certificate-configuration/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/nginx-certificate-configuration/" lang="ms-MY" hreflang="ms-MY" aria-current="page">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="Buka menu"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ms-my/">Laman utama</a>
+            <span>/</span>
+            <a href="/ms-my/blog/">Artikel</a>
+            <span>/</span>
+            <span class="current">Pengesahan Pengesahan Nginx</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Rangkaian Pengesahan ( Contoh )</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">Diterbitkan oleh</span><span class="f-v"><code>Perbezaan Dw</code></span></div>
+            <div class="f-row"><span class="f-k">Perantara</span><span class="f-v"><code>Pengenalan kepada RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">Percayalah root</span><span class="f-v"><code>Perbezaan antara AAA (</code></span></div>
+            <div class="f-row"><span class="f-k">Tamat</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>Rantaian hanya dipercayai apabila ia selesai. Kegagalan pelayar tengah dan desktop sering menangkapnya untuk anda sementara telefon dan alat baris perintah tidak — yang merupakan tempat “ini berfungsi pada mesin saya” berasal. nilai contoh yang</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>nginx -t melepasi tidak bermakna sijil itu betul: Tiga mekanisme yang memecah konfig dari realiti</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Pengurusan Sijil</span>
+                    <span>·</span>
+                    <time datetime="2026-09-12">12 September 2026</time>
+                    <span>·</span>
+                    <span>9 min bacaan</span>
+                </div>
+                <p class="article-lead"><code>nginx -t</code> Cetak <code>test is successful</code>Oleh itu, konfigurasi sijil mesti baik. Ia mempunyai jangkauan yang lebih sempit daripada yang kebanyakan orang anggap, walaupun: <strong>ia memeriksa sintaks dan mengesahkan bahawa sijil dan kunci peribadi adalah sepasang, tetapi ia tidak boleh memberitahu anda yang sijil pengguna akan benar-benar menerima</strong>. Tiga mekanisme spesifik Nginx duduk di antara, dan masing-masing boleh memisahkan ”konfigurasi betul” daripada ”pengguna mendapat sijil yang betul”.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>Apa yang nginx -t sebenarnya mengesahkan</h2>
+                <p><code>nginx -t</code> membaca konfigurasi, memuatkan sijil dan kunci peribadi, kemudian <strong>membandingkan nilai modulus untuk mengesahkan padanan</strong>. Ujian ini boleh mengesan sijil yang dipasangkan dengan kunci peribadi yang salah.</p>
+                <p>Di sinilah jangkauan beliau berakhir. Ia tidak tahu domain mana yang disertakan oleh sijil anda, tidak memeriksa sama ada rantaian itu lengkap, dan mungkin tidak meniru sambungan sebenar untuk melihat apa pengguna berakhir dengan. <strong>Ia mengesahkan bahawa konfigurasi boleh dimuat, bukan apa yang konfigurasi akan menghasilkan.</strong></p>
+
+                <!-- Timeline table -->
+                <p>Jadual ini menyenaraikan empat situasi yang kelihatan baik di samping apa yang sebenarnya mereka tutup. Kedua ialah yang paling biasa.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Apa yang anda lihat</th>
+                                    <th>Apa yang sebenarnya telah disahkan</th>
+                                    <th>Apa yang tidak dilindungi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>NX -T melaporkan kejayaan</td>
+                                    <td>Sintax yang sah; sijil dan pasangan kunci dengan betul</td>
+                                    <td>Kesempurnaan rantaian dan penutup domain</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>Fail sijil sudah baru</td>
+                                    <td>fail pada cakera telah dikemas kini</td>
+                                    <td>Sehingga muat naik semula, sijil lama dalam memori disajikan</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Server_name telah dikonfigurasi dengan betul</td>
+                                    <td>Permintaan untuk domain ini menjejaskan blok ini</td>
+                                    <td>Permintaan yang tidak memenuhi jatuh ke pelayan lalai</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Sijil dan perantara berkongsi satu fail</td>
+                                    <td>Semua kandungan hadir</td>
+                                    <td>Perintah yang salah membuat Nginx pilih yang salah</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Empat konfigurasi yang kelihatan betul manakala pengguna masih boleh menemui kesilapan.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 Mekanisme yang Mengecualikan Konfig Dari Realiti</h2>
+                <p>Dalam ketiga-tiga konfigurasi adalah benar dan pengguna masih mendapat kesilapan:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Sijil hidup dalam memori, bukan dalam fail</strong>
+                        <span>Nginx membaca sijil ke dalam memori pada permulaan atau muat semula dan terus menggunakan salinan itu. Mengembalikan penggantian fail tidak mengubah apa-apa untuk proses berjalan - isyarat muat turun diperlukan. Ini adalah punca yang paling biasa ”sertifikat itu telah diperbaharui tetapi ia masih memberi amaran mengenai tamat tempoh”, dan sukar untuk ditemui kerana perkhidmatan itu sendiri adalah sihat.</span>
+                    </li>
+                    <li>
+                        <strong>Tindakan TPS berlaku sebelum Nginx tahu domain</strong>
+                        <span>Dokumen ini adalah langsung mengenai perkara ini: sambungan SSL ditubuhkan sebelum pelayar menghantar permintaan HTTP, jadi Nginx belum tahu nama pelayan yang diminta dan hanya boleh menawarkan sijil pelayan lalai. SNI memperbaiki bahawa dengan membawa nama dalam handshake — tetapi permintaan yang sepadan tidak <code>server_name</code> masih meletakkan pada pelayan lalai dan menerima sijil blok itu.</span>
+                    </li>
+                    <li>
+                        <strong>Nginx hanya memperlakukan sijil pertama dalam fail sebagai sijil pelayan</strong>
+                        <span>fail yang dinamakan oleh <code>ssl_certificate</code> boleh mempunyai beberapa sijil, tetapi <strong>Sertifikat pelayan mesti datang terlebih dahulu</strong>diikuti oleh perantara. Dokumen ini memerlukan pesanan itu secara eksplisit. Mengikat mereka di arah yang lain dan Nginx cuba untuk menggabungkan intermediate dengan kunci peribadi anda, kemudian gagal untuk memulakan dengan nilai kunci yang salah - kesilapan yang menunjuk pada kunci apabila masalah sebenar sedang memesan.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Mengapa Peranti Server Berakhir</h2>
+                <p>Dalam satu alamat yang didengar, jika tidak <code>server</code> blok yang ditandakan <code>default_server</code>, <strong>blok pertama secara automatik menjadi default</strong>. Jadi perintah blok dalam konfigurasi anda secara langsung memutuskan pengguna sijil mana yang melihat apabila tiada apa-apa sepadan.</p>
+                <p>Gejala yang timbul mudah tersesat: domain yang dikonfigurasikan dengan sempurna, dan pengguna menerima amaran bahawa sijil itu tergolong dalam beberapa domain lain. Penyebab khas ialah domain yang baru ditambah yang DNS sudah menandakan di sini semasa <code>server_name</code> tidak betul lagi, atau seseorang yang menyambung melalui alamat IP - kedua-duanya mendarat di pelayan lalai.</p>
+
+                <aside class="callout">
+                    <p>Dalam amalan yang sama, <strong>mengisytiharkan default_server secara eksplisit dan menjadikannya blok yang satu-satunya tugasnya ialah menangkap permintaan yang tidak sepadan</strong>, daripada membiarkan perkhidmatan sebenar mewarisi peranan secara tidak sengaja. Blok itu boleh mengembalikan 444 (menutup sambungan) atau halaman ralat yang jelas, jadi gejala menunjuk pada ”domene ini tidak dikonfigurasi” bukannya ”sertifikat itu milik orang lain” - yang terakhir menghantar diagnosis dalam arah yang salah.</p>
+                </aside>
+
+                <p>Juga perhatikan bahawa SNI tidak universal. TLS 1.3 menjadikan ia wajib untuk melaksanakan dan pelayar moden semua menghantarnya, tetapi sesetengah pelanggan yang lebih tua - dan apa-apa yang menyambung melalui alamat IP - tidak. Bagi mereka, sijil pelayan lalai adalah satu-satunya perkara yang mereka akan pernah menerima.</p>
+
+                <!-- Why manual fails -->
+                <h2>Mengesahkan apa yang sebenarnya diterima oleh pengguna</h2>
+                <p>Prinsip yang sama sepanjang masa: <strong>Jangan baca konfigurasi, lihat apa yang dihantar oleh server</strong>. <code>openssl s_client -connect domain:443 -servername domain</code> melakukan pemotongan tangan sebenar dan mencetak sijil, dan <code>-servername</code> Bendera ialah apa yang dihantar oleh SNI. Jangan terlepas - tanpa itu anda sedang menguji apa yang pelanggan dengan tiada SNI menerima, yang merupakan sijil pelayan lalai.</p>
+                <p>Untuk mengesahkan pengecasan berlaku, bandingkan sijil <code>notBefore</code> Tarikh yang Jika apa yang disajikan masih membawa tarikh permulaan lama, proses itu tidak dimuat semula. Ini lebih boleh dipercayai daripada memeriksa masa pengubahsuaian fail, kerana fail telah dikemas kini lama sebelum ini.</p>
+
+                <!-- How to respond -->
+                <h2>3 Tahap Pemeriksaan Konfigurasi</h2>
+                <p>Dalam perintah kebolehpercayaan yang meningkat:</p>
+
+                <h3>1. Menguruskan nginx -t sebagai pintu pertama sahaja</h3>
+                <p>Ia menangkap kesilapan sintaks dan pasangan kunci yang salah, dan ia bernilai berjalan selepas setiap perubahan. Tetapi melepasi bermakna konfigurasi boleh dimuat, bukan bahawa ia betul. yang diperlukan, tidak mencukupi Berharga untuk membersihkan di sebelahnya ialah konfigurasi yang tidak lagi melakukan apa-apa - <a href="/ms-my/blog/ocsp-stapling-deprecated/">OPS yang berkelas</a> menjadi kes biasa.</p>
+
+                <h3>2. Selalu muat semula selepas mengubah sijil, kemudian mengesahkan</h3>
+                <p><code>nginx -s reload</code> atau perintah perkhidmatan yang setara. Apa yang penting ialah <strong>menghubungkan selepas itu untuk mengesahkan</strong> - pengecasan boleh gagal pada kesilapan konfigurasi manakala proses lama terus berkhidmat agak gembira, menunjukkan tiada apa-apa yang luar biasa.</p>
+
+                <h3>3. Mengisytiharkan default_server dan penutup audit</h3>
+                <p>Senarai setiap domain yang diselesaikan ke mesin ini, mengesahkan setiap mempunyai perlawanan <code>server_name</code>, dan menentukan default_server yang dikhususkan untuk selebihnya. Domain yang tidak didedahkan tidak hilang - mereka diam-diam menerima sijil orang lain.</p>
+
+                <!-- Checklist -->
+                <h2>3 Perkara Yang Perlu Dipertimbangkan Semasa Diagnosis</h2>
+                <p>Apabila masalah sijil dilaporkan, ini sempit ia ke bawah dengan cepat:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Adakah ia hanya satu reload yang hilang</strong>
+                        <span>Bandingkan notBefore sijil yang disajikan terhadap fail. Salah bertanding bermakna ia tidak dimuat, yang bertanggungjawab untuk majoriti yang melampau daripada ”dibaharuan tetapi tidak dalam kesan”.</span>
+                    </li>
+                    <li>
+                        <strong>Adakah domain yang diminta mempunyai blok yang sepadan</strong>
+                        <span>Jika kesilapan menyatakan bahawa sijil itu tergolong dalam domain lain, semak <code>server_name</code> sebelum menuntut disahkan sijil. ”Sertifikat orang lain” biasanya merupakan server lalai.</span>
+                    </li>
+                    <li>
+                        <strong>Perintah sijil dalam fail</strong>
+                        <span>Jika Nginx gagal untuk memulakan dengan nilai kunci yang salah, semak pesanan sebelum mencurigai kunci - sijil pelayan mesti datang terlebih dahulu. Mesej kesilapan ini menghantar orang yang melihat di tempat yang salah.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>dalam ringkasan</h2>
+                <p><code>nginx -t</code> Permohonan itu perlu, tidak mencukupi. Ia mengesahkan sama ada konfigurasi beban, sementara <strong>Sijil hidup dalam ingatan, handshake yang sebelum mengetahui domain, dan fail pesanan memutuskan yang sijil adalah pelayan</strong> Semua berlaku di luar apa yang ia pertimbangkan.</p>
+                <p>Tiada mekanisme ini salah dalam dirinya; masalahnya ialah kepercayaan palsu yang mencipta konfigurasi yang kelihatan betul. Jika anda lebih suka tidak mengesahkan setiap satu daripada ini pada setiap pelancaran, platform automatik SSL kami mendorong rantaian lengkap ke setiap nod pada pengeluaran, menghapuskan langkah pengeditan konfigurasi manual.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Sumber</h3>
+                    <ul>
+                        <li><a href="https://nginx.org/en/docs/http/configuring_https_servers.html" target="_blank" rel="noopener">nginx - Mengkonfigurasi pelayan HTTPS</a></li>
+                        <li><a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html" target="_blank" rel="noopener">Pengenalan kepada nginx - ngx_http_ssl_module</a></li>
+                        <li><a href="https://nginx.org/en/docs/control.html" target="_blank" rel="noopener">nginx — Mengawal nginx (sinyal dan muat semula)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Perkhidmatan & Pembacaan</h2>
+                <p class="article-related-desc">Halaman ini menghubungkan secara langsung kepada topik di atas</p>
+                <div class="related-grid">
+                    <a href="/ms-my/blog/incomplete-certificate-chain/" class="related-card">
+                        <h3>Rantaian sijil yang tidak lengkap</h3>
+                        <p>Mengapa pelayar berfungsi semasa aplikasi gagal — masalah lain pesanan dan pemilihan fail.</p>
+                    </a>
+                    <a href="/ms-my/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>Pengesahan Pengesahan Penutupan</h3>
+                        <p>”File updated, service not re-loaded” ialah apa pemantauan yang perlu ditangkap.</p>
+                    </a>
+                    <a href="/ms-my/ssl/" class="related-card">
+                        <h3>Pengesahan SSL</h3>
+                        <p>Tekan automatik kepada setiap nod pada pengeluaran, dengan konfigurasi manual yang kurang.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Menghapus Langkah Pengeditan Manual Config</h2>
+                <p>Platform automatik Kineticlinks SSL mendorong rantaian lengkap ke setiap nod pada pengeluaran, tanpa kemas kini per pelayan secara manual.</p>
+                <div class="hero-actions">
+                    <a href="/ms-my/ssl/" class="btn btn-primary">Menjelajahi Platform SSL</a>
+                    <a href="/ms-my/blog/" class="btn btn-secondary">Kembali ke semua artikel</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Infrastruktur untuk perkhidmatan web rentas sempadan.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ms-my/cdn/">Rangkaian Penghantaran Kandungan (CDN)</a>
+                    <a href="/ms-my/vps/">Pelayan Peribadi Virtual (VPS)</a>
+                    <a href="/ms-my/idc/">Pembinaan IDC</a>
+                    <a href="/ms-my/cloud/">Penyelesaian awan awam</a>
+                    <a href="/ms-my/ssl/">Automasi sijil SSL</a>
+                    <a href="/ms-my/speedtest/">Ujian kelajuan tiga rangkaian China</a>
+                    <a href="/ms-my/icp-check/">Semakan pendaftaran ICP</a>
+                    <a href="/ms-my/blog/">Artikel</a>
+                    <a href="/ms-my/#contact">Hubungi kami</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Hak cipta terpelihara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

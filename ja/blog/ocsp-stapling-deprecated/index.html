@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>まだOCSPのスタッピングは必要ですか? 終了後、サポートを暗号化</title>
+    <meta name="title" content="まだOCSPのスタッピングは必要ですか? 終了後、サポートを暗号化">
+    <meta name="description" content="暗号化する OCSPを2025年8月に閉鎖し、CA/ブラウザフォーラムはこれまでにオプション化しました。 4 解除のメカニズムと何をチェックするか">
+    <meta name="keywords" content="OCSP stapling, ssl_stapling, OCSP Must-Staple, CRL, 証明書撤回, Let's Encrypt, CRLSets">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/">
+    <meta property="og:title" content="まだOCSPのスタッピングは必要ですか? 終了後、サポートを暗号化">
+    <meta property="og:description" content="暗号化する OCSPを2025年8月に閉鎖し、CA/ブラウザフォーラムはこれまでにオプション化しました。 4 解除のメカニズムと何をチェックするか">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-12">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/">
+    <meta property="twitter:title" content="まだOCSPのスタッピングは必要ですか? 終了後、サポートを暗号化">
+    <meta property="twitter:description" content="暗号化する OCSPを2025年8月に閉鎖し、CA/ブラウザフォーラムはこれまでにオプション化しました。 4 解除のメカニズムと何をチェックするか">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "まだOCSPの設定? スイッチを切り替え、オフに",
+      "description": "暗号化する OCSPを2025年8月に閉鎖し、CA/ブラウザフォーラムはこれまでにオプション化しました。 4 解除のメカニズムと何をチェックするか",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-12",
+      "dateModified": "2026-09-12",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術記事",
+          "item": "https://www.kineticlinks.net/ja/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "まだOCSPの設定? スイッチを切り替え、オフに",
+          "item": "https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/#home">ホーム</a>
+                <a href="/ja/#services">サービス</a>
+                <a href="/ja/#platforms">プラットフォーム</a>
+                <a href="/ja/blog/">技術記事</a>
+                <a href="/ja/#about">会社情報</a>
+                <a href="/ja/#contact" class="btn btn-outline">お問い合わせ</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">日本語 ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/ocsp-stapling-deprecated/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/ocsp-stapling-deprecated/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/ocsp-stapling-deprecated/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/ocsp-stapling-deprecated/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/blog/ocsp-stapling-deprecated/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/ocsp-stapling-deprecated/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/ocsp-stapling-deprecated/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/ocsp-stapling-deprecated/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/ocsp-stapling-deprecated/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="メニューを開く"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ja/">ホーム</a>
+            <span>/</span>
+            <a href="/ja/blog/">技術記事</a>
+            <span>/</span>
+            <span class="current">スコットランドのスタジアムは終わった</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">証明チェーン(例)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3 を参照</code></span></div>
+            <div class="f-row"><span class="f-k">発行された</span><span class="f-v"><code>グーグスル DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">介入</span><span class="f-v"><code>ラストラストRSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">信頼の根</span><span class="f-v"><code>セクティゴ(AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">終了</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>チェーンは完成したときにのみ信頼される。 間接とデスクトップブラウザを失うことは、電話やコマンドラインツールができない間に、あなたのためにしばしばそれを捕まえる - 「それは私の機械で動作する」から来る。 例値</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>まだOCSPの設定? スイッチを切り替え、オフに</h1>
+                <div class="article-meta">
+                    <span class="a-cat">認証管理</span>
+                    <span>·</span>
+                    <time datetime="2026-09-12">2026年9月12日</time>
+                    <span>·</span>
+                    <span>約9分で読めます</span>
+                </div>
+                <p class="article-lead">もし、Ningxのコンフィギュアが含まれている場合 <code>ssl_stapling on;</code> あなたの証明書は、私たちが暗号化するから来ています。 <strong>このラインは、2025年5月以降、何もしていない。</strong>. 証明書はもはやOCSP URLを持ちませんので、サーバーには要求するものも、ストレッチするものもありません。 これは誤解ではありません - メカニズムは引退しました。 何が起こったか、何をチェックし、今、撤回がどのように機能しているか。</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>返却チェックが実際にどのように機能するか</h2>
+                <p>証明書は終了前に撤回することができます - 漏れたプライベートキー、ドメインの手を変更するドメイン、または誤った発見がすべて理由です。 単純な質問を引き起こす:証明書が撤回されたことを確認する当事者はどのように知っているのでしょうか。 この質問には、20年間にわたってさまざまな答えが与えられています。</p>
+                <p>OCSPは主流の1つでした:接続時に、クライアントはCAのサーバーに、この証明書がまだ有効であるかどうかを尋ねます。 構造的な問題を抱えているが、 <strong>では、どのIPアドレスがどのサイトを訪問しているかを確認する。</strong>すべての接続に第三者の観察者を挿入する。</p>
+
+                <!-- Timeline table -->
+                <p>テーブルには4つのメカニズムが表示され、それぞれが立っている場所が表示されます。 2番目の行は、最もガイドがまだ教え、もはや機能しない1つです。</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>メカニズム</th>
+                                    <th>どのように機能するか</th>
+                                    <th>ステータス</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>直接のCSP リクエスト</td>
+                                    <td>クライアントは、リアルタイムでCAを接続することを要求します。</td>
+                                    <td>明確なプライバシー問題; ブラウザによってほとんど捨てられた</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>ステップアップ</td>
+                                    <td>サーバーはクライアントの名において質問し、結果を追加します。</td>
+                                    <td>暗号化してサービスを閉鎖する 2025年8月</td>
+                                </tr>
+                                <tr class="">
+                                    <td>リクエストリスト</td>
+                                    <td>CAが自ら認証者を獲得するリストを公開</td>
+                                    <td>フォーラム CA/B から 2024 年 3 月以降の要件</td>
+                                </tr>
+                                <tr class="">
+                                    <td>クロム クロム</td>
+                                    <td>Googleがサブセットを修理し、ブラウザで送信</td>
+                                    <td>Chrome が常に実際に使っているもの</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>4 撤回のメカニズムと2026年の地位</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>タイトル:Let's Encrypt's Shutdown</h2>
+                <p>すぐに切り替えられなかった。 3つのステージ、すべて過去の現在:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>2025年1月30日:新規Must-Stapleの申請が停止</strong>
+                        <span>Must-Staple は、お客様が接続を受け入れる前に有効なステップ反応を見ることを要求する証明書の旗です。 つまり「ステップアップが失敗した、いずれにせよ実行する」差を閉じるため、ステップアップの失敗がサイトを直接下げる費用で。 この時点から、ほとんどの会計はもはや旗を持ちる証明書を要求することはできませんでした。</span>
+                    </li>
+                    <li>
+                        <strong>2025年5月7日:OCSPのURLが証明書から削除</strong>
+                        <span>最も広く感じられたステップです。 証明書にOCSP URL がありませんので、サーバーには質問するものはありません。 <code>ssl_stapling on;</code> 何の効果もない、間違いもなく、ただの沈黙。 多くの構成ファイルが、これらのラインを今日も運んでいます。</span>
+                    </li>
+                    <li>
+                        <strong>2025年8月6日:OCSPの回答者が解散</strong>
+                        <span>回答サーバーはオフラインに行ったので、まだOCSP URLを運ぶ古い証明書も検索が失敗し始めました。 現在の証明書の寿命では、これらの長い間終了して置き換えられています。</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>なぜセキュリティメカニズムを撤回するのか</h2>
+                <p>最初に述べた理由は、 <strong>プライバシー</strong>. 暗号化はそれを明確に示す:訪問者がウェブサイトにアクセスすると、OCSP対応者を運営するCAは、その訪問者の特定のIPアドレスからどのサイトが訪問されているかをすぐに知る。 何百万もの証明書を発行した当局にとっては、これは非常に大きなブラウジング記録に達する。</p>
+                <p>2つ目は <strong>運用コスト</strong> グローバルなレベルでリアルタイム検索サービスを実行すると、他の場所で使える資源が大幅に消費されます。</p>
+
+                <aside class="callout">
+                    <p>注: OCSP スパイリングは、サーバーがクライアントの名において要求することによって、そのプライバシー問題を解決するために正確に存在しました。 しかし、スイッチングは、すべてのサイトがそれを正しく設定することを必要とし、リリース率は決して高くはありませんでしたので、プライバシーの問題は、決して設定していないサイトのほとんどのために続きました。 CRLは、対照的に、すべてのサイトを平等に保護し、サーバー構成を全く必要としません。</p>
+                </aside>
+
+                <p>方向は以前から設定された。 2023年、CA/ブラウザフォーラムが投票した。 <strong>オプションのOCSPとCRLを義務付け</strong>効率は2024年3月。 暗号化するという決断は、一人で立つより、それに従う。</p>
+
+                <!-- Why manual fails -->
+                <h2>今、何をチェックするか</h2>
+                <p>設定の左側から始める。 ニンクス <code>ssl_stapling on;</code> で、 <code>ssl_stapling_verify on;</code>パパの <code>SSLUseStapling on</code> 証明書にOCSP URLがない場合、これらは間違いを引き起こさないが、もはや何もしない。 彼らを捨てると、何の害もなく、今は単に無意味である。</p>
+                <p>さらに、これを確認する <strong>商業証明書が異なる</strong>. これはLet's Encryptの決定であり、いくつかの商業CAsはまだOCSPサービスを実行しています。 自由証明書と商業証明書の両方を管理する場合、両者は異なる行動を起こすでしょう - 何かを結論づける前に、ある証明書が実際にOCSP URLを持っているかどうかを確認します。</p>
+
+                <!-- How to respond -->
+                <h2>3 回答レベル</h2>
+                <p>各ケースを自らの条件で処理する:</p>
+
+                <h3>1. 証明書がOCSP URLを持っているかどうかを確認する</h3>
+                <p>それは他のすべてを決定する。 URL は、ステップ設定がモットであることを意味しません; URL が存在する(通常商業証明書)は、ステップアップがまだ機能し、残ることができることを意味します。 まだ機能しているとは思わないで、一度設定されたからです。</p>
+
+                <h3>2. 明確に死んだ構成、緊急なし</h3>
+                <p>左上に立たす指令は失敗を引き起こさないので、今日は何も修正する必要はありません。 しかし、次のファイルに触れるときにそれらを削除する - 彼らを残すことは、システムの相続人が、ステップアップがアクティブであると信じ、偽りの仮定からデビューすることは多くの時間を無駄にする。</p>
+
+                <h3>3. 解除が実際に何をカバーしているかを理解する</h3>
+                <p>撤回は直ちに有効であるとは思わないでください。 CRLSets と CRLSets は更新サイクルを有し、Chrome の CRLSets は完全なリストではなく、処理されたサブセットです。 これは証明書の寿命を短縮するための背景の一部であり、寿命が短くなるほど、撤回は少なく続く必要があります。</p>
+
+                <!-- Checklist -->
+                <h2>まず3つのことを確立する</h2>
+                <p>撤回またはステップに関連する何かが間違っている場合は、これらの事前に解決してください:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>誰がこの証明書を発行したのか</strong>
+                        <span>暗号化および商業CAsは、ここで完全に異なる行動をとります。 発行者が間違っていると、調査全体がコースから離れる。</span>
+                    </li>
+                    <li>
+                        <strong>ステップが実際に機能しているかどうか</strong>
+                        <span>設定は作業と同じではありません。 Nginxは、OCSP回答が得られないときに始めることを拒否する代わりに警告を記録するので、サービスは完璧に健康に見える。 ログを読み、コフィグファイルではなく。</span>
+                    </li>
+                    <li>
+                        <strong>問題は、全然撤回を意味する。</strong>
+                        <span>未完成のチェーン、終了およびホスト名の誤りは、類似のエラーを生み出し、より一般的です。 撤回を求める前に、その事項を解除する。</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>まとめに</h2>
+                <p>「OCSPのスパイリングを可能にすることを覚えておく」は、かつて正しいアドバイスであり、もはやLet's Encrypt証明書には適用されていません。 <strong>証明書にはOCSP URLがありませんので、指令はエラーを引き起こさず、静かに何もしません。</strong>. このような時代遅れのガイドラインは広く流れ、その損害は破損したサービスではありません;それは人々を説得する保護が実行されていないときにそれがありません。</p>
+                <p>撤回はCRLと証明書の寿命が短くなることに近づいている。 このような生態系の変化を追跡しないなら、SSL自動化プラットフォームは発行と配布を管理するので、証明書管理は各変更を監視せずに基準に従います。</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>源泉</h3>
+                    <ul>
+                        <li><a href="https://letsencrypt.org/2024/12/05/ending-ocsp/" target="_blank" rel="noopener">暗号化しよう - 2025 年 OCSP サポートを終了</a></li>
+                        <li><a href="https://cabforum.org/2023/07/14/ballot-sc063v4-make-ocsp-optional-require-crls-and-incentivize-automation/" target="_blank" rel="noopener">CA/ブラウザフォーラム — バロット SC-063: OCSP オプションを作成する、CRL を要求する</a></li>
+                        <li><a href="https://www.chromium.org/Home/chromium-security/crlsets/" target="_blank" rel="noopener">クロミウムプロジェクト - CRLSets</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>関連サービス&読書</h2>
+                <p class="article-related-desc">これらのページは、上記のテーマに直接リンクします。</p>
+                <div class="related-grid">
+                    <a href="/ja/blog/ssl-certificate-validity-200-days/" class="related-card">
+                        <h3>SSL寿命を200日まで削減</h3>
+                        <p>短寿命は、撤回が単純化される理由の一部です。</p>
+                    </a>
+                    <a href="/ja/blog/incomplete-certificate-chain/" class="related-card">
+                        <h3>未完成の証明チェーン</h3>
+                        <p>返却よりも証明書の失敗のより一般的なクラスです。</p>
+                    </a>
+                    <a href="/ja/ssl/" class="related-card">
+                        <h3>SSL証明書自動化</h3>
+                        <p>アイスワンシング、認証、複数のノードの配置を一流で行う。</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>認証管理は基準に従う</h2>
+                <p>Kineticlinks SSL 自動化プラットフォームは、発行、認証、マルチノードの配置を処理するので、生態系の転換は追跡するには適切ではありません。</p>
+                <div class="hero-actions">
+                    <a href="/ja/ssl/" class="btn btn-primary">SSLプラットフォームを検索する</a>
+                    <a href="/ja/blog/" class="btn btn-secondary">すべての記事に戻る</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/#contact">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

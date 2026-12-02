@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Nginx 인증서 오류와 nginx -t의 한계</title>
+    <meta name="title" content="Nginx 인증서 오류와 nginx -t의 한계">
+    <meta name="description" content="nginx -t는 단지 합성과 키 커링을 확인합니다. 스틸 인증서가 기억에 남아 있으며, SNI 및 default_server가 인증서를 선택하는 방법과 파일 주문이 중요한 이유는 무엇…">
+    <meta name="keywords" content="nginx 인증서 구성, nginx -t, ssl_certificate, default_server, SNI, nginx 재로드, 인증서 주문">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/nginx-certificate-configuration/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/">
+    <meta property="og:title" content="Nginx 인증서 오류와 nginx -t의 한계">
+    <meta property="og:description" content="nginx -t는 단지 합성과 키 커링을 확인합니다. 스틸 인증서가 기억에 남아 있으며, SNI 및 default_server가 인증서를 선택하는 방법과 파일 주문이 중요한 이유는 무엇…">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-12">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/">
+    <meta property="twitter:title" content="Nginx 인증서 오류와 nginx -t의 한계">
+    <meta property="twitter:description" content="nginx -t는 단지 합성과 키 커링을 확인합니다. 스틸 인증서가 기억에 남아 있으며, SNI 및 default_server가 인증서를 선택하는 방법과 파일 주문이 중요한 이유는 무엇…">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "nginx -t 통과는 인증서가 옳다는 것을 의미하지 않습니다 : 현실에서 구성을 분리하는 세 가지 메커니즘",
+      "description": "nginx -t는 단지 합성과 키 커링을 확인합니다. 스틸 인증서가 기억에 남아 있으며, SNI 및 default_server가 인증서를 선택하는 방법과 파일 주문이 중요한 이유는 무엇…",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-12",
+      "dateModified": "2026-09-12",
+      "inLanguage": "ko",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://www.kineticlinks.net/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "기술 문서",
+          "item": "https://www.kineticlinks.net/ko/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "nginx -t 통과는 인증서가 옳다는 것을 의미하지 않습니다 : 현실에서 구성을 분리하는 세 가지 메커니즘",
+          "item": "https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ko/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ko/#home">홈</a>
+                <a href="/ko/#services">서비스</a>
+                <a href="/ko/#platforms">플랫폼</a>
+                <a href="/ko/blog/">기술 문서</a>
+                <a href="/ko/#about">회사 소개</a>
+                <a href="/ko/#contact" class="btn btn-outline">문의하기</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">한국어 ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/blog/nginx-certificate-configuration/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/nginx-certificate-configuration/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/nginx-certificate-configuration/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/nginx-certificate-configuration/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/nginx-certificate-configuration/" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+                        <a href="/th/blog/nginx-certificate-configuration/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/nginx-certificate-configuration/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/nginx-certificate-configuration/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/nginx-certificate-configuration/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ko/">홈</a>
+            <span>/</span>
+            <a href="/ko/blog/">기술 문서</a>
+            <span>/</span>
+            <span class="current">Nginx 인증서 설정</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">인증 체인 (예제)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">발행된</span><span class="f-v"><code>GoGetSSL DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">중간</span><span class="f-v"><code>USERTrust RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">신뢰 뿌리</span><span class="f-v"><code>Sectigo (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">만료일</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>체인은 완성되면 신뢰할 수 있습니다. 중간 인증서가 빠져 있으면 데스크톱 브라우저는 이를 자동으로 가져오는 경우가 많지만, 휴대전화나 명령줄 도구에서는 연결에 실패할 수 있습니다. 내 컴퓨터에서만 연결되는 이유가 여기에 있습니다. 예제 가치</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>nginx -t 통과는 인증서가 옳다는 것을 의미하지 않습니다 : 현실에서 구성을 분리하는 세 가지 메커니즘</h1>
+                <div class="article-meta">
+                    <span class="a-cat">인증서 관리</span>
+                    <span>·</span>
+                    <time datetime="2026-09-12">2026년 9월 12일</time>
+                    <span>·</span>
+                    <span>약 9분 소요</span>
+                </div>
+                <p class="article-lead"><code>nginx -t</code> 인쇄 <code>test is successful</code>그래서 인증서 구성은 괜찮아야 합니다. 그것의 범위는 대부분의 사람들이 추측하는 것보다 좁지만, : <strong>그것은 시나크를 확인하고 인증서와 개인 키가 쌍인지 확인하지만 실제로 어떤 인증서 사용자가 받게 될지 말할 수 없습니다.</strong>. 3개의 Nginx 특정 메커니즘이 서로 앉아 있으며 각각 ”컨피그가 올바른”에서 ”사용자가 올바른 인증서를 얻을 수 있습니다.”</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>NGINX -T 실제로 무엇을 확인하는가</h2>
+                <p><code>nginx -t</code>는 구성 파일을 파싱하고 인증서와 개인 키를 읽습니다. <strong>두 파일의 모듈러스 값이 일치하는지 비교합니다.</strong> 따라서 인증서에 대응하지 않는 개인 키를 연결한 오류도 검출할 수 있습니다.</p>
+                <p>그게 바로 그 범위가 끝나는 곳이다. 그것은 당신의 인증서가 어떤 도메인을 커버하는지 모르고, 체인이 완성되었는지 확인하지 않으며, 사용자가 무엇을 끝내는지 볼 수있는 실제 연결을 시뮬레이션하지 않습니다. <strong>그것은 구성이 생산할 수 있다는 것을 확인하고, 구성이 생산하는 것이 아닙니다.</strong></p>
+
+                <!-- Timeline table -->
+                <p>테이블은 실제로 무엇을 커버하는 것과 함께 잘 보이는 4 가지 상황을 나열합니다. 두 번째 라인은 그들 중 가장 일반적입니다.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>무엇을 보게 되나</th>
+                                    <th>실제로 확인된 것은 무엇인가</th>
+                                    <th>무엇이 덮여 있지 않은가</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>NGINX -T 보고서 성공</td>
+                                    <td>유효한 합성; 인증 및 키 쌍 올바르게</td>
+                                    <td>체인 완전성 및 도메인 커버</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>신용증명서 파일은 이미 새로</td>
+                                    <td>실제로 디스크에 있는 파일은 업데이트되었습니다.</td>
+                                    <td>다시 충전할 때까지, 기억에 있는 오래된 인증서가 제공됩니다.</td>
+                                </tr>
+                                <tr class="">
+                                    <td>server_name는 제대로 구성되어 있습니다.</td>
+                                    <td>이 도메인에 대한 요청이 이 블록을 흔들어</td>
+                                    <td>불일치 요청은 기본 서버에 떨어집니다.</td>
+                                </tr>
+                                <tr class="">
+                                    <td>인증서 및 중간 공유 하나의 파일</td>
+                                    <td>모든 콘텐츠가 존재합니다.</td>
+                                    <td>잘못된 주문은 Nginx가 잘못된 것을 선택하게 만듭니다.</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>사용자가 여전히 오류를 발생할 수있는 동안 올바른 것처럼 보이는 4 개의 구성.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>현실에서 분리되는 세 가지 메커니즘</h2>
+                <p>세 가지 모두에서 구성은 완전히 정확하고 사용자는 여전히 오류를 얻습니다 :</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>인증서는 기억 속에 살고, 파일 속에 있지 않다.</strong>
+                        <span>Nginx는 시작 또는 재로드 할 때 메모리에 인증서를 읽고 그 복사본을 계속 사용합니다. 파일을 대체하는 재생은 실행 과정에 대해 아무것도 변경하지 않습니다 - 다시 충전 신호가 필요합니다. 이것은 ”증명서가 갱신되었지만 여전히 만료에 대해 경고”의 가장 일반적인 원인이며, 서비스 자체가 완벽하게 건강하기 때문에 발견하기 어렵습니다.</span>
+                    </li>
+                    <li>
+                        <strong>TLS 손 삭감은 Nginx가 도메인을 알기 전에 발생합니다.</strong>
+                        <span>문서화는 이것에 대해 직접적입니다 : SSL 연결은 브라우저가 HTTP 요청을 보내기 전에 설정되므로 Nginx는 아직 어떤 서버 이름이 요청되었는지 알지 못하고 기본 서버 인증서를 제공 할 수 있습니다. SNI는 이름을 손잡이에 넣어 놓은 것을 정리하지만, 요청과 일치하지 않는 <code>server_name</code> 아직도 기본 서버에 땅을하고 그 블록의 인증서를 받습니다.</span>
+                    </li>
+                    <li>
+                        <strong>Nginx는 파일의 첫 번째 인증서만 서버 인증서로 처리합니다.</strong>
+                        <span>이름을 붙인 파일 <code>ssl_certificate</code> 여러 가지 인증서를 보유할 수 있지만, <strong>서버 인증서는 먼저 오셔야 합니다.</strong>중재자들에 의해 이어진다. 문서에 명시적으로 그 주문을 요구합니다. 그들을 다른 방향으로 둥글게하고 Nginx는 중간을 개인 키와 결합하려고 시도하고, 그 다음에 키 값이 잘못 맞는 시작을 실패합니다 - 실제 문제가 주문 할 때 키에 표시하는 오류.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>왜 기본 서버가 멈추는가</h2>
+                <p>는 한 번의 글을 듣고, 그렇지 않다면 <code>server</code> 블록이 표시되었습니다. <code>default_server</code>, <strong>첫 번째 블록은 자동으로 기본 블록이됩니다.</strong>. 따라서 구성의 블록 순서가 직접 어떤 인증서 사용자가 아무것도 일치하지 않을 때 볼 수 있는지 결정합니다.</p>
+                <p>결과 증상은 쉽게 잘못되었습니다 : 도메인이 완벽하게 구성되어 있으며 사용자는 인증서가 다른 도메인에 속한다는 경고를 받았습니다. 일반적인 원인은 DNS가 이미 여기에서 표시되는 새로 추가 된 도메인입니다. <code>server_name</code> 아직 옳지 않거나 IP 주소로 연결하는 사람 - 두 가지 모두 기본 서버에 착륙합니다.</p>
+
+                <aside class="callout">
+                    <p>실제로 말하면, <strong>default_server를 명시적으로 선언하고 그것을 블록으로 만드는 유일한 작업은 일치하지 않는 요청을 잡는 것입니다.</strong>실제 서비스가 우연히 역할을 상속받을 수 있도록 허용하는 대신. 그 블록은 444 (연결을 닫습니다) 또는 명확한 오류 페이지를 반환 할 수 있으므로 증상은 ”이 도메인은 구성되지 않습니다” 대신 ”증명서가 다른 사람에게 속합니다” - 이 후자는 진단을 완전히 잘못된 방향으로 보내줍니다.</p>
+                </aside>
+
+                <p>또한 SNI는 일반적이지 않습니다. TLS 1.3은 실행을 의무화하고 현대 브라우저 모두 그것을 보내지만 일부 오래된 고객 - 그리고 IP 주소로 연결하는 모든 것 -하지 않습니다. 그들에게 기본 서버 인증서는 그들이 언제든지 받을 수있는 유일한 것입니다.</p>
+
+                <!-- Why manual fails -->
+                <h2>사용자가 실제로 받는 것을 확인하는 방법</h2>
+                <p>원칙은 전체적으로 동일합니다 : <strong>컨피그를 읽지 마십시오, 서버가 보내는 것을 확인하십시오.</strong>. <code>openssl s_client -connect domain:443 -servername domain</code> 실제 손을 닦고 인증서를 인쇄하고, <code>-servername</code> 깃발은 SNI를 보내는 것입니다. 그것을 놓치지 마십시오 - 그것이 없으면 SNI가없는 클라이언트가받는 것을 테스트하고 있으며, 이는 기본 서버 인증서입니다.</p>
+                <p>재충전이 효과가 있는지 확인하려면 인증서의 비교를 하십시오. <code>notBefore</code> 날짜를 서비스가 여전히 오래된 시작 날짜를 가지고 있다면, 프로세스는 다시 충전되지 않았습니다. 파일 수정 시간을 확인하는 것보다 더 신뢰할 수 있기 때문에 파일은 오래 전에 업데이트되었습니다.</p>
+
+                <!-- How to respond -->
+                <h2>3 레벨의 설정 검사</h2>
+                <p>신뢰성의 상승 순서:</p>
+
+                <h3>1. NGINX -T를 첫 문으로만 취급하십시오.</h3>
+                <p>그것은 합성 오류와 잘못된 키 쌍을 잡고, 각 변화 후 실행 가치가 있습니다. 그러나 통과하면 구성이 충전 될 수 있다는 것을 의미하며, 그것이 올바른 것이 아닙니다. 필요하고 충분하지 않다. 그것 옆에 청소 가치가있다 더 이상 아무것도하지 않는 구성 - <a href="/ko/blog/ocsp-stapling-deprecated/">OCSP 스테이블</a> 일반적인 사례가 되는 것이다.</p>
+
+                <h3>2. 항상 인증서를 변경한 후 다시 충전, 그 다음 확인</h3>
+                <p><code>nginx -s reload</code> 또는 동등한 서비스 명령. 무엇이 중요한가 <strong>확인 후 연결하기</strong> - 재로드는 구성 오류에 실패 할 수 있지만 오래된 프로세스는 여전히 매우 행복하게 제공하고 외부에서 특이한 것을 보여줍니다.</p>
+
+                <h3>3. default_server 및 감사 커버를 발표합니다.</h3>
+                <p>이 기계에 해결되는 모든 도메인을 목록, 각각의 일치 확인 <code>server_name</code>, 그리고 나머지에 대한 지정된 기본_서버를 지정합니다. 발견 된 도메인은 사라지지 않습니다 - 그들은 조용히 다른 사람의 인증서를받습니다.</p>
+
+                <!-- Checklist -->
+                <h2>진단을 할 때 알아야 할 3가지</h2>
+                <p>인증서 문제가 보고되면, 이들은 빠르게 그것을 좁히고 :</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>그것은 단순히 실종 된 리로드</strong>
+                        <span>서버된 인증서의 notBefore를 파일에 비교합니다. 오류는 충전되지 않았다는 것을 의미하며, 이는 ”갱신되었지만 효과가 없음”의 대다수에 대한 책임입니다.</span>
+                    </li>
+                    <li>
+                        <strong>요청된 도메인이 해당 블록을 가지고 있는지 여부</strong>
+                        <span>오류가 인증서가 다른 도메인에 속한다고 말하면, 확인 <code>server_name</code> 인증서를 의심하기 전에 덮기. 그 ”다른 사람의 인증서”는 일반적으로 기본 서버의 인증서입니다.</span>
+                    </li>
+                    <li>
+                        <strong>파일에 있는 인증서의 순서</strong>
+                        <span>Nginx가 키 값이 잘못 맞는 경우, 키를 의심하기 전에 주문을 확인하십시오 - 서버 인증서는 먼저 오셔야합니다. 이 오류 메시지는 사람들이 잘못된 장소를 바라보고있는 것을 보냅니다.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>요약에 대하여</h2>
+                <p><code>nginx -t</code> 통과는 필요하고 충분하지 않습니다. 그것은 구성이 충전되는지 여부를 확인하는 경우, <strong>기억에 살고있는 인증서, 도메인을 알고 있기 전에 손을 흔들고 서버의 어떤 인증서가 있는지 결정하는 파일 주문</strong> 모든 것이 그가 검토하는 것 외에 일어난다.</p>
+                <p>이 메커니즘 중 어느 것도 그 자체로 잘못된 것이 아니며, 문제는 가짜 신뢰가 올바른 모습을 보이는 컨피그를 만드는 것입니다. 각 배치에서 각각 확인하지 않는다면 SSL 자동화 플랫폼은 발행 중 각 노드에 완전한 체인을 밀어 내고 수동으로 구성 편집 단계를 제거합니다.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>출처</h3>
+                    <ul>
+                        <li><a href="https://nginx.org/en/docs/http/configuring_https_servers.html" target="_blank" rel="noopener">nginx - HTTPS 서버 설정</a></li>
+                        <li><a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html" target="_blank" rel="noopener">잉크스 - ngx_http_ssl_module</a></li>
+                        <li><a href="https://nginx.org/en/docs/control.html" target="_blank" rel="noopener">nginx - nginx를 제어 (신호 및 재로드)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>관련 서비스 & 읽기</h2>
+                <p class="article-related-desc">이 페이지는 위의 주제에 직접 연결됩니다.</p>
+                <div class="related-grid">
+                    <a href="/ko/blog/incomplete-certificate-chain/" class="related-card">
+                        <h3>불완전한 인증 체인</h3>
+                        <p>왜 브라우저가 실패하는 동안 작동하는지 - 또 다른 주문 및 파일 선택 문제.</p>
+                    </a>
+                    <a href="/ko/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>인증서 종료 모니터링</h3>
+                        <p>”파일 업데이트, 서비스 재로드되지 않음”은 정확히 모니터링이 잡아야하는 것입니다.</p>
+                    </a>
+                    <a href="/ko/ssl/" class="related-card">
+                        <h3>SSL 인증서 자동화</h3>
+                        <p>발행에 각 노드에 자동으로 밀어 넣고, 수동 구성이 적습니다.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>편집 단계를 설정하는 수동 편집 단계를 제거합니다.</h2>
+                <p>Kineticlinks SSL 자동화 플랫폼은 발행 당 각 노드에 완전한 체인을 밀어 넣으며 서버별 업데이트는 손으로 없습니다.</p>
+                <div class="hero-actions">
+                    <a href="/ko/ssl/" class="btn btn-primary">SSL 플랫폼을 탐색하십시오</a>
+                    <a href="/ko/blog/" class="btn btn-secondary">모든 기사로 돌아가기</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>웹 서비스 운영을 위한 네트워크 기반.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ko/cdn/">콘텐츠 배달 네트워크 (CDN)</a>
+                    <a href="/ko/vps/">가상 개인 서버 (VPS)</a>
+                    <a href="/ko/idc/">IDC 건설</a>
+                    <a href="/ko/cloud/">공공 클라우드 솔루션</a>
+                    <a href="/ko/ssl/">SSL 인증서 자동화</a>
+                    <a href="/ko/speedtest/">중국 3대 통신사 속도 측정</a>
+                    <a href="/ko/icp-check/">ICP 등록 조회</a>
+                    <a href="/ko/blog/">기술 문서</a>
+                    <a href="/ko/#contact">문의하기</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 모든 권리 보유.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

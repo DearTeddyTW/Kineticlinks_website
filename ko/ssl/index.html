@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>SSL 인증서 자동화 - Kineticlinks</title>
+    <meta name="title" content="SSL 인증서 자동화 - Kineticlinks">
+    <meta name="description" content="SSL 인증서의 발급, 배포 및 검증을 자동화하세요. 필요에 따라 개인 키를 내부 네트워크에 보관할 수 있습니다.">
+    <meta name="keywords" content="SSL 인증서 자동화, 인증서 관리, 자동 재생, DV SSL, CDN SSL 배치, SSL API, 인증서 검토, 개인 키 관리">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ko/ssl/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/ssl/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/ssl/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/ssl/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/ssl/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/ssl/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/ssl/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/ssl/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/ssl/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/ssl/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/ssl/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/ko/ssl/">
+    <meta property="og:title" content="SSL 인증서 자동화 - Kineticlinks">
+    <meta property="og:description" content="SSL 인증서의 발급, 배포 및 검증을 자동화하세요. 필요에 따라 개인 키를 내부 네트워크에 보관할 수 있습니다.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ko/ssl/">
+    <meta property="twitter:title" content="SSL 인증서 자동화 - Kineticlinks">
+    <meta property="twitter:description" content="SSL 인증서의 발급, 배포 및 검증을 자동화하세요. 필요에 따라 개인 키를 내부 네트워크에 보관할 수 있습니다.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "SSL을 자동화하고 개인 키 보관 위치를 선택하세요",
+      "name": "SSL 인증서 자동화 - Kineticlinks",
+      "description": "SSL 인증서의 발급, 배포 및 검증을 자동화하세요. 필요에 따라 개인 키를 내부 네트워크에 보관할 수 있습니다.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/ko/ssl/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): WebApplication -->
+    <script type="application/ld+json">
+    {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "SSL을 자동화하고 개인 키 보관 위치를 선택하세요",
+          "url": "https://app.kineticlinks.net/register",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "SSL 인증서의 발급, 배포 및 검증을 자동화하세요. 필요에 따라 개인 키를 내부 네트워크에 보관할 수 있습니다.",
+          "publisher": {
+                "@type": "Organization",
+                "name": "Kineticlinks",
+                "url": "https://www.kineticlinks.net/"
+          },
+          "mainEntityOfPage": "https://www.kineticlinks.net/ko/ssl/"
+    }
+    </script>
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://www.kineticlinks.net/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "플랫폼",
+          "item": "https://www.kineticlinks.net/ko/#platforms"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SSL을 자동화하고 개인 키 보관 위치를 선택하세요",
+          "item": "https://www.kineticlinks.net/ko/ssl/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "플랫폼이 내 개인 키를 볼 수 있습니까?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "그것은 당신이 선택하는 모드에 달려 있습니다. 플랫폼 관리 키는 생성되고 암호화되어 저장되며, 기본적으로 다운로드할 수 없으며, 관리자가 그 계정에 대해 활성화해야 합니다.이 계정은 각 다운로드가 검토 기록에 기록됩니다. 와 와인-당신-온-CSR 키는 플랫폼에 전혀 도달하지 않습니다. 에이전트 모드에서 키는 에이전트가 자신의 꼬리에 생성하고 기계에 머무르며, 결코 업로드되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 DNS 공급자가 자동으로 검증될 수 있습니까?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현재 10개가 있습니다: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix 및 Akamai Edge DNS. 목록은 계속 성장하고 있습니다 - 당신의 경우에 그것에 없습니다 당신은 수동으로 확인하거나, 우리에게 그것을 추가하는 것에 대해 이야기 할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 CDN에 인증서를 배치 할 수 있습니까?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현재 7개가 있습니다: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext 및 CDN5. 배치가 완료되면 플랫폼은 여러 꼬리에서 연결하여 체인과 인증서가 실제로 살아 있다는 것을 확인하고 API 호출이 성공했다는 것을보고하는 대신."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인터넷에서 접근할 수 없는 서버에 배치할 수 있습니까?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예, 즉시 에이전트를 사용합니다. 하나의 리눅스 기계는 에이전트를 센터로 실행하고 SSH에 대한 인증서를 당신이 목록하는 기계에 설치합니다. Windows Server 2022에서 Linux 호스트 (nginx, haproxy, Apache) 및 IIS 모두 테스트되었으며 이전 Windows 버전은 아직 확인되지 않았으므로 먼저 깨질 수있는 하나를 시도하십시오. 키는 센터에서 생성되며 네트워크 내부에서만 여행합니다; 플랫폼은 그것을 볼 수 없습니다. 에이전트 패키지는 서명되어 있으므로 ssh-keygen -Y 확인으로 확인할 수 있습니다. 이 기능은 기업 계획을 필요로합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "누가 인증서를 발행하고 브라우저가 그것을 신뢰할 것인가?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인증서는 GoGetSSL DV CA에 의해 발행되며, USERTrust를 통해 공개적으로 신뢰할 수 있는 Sectigo 뿌리로 연결됩니다. 그 뿌리 배는 모든 주요 브라우저 및 운영 체제의 신뢰 스토어에, 그래서 아무도 아무것도 설치해야합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떻게 계산이 작동하는가? 월간 요금이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단일 도메인 인증서는 연 US$30부터, 와일드카드는 연 US$90부터 시작합니다. 계정 잔액으로 결제하며 유효 기간 내 재발급은 추가 비용 없이 가능합니다. Basic은 무료입니다. Pro(월 US$20)는 CDN 배포, DNS 검증, 에지 확인 기능을 최대 5명의 팀원에게 제공합니다. Enterprise(월 US$100)는 사내 에이전트와 팀원 수 무제한을 추가합니다. Pro는 14일 동안 체험할 수 있습니다. 종료되면 Basic으로 전환되며 자동으로 청구되지는 않습니다."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/ssl.css?v=e5d9515f">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="s-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/ko/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ko/#home">홈</a>
+                <a href="/ko/#services">서비스</a>
+                <a href="/ko/#platforms">플랫폼</a>
+                <a href="/ko/blog/">기술 문서</a>
+                <a href="/ko/#about">회사 소개</a>
+                <a href="/ko/#contact" class="btn btn-outline">문의하기</a>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn">한국어 ▼</button>
+                    <div class="lang-dropdown">
+                        <a href="/ssl/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/ssl/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/ssl/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/ssl/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/ssl/" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+                        <a href="/th/ssl/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/ssl/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/ssl/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/ssl/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기"
+                aria-expanded="false" aria-controls="primary-nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- Hero: the control that shows where the key lives -->
+    <header class="s-hero">
+        <div class="s-hero-said">
+            <h1 class="s-hero-title"><span>SSL 인증서 자동화</span><span>개인 키는 내부에 보관할 수 있습니다</span></h1>
+            <p class="s-hero-sentence">플랫폼 관리, 직접 생성한 CSR 제출, 사내 에이전트의 세 가지 방식을 제공합니다. 에이전트 방식은 사내에서 개인 키를 생성하고 보관합니다.</p>
+            <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action">계정 만들기</a>
+            <p class="s-hero-note">첫 인증서가 용도에 맞지 않으면 전액 환불됩니다.</p>
+        </div>
+
+        <div class="s-hero-stage">
+            <div class="s-key" data-ui data-key-picker>
+                <p class="s-key-label" id="s-key-label">모드를 선택하고 키가 실제로 어디에 있는지 확인하십시오.</p>
+
+                <div class="s-key-modes" role="radiogroup" aria-labelledby="s-key-label">
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m1" checked
+                               data-where="플랫폼에 의해 생성, 암호화 된 필드에 저장" data-path="플랫폼에서 고객 서버로 TLS를 통해 전송"
+                               data-reach="기본적으로 다운로드할 수 없습니다. 관리자는 계정에 대해 그것을 활성화해야하며, 그 후에 각 다운로드는 검토 기록에 기록됩니다." data-verdict="플랫폼이 그를 지키고 있다.">
+                        <span>플랫폼 관리</span>
+                    </label>
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m2"
+                               data-where="당신은 그것을 생성합니다; CSR만이 우리에게 도달합니다." data-path="개인 키를 전송하지 않으며 고객 환경에 보관합니다"
+                               data-reach="플랫폼에 절대 도달하지 못한다." data-verdict="플랫폼은 볼 수 없습니다.">
+                        <span>자신의 CSR을 가져오세요.</span>
+                    </label>
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m3"
+                               data-where="에이전트에 의해 생성 된 당신의 자신의 잔디와 거기에 유지" data-path="사내 네트워크에서만 지정한 장비에 SSH로 전송"
+                               data-reach="절대 업로드하지 않음" data-verdict="플랫폼은 볼 수 없습니다.">
+                        <span>에이전트</span>
+                    </label>
+                </div>
+
+                <dl class="s-key-out" aria-live="polite">
+                    <div class="s-key-row">
+                        <dt>열쇠가 생성되는 곳</dt>
+                        <dd data-key-where>플랫폼에 의해 생성, 암호화 된 필드에 저장</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>열쇠가 여행하는 곳</dt>
+                        <dd data-key-path>플랫폼에서 고객 서버로 TLS를 통해 전송</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>플랫폼이 읽을 수 있습니다.</dt>
+                        <dd data-key-reach>기본적으로 다운로드할 수 없습니다. 관리자는 계정에 대해 그것을 활성화해야하며, 그 후에 각 다운로드는 검토 기록에 기록됩니다.</dd>
+                    </div>
+                </dl>
+
+                <p class="s-key-verdict" data-key-verdict>플랫폼이 그를 지키고 있다.</p>
+                <p class="s-key-plan">에이전트 모드는 기업 계획을 필요로합니다.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- how-it-works: call and response -->
+    <section class="s-flow" aria-labelledby="s-flow-h">
+        <div class="s-wrap">
+            <h2 id="s-flow-h">실제로 어떤 작업을 하는가</h2>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">먼저 도메인을 제공하십시오.</p>
+                <div class="s-call"><span class="s-call-label">당신은 타입</span>example.com</div>
+                <div class="s-resp" data-ui><p>DNS 공급자가 발견되었습니다: Cloudflare. _acme-challenge TXT 레코드가 만들어졌으며, 전파를 기다리고 있습니다.</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">그 후에 그것은 자신을 검증하고 문제를 제기합니다.</p>
+                <div class="s-call"><span class="s-call-label">당신은 아무것도 하지 않는다</span>기다리는</div>
+                <div class="s-resp" data-ui><p>발행된 인증서 (GoGetSSL DV CA) 쇠사슬 : 사용자에 대한 신뢰를 Sectigo에 가져옵니다. 2026-10-25까지 유효한 2027-05-13.</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">마지막으로, 그것은 자신의 작업을 배치하고 검사합니다.</p>
+                <div class="s-call"><span class="s-call-label">당신이 던진 목표들</span>Alibaba Cloud, Tencent Cloud CDN, Apeiro8의 발음을 Alibaba Cloud [en]</div>
+                <div class="s-resp s-resp-wide" data-ui>
+                    <p class="s-resp-title">Edge 체크</p>
+                    <ul class="s-edges">
+                        <li><span class="s-edge-cc">TW</span><span class="s-edge-n">台北</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">JP</span><span class="s-edge-n">東京</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">DE</span><span class="s-edge-n">法蘭克福</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">US</span><span class="s-edge-n">弗吉尼亞</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">SG</span><span class="s-edge-n">新加坡</span><span class="s-edge-ok">OK</span></li>
+                    </ul>
+                    <p class="s-resp-note">성공적인 촉진은 그것이 작동하는 것을 증명하지 않는다. 플랫폼은 확인하기 위해 여러 옆 노드에서 연결됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- the chain of trust, in the material it used to be made of -->
+    <section class="s-chain" aria-labelledby="s-chain-h">
+        <div class="s-wrap">
+            <h2 id="s-chain-h">어떤 인증서가 실제로 보이는지</h2>
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">인증 체인 (예제)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">발행된</span><span class="f-v"><code>GoGetSSL DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">중간</span><span class="f-v"><code>USERTrust RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">신뢰 뿌리</span><span class="f-v"><code>Sectigo (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">만료일</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>체인은 완성되면 신뢰할 수 있습니다. 중간 인증서가 빠져 있으면 데스크톱 브라우저는 이를 자동으로 가져오는 경우가 많지만, 휴대전화나 명령줄 도구에서는 연결에 실패할 수 있습니다. 내 컴퓨터에서만 연결되는 이유가 여기에 있습니다. 예제 가치</figcaption>
+    </figure>
+        </div>
+    </section>
+
+    <!-- proof: the integrations as large tiles -->
+    <section class="s-int" aria-labelledby="s-int-h">
+        <div class="s-wrap">
+            <div class="s-int-head">
+                <h2 id="s-int-h">이미 사용하고 있는 것을 얻는다.</h2>
+                <p>DNS 공급자는 도메인 인증을 완료하고, CDN 목표는 배포를 받고, API 키가 손으로 배포되지 않습니다.</p>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">DNS 진정 <span class="s-int-count">10</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">GoDaddy</li>
+                    <li class="s-tile">NS1</li>
+                    <li class="s-tile">Namecheap</li>
+                    <li class="s-tile">Cloudflare</li>
+                    <li class="s-tile">AWS Route 53</li>
+                    <li class="s-tile">Tencent DNSPod</li>
+                    <li class="s-tile">Google Cloud DNS</li>
+                    <li class="s-tile">UltraDNS</li>
+                    <li class="s-tile">Constellix</li>
+                    <li class="s-tile">Akamai Edge DNS</li>
+                </ul>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">CDN 배치 <span class="s-int-count">7</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">Apeiro8 CDN</li>
+                    <li class="s-tile">Skycloud CDNRay</li>
+                    <li class="s-tile">CDNetworks</li>
+                    <li class="s-tile">Alibaba Cloud</li>
+                    <li class="s-tile">Tencent Cloud / EdgeOne</li>
+                    <li class="s-tile">EdgeNext</li>
+                    <li class="s-tile">CDN5</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Security -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>보안 및 통치</h2>
+                <p>오늘날 플랫폼이 하는 일 완전한 글쓰기, 여전히 놓친 것을 포함하여 플랫폼의 보안 페이지에 게시됩니다.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass-panel interactive">
+                    <h3>MFA 및 Sign-in 보호</h3>
+                    <p>진정화기 앱 및 복구 코드; 소유자는 팀 전체에 따라 필요할 수 있으며, 이상한 시간을 설정하고 어떤 네트워크가 가입 할 수 있습니다.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>5개의 롤, 제출된 허가</h3>
+                    <p>소유자, 관리자, 운영자, 청구 및 시청자. 각 API 경로는 필요한 허가를 선언하거나 자동 테스트가 건설을 실패합니다.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>사용 범위를 제한한 API 키</h3>
+                    <p>당신이 꼬리를 던지고 그들의 창조자의 허락을 넘어서는 결코; 그들은 종료 및 출처 IP 범위를 취하고, 그들의 창조자가 팀을 떠날 때 죽습니다.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>주문 승인 및 감사 기록</h3>
+                    <p>운영자 및 API 키의 주문은 먼저 승인을 필요로 할 수 있습니다. 서명, 허가 변경 및 키 다운로드는 CSV 또는 API를 통해 수출 가능하여 기록됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pricing -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>계획 및 가격</h2>
+                <p>인증서는 인증서에 따라 가격을 지불합니다; 자동화는 구독과 함께 제공됩니다.</p>
+            </div>
+            <div class="services-grid pricing-grid">
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Basic</h3>
+                    <p class="price"><span class="price-amount">무료</span> <span class="price-unit"></span></p>
+                    <p>인증서를 신청하고 관리할 수 있습니다. 자동화 기능은 포함되지 않으며 체험이 끝나면 Basic으로 전환됩니다.</p>
+                </div>
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Pro</h3>
+                    <p class="price"><span class="price-amount">US$20</span> <span class="price-unit">/month</span></p>
+                    <p>CDN 배포, DNS 검증, 에지 노드 확인을 지원하며 팀원은 최대 5명입니다. 연간 요금은 US$200로, 월간 요금 기준 2개월분을 절약할 수 있습니다.</p>
+                </div>
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Enterprise</h3>
+                    <p class="price"><span class="price-amount">US$100</span> <span class="price-unit">/month</span></p>
+                    <p>Pro 기능에 사내 에이전트와 팀원 수 무제한을 추가합니다. 연간 요금은 US$1,000로, 월간 요금 기준 2개월분을 절약할 수 있습니다.</p>
+                </div>
+            </div>
+            <div class="glass-panel price-includes">
+                <h3>인증서는 각 계획에 따라 동일한 비용으로 별도로 청구됩니다.</h3>
+                <ul class="feature-list">
+                    <li>단일 도메인 인증서는 연 US$30부터, 와일드카드는 연 US$90부터 시작합니다. 계정 잔액으로 결제하며 유효 기간 내 재발급은 추가 비용 없이 가능합니다.</li>
+                    <li>GoGetSSL DV CA에 의해 발행, 공공적으로 신뢰할 수있는 Sectigo 뿌리에 쇠사슬</li>
+                    <li>유효 기간 내에 출발한 후, 추가 요금 없이</li>
+                    <li>다중 도메인(SAN)과 12개월, 24개월, 36개월 기간은 견적을 문의해 주세요. 수량 할인이 제공됩니다.</li>
+                    <li>어떤 계획에 대한 인증서의 수에 대한 캡처가 없습니다.</li>
+                </ul>
+                <p class="price-note">Pro는 14일 동안 체험할 수 있습니다. 종료되면 Basic으로 전환되며 자동으로 청구되지는 않습니다. 첫 인증서가 용도에 맞지 않으면 전액 환불됩니다. TWD 또는 USD 은행 송금과 암호화폐로 충전할 수 있습니다. 송금 수수료는 송금인이 부담하며 대만의 통일 세금계산서(統一發票)를 발행합니다. 카드 결제는 준비 중입니다.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- faq: question index, one answer -->
+    <section class="s-faq" aria-labelledby="s-faq-h">
+        <div class="s-wrap">
+            <h2 id="s-faq-h">자주 묻는 질문들</h2>
+            <div class="s-faq-grid" data-faq>
+                <details class="s-q" open>
+                    <summary>플랫폼이 내 개인 키를 볼 수 있습니까?</summary>
+                    <div class="s-a"><p>그것은 당신이 선택하는 모드에 달려 있습니다. 플랫폼 관리 키는 생성되고 암호화되어 저장되며, 기본적으로 다운로드할 수 없으며, 관리자가 그 계정에 대해 활성화해야 합니다.이 계정은 각 다운로드가 검토 기록에 기록됩니다. 와 와인-당신-온-CSR 키는 플랫폼에 전혀 도달하지 않습니다. 에이전트 모드에서 키는 에이전트가 자신의 꼬리에 생성하고 기계에 머무르며, 결코 업로드되지 않습니다.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>어떤 DNS 공급자가 자동으로 검증될 수 있습니까?</summary>
+                    <div class="s-a"><p>현재 10개가 있습니다: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix 및 Akamai Edge DNS. 목록은 계속 성장하고 있습니다 - 당신의 경우에 그것에 없습니다 당신은 수동으로 확인하거나, 우리에게 그것을 추가하는 것에 대해 이야기 할 수 있습니다.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>어떤 CDN에 인증서를 배치 할 수 있습니까?</summary>
+                    <div class="s-a"><p>현재 7개가 있습니다: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext 및 CDN5. 배치가 완료되면 플랫폼은 여러 꼬리에서 연결하여 체인과 인증서가 실제로 살아 있다는 것을 확인하고 API 호출이 성공했다는 것을보고하는 대신.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>인터넷에서 접근할 수 없는 서버에 배치할 수 있습니까?</summary>
+                    <div class="s-a"><p>예, 즉시 에이전트를 사용합니다. 하나의 리눅스 기계는 에이전트를 센터로 실행하고 SSH에 대한 인증서를 당신이 목록하는 기계에 설치합니다. Windows Server 2022에서 Linux 호스트 (nginx, haproxy, Apache) 및 IIS 모두 테스트되었으며 이전 Windows 버전은 아직 확인되지 않았으므로 먼저 깨질 수있는 하나를 시도하십시오. 키는 센터에서 생성되며 네트워크 내부에서만 여행합니다; 플랫폼은 그것을 볼 수 없습니다. 에이전트 패키지는 서명되어 있으므로 ssh-keygen -Y 확인으로 확인할 수 있습니다. 이 기능은 기업 계획을 필요로합니다.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>누가 인증서를 발행하고 브라우저가 그것을 신뢰할 것인가?</summary>
+                    <div class="s-a"><p>인증서는 GoGetSSL DV CA에 의해 발행되며, USERTrust를 통해 공개적으로 신뢰할 수 있는 Sectigo 뿌리로 연결됩니다. 그 뿌리 배는 모든 주요 브라우저 및 운영 체제의 신뢰 스토어에, 그래서 아무도 아무것도 설치해야합니다.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>어떻게 계산이 작동하는가? 월간 요금이 있나요?</summary>
+                    <div class="s-a"><p>단일 도메인 인증서는 연 US$30부터, 와일드카드는 연 US$90부터 시작합니다. 계정 잔액으로 결제하며 유효 기간 내 재발급은 추가 비용 없이 가능합니다. Basic은 무료입니다. Pro(월 US$20)는 CDN 배포, DNS 검증, 에지 확인 기능을 최대 5명의 팀원에게 제공합니다. Enterprise(월 US$100)는 사내 에이전트와 팀원 수 무제한을 추가합니다. Pro는 14일 동안 체험할 수 있습니다. 종료되면 Basic으로 전환되며 자동으로 청구되지는 않습니다.</p></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- cta -->
+    <section class="s-cta">
+        <div class="s-wrap s-cta-grid">
+            <div class="s-cta-said">
+                <h2>당신의 검토를 통과해야합니까?</h2>
+                <p>플랫폼의 보안 기록은 공개적이며, 우리가 구축하지 않은 것을 포함합니다. 첫 번째 인증서를 요청하기 위해 계정을 만들거나 적합하지 않은 경우 완전히 환불 할 수 있습니다.</p>
+            </div>
+            <div class="s-cta-act">
+                <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">계좌 만들기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>웹 서비스 운영을 위한 네트워크 기반.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ko/cdn/">콘텐츠 배달 네트워크 (CDN)</a>
+                    <a href="/ko/vps/">가상 개인 서버 (VPS)</a>
+                    <a href="/ko/idc/">IDC 건설</a>
+                    <a href="/ko/cloud/">공공 클라우드 솔루션</a>
+                    <a href="/ko/ssl/">SSL 인증서 자동화</a>
+                    <a href="/ko/speedtest/">중국 3대 통신사 속도 측정</a>
+                    <a href="/ko/icp-check/">ICP 등록 조회</a>
+                    <a href="/ko/blog/">기술 문서</a>
+                    <a href="/ko/#contact">문의하기</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 모든 권리 보유.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>
