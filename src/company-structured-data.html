@@ -1,0 +1,47 @@
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Kineticlinks",
+      "url": "https://www.kineticlinks.net{{ lang_path }}",
+      "logo": "https://www.kineticlinks.net/assets/images/Kineticlinks.png",
+      "description": "{{ seo.description }}",
+      "legalName": "{{ company.legal_name }}",
+{{ company_alternate_name }}      "taxID": "61933373",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "南京東路四段180號5樓之4",
+        "addressLocality": "松山區",
+        "addressRegion": "臺北市",
+        "postalCode": "105",
+        "addressCountry": "TW"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "sales@kineticlinks.net",
+        "availableLanguage": ["zh-Hant", "en", "zh-Hans"]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/kineticlinks/",
+        "https://t.me/Kineticlinks"
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Kineticlinks",
+      "url": "https://www.kineticlinks.net{{ lang_path }}",
+      "inLanguage": "{{ lang_code }}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      }
+    }
+    </script>

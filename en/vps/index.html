@@ -74,7 +74,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Services",
-          "item": "https://www.kineticlinks.net/en/#services"
+          "item": "https://www.kineticlinks.net/en/products/#enterprise-services"
         },
         {
           "@type": "ListItem",
@@ -122,9 +122,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -133,6 +133,9 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
     <link rel="stylesheet" href="/css/pages.css?v=820116a6">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -148,22 +151,18 @@
 </head>
 
 <body class="p-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Main navigation">
             <a href="/en/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="/en/#home">Home</a>
-                <a href="/en/#services">Services</a>
-                <a href="/en/#platforms">Platforms</a>
+                <a href="/en/">Home</a>
+                <a href="/en/products/" aria-current="location">Products &amp; Tools</a>
                 <a href="/en/blog/">Blog</a>
-                <a href="/en/#about">About</a>
-                <a href="/en/#contact" class="btn btn-outline">Contact</a>
-
-                <!-- Language Switcher -->
+                <a href="/en/about/">About</a>
+                <a href="/en/contact/">Contact</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">English ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">English <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/vps/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/vps/" lang="en" hreflang="en" aria-current="page">English</a>
                         <a href="/zh-cn/vps/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
@@ -176,21 +175,21 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="Open menu"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Light mode" data-theme-dark="Dark mode" hidden>Light mode</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
         <div class="container breadcrumb">
             <a href="/en/">Home</a>
             <span>/</span>
-            <a href="/en/#services">Services</a>
+            <a href="/en/products/#enterprise-services">Services</a>
             <span>/</span>
             <span class="current">VPS Hosting</span>
         </div>
@@ -205,8 +204,8 @@
                 <p class="page-hero-subtitle">Dedicated resources and top-tier performance for stable, scalable applications</p>
                 <p>Kineticlinks VPS runs on NVMe SSD storage and top-tier CPUs, giving every instance a fully dedicated allocation of CPU, memory, and network bandwidth unaffected by other tenants. Scale up or down as needed, with automated backups and snapshots built in for performance and data safety alike.</p>
                 <div class="hero-actions">
-                    <a href="/en/#contact" class="btn btn-primary">Request a Hosting Quote</a>
-                    <a href="/en/#services" class="btn btn-secondary">View Other Services</a>
+                    <a href="/en/contact/" class="btn btn-primary">Request a Hosting Quote</a>
+                    <a href="/en/products/#enterprise-services" class="btn btn-secondary">View Other Services</a>
                 </div>
             </div>
             <figure class="p-hero-pic">
@@ -385,7 +384,7 @@
             <div class="cta-banner glass-panel">
                 <h2>Ready to Upgrade Your Hosting?</h2>
                 <p>Tell us your performance needs and budget, and we'll design the right VPS plan for you.</p>
-                <a href="/en/#contact" class="btn btn-primary">Talk to Us</a>
+                <a href="/en/contact/" class="btn btn-primary">Talk to Us</a>
             </div>
         </div>
     </section>
@@ -409,7 +408,7 @@
                     <a href="/en/speedtest/">Global 3-Network Speed Test</a>
                     <a href="/en/icp-check/">Live ICP filing lookup</a>
                     <a href="/en/blog/">Blog</a>
-                    <a href="/en/#contact">Contact</a>
+                    <a href="/en/contact/">Contact</a>
                     <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
                 </div>
             </div>

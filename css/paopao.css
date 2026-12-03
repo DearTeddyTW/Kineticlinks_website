@@ -1,0 +1,68 @@
+.site-paopao {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(12px, 3vw, 42px);
+    background: color-mix(in srgb, var(--accent-blue) 7%, var(--site-surface));
+}
+
+.site-paopao-label {
+    margin-bottom: 4px;
+    color: var(--accent-blue);
+    font-size: 0.875rem;
+    font-weight: 650;
+}
+
+.site-paopao-art {
+    display: block;
+    width: clamp(88px, 15vw, 166px);
+    height: auto;
+}
+
+.site-paopao-story {
+    margin-top: var(--site-gap);
+}
+
+.site-paopao-story .site-paopao-art {
+    width: clamp(164px, 26vw, 274px);
+    justify-self: center;
+}
+
+.site-paopao-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.site-paopao-badge {
+    width: clamp(45px, 5vw, 62px);
+    height: auto;
+    border-radius: 50%;
+}
+
+.site-paopao-story p:not(.site-paopao-label) {
+    max-width: 38em;
+    margin-top: 12px;
+    color: var(--text-secondary);
+}
+
+.site-paopao-contact {
+    width: min(100%, 20rem);
+    margin: clamp(12px, 2vw, 26px) auto 0;
+}
+
+@media (max-width: 650px) {
+    .site-paopao-contact {
+        width: min(68%, 13rem);
+    }
+}
+
+@media (max-width: 550px) {
+    .site-paopao-story {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .site-paopao-story .site-paopao-art {
+        width: min(66%, 220px);
+    }
+}

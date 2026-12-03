@@ -51,7 +51,6 @@
       "logo": "https://www.kineticlinks.net/assets/images/Kineticlinks.png",
       "description": "Tự động cấp và triển khai chứng chỉ SSL, tra cứu ICP tại Trung Quốc, kiểm tra tên miền miễn phí và đo tốc độ kết nối.",
       "legalName": "Kineticlinks Digital Technology CO., LTD.",
-      "alternateName": "一隻小貓貓數位科技有限公司",
       "taxID": "61933373",
       "address": {
         "@type": "PostalAddress",
@@ -111,9 +110,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,7 +120,10 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <link rel="stylesheet" href="/css/home.css?v=59e3f594">
+    <link rel="stylesheet" href="/css/home.css?v=9165e632">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -137,22 +139,18 @@
 </head>
 
 <body class="b-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Kinetic<span>links</span></a>
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="#home">Trang chủ</a>
-                <a href="#services">Dịch vụ</a>
-                <a href="#platforms">Nền tảng</a>
+                <a href="/vi/" aria-current="page">Trang chủ</a>
+                <a href="/vi/products/">Sản phẩm và công cụ</a>
                 <a href="/vi/blog/">Bài viết</a>
-                <a href="#about">Giới thiệu</a>
-                <a href="#contact" class="btn btn-outline">Liên hệ</a>
-                
-                <!-- Language Switcher -->
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">Tiếng Việt ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
@@ -165,14 +163,14 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="Mở menu"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <main id="main">
 
@@ -183,7 +181,7 @@
                 <p>Tự động cấp và triển khai chứng chỉ cho website, với tùy chọn lưu khóa riêng trong mạng nội bộ của bạn.</p>
                 <div class="b-hero-actions">
                     <a class="btn btn-primary" href="/vi/ssl/">Tìm hiểu về SSL</a>
-                    <a class="btn btn-secondary" href="#contact">Liên hệ</a>
+                    <a class="btn btn-secondary" href="/vi/contact/">Liên hệ</a>
                 </div>
             </div>
             <figure class="b-tile b-pic">
@@ -271,46 +269,13 @@
     </section>
 
 
-    <!-- Stats / About Section -->
-    <section id="about" class="about section">
+    <section id="about" class="section" aria-labelledby="home-about-title">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-text">
-                    <h2>Công nghệ-Driven<br>Đội</h2>
-                    <p>Kineticlinks phát triển và vận hành hệ thống tự động hóa chứng chỉ SSL, tra cứu hồ sơ ICP, kiểm tra bảo mật tên miền và đo tốc độ ba nhà mạng Trung Quốc. Với CDN, VPS, trung tâm dữ liệu và đám mây công cộng, chúng tôi phối hợp với các nhà cung cấp để thiết kế, tích hợp và hỗ trợ bằng tiếng Trung.</p>
-                    <div class="stats-grid">
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">24/7</h3>
-                            <p>Gặp một người, không phải một chiếc vé</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">17</h3>
-                            <p>DNS và CDN nhà cung cấp tích hợp</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">4</h3>
-                            <p>Các nền tảng và công cụ chúng tôi xây dựng và chạy</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">3</h3>
-                            <p>Mạng lưới Trung Quốc được đo lường trực tiếp</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image glass-panel">
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="code-snippet">
-                        <pre><code>const kineticlinks = {
-  operates: ['SSL', 'ICP-Check', 'Audit', 'Speedtest'],
-  resells: ['CDN', 'VPS', 'IDC', 'Cloud'],
-  integrations: 17,
-  support: () => 'Một người, không phải một con quái'
-};</code></pre>
-                    </div>
-                </div>
+            <div class="section-header">
+                <h2 id="home-about-title">Giới thiệu Kineticlinks</h2>
+                <p>Kineticlinks phát triển và vận hành hệ thống tự động hóa chứng chỉ SSL, tra cứu hồ sơ ICP, kiểm tra bảo mật tên miền và đo tốc độ ba nhà mạng Trung Quốc. Với CDN, VPS, trung tâm dữ liệu và đám mây công cộng, chúng tôi phối hợp với các nhà cung cấp để thiết kế, tích hợp và hỗ trợ bằng tiếng Trung.</p>
             </div>
+            <a class="btn btn-secondary" href="/vi/about/">Giới thiệu</a>
         </div>
     </section>
 
@@ -389,86 +354,13 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section">
+    <section id="contact" class="section" aria-labelledby="home-contact-title">
         <div class="container">
-            <div class="contact-card glass-panel">
-                <div class="contact-info">
-                    <h2>Trao đổi về<br>hạ tầng của bạn</h2>
-                    <p>Gửi yêu cầu qua biểu mẫu hoặc các kênh bên dưới. Đội ngũ kỹ thuật sẽ xem xét và liên hệ lại.</p>
-                    <div class="contact-details">
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect width="20" height="16" x="2" y="4" rx="2" />
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                            </svg>
-                            <span>sales@kineticlinks.net</span>
-                        </div>
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M21.5 4.5 2.5 12.5l6 2 2 6 3.5-4.5" />
-                                <path d="m21.5 4.5-8 15" />
-                                <path d="m8.5 14.5 13-10" />
-                            </svg>
-                            <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram: @Kineticlinks</a>
-                        </div>
-                    </div>
-                    <!-- The registered entity behind the site. One place, on the
-                         page crawlers read most, with the same values as the
-                         Organization JSON-LD above — structured data is supposed
-                         to describe what the page actually shows. -->
-                    <address class="company-line">
-                        <span class="company-label">Công ty</span>
-                        Kineticlinks Digital Technology CO., LTD.<br>
-                        一隻小貓貓數位科技有限公司<br>
-                        Tax ID 61933373<br>
-                        5F.-4, số 180, phần 4, Nanjing E. Rd., Songshan Dist., Thành phố Taipei 105, Đài Loan
-                    </address>
-                </div>
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
-                    data-sending="Đang gửi…"
-                    data-success="Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm."
-                    data-failed="Không thể gửi yêu cầu. Vui lòng thử lại hoặc gửi email trực tiếp."
-                    data-network-error="Lỗi kết nối. Vui lòng thử lại sau.">
-                    <input type="hidden" name="access_key" value="fdd610df-9f38-4956-950c-a92d51f485e2">
-                    <input type="hidden" name="subject" value="來自 Kineticlinks 官網的新聯絡信件">
-                    <input type="hidden" name="from_name" value="Kineticlinks 官網系統">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-                    <div class="form-group">
-                        <input type="text" id="name" name="Name" required placeholder=" ">
-                        <label for="name">Họ tên hoặc tên công ty</label>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="Email" required placeholder=" ">
-                        <label for="email">Địa chỉ email</label>
-                    </div>
-                    <div class="form-group">
-                        <select id="service" name="Service" required aria-label="Chọn dịch vụ bạn quan tâm">
-                            <option value="" disabled selected>Chọn dịch vụ bạn quan tâm</option>
-                            <!-- Use the visible option text as the submitted value for the notification email. -->
-                            <option>Tự động hóa chứng chỉ SSL</option>
-                            <option>Tra cứu hồ sơ ICP</option>
-                            <option>Đánh giá bề mặt tấn công EASM</option>
-                            <option>Mạng phân phối nội dung (CDN)</option>
-                            <option>Máy chủ ảo (VPS)</option>
-                            <option>Trung tâm dữ liệu và dịch vụ đặt máy chủ</option>
-                            <option>Đám mây công cộng</option>
-                            <option>Tên miền đã đăng ký ICP và triển khai xuyên biên giới</option>
-                            <option>Chưa chắc, tôi muốn được tư vấn trước</option>
-                            <option>Khác</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
-                        <label for="message">Nội dung yêu cầu</label>
-                        <p id="message-hint" class="contact-form-hint">Bạn có thể ghi tên miền, ví dụ example.com, và vấn đề đang gặp.</p>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Gửi yêu cầu</button>
-                </form>
+            <div class="section-header">
+                <h2 id="home-contact-title">Liên hệ Kineticlinks</h2>
+                <p>Trao đổi với chúng tôi về SSL, hồ sơ ICP, đánh giá bề mặt tấn công của tên miền hoặc mạng doanh nghiệp.</p>
             </div>
+            <a class="btn btn-primary" href="/vi/contact/">Liên hệ</a>
         </div>
     </section>
 
@@ -492,7 +384,7 @@
                     <a href="/vi/easm/">Đánh giá bề mặt tấn công EASM</a>
                     <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
                     <a href="/vi/blog/">Bài viết</a>
-                    <a href="#contact">Liên hệ</a>
+                    <a href="/vi/contact/">Liên hệ</a>
                 </div>
             </div>
             <div class="footer-bottom">

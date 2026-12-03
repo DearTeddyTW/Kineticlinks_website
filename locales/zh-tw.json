@@ -7,11 +7,86 @@
   "nav": {
     "home": "首頁",
     "services": "服務項目",
-    "platforms": "平台產品",
+    "platforms": "產品與工具",
     "blog": "技術文章",
-    "about": "關於我們",
+    "about": "關於公司",
     "contact": "聯絡我們",
-    "menu": "開啟選單"
+    "menu": "開啟選單",
+    "products": "產品與工具",
+    "primary": "主選單",
+    "theme_light": "切換淺色",
+    "theme_dark": "切換深色"
+  },
+  "company_pages": {
+    "skip": "跳到主要內容",
+    "footer_nav": "頁尾導覽",
+    "company_info": "公司資訊",
+    "company_email": "公司信箱",
+    "products": {
+      "intro": "從網站憑證與網域管理，到企業網路與跨境連線。",
+      "categories": "產品分類",
+      "pagination": "產品分頁",
+      "prev": "上一頁",
+      "next": "下一頁",
+      "certs_title": "憑證與備案",
+      "certs_desc": "管理網站的 HTTPS 憑證，也能在部署中國境內節點前查核 ICP 備案。",
+      "ssl_desc": "集中購買與管理多個網域的 SSL／TLS 憑證。",
+      "ssl_dns": "支援 DNS 自動驗證與 CDN 部署",
+      "ssl_modes": "平台代管、自備 CSR 或內網 Agent",
+      "ssl_link": "前往 SSL 憑證自動化",
+      "icp_desc": "查詢網域在中國的 ICP 備案狀態與備案資訊。",
+      "icp_record": "核對備案號、主體與備案狀態",
+      "icp_deploy": "部署中國境內節點前先確認",
+      "icp_link": "前往 ICP 備案查詢",
+      "tools_title": "網域健檢與連線測試",
+      "tools_desc": "從外部檢查網域曝險，或比較不同電信網路的連線品質。",
+      "tools_tab": "健檢與測速",
+      "easm_desc": "免費健檢網域，從公開資訊找出對外暴露的風險。",
+      "easm_checks": "檢查子網域、TLS 憑證與郵件驗證",
+      "easm_results": "依風險等級整理健檢結果",
+      "easm_link": "前往 EASM 曝險評估",
+      "speed_mark": "三網",
+      "speed_desc": "從不同地區測試連線，辨識跨境網路的瓶頸。",
+      "speed_carriers": "分開看中國電信、聯通與移動的結果",
+      "speed_metrics": "比較延遲、抖動與封包遺失",
+      "speed_link": "前往三網測速",
+      "enterprise_title": "企業網路與雲端服務",
+      "enterprise_desc": "由上游供應商提供基礎資源，Kineticlinks 協助規劃、整合與中文支援。",
+      "enterprise_tab": "企業服務",
+      "cdn_note": "網站內容加速",
+      "vps_note": "虛擬伺服器",
+      "idc_title": "IDC 機房建置",
+      "idc_note": "設備部署與代管",
+      "cloud_title": "公有雲架構",
+      "cloud_note": "混合雲與搬遷規劃"
+    },
+    "about": {
+      "title": "關於 Kineticlinks",
+      "intro": "我們在台灣營運 SSL 憑證自動化與 ICP 備案查詢工具，並提供企業網路與雲端整合服務。",
+      "work": "我們負責的工作",
+      "tools": "自營工具",
+      "tools_desc": "我們開發與營運 SSL 憑證自動化、ICP 備案查詢、EASM 曝險評估和三網測速。",
+      "services_desc": "CDN、VPS、IDC 機房與公有雲基礎資源由上游供應商提供。我們負責架構規劃、技術整合與中文支援。",
+      "registry": "公司登記資訊",
+      "name": "公司名稱",
+      "tax_label": "統一編號",
+      "address": "公司地址",
+      "registry_link": "查詢商工登記",
+      "mascot": "Kineticlinks 吉祥物",
+      "paopao_title": "認識泡泡",
+      "paopao_story": "泡泡喜歡趴在鍵盤上，有時還會踩幾下。有一次，牠自己開了電視，竟然在 YouTube 上看起寫程式的教學。",
+      "paopao_note": "我們一直覺得，泡泡上輩子大概是個工程師。",
+      "paopao_alt": "泡泡拿著遙控器，專心看電視上的程式教學"
+    },
+    "contact": {
+      "title": "聯絡 Kineticlinks",
+      "intro": "SSL、ICP、網域曝險評估與企業網路諮詢。",
+      "channels": "公司聯絡方式",
+      "view_company": "查看公司資訊",
+      "form_title": "告訴我們你的需求",
+      "service_label": "服務項目",
+      "paopao_alt": "戴圓眼鏡的工程師泡泡在筆電前回覆電子郵件"
+    }
   },
   "hero": {
     "badge": "Next-Gen IT Infrastructure",
@@ -4334,6 +4409,18 @@
       "title": "開始網域資安健檢",
       "desc": "準備已獲授權的主網域和聯絡 Email，即可開啟免費健檢。",
       "button": "開始免費健檢"
+    }
+  },
+  "recommendations": {
+    "title": "網站經營推薦工具",
+    "disclosure": "此區含聯盟連結。若你透過連結購買或訂閱，Kineticlinks 可能獲得佣金。",
+    "namecheap": {
+      "description": "查詢網域是否可註冊，並比較首年與續約費用。",
+      "cta": "查詢網域"
+    },
+    "proton_pass": {
+      "description": "建立並儲存強密碼，管理網域註冊商和網站後台的登入資料。",
+      "cta": "查看 Proton Pass 方案"
     }
   },
   "home_faq": {

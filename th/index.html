@@ -51,7 +51,6 @@
       "logo": "https://www.kineticlinks.net/assets/images/Kineticlinks.png",
       "description": "ออกและติดตั้งใบรับรอง SSL อัตโนมัติ ตรวจสอบ ICP ของจีน ประเมินความเสี่ยงโดเมนฟรี และทดสอบเครือข่าย",
       "legalName": "Kineticlinks Digital Technology CO., LTD.",
-      "alternateName": "一隻小貓貓數位科技有限公司",
       "taxID": "61933373",
       "address": {
         "@type": "PostalAddress",
@@ -111,9 +110,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,7 +120,10 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <link rel="stylesheet" href="/css/home.css?v=59e3f594">
+    <link rel="stylesheet" href="/css/home.css?v=9165e632">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -137,22 +139,18 @@
 </head>
 
 <body class="b-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Kinetic<span>links</span></a>
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="เมนูหลัก">
+            <a href="/th/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="#home">หน้าแรก</a>
-                <a href="#services">บริการ</a>
-                <a href="#platforms">แพลตฟอร์ม</a>
+                <a href="/th/" aria-current="page">หน้าแรก</a>
+                <a href="/th/products/">ผลิตภัณฑ์และเครื่องมือ</a>
                 <a href="/th/blog/">บทความ</a>
-                <a href="#about">เกี่ยวกับเรา</a>
-                <a href="#contact" class="btn btn-outline">ติดต่อเรา</a>
-                
-                <!-- Language Switcher -->
+                <a href="/th/about/">เกี่ยวกับเรา</a>
+                <a href="/th/contact/">ติดต่อเรา</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">ไทย ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">ไทย <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
@@ -165,14 +163,14 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="เปิดเมนู"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="โหมดสว่าง" data-theme-dark="โหมดมืด" hidden>โหมดสว่าง</button>
+                <button class="mobile-menu-btn" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <main id="main">
 
@@ -183,7 +181,7 @@
                 <p>ออกและติดตั้งใบรับรองเว็บไซต์โดยอัตโนมัติ พร้อมตัวเลือกเก็บคีย์ส่วนตัวไว้ในเครือข่ายของคุณ</p>
                 <div class="b-hero-actions">
                     <a class="btn btn-primary" href="/th/ssl/">ดูระบบจัดการ SSL</a>
-                    <a class="btn btn-secondary" href="#contact">ติดต่อเรา</a>
+                    <a class="btn btn-secondary" href="/th/contact/">ติดต่อเรา</a>
                 </div>
             </div>
             <figure class="b-tile b-pic">
@@ -271,46 +269,13 @@
     </section>
 
 
-    <!-- Stats / About Section -->
-    <section id="about" class="about section">
+    <section id="about" class="section" aria-labelledby="home-about-title">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-text">
-                    <h2>เทคโนโลยีขับเคลื่อน<br>ทีม</h2>
-                    <p>Kineticlinks พัฒนาและดูแลระบบจัดการใบรับรอง SSL อัตโนมัติ เครื่องมือตรวจสอบ ICP เครื่องมือตรวจความปลอดภัยของโดเมน และระบบทดสอบเครือข่ายจีนสามค่าย สำหรับ CDN, VPS, ศูนย์ข้อมูล และพับลิกคลาวด์ เราช่วยวางโครงสร้าง รวมบริการ และประสานงานเป็นภาษาจีน</p>
-                    <div class="stats-grid">
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">24/7</h3>
-                            <p>เข้าถึงคนไม่ใช่ตั๋ว</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">17</h3>
-                            <p>ผู้ให้บริการ DNS และ CDN ที่รวม</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">4</h3>
-                            <p>พื้นที่และเครื่องมือที่เราสร้างและทํางาน</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">3</h3>
-                            <p>เครือข่ายจีนโดยตรงวัด</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image glass-panel">
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="code-snippet">
-                        <pre><code>const kineticlinks = {
-  operates: ['SSL', 'ICP-Check', 'Audit', 'Speedtest'],
-  resells: ['CDN', 'VPS', 'IDC', 'Cloud'],
-  integrations: 17,
-  support: () => 'คนหนึ่งไม่ใช่กระต่าย'
-};</code></pre>
-                    </div>
-                </div>
+            <div class="section-header">
+                <h2 id="home-about-title">เกี่ยวกับ Kineticlinks</h2>
+                <p>Kineticlinks พัฒนาและดูแลระบบจัดการใบรับรอง SSL อัตโนมัติ เครื่องมือตรวจสอบ ICP เครื่องมือตรวจความปลอดภัยของโดเมน และระบบทดสอบเครือข่ายจีนสามค่าย สำหรับ CDN, VPS, ศูนย์ข้อมูล และพับลิกคลาวด์ เราช่วยวางโครงสร้าง รวมบริการ และประสานงานเป็นภาษาจีน</p>
             </div>
+            <a class="btn btn-secondary" href="/th/about/">เกี่ยวกับเรา</a>
         </div>
     </section>
 
@@ -389,86 +354,13 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section">
+    <section id="contact" class="section" aria-labelledby="home-contact-title">
         <div class="container">
-            <div class="contact-card glass-panel">
-                <div class="contact-info">
-                    <h2>ปรึกษาเรื่อง<br>เครือข่ายและคลาวด์</h2>
-                    <p>ติดต่อเราผ่านแบบฟอร์มหรือช่องทางด้านล่าง ทีมเทคนิคจะตรวจสอบข้อมูลและติดต่อกลับ</p>
-                    <div class="contact-details">
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect width="20" height="16" x="2" y="4" rx="2" />
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                            </svg>
-                            <span>sales@kineticlinks.net</span>
-                        </div>
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M21.5 4.5 2.5 12.5l6 2 2 6 3.5-4.5" />
-                                <path d="m21.5 4.5-8 15" />
-                                <path d="m8.5 14.5 13-10" />
-                            </svg>
-                            <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram: @Kineticlinks</a>
-                        </div>
-                    </div>
-                    <!-- The registered entity behind the site. One place, on the
-                         page crawlers read most, with the same values as the
-                         Organization JSON-LD above — structured data is supposed
-                         to describe what the page actually shows. -->
-                    <address class="company-line">
-                        <span class="company-label">บริษัท</span>
-                        Kineticlinks Digital Technology CO., LTD.<br>
-                        一隻小貓貓數位科技有限公司<br>
-                        Tax ID 61933373<br>
-                        5F.-4, No. 180, Sec. 4, Nanjing E. Rd., Songshan Dist., เมืองไต้หวัน 105, ไต้หวัน
-                    </address>
-                </div>
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
-                    data-sending="กำลังส่ง…"
-                    data-success="ขอบคุณที่ติดต่อเรา ทีมงานจะติดต่อกลับโดยเร็ว"
-                    data-failed="ส่งข้อความไม่สำเร็จ โปรดลองใหม่หรือติดต่อเราทางอีเมล"
-                    data-network-error="เกิดข้อผิดพลาดของเครือข่าย โปรดลองใหม่อีกครั้ง">
-                    <input type="hidden" name="access_key" value="fdd610df-9f38-4956-950c-a92d51f485e2">
-                    <input type="hidden" name="subject" value="來自 Kineticlinks 官網的新聯絡信件">
-                    <input type="hidden" name="from_name" value="Kineticlinks 官網系統">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-                    <div class="form-group">
-                        <input type="text" id="name" name="Name" required placeholder=" ">
-                        <label for="name">ชื่อหรือชื่อบริษัท</label>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="Email" required placeholder=" ">
-                        <label for="email">อีเมล</label>
-                    </div>
-                    <div class="form-group">
-                        <select id="service" name="Service" required aria-label="เลือกบริการที่สนใจ">
-                            <option value="" disabled selected>เลือกบริการที่สนใจ</option>
-                            <!-- Use the visible option text as the submitted value for the notification email. -->
-                            <option>จัดการใบรับรอง SSL อัตโนมัติ</option>
-                            <option>ตรวจสอบการจดทะเบียน ICP</option>
-                            <option>ประเมินความเสี่ยงภายนอก EASM</option>
-                            <option>บริการ CDN</option>
-                            <option>โฮสติ้ง VPS</option>
-                            <option>ศูนย์ข้อมูลและบริการวางเซิร์ฟเวอร์</option>
-                            <option>พับลิกคลาวด์</option>
-                            <option>โดเมนที่จดทะเบียน ICP และการให้บริการข้ามประเทศ</option>
-                            <option>ยังไม่แน่ใจ ขอคำแนะนำก่อน</option>
-                            <option>อื่น ๆ</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
-                        <label for="message">รายละเอียดที่ต้องการ</label>
-                        <p id="message-hint" class="contact-form-hint">ระบุโดเมน เช่น example.com และปัญหาที่กำลังพบได้</p>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">ส่งข้อความ</button>
-                </form>
+            <div class="section-header">
+                <h2 id="home-contact-title">ติดต่อ Kineticlinks</h2>
+                <p>สอบถามเรื่อง SSL การจดทะเบียน ICP การประเมินความเสี่ยงของโดเมน หรือเครือข่ายองค์กร</p>
             </div>
+            <a class="btn btn-primary" href="/th/contact/">ติดต่อเรา</a>
         </div>
     </section>
 
@@ -492,7 +384,7 @@
                     <a href="/th/easm/">ประเมินความเสี่ยงภายนอก EASM</a>
                     <a href="/th/speedtest/">ทดสอบเครือข่ายจีน 3 ค่าย</a>
                     <a href="/th/blog/">บทความ</a>
-                    <a href="#contact">ติดต่อเรา</a>
+                    <a href="/th/contact/">ติดต่อเรา</a>
                 </div>
             </div>
             <div class="footer-bottom">

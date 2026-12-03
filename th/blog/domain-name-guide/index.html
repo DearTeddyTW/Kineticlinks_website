@@ -101,9 +101,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -111,8 +111,11 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
     <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -128,22 +131,18 @@
 </head>
 
 <body class="a-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="เมนูหลัก">
             <a href="/th/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="/th/#home">หน้าแรก</a>
-                <a href="/th/#services">บริการ</a>
-                <a href="/th/#platforms">แพลตฟอร์ม</a>
-                <a href="/th/blog/">บทความ</a>
-                <a href="/th/#about">เกี่ยวกับเรา</a>
-                <a href="/th/#contact" class="btn btn-outline">ติดต่อเรา</a>
-
-                <!-- Language Switcher -->
+                <a href="/th/">หน้าแรก</a>
+                <a href="/th/products/">ผลิตภัณฑ์และเครื่องมือ</a>
+                <a href="/th/blog/" aria-current="location">บทความ</a>
+                <a href="/th/about/">เกี่ยวกับเรา</a>
+                <a href="/th/contact/">ติดต่อเรา</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">ไทย ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">ไทย <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/blog/domain-name-guide/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/blog/domain-name-guide/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/blog/domain-name-guide/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
@@ -156,14 +155,14 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="เปิดเมนู"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="โหมดสว่าง" data-theme-dark="โหมดมืด" hidden>โหมดสว่าง</button>
+                <button class="mobile-menu-btn" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
@@ -389,7 +388,7 @@
                     <a href="/th/speedtest/">ทดสอบเครือข่ายจีน 3 ค่าย</a>
                     <a href="/th/icp-check/">ตรวจสอบการจดทะเบียน ICP</a>
                     <a href="/th/blog/">บทความ</a>
-                    <a href="/th/#contact">ติดต่อเรา</a>
+                    <a href="/th/contact/">ติดต่อเรา</a>
                     <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
                 </div>
             </div>

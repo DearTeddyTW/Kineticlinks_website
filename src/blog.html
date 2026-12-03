@@ -76,9 +76,7 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+{{ site_icons }}
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -88,37 +86,10 @@
     <link rel="stylesheet" href="/css/style.css?v={{ css_v }}">
     <link rel="stylesheet" href="/css/blog.css?v={{ blog_css_v }}">
     <link rel="stylesheet" href="/css/frag.css?v={{ frag_css_v }}">
-{{ analytics }}</head>
+{{ site_theme_assets }}{{ site_header_css }}{{ analytics }}</head>
 
 <body class="g-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="{{ lang_path }}" class="logo">Kinetic<span>links</span></a>
-            <div class="nav-links" id="primary-nav">
-                <a href="{{ lang_path }}#home">{{ nav.home }}</a>
-                <a href="{{ lang_path }}#services">{{ nav.services }}</a>
-                <a href="{{ lang_path }}#platforms">{{ nav.platforms }}</a>
-                <a href="{{ lang_path }}blog/">{{ nav.blog }}</a>
-                <a href="{{ lang_path }}#about">{{ nav.about }}</a>
-                <a href="{{ lang_path }}#contact" class="btn btn-outline">{{ nav.contact }}</a>
-
-                <!-- Language Switcher -->
-                <div class="lang-switcher">
-                    <button class="lang-btn">{{ current_lang_name }} ▼</button>
-                    <div class="lang-dropdown">
-{{ language_links }}
-                    </div>
-                </div>
-            </div>
-            <button class="mobile-menu-btn" type="button" aria-label="{{ nav.menu }}"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+{{ site_header }}
 
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
@@ -137,7 +108,7 @@
             <h1 class="g-enter">{{ blog.title }}</h1>
             <p class="g-lead g-enter">{{ blog.subtitle }}</p>
             <p>{{ blog.desc }}</p>
-        </div>
+{{ blog_recommendation_link }}        </div>
     </section>
 
     <!-- What this site's own platforms return, on the first screen. -->
@@ -172,7 +143,7 @@
                     <a href="{{ lang_path }}speedtest/">{{ platforms.speedtest.title }}</a>
                     <a href="{{ lang_path }}icp-check/">{{ platforms.icp_check.title }}</a>
                     <a href="{{ lang_path }}blog/">{{ nav.blog }}</a>
-                    <a href="{{ lang_path }}#contact">{{ nav.contact }}</a>
+                    <a href="{{ nav_contact_url }}">{{ nav.contact }}</a>
                     <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
                 </div>
             </div>

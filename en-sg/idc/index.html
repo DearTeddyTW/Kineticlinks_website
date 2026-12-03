@@ -74,7 +74,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Services",
-          "item": "https://www.kineticlinks.net/en-sg/#services"
+          "item": "https://www.kineticlinks.net/en-sg/products/#enterprise-services"
         },
         {
           "@type": "ListItem",
@@ -122,9 +122,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -133,6 +133,9 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
     <link rel="stylesheet" href="/css/pages.css?v=820116a6">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -148,22 +151,18 @@
 </head>
 
 <body class="p-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Main navigation">
             <a href="/en-sg/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="/en-sg/#home">Home</a>
-                <a href="/en-sg/#services">Services</a>
-                <a href="/en-sg/#platforms">Platforms</a>
+                <a href="/en-sg/">Home</a>
+                <a href="/en-sg/products/" aria-current="location">Products &amp; Tools</a>
                 <a href="/en-sg/blog/">Blog</a>
-                <a href="/en-sg/#about">About</a>
-                <a href="/en-sg/#contact" class="btn btn-outline">Contact</a>
-
-                <!-- Language Switcher -->
+                <a href="/en-sg/about/">About</a>
+                <a href="/en-sg/contact/">Contact</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">English (Singapore) ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">English (Singapore) <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/idc/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/idc/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/idc/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
@@ -176,21 +175,21 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="Open menu"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Light mode" data-theme-dark="Dark mode" hidden>Light mode</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
         <div class="container breadcrumb">
             <a href="/en-sg/">Home</a>
             <span>/</span>
-            <a href="/en-sg/#services">Services</a>
+            <a href="/en-sg/products/#enterprise-services">Services</a>
             <span>/</span>
             <span class="current">Buildout and Colocation</span>
         </div>
@@ -205,8 +204,8 @@
                 <p class="page-hero-subtitle">From planning to deployment, building enterprise-grade secure data centers</p>
                 <p>Hardware procurement, network architecture, dual BGP uplinks and physical deployment, alongside 24/7 on-site monitoring by the facility, to build a data centre matched to your scale and security needs.</p>
                 <div class="hero-actions">
-                    <a href="/en-sg/#contact" class="btn btn-primary">Book a Buildout Consultation</a>
-                    <a href="/en-sg/#services" class="btn btn-secondary">View Other Services</a>
+                    <a href="/en-sg/contact/" class="btn btn-primary">Book a Buildout Consultation</a>
+                    <a href="/en-sg/products/#enterprise-services" class="btn btn-secondary">View Other Services</a>
                 </div>
             </div>
             <figure class="p-hero-pic">
@@ -385,7 +384,7 @@
             <div class="cta-banner glass-panel">
                 <h2>Ready to Plan Your Dedicated Facility?</h2>
                 <p>Talk to our infrastructure consultants about your buildout requirements and get a custom plan.</p>
-                <a href="/en-sg/#contact" class="btn btn-primary">Book a Consultation</a>
+                <a href="/en-sg/contact/" class="btn btn-primary">Book a Consultation</a>
             </div>
         </div>
     </section>
@@ -409,7 +408,7 @@
                     <a href="/en-sg/speedtest/">Global 3-Network Speed Test</a>
                     <a href="/en-sg/icp-check/">Live ICP filing lookup</a>
                     <a href="/en-sg/blog/">Blog</a>
-                    <a href="/en-sg/#contact">Contact</a>
+                    <a href="/en-sg/contact/">Contact</a>
                     <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
                 </div>
             </div>

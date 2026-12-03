@@ -11,7 +11,82 @@
     "blog": "Blog",
     "about": "About",
     "contact": "Contact",
-    "menu": "Open menu"
+    "menu": "Open menu",
+    "products": "Products & Tools",
+    "primary": "Main navigation",
+    "theme_light": "Light mode",
+    "theme_dark": "Dark mode"
+  },
+  "company_pages": {
+    "skip": "Skip to main content",
+    "footer_nav": "Footer navigation",
+    "company_info": "Company information",
+    "company_email": "Company email",
+    "products": {
+      "intro": "Tools for website certificates and domains, plus enterprise networking and cross-border connectivity.",
+      "categories": "Product categories",
+      "pagination": "Product pages",
+      "prev": "Previous page",
+      "next": "Next page",
+      "certs_title": "Certificates and ICP filings",
+      "certs_desc": "Manage HTTPS certificates and check ICP filings before deploying to nodes in mainland China.",
+      "ssl_desc": "Purchase and manage SSL/TLS certificates for multiple domains in one place.",
+      "ssl_dns": "Automated DNS validation and CDN deployment",
+      "ssl_modes": "Managed keys, your own CSR, or an on-premises agent",
+      "ssl_link": "Explore SSL automation",
+      "icp_desc": "Look up a domain’s ICP filing status and registration details in China.",
+      "icp_record": "Verify the filing number, registrant and status",
+      "icp_deploy": "Check before deploying to mainland China nodes",
+      "icp_link": "Explore ICP filing lookup",
+      "tools_title": "Domain checks and connectivity testing",
+      "tools_desc": "Find publicly exposed assets on your domain or compare connection quality across carriers.",
+      "tools_tab": "Checks and speed tests",
+      "easm_desc": "Run a free check for publicly visible risks on your domain.",
+      "easm_checks": "Check subdomains, TLS certificates and email authentication",
+      "easm_results": "Review findings grouped by severity",
+      "easm_link": "Explore EASM assessment",
+      "speed_mark": "3 ISP",
+      "speed_desc": "Test from different regions to identify cross-border network bottlenecks.",
+      "speed_carriers": "See separate results for China Telecom, China Unicom and China Mobile",
+      "speed_metrics": "Compare latency, jitter and packet loss",
+      "speed_link": "Explore the three-network speed test",
+      "enterprise_title": "Enterprise networking and cloud",
+      "enterprise_desc": "Upstream providers supply the infrastructure. Kineticlinks handles planning, integration and Chinese-language support.",
+      "enterprise_tab": "Enterprise services",
+      "cdn_note": "Website content acceleration",
+      "vps_note": "Virtual servers",
+      "idc_title": "Data centre deployment",
+      "idc_note": "Equipment deployment and colocation",
+      "cloud_title": "Public cloud architecture",
+      "cloud_note": "Hybrid cloud and migration planning"
+    },
+    "about": {
+      "title": "About Kineticlinks",
+      "intro": "We operate SSL certificate automation and ICP filing tools in Taiwan and provide enterprise networking and cloud integration.",
+      "work": "What we do",
+      "tools": "Tools we operate",
+      "tools_desc": "We build and operate SSL automation, ICP filing lookup, EASM exposure assessment and a three-network speed test.",
+      "services_desc": "Upstream providers supply CDN, VPS, data centre and public cloud infrastructure. We handle architecture planning, integration and Chinese-language support.",
+      "registry": "Company registration",
+      "name": "Company name",
+      "tax_label": "Taiwan tax ID",
+      "address": "Address",
+      "registry_link": "Search Taiwan’s business register",
+      "mascot": "Kineticlinks mascot",
+      "paopao_title": "Meet Paopao",
+      "paopao_story": "Paopao likes to lie on the keyboard and sometimes steps on the keys. Once, Paopao turned on the TV and started watching a YouTube coding tutorial.",
+      "paopao_note": "We’ve always suspected Paopao was an engineer in a past life.",
+      "paopao_alt": "Paopao holds a remote while watching a coding tutorial on TV"
+    },
+    "contact": {
+      "title": "Contact Kineticlinks",
+      "intro": "Talk to us about SSL, ICP filing, domain exposure assessment or enterprise networking.",
+      "channels": "Contact details",
+      "view_company": "View company information",
+      "form_title": "Tell us what you need",
+      "service_label": "Service",
+      "paopao_alt": "Engineer Paopao wears round glasses and replies to an email on a laptop"
+    }
   },
   "hero": {
     "badge": "Next-Gen IT Infrastructure",
@@ -4336,6 +4411,18 @@
       "button": "Start the free check"
     }
   },
+  "recommendations": {
+    "title": "Recommended website tools",
+    "disclosure": "This section contains affiliate links. Kineticlinks may earn a commission if you buy or subscribe through one of these links.",
+    "namecheap": {
+      "description": "Check domain availability and compare first-year registration and renewal prices.",
+      "cta": "Search for a domain"
+    },
+    "proton_pass": {
+      "description": "Create and store strong passwords for your domain registrar and website admin accounts.",
+      "cta": "View Proton Pass plans"
+    }
+  },
   "home_faq": {
     "title": "Frequently Asked Questions",
     "desc": "If your question isn't answered here, get in touch directly",
@@ -4428,7 +4515,6 @@
   "company": {
     "label": "Company",
     "legal_name": "Kineticlinks Digital Technology CO., LTD.",
-    "alt_name": "一隻小貓貓數位科技有限公司",
     "tax_id": "Tax ID 61933373",
     "address": "5F.-4, No. 180, Sec. 4, Nanjing E. Rd., Songshan Dist., Taipei City 105, Taiwan"
   }

@@ -51,7 +51,6 @@
       "logo": "https://www.kineticlinks.net/assets/images/Kineticlinks.png",
       "description": "SSL 인증서 발급과 배포를 자동화하세요. 중국 ICP 등록 조회, 무료 도메인 노출 평가, 네트워크 측정도 이용할 수 있습니다.",
       "legalName": "Kineticlinks Digital Technology CO., LTD.",
-      "alternateName": "一隻小貓貓數位科技有限公司",
       "taxID": "61933373",
       "address": {
         "@type": "PostalAddress",
@@ -111,9 +110,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,7 +120,10 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <link rel="stylesheet" href="/css/home.css?v=59e3f594">
+    <link rel="stylesheet" href="/css/home.css?v=9165e632">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -137,22 +139,18 @@
 </head>
 
 <body class="b-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Kinetic<span>links</span></a>
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="주 메뉴">
+            <a href="/ko/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="#home">홈</a>
-                <a href="#services">서비스</a>
-                <a href="#platforms">플랫폼</a>
+                <a href="/ko/" aria-current="page">홈</a>
+                <a href="/ko/products/">제품 및 도구</a>
                 <a href="/ko/blog/">기술 문서</a>
-                <a href="#about">회사 소개</a>
-                <a href="#contact" class="btn btn-outline">문의하기</a>
-                
-                <!-- Language Switcher -->
+                <a href="/ko/about/">회사 소개</a>
+                <a href="/ko/contact/">문의하기</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">한국어 ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">한국어 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
@@ -165,14 +163,14 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="라이트 모드" data-theme-dark="다크 모드" hidden>라이트 모드</button>
+                <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <main id="main">
 
@@ -183,7 +181,7 @@
                 <p>웹사이트 인증서 발급과 배포를 자동화하고, 필요하면 개인 키를 사내 네트워크에 보관할 수 있습니다.</p>
                 <div class="b-hero-actions">
                     <a class="btn btn-primary" href="/ko/ssl/">SSL 자동화 알아보기</a>
-                    <a class="btn btn-secondary" href="#contact">문의하기</a>
+                    <a class="btn btn-secondary" href="/ko/contact/">문의하기</a>
                 </div>
             </div>
             <figure class="b-tile b-pic">
@@ -271,46 +269,13 @@
     </section>
 
 
-    <!-- Stats / About Section -->
-    <section id="about" class="about section">
+    <section id="about" class="section" aria-labelledby="home-about-title">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-text">
-                    <h2>기술 운전<br>이 팀</h2>
-                    <p>Kineticlinks는 SSL 인증서 자동화, ICP 등록 조회, 도메인 보안 점검, 중국 3대 통신사 속도 측정 도구를 개발해 운영합니다. CDN, VPS, 데이터센터 및 퍼블릭 클라우드는 상위 사업자와 협력해 설계, 연동 및 중국어 소통을 지원합니다.</p>
-                    <div class="stats-grid">
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">24/7</h3>
-                            <p>티켓 퀴즈가 아닌 사람을 찾으십시오.</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">17</h3>
-                            <p>DNS 및 CDN 공급자 통합</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">4</h3>
-                            <p>우리가 구축하고 실행하는 플랫폼 및 도구</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">3</h3>
-                            <p>중국의 네트워크는 직접 측정</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image glass-panel">
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="code-snippet">
-                        <pre><code>const kineticlinks = {
-  operates: ['SSL', 'ICP-Check', 'Audit', 'Speedtest'],
-  resells: ['CDN', 'VPS', 'IDC', 'Cloud'],
-  integrations: 17,
-  support: () => '한 사람, 한 꼬리가 아닌'
-};</code></pre>
-                    </div>
-                </div>
+            <div class="section-header">
+                <h2 id="home-about-title">Kineticlinks 소개</h2>
+                <p>Kineticlinks는 SSL 인증서 자동화, ICP 등록 조회, 도메인 보안 점검, 중국 3대 통신사 속도 측정 도구를 개발해 운영합니다. CDN, VPS, 데이터센터 및 퍼블릭 클라우드는 상위 사업자와 협력해 설계, 연동 및 중국어 소통을 지원합니다.</p>
             </div>
+            <a class="btn btn-secondary" href="/ko/about/">회사 소개</a>
         </div>
     </section>
 
@@ -389,86 +354,13 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section">
+    <section id="contact" class="section" aria-labelledby="home-contact-title">
         <div class="container">
-            <div class="contact-card glass-panel">
-                <div class="contact-info">
-                    <h2>네트워크와 클라우드<br>어떤 도움이 필요하신가요?</h2>
-                    <p>아래 양식이나 연락처로 문의해 주세요. 기술 담당자가 내용을 확인하고 연락드리겠습니다.</p>
-                    <div class="contact-details">
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect width="20" height="16" x="2" y="4" rx="2" />
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                            </svg>
-                            <span>sales@kineticlinks.net</span>
-                        </div>
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M21.5 4.5 2.5 12.5l6 2 2 6 3.5-4.5" />
-                                <path d="m21.5 4.5-8 15" />
-                                <path d="m8.5 14.5 13-10" />
-                            </svg>
-                            <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram: @Kineticlinks</a>
-                        </div>
-                    </div>
-                    <!-- The registered entity behind the site. One place, on the
-                         page crawlers read most, with the same values as the
-                         Organization JSON-LD above — structured data is supposed
-                         to describe what the page actually shows. -->
-                    <address class="company-line">
-                        <span class="company-label">회사</span>
-                        Kineticlinks Digital Technology CO., LTD.<br>
-                        一隻小貓貓數位科技有限公司<br>
-                        Tax ID 61933373<br>
-                        5F.-4, No. 180, Sec. 4, Nanjing E. Rd., Songshan Dist., 타이페이 시티 105, 대만
-                    </address>
-                </div>
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
-                    data-sending="전송 중…"
-                    data-success="문의해 주셔서 감사합니다. 담당자가 곧 연락드리겠습니다."
-                    data-failed="전송에 실패했습니다. 다시 시도하거나 이메일로 문의해 주세요."
-                    data-network-error="네트워크 오류입니다. 잠시 후 다시 시도해 주세요.">
-                    <input type="hidden" name="access_key" value="fdd610df-9f38-4956-950c-a92d51f485e2">
-                    <input type="hidden" name="subject" value="來自 Kineticlinks 官網的新聯絡信件">
-                    <input type="hidden" name="from_name" value="Kineticlinks 官網系統">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-                    <div class="form-group">
-                        <input type="text" id="name" name="Name" required placeholder=" ">
-                        <label for="name">이름 또는 회사명</label>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="Email" required placeholder=" ">
-                        <label for="email">이메일 주소</label>
-                    </div>
-                    <div class="form-group">
-                        <select id="service" name="Service" required aria-label="관심 있는 서비스를 선택하세요">
-                            <option value="" disabled selected>관심 있는 서비스를 선택하세요</option>
-                            <!-- Use the visible option text as the submitted value for the notification email. -->
-                            <option>SSL 인증서 자동화</option>
-                            <option>ICP 등록 조회</option>
-                            <option>EASM 외부 노출 평가</option>
-                            <option>CDN 콘텐츠 전송</option>
-                            <option>VPS 호스팅</option>
-                            <option>데이터센터 구축 및 코로케이션</option>
-                            <option>퍼블릭 클라우드</option>
-                            <option>ICP 등록 도메인 및 해외 배포</option>
-                            <option>아직 미정이며 먼저 상담하고 싶습니다</option>
-                            <option>기타</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
-                        <label for="message">문의 내용</label>
-                        <p id="message-hint" class="contact-form-hint">도메인(예: example.com)과 현재 겪고 있는 문제를 적어 주세요.</p>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">문의 보내기</button>
-                </form>
+            <div class="section-header">
+                <h2 id="home-contact-title">Kineticlinks 문의</h2>
+                <p>SSL, ICP 등록, 도메인 노출 평가, 기업 네트워크에 대해 문의해 주세요.</p>
             </div>
+            <a class="btn btn-primary" href="/ko/contact/">문의하기</a>
         </div>
     </section>
 
@@ -492,7 +384,7 @@
                     <a href="/ko/easm/">EASM 외부 노출 평가</a>
                     <a href="/ko/speedtest/">중국 3대 통신사 속도 측정</a>
                     <a href="/ko/blog/">기술 문서</a>
-                    <a href="#contact">문의하기</a>
+                    <a href="/ko/contact/">문의하기</a>
                 </div>
             </div>
             <div class="footer-bottom">

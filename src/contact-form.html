@@ -1,0 +1,41 @@
+                <form class="site-contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
+                    data-sending="{{ contact.status.sending }}"
+                    data-success="{{ contact.status.success }}"
+                    data-failed="{{ contact.status.failed }}"
+                    data-network-error="{{ contact.status.network_error }}">
+                    <input type="hidden" name="access_key" value="fdd610df-9f38-4956-950c-a92d51f485e2">
+                    <input type="hidden" name="subject" value="來自 Kineticlinks 官網的新聯絡信件">
+                    <input type="hidden" name="from_name" value="Kineticlinks 官網系統">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+                    <div class="form-group">
+                        <input type="text" id="name" name="Name" autocomplete="name" required placeholder=" ">
+                        <label for="name">{{ contact.form.name }}</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="Email" autocomplete="email" required placeholder=" ">
+                        <label for="email">{{ contact.form.email }}</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">{{ company_pages.contact.service_label }}</label>
+                        <select id="service" name="Service" required>
+                            <option value="" disabled selected>{{ contact.form.service_default }}</option>
+                            <!-- Use the visible option text as the submitted value for the notification email. -->
+                            <option>{{ contact.form.service_ssl }}</option>
+                            <option>{{ contact.form.service_icp_check }}</option>
+                            <option>{{ board.audit_name }}</option>
+                            <option>{{ contact.form.service_cdn }}</option>
+                            <option>{{ contact.form.service_vps }}</option>
+                            <option>{{ contact.form.service_idc }}</option>
+                            <option>{{ contact.form.service_cloud }}</option>
+                            <option>{{ contact.form.service_icp }}</option>
+                            <option>{{ contact.form.service_assessment }}</option>
+                            <option>{{ contact.form.service_other }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
+                        <label for="message">{{ contact.form.message }}</label>
+                        <p id="message-hint" class="contact-form-hint">{{ contact.form.message_hint }}</p>
+                    </div>
+                    <button type="submit" class="site-button site-button-primary">{{ contact.form.submit }}</button>
+                </form>

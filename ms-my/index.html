@@ -51,7 +51,6 @@
       "logo": "https://www.kineticlinks.net/assets/images/Kineticlinks.png",
       "description": "Automatikkan sijil SSL, semak pendaftaran ICP di China, nilai pendedahan domain secara percuma dan uji sambungan rangkaian.",
       "legalName": "Kineticlinks Digital Technology CO., LTD.",
-      "alternateName": "一隻小貓貓數位科技有限公司",
       "taxID": "61933373",
       "address": {
         "@type": "PostalAddress",
@@ -111,9 +110,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,7 +120,10 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <link rel="stylesheet" href="/css/home.css?v=59e3f594">
+    <link rel="stylesheet" href="/css/home.css?v=9165e632">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -137,22 +139,18 @@
 </head>
 
 <body class="b-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Kinetic<span>links</span></a>
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu utama">
+            <a href="/ms-my/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="#home">Laman utama</a>
-                <a href="#services">Perkhidmatan</a>
-                <a href="#platforms">Platform</a>
+                <a href="/ms-my/" aria-current="page">Laman utama</a>
+                <a href="/ms-my/products/">Produk dan alat</a>
                 <a href="/ms-my/blog/">Artikel</a>
-                <a href="#about">Tentang kami</a>
-                <a href="#contact" class="btn btn-outline">Hubungi kami</a>
-                
-                <!-- Language Switcher -->
+                <a href="/ms-my/about/">Tentang kami</a>
+                <a href="/ms-my/contact/">Hubungi kami</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">Bahasa Melayu (Malaysia) ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Bahasa Melayu (Malaysia) <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
@@ -165,14 +163,14 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="Buka menu"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Mod cerah" data-theme-dark="Mod gelap" hidden>Mod cerah</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <main id="main">
 
@@ -183,7 +181,7 @@
                 <p>Automatikkan pengeluaran dan pemasangan sijil laman web, dengan pilihan menyimpan kunci peribadi dalam rangkaian anda sendiri.</p>
                 <div class="b-hero-actions">
                     <a class="btn btn-primary" href="/ms-my/ssl/">Lihat automasi SSL</a>
-                    <a class="btn btn-secondary" href="#contact">Hubungi kami</a>
+                    <a class="btn btn-secondary" href="/ms-my/contact/">Hubungi kami</a>
                 </div>
             </div>
             <figure class="b-tile b-pic">
@@ -271,46 +269,13 @@
     </section>
 
 
-    <!-- Stats / About Section -->
-    <section id="about" class="about section">
+    <section id="about" class="section" aria-labelledby="home-about-title">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-text">
-                    <h2>Teknologi yang dikendalikan<br>Pasukan ini</h2>
-                    <p>Kineticlinks membangunkan dan mengendalikan automasi sijil SSL, semakan pendaftaran ICP, semakan keselamatan domain dan ujian kelajuan bagi tiga rangkaian di China. Kami bekerjasama dengan penyedia CDN, VPS, pusat data dan awan awam untuk merancang seni bina, menyepadukan perkhidmatan dan memberi sokongan dalam bahasa Cina.</p>
-                    <div class="stats-grid">
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">24/7</h3>
-                            <p>Mencapai satu orang, bukan tiket</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">17</h3>
-                            <p>Penyedia DNS dan CDN bersepadu</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">4</h3>
-                            <p>Platform dan alat yang kami buat dan menjalankan</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">3</h3>
-                            <p>Rangkaian Cina yang diukur secara langsung</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image glass-panel">
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="code-snippet">
-                        <pre><code>const kineticlinks = {
-  operates: ['SSL', 'ICP-Check', 'Audit', 'Speedtest'],
-  resells: ['CDN', 'VPS', 'IDC', 'Cloud'],
-  integrations: 17,
-  support: () => 'satu orang, bukan satu kue'
-};</code></pre>
-                    </div>
-                </div>
+            <div class="section-header">
+                <h2 id="home-about-title">Tentang Kineticlinks</h2>
+                <p>Kineticlinks membangunkan dan mengendalikan automasi sijil SSL, semakan pendaftaran ICP, semakan keselamatan domain dan ujian kelajuan bagi tiga rangkaian di China. Kami bekerjasama dengan penyedia CDN, VPS, pusat data dan awan awam untuk merancang seni bina, menyepadukan perkhidmatan dan memberi sokongan dalam bahasa Cina.</p>
             </div>
+            <a class="btn btn-secondary" href="/ms-my/about/">Tentang kami</a>
         </div>
     </section>
 
@@ -389,86 +354,13 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section">
+    <section id="contact" class="section" aria-labelledby="home-contact-title">
         <div class="container">
-            <div class="contact-card glass-panel">
-                <div class="contact-info">
-                    <h2>Bincangkan<br>keperluan infrastruktur anda</h2>
-                    <p>Isi borang atau hubungi kami melalui saluran di bawah. Pasukan teknikal kami akan menyemak pertanyaan dan menghubungi anda.</p>
-                    <div class="contact-details">
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect width="20" height="16" x="2" y="4" rx="2" />
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                            </svg>
-                            <span>sales@kineticlinks.net</span>
-                        </div>
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M21.5 4.5 2.5 12.5l6 2 2 6 3.5-4.5" />
-                                <path d="m21.5 4.5-8 15" />
-                                <path d="m8.5 14.5 13-10" />
-                            </svg>
-                            <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram: @Kineticlinks</a>
-                        </div>
-                    </div>
-                    <!-- The registered entity behind the site. One place, on the
-                         page crawlers read most, with the same values as the
-                         Organization JSON-LD above — structured data is supposed
-                         to describe what the page actually shows. -->
-                    <address class="company-line">
-                        <span class="company-label">Syarikat</span>
-                        Kineticlinks Digital Technology CO., LTD.<br>
-                        一隻小貓貓數位科技有限公司<br>
-                        Tax ID 61933373<br>
-                        5F.-4, No. 180, Seksyen 4, Nanjing E. Rd., Songshan Dist., Taipei City 105, Taiwan
-                    </address>
-                </div>
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
-                    data-sending="Sedang dihantar…"
-                    data-success="Terima kasih atas pertanyaan anda. Kami akan menghubungi anda tidak lama lagi."
-                    data-failed="Mesej gagal dihantar. Cuba lagi atau hubungi kami melalui e-mel."
-                    data-network-error="Ralat rangkaian. Sila cuba lagi sebentar lagi.">
-                    <input type="hidden" name="access_key" value="fdd610df-9f38-4956-950c-a92d51f485e2">
-                    <input type="hidden" name="subject" value="來自 Kineticlinks 官網的新聯絡信件">
-                    <input type="hidden" name="from_name" value="Kineticlinks 官網系統">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-                    <div class="form-group">
-                        <input type="text" id="name" name="Name" required placeholder=" ">
-                        <label for="name">Nama atau nama syarikat</label>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="Email" required placeholder=" ">
-                        <label for="email">Alamat e-mel</label>
-                    </div>
-                    <div class="form-group">
-                        <select id="service" name="Service" required aria-label="Pilih perkhidmatan yang diminati">
-                            <option value="" disabled selected>Pilih perkhidmatan yang diminati</option>
-                            <!-- Use the visible option text as the submitted value for the notification email. -->
-                            <option>Automasi sijil SSL</option>
-                            <option>Semakan pendaftaran ICP</option>
-                            <option>Penilaian pendedahan EASM</option>
-                            <option>Rangkaian penghantaran kandungan (CDN)</option>
-                            <option>Pengehosan VPS</option>
-                            <option>Pusat data dan penempatan pelayan</option>
-                            <option>Awan awam</option>
-                            <option>Domain berdaftar ICP dan pelaksanaan rentas sempadan</option>
-                            <option>Belum pasti, saya perlukan nasihat dahulu</option>
-                            <option>Lain-lain</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
-                        <label for="message">Keperluan anda</label>
-                        <p id="message-hint" class="contact-form-hint">Nyatakan domain, contohnya example.com, dan masalah yang anda hadapi.</p>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Hantar pertanyaan</button>
-                </form>
+            <div class="section-header">
+                <h2 id="home-contact-title">Hubungi Kineticlinks</h2>
+                <p>Hubungi kami untuk pertanyaan tentang SSL, ICP, penilaian pendedahan domain atau rangkaian perusahaan.</p>
             </div>
+            <a class="btn btn-primary" href="/ms-my/contact/">Hubungi kami</a>
         </div>
     </section>
 
@@ -492,7 +384,7 @@
                     <a href="/ms-my/easm/">Penilaian pendedahan EASM</a>
                     <a href="/ms-my/speedtest/">Ujian kelajuan tiga rangkaian China</a>
                     <a href="/ms-my/blog/">Artikel</a>
-                    <a href="#contact">Hubungi kami</a>
+                    <a href="/ms-my/contact/">Hubungi kami</a>
                 </div>
             </div>
             <div class="footer-bottom">

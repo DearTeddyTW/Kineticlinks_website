@@ -128,6 +128,29 @@ PAGES = [
     for article in ARTICLES
 ]
 
+COMPANY_PAGES = [
+    {'slug': '', 'main': 'src/company-home.html'},
+    {'slug': 'products', 'main': 'src/company-products.html'},
+    {'slug': 'about', 'main': 'src/company-about.html'},
+    {'slug': 'contact', 'main': 'src/company-contact.html'},
+]
+
+
+def pages_for_lang(code):
+    company_pages = [
+        {'template': 'src/company-site.html', 'content_key': None, **page}
+        for page in COMPANY_PAGES
+    ]
+    home = company_pages[0] if code == DEFAULT_LANG else PAGES[0]
+    return [home, *company_pages[1:], *PAGES[1:]]
+
+
+def company_page_seo(translations, slug):
+    return {
+        'title': f"{translations['nav'][slug]} - Kineticlinks",
+        'description': translations['company_pages'][slug]['intro'],
+    }
+
 
 def convert_emphasis(value, key, lang_path):
     """Turn **text** into <strong> and `text` into <code>, for HTML fields.
@@ -583,7 +606,7 @@ def build_board(translations, lang_path):
         f'                <p>{e(b["hero_desc"])}</p>',
         '                <div class="b-hero-actions">',
         f'                    <a class="btn btn-primary" href="{lang_path}ssl/">{e(b["hero_ssl"])}</a>',
-        f'                    <a class="btn btn-secondary" href="#contact">{e(translations["nav"]["contact"])}</a>',
+        f'                    <a class="btn btn-secondary" href="{lang_path}contact/">{e(translations["nav"]["contact"])}</a>',
         '                </div>',
         '            </div>',
         '            <figure class="b-tile b-pic">',
@@ -986,10 +1009,12 @@ def merge_locale(base, overrides):
     return merged
 
 
-def language_links(slug_path, current_lang):
+def language_links(slug_path, current_lang, alternates=None, fallback=''):
     return '\n'.join(
         '                        <a href="%s%s" lang="%s" hreflang="%s"%s>%s</a>' % (
-            lang['lang_path'], slug_path, lang['lang_code'], lang['lang_code'],
+            lang['lang_path'],
+            slug_path if alternates is None or lang['lang_code'] in alternates else fallback,
+            lang['lang_code'], lang['lang_code'],
             ' aria-current="page"' if lang['lang_code'] == current_lang else '',
             html_escape(lang['current_lang_name']),
         )
@@ -1004,6 +1029,19 @@ def hreflang_links(alternates):
     )
 
 
+def company_navigation(slug, lang_path, navigation, *, section=None):
+    pages = (('', 'home'), ('products', 'products'), ('blog', 'blog'),
+             ('about', 'about'), ('contact', 'contact'))
+    current = section or ('blog' if slug.startswith('blog/') else slug)
+    current_value = 'page' if slug == current else 'location'
+    links = []
+    for key, label in pages:
+        target = f'{key}/' if key else ''
+        active = f' aria-current="{current_value}"' if key == current else ''
+        links.append(f'                <a href="{lang_path}{target}"{active}>{html_escape(navigation[label])}</a>')
+    return '\n'.join(links)
+
+
 def build():
     locales = []
     for lang in LANGS:
@@ -1012,25 +1050,49 @@ def build():
             translations = merge_locale(load_locale(lang['base_file']), translations)
         locales.append((lang, translations))
 
+    pages_by_lang = {lang['lang_code']: pages_for_lang(lang['lang_code']) for lang in LANGS}
+    template_paths = {
+        page['template'] for pages in pages_by_lang.values() for page in pages
+    } | {page['main'] for page in COMPANY_PAGES}
+    template_paths.update(('src/home-recommendations.html', 'src/contact-form.html',
+                           'src/company-structured-data.html', 'src/company-header.html', 'src/404.html'))
     templates = {}
-    for page in PAGES:
-        if page['template'] not in templates:
-            with open(page['template'], 'r', encoding='utf-8') as f:
-                templates[page['template']] = f.read()
+    for path in template_paths:
+        with open(path, encoding='utf-8') as source:
+            templates[path] = source.read()
+
+    theme_css = asset_version('css/site-theme.css')
+    theme_js = asset_version('js/company-site.js')
+    site_theme_assets = (
+        f'    <script src="/js/company-site.js?v={theme_js}"></script>\n'
+        f'    <link rel="stylesheet" href="/css/site-theme.css?v={theme_css}">\n'
+    )
+    company_css = asset_version('css/company-site.css')
+    site_header_css = f'    <link rel="stylesheet" href="/css/company-site.css?v={company_css}">\n'
+    favicon = asset_version('favicon.ico')
+    favicon_png = asset_version('assets/images/favicon-32.png')
+    touch_icon = asset_version('assets/images/apple-touch-icon.png')
+    site_icons = (
+        f'    <link rel="icon" href="/favicon.ico?v={favicon}" sizes="16x16 32x32 48x48">\n'
+        f'    <link rel="icon" href="/assets/images/favicon-32.png?v={favicon_png}" type="image/png" sizes="32x32">\n'
+        f'    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v={touch_icon}" sizes="180x180">'
+    )
+    header_template = templates['src/company-header.html']
 
     sitemap_urls = []  # (loc, alternates: {lang_code: href})
 
     # Collect URLs per page-slug across all languages first so the sitemap
     # can emit hreflang alternates for every URL in one pass.
-    page_urls = {page['slug']: {} for page in PAGES}
+    page_urls = {}
 
     for lang in LANGS:
-        for page in PAGES:
+        for page in pages_by_lang[lang['lang_code']]:
             slug_path = f"{page['slug']}/" if page['slug'] else ''
             loc = f"{BASE_URL}{lang['lang_path']}{slug_path}"
-            page_urls[page['slug']][lang['lang_code']] = loc
+            page_urls.setdefault(page['slug'], {})[lang['lang_code']] = loc
 
     for lang, translations in locales:
+        is_default = lang['lang_code'] == DEFAULT_LANG
         build_llms_txt(lang, translations, page_urls)
 
         base_flat = flatten_dict(translations, lang_path=lang['lang_path'])
@@ -1039,18 +1101,56 @@ def build():
         base_flat['current_lang_name'] = lang['current_lang_name']
         base_flat['article_list'] = build_article_list(translations, lang['lang_path'])
         base_flat['homepage_articles'] = build_homepage_articles(translations, lang['lang_path'])
+        recommendations = (
+            render(templates['src/home-recommendations.html'], base_flat).rstrip() + '\n\n'
+            if 'recommendations' in translations else ''
+        )
+        base_flat['homepage_recommendations'] = recommendations
+        base_flat['blog_recommendation_link'] = ''
+        base_flat['recommendations_css'] = ''
+        base_flat['site_theme_assets'] = site_theme_assets
+        base_flat['site_header_css'] = site_header_css
+        base_flat['site_icons'] = site_icons
+        nav_targets = {'services': 'products/#enterprise-services', 'platforms': 'products/',
+                       'about': 'about/', 'contact': 'contact/'}
+        for key, target in nav_targets.items():
+            base_flat[f'nav_{key}_url'] = lang['lang_path'] + target
+        alternate_name = translations['company'].get('alt_name')
+        base_flat['company_alternate_name'] = (
+            f'      "alternateName": {json.dumps(alternate_name, ensure_ascii=False)},\n'
+            if alternate_name else ''
+        )
+        base_flat['site_structured_data'] = render(
+            templates['src/company-structured-data.html'], base_flat).rstrip()
         base_flat['blog_itemlist'] = build_blog_itemlist(translations, lang['lang_path'])
         base_flat['analytics'] = build_analytics_snippet()
         base_flat['css_v'] = asset_version('css/style.css')
         base_flat['js_v'] = asset_version('js/main.js')
 
-        for page in PAGES:
+        for page in pages_by_lang[lang['lang_code']]:
             flat = dict(base_flat)
             slug_path = f"{page['slug']}/" if page['slug'] else ''
             flat['service_slug'] = page['slug']
             flat['service_slug_path'] = slug_path
-            flat['hreflang_links'] = hreflang_links(page_urls[page['slug']])
-            flat['language_links'] = language_links(slug_path, lang['lang_code'])
+            alternates = page_urls[page['slug']]
+            flat['hreflang_links'] = hreflang_links(alternates)
+            flat['language_links'] = language_links(slug_path, lang['lang_code'],
+                                                    alternates, page.get('fallback', ''))
+            is_product_detail = page['template'] in ('src/ssl.html', 'src/platform.html', 'src/service.html')
+            flat['site_navigation'] = company_navigation(
+                page['slug'], lang['lang_path'], translations['nav'],
+                section='products' if is_product_detail else None)
+            flat['site_header'] = render(header_template, flat).rstrip()
+            if not page['slug'] and recommendations:
+                version = asset_version('css/recommendations.css')
+                flat['recommendations_css'] = (
+                    f'    <link rel="stylesheet" href="/css/recommendations.css?v={version}">\n'
+                )
+            if is_default and page['slug'] == 'blog' and recommendations:
+                flat['blog_recommendation_link'] = (
+                    '            <a class="g-tools-link" id="recommended-tools" href="/#recommended-tools">'
+                    f"{flat['recommendations.title']} <span aria-hidden=\"true\">→</span></a>\n"
+                )
             flat['webapp_jsonld'] = ''
             flat['inline_tool'] = ''
             flat['table_col2_class'] = ' class="num"'
@@ -1095,6 +1195,9 @@ def build():
                 if cta_href.startswith('http'):
                     flat['cta_href_full'] = cta_href
                     flat['cta_attrs'] = ' target="_blank" rel="sponsored noopener"'
+                elif cta_href in ('#contact', '#about', '#platforms', '#services'):
+                    flat['cta_href_full'] = flat[f'nav_{cta_href[1:]}_url']
+                    flat['cta_attrs'] = ''
                 else:
                     flat['cta_href_full'] = f"{lang['lang_path']}{cta_href}"
                     flat['cta_attrs'] = ''
@@ -1143,6 +1246,19 @@ def build():
                     if disclosure else ''
                 )
 
+            if 'main' in page:
+                if page['slug']:
+                    flat.update(flatten_dict(company_page_seo(translations, page['slug']), parent_key='seo'))
+                flat['paopao_css'] = ''
+                if page['slug'] in ('', 'about', 'contact'):
+                    version = asset_version('css/paopao.css')
+                    flat['paopao_css'] = f'    <link rel="stylesheet" href="/css/paopao.css?v={version}">\n'
+                if page['slug']:
+                    flat['site_structured_data'] = ''
+                if page['slug'] == 'contact':
+                    flat['contact_form'] = render(templates['src/contact-form.html'], flat).rstrip()
+                flat['site_main'] = render(templates[page['main']], flat).rstrip()
+
             check_meta_lengths(flat, out_label := f"{lang['lang_code']} /{slug_path}")
 
             out_html = render(templates[page['template']], flat)
@@ -1188,8 +1304,21 @@ def build():
             })
 
     build_sitemap(sitemap_urls)
-    with open('src/404.html', encoding='utf-8') as source:
-        not_found = render(source.read(), {'language_links': language_links('', None)})
+    default_lang, default_translations = locales[0]
+    default_navigation = default_translations['nav']
+    not_found_header = render(header_template, {
+        **flatten_dict(default_navigation, parent_key='nav'),
+        'lang_path': default_lang['lang_path'],
+        'current_lang_name': default_lang['current_lang_name'],
+        'site_navigation': company_navigation('404', default_lang['lang_path'], default_navigation),
+        'language_links': language_links('', None),
+    }).rstrip()
+    not_found = render(templates['src/404.html'], {
+        'site_header': not_found_header,
+        'site_header_css': site_header_css,
+        'site_theme_assets': site_theme_assets,
+        'site_icons': site_icons,
+    })
     with open('404.html', 'w', encoding='utf-8') as output:
         output.write(not_found)
 
@@ -1231,13 +1360,21 @@ def build_llms_txt(lang, translations, page_urls):
     out += ['> ' + ' '.join(t['seo']['description'].split()), '']
 
     c = t['company']
-    out += [f"{c['legal_name']} / {c['alt_name']}",
+    company_names = ' / '.join(filter(None, (c['legal_name'], c.get('alt_name'))))
+    out += [company_names,
             c['tax_id'],
             c['address'],
             'sales@kineticlinks.net',
             f"{BASE_URL}{lang['lang_path']}",
             '']
     out += [lab['intro'], '']
+
+    out += [f"## {t['nav']['primary']}", '']
+    for page in COMPANY_PAGES[1:]:
+        slug = page['slug']
+        seo = company_page_seo(t, slug)
+        out.append(entry(_llms_title(seo['title']), url(slug), seo['description']))
+    out.append('')
 
     out += [f"## {lab['platforms']}", '']
     for slug, key in (('ssl', 'ssl_page'),

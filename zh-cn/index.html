@@ -111,9 +111,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,7 +121,10 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <link rel="stylesheet" href="/css/home.css?v=59e3f594">
+    <link rel="stylesheet" href="/css/home.css?v=9165e632">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -137,22 +140,18 @@
 </head>
 
 <body class="b-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Kinetic<span>links</span></a>
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="主菜单">
+            <a href="/zh-cn/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="#home">首页</a>
-                <a href="#services">服务项目</a>
-                <a href="#platforms">平台产品</a>
+                <a href="/zh-cn/" aria-current="page">首页</a>
+                <a href="/zh-cn/products/">产品与工具</a>
                 <a href="/zh-cn/blog/">技术文章</a>
-                <a href="#about">关于我们</a>
-                <a href="#contact" class="btn btn-outline">联系我们</a>
-                
-                <!-- Language Switcher -->
+                <a href="/zh-cn/about/">关于我们</a>
+                <a href="/zh-cn/contact/">联系我们</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">简体中文 ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">简体中文 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a>
@@ -165,14 +164,14 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="打开菜单"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="切换浅色" data-theme-dark="切换深色" hidden>切换浅色</button>
+                <button class="mobile-menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <main id="main">
 
@@ -183,7 +182,7 @@
                 <p>自动签发和部署网站证书，可选择将私钥保留在自己的内网。</p>
                 <div class="b-hero-actions">
                     <a class="btn btn-primary" href="/zh-cn/ssl/">了解 SSL 自动化</a>
-                    <a class="btn btn-secondary" href="#contact">联系我们</a>
+                    <a class="btn btn-secondary" href="/zh-cn/contact/">联系我们</a>
                 </div>
             </div>
             <figure class="b-tile b-pic">
@@ -271,46 +270,13 @@
     </section>
 
 
-    <!-- Stats / About Section -->
-    <section id="about" class="about section">
+    <section id="about" class="section" aria-labelledby="home-about-title">
         <div class="container">
-            <div class="about-grid">
-                <div class="about-text">
-                    <h2>以技术为本的<br>专业 IT 团队</h2>
-                    <p>Kineticlinks 专注 SSL 证书自动化与 ICP 备案查询，也开发和运营域名安全体检及三网测速工具。我们代理上游的 CDN、VPS、IDC 与公有云服务，并负责规划、集成和中文支持。</p>
-                    <div class="stats-grid">
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">24/7</h3>
-                            <p>直接联系，不经工单系统</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">17</h3>
-                            <p>集成的 DNS 与 CDN 服务商</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">4</h3>
-                            <p>自主开发和运营的平台与工具</p>
-                        </div>
-                        <div class="stat-item glass-panel">
-                            <h3 class="text-gradient">三网</h3>
-                            <p>中国电信、联通、移动实测</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image glass-panel">
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="tech-circle"></div>
-                    <div class="code-snippet">
-                        <pre><code>const kineticlinks = {
-  operates: ['SSL', 'ICP-Check', 'Audit', 'Speedtest'],
-  resells: ['CDN', 'VPS', 'IDC', 'Cloud'],
-  integrations: 17,
-  support: () => 'a person, not a queue'
-};</code></pre>
-                    </div>
-                </div>
+            <div class="section-header">
+                <h2 id="home-about-title">关于 Kineticlinks</h2>
+                <p>Kineticlinks 专注 SSL 证书自动化与 ICP 备案查询，也开发和运营域名安全体检及三网测速工具。我们代理上游的 CDN、VPS、IDC 与公有云服务，并负责规划、集成和中文支持。</p>
             </div>
+            <a class="btn btn-secondary" href="/zh-cn/about/">关于我们</a>
         </div>
     </section>
 
@@ -389,86 +355,13 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section">
+    <section id="contact" class="section" aria-labelledby="home-contact-title">
         <div class="container">
-            <div class="contact-card glass-panel">
-                <div class="contact-info">
-                    <h2>准备好升级您的<br>基础架构了吗？</h2>
-                    <p>填写表单或通过以下方式联系我们，我们的架构师将尽快与您联系。</p>
-                    <div class="contact-details">
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect width="20" height="16" x="2" y="4" rx="2" />
-                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                            </svg>
-                            <span>sales@kineticlinks.net</span>
-                        </div>
-                        <div class="detail-item">
-                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M21.5 4.5 2.5 12.5l6 2 2 6 3.5-4.5" />
-                                <path d="m21.5 4.5-8 15" />
-                                <path d="m8.5 14.5 13-10" />
-                            </svg>
-                            <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram：@Kineticlinks</a>
-                        </div>
-                    </div>
-                    <!-- The registered entity behind the site. One place, on the
-                         page crawlers read most, with the same values as the
-                         Organization JSON-LD above — structured data is supposed
-                         to describe what the page actually shows. -->
-                    <address class="company-line">
-                        <span class="company-label">公司信息</span>
-                        一隻小貓貓數位科技有限公司<br>
-                        Kineticlinks Digital Technology CO., LTD.<br>
-                        统一编号 61933373<br>
-                        台北市松山区南京东路四段 180 号 5 楼之 4
-                    </address>
-                </div>
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
-                    data-sending="正在发送…"
-                    data-success="感谢您的来信，我们会尽快与您联系！"
-                    data-failed="发送失败，请稍后再试或直接发送电子邮件给我们。"
-                    data-network-error="网络错误，请稍后再试。">
-                    <input type="hidden" name="access_key" value="fdd610df-9f38-4956-950c-a92d51f485e2">
-                    <input type="hidden" name="subject" value="來自 Kineticlinks 官網的新聯絡信件">
-                    <input type="hidden" name="from_name" value="Kineticlinks 官網系統">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-                    <div class="form-group">
-                        <input type="text" id="name" name="Name" required placeholder=" ">
-                        <label for="name">姓名 / 公司名称</label>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="Email" required placeholder=" ">
-                        <label for="email">电子邮件</label>
-                    </div>
-                    <div class="form-group">
-                        <select id="service" name="Service" required aria-label="请选择您感兴趣的服务">
-                            <option value="" disabled selected>请选择您感兴趣的服务</option>
-                            <!-- Use the visible option text as the submitted value for the notification email. -->
-                            <option>SSL 证书自动化</option>
-                            <option>ICP 备案查询</option>
-                            <option>EASM 曝险评估</option>
-                            <option>CDN 内容分发网络</option>
-                            <option>VPS 虚拟主机</option>
-                            <option>IDC 机房建置</option>
-                            <option>公有云架构解决方案</option>
-                            <option>备案域名与跨境部署</option>
-                            <option>还不确定，想先请你们评估</option>
-                            <option>其他</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="Message" rows="4" required placeholder=" " aria-describedby="message-hint"></textarea>
-                        <label for="message">您的需求说明</label>
-                        <p id="message-hint" class="contact-form-hint">可填写您的域名（例如 example.com）和目前遇到的问题。</p>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">发送信息</button>
-                </form>
+            <div class="section-header">
+                <h2 id="home-contact-title">联系 Kineticlinks</h2>
+                <p>欢迎咨询 SSL、ICP 备案、域名曝险评估或企业网络。</p>
             </div>
+            <a class="btn btn-primary" href="/zh-cn/contact/">联系我们</a>
         </div>
     </section>
 
@@ -492,7 +385,7 @@
                     <a href="/zh-cn/easm/">EASM 曝险评估</a>
                     <a href="/zh-cn/speedtest/">全球三网测速平台</a>
                     <a href="/zh-cn/blog/">技术文章</a>
-                    <a href="#contact">联系我们</a>
+                    <a href="/zh-cn/contact/">联系我们</a>
                 </div>
             </div>
             <div class="footer-bottom">

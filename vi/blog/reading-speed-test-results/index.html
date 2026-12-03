@@ -101,9 +101,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -111,8 +111,11 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
     <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -128,22 +131,18 @@
 </head>
 
 <body class="a-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
             <a href="/vi/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="/vi/#home">Trang chủ</a>
-                <a href="/vi/#services">Dịch vụ</a>
-                <a href="/vi/#platforms">Nền tảng</a>
-                <a href="/vi/blog/">Bài viết</a>
-                <a href="/vi/#about">Giới thiệu</a>
-                <a href="/vi/#contact" class="btn btn-outline">Liên hệ</a>
-
-                <!-- Language Switcher -->
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/" aria-current="location">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">Tiếng Việt ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/blog/reading-speed-test-results/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/blog/reading-speed-test-results/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/blog/reading-speed-test-results/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
@@ -156,14 +155,14 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="Mở menu"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
@@ -391,7 +390,7 @@
                     <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
                     <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
                     <a href="/vi/blog/">Bài viết</a>
-                    <a href="/vi/#contact">Liên hệ</a>
+                    <a href="/vi/contact/">Liên hệ</a>
                     <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
                 </div>
             </div>

@@ -109,6 +109,16 @@
 .g-head h1 { font-size: var(--g-disp); line-height: 1.08; margin: 0 0 16px; max-width: 16ch; }
 .g-head .g-lead { font-size: var(--g-lead); line-height: 1.45; color: var(--g-accent); margin: 0 0 14px; max-width: 34ch; }
 .g-head p { font-size: var(--g-body); line-height: 1.7; color: var(--g-muted); margin: 0; max-width: 58ch; }
+.g-tools-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 44px;
+    margin-top: 6px;
+    color: var(--g-accent);
+    font-weight: 600;
+}
+.g-tools-link:hover, .g-tools-link:focus-visible { text-decoration: underline; }
 
 .g-pic { margin: 0; }
 .g-pic img {

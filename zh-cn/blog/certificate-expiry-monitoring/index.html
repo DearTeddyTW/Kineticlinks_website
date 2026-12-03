@@ -101,9 +101,9 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -111,8 +111,11 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <link rel="stylesheet" href="/css/blog.css?v=4032878f">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
     <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -128,22 +131,18 @@
 </head>
 
 <body class="a-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="主菜单">
             <a href="/zh-cn/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="/zh-cn/#home">首页</a>
-                <a href="/zh-cn/#services">服务项目</a>
-                <a href="/zh-cn/#platforms">平台产品</a>
-                <a href="/zh-cn/blog/">技术文章</a>
-                <a href="/zh-cn/#about">关于我们</a>
-                <a href="/zh-cn/#contact" class="btn btn-outline">联系我们</a>
-
-                <!-- Language Switcher -->
+                <a href="/zh-cn/">首页</a>
+                <a href="/zh-cn/products/">产品与工具</a>
+                <a href="/zh-cn/blog/" aria-current="location">技术文章</a>
+                <a href="/zh-cn/about/">关于我们</a>
+                <a href="/zh-cn/contact/">联系我们</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">简体中文 ▼</button>
-                    <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">简体中文 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
                         <a href="/blog/certificate-expiry-monitoring/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
                         <a href="/en/blog/certificate-expiry-monitoring/" lang="en" hreflang="en">English</a>
                         <a href="/zh-cn/blog/certificate-expiry-monitoring/" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文</a>
@@ -156,14 +155,14 @@
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="打开菜单"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="切换浅色" data-theme-dark="切换深色" hidden>切换浅色</button>
+                <button class="mobile-menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
@@ -388,7 +387,7 @@
                     <a href="/zh-cn/speedtest/">全球三网测速平台</a>
                     <a href="/zh-cn/icp-check/">ICP 备案状态即时查询</a>
                     <a href="/zh-cn/blog/">技术文章</a>
-                    <a href="/zh-cn/#contact">联系我们</a>
+                    <a href="/zh-cn/contact/">联系我们</a>
                     <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
                 </div>
             </div>

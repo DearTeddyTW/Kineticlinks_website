@@ -1,0 +1,43 @@
+        <header class="site-intro site-page-intro">
+            <h1>{{ company_pages.about.title }}</h1>
+            <p>{{ company_pages.about.intro }}</p>
+        </header>
+
+        <div class="site-about-grid">
+            <section class="site-responsibilities" aria-labelledby="company-work-title">
+                <h2 id="company-work-title">{{ company_pages.about.work }}</h2>
+                <div>
+                    <h3>{{ company_pages.about.tools }}</h3>
+                    <p>{{ company_pages.about.tools_desc }}</p>
+                </div>
+                <div>
+                    <h3>{{ company_pages.products.enterprise_tab }}</h3>
+                    <p>{{ company_pages.about.services_desc }}</p>
+                </div>
+                <a class="site-text-link" href="{{ lang_path }}contact/">{{ nav.contact }} <span aria-hidden="true">→</span></a>
+            </section>
+            <section class="site-panel site-company-details" aria-labelledby="registration-title">
+                <h2 id="registration-title">{{ company_pages.about.registry }}</h2>
+                <dl>
+                    <div><dt>{{ company_pages.about.name }}</dt><dd>{{ company.legal_name }}</dd></div>
+                    <div><dt>{{ company_pages.about.tax_label }}</dt><dd>61933373</dd></div>
+                    <div><dt>{{ company_pages.about.address }}</dt><dd>{{ company.address }}</dd></div>
+                </dl>
+                <a class="site-text-link" href="https://findbiz.nat.gov.tw/" target="_blank" rel="noopener">{{ company_pages.about.registry_link }} <span aria-hidden="true">↗</span></a>
+            </section>
+        </div>
+
+        <section class="site-panel site-paopao site-paopao-story" id="paopao" aria-labelledby="paopao-title">
+            <div>
+                <header class="site-paopao-heading">
+                    <img class="site-paopao-badge" src="/assets/images/paopao/bubble-badge.webp" width="128" height="128" alt="" loading="lazy" decoding="async">
+                    <div>
+                        <p class="site-paopao-label">{{ company_pages.about.mascot }}</p>
+                        <h2 id="paopao-title">{{ company_pages.about.paopao_title }}</h2>
+                    </div>
+                </header>
+                <p>{{ company_pages.about.paopao_story }}</p>
+                <p>{{ company_pages.about.paopao_note }}</p>
+            </div>
+            <img class="site-paopao-art" src="/assets/images/paopao/coding-tutorial.webp" width="560" height="560" alt="{{ company_pages.about.paopao_alt }}" loading="lazy" decoding="async">
+        </section>

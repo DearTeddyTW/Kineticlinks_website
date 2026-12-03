@@ -410,13 +410,6 @@
 
 /* ---------- third look: three things the screenshots showed ---------- */
 
-/* 1. The navigation is fixed, and on a phone the hero's fragment comes first,
-      so the bar was sitting over the control's own label. */
-.s-hero-stage { padding-top: calc(var(--s-gut) + 64px); }
-@media (min-width: 861px) {
-    .s-hero-stage { padding-top: var(--s-gut); }
-}
-
 /* 2. Captions were centred under their pictures while every other block on the
       page starts on the same left edge. Follow the page. */
 .s-band figcaption {
