@@ -48,7 +48,8 @@
         }
 
         function pageFromHash() {
-            const match = slides.findIndex(slide => '#' + slide.id === location.hash);
+            const fragment = location.hash.slice(1);
+            const match = slides.findIndex(slide => slide.id === fragment || slide.dataset.productAlias === fragment);
             if (match >= 0 || !location.hash) showPage(Math.max(0, match), false);
         }
 

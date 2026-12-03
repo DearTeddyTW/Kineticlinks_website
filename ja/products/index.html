@@ -33,10 +33,10 @@
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <script src="/js/company-site.js?v=89059281"></script>
+    <script src="/js/company-site.js?v=58671b69"></script>
     <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
 
-    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <link rel="stylesheet" href="/css/company-site.css?v=a7e43bb1">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -92,56 +92,68 @@
 
         <section class="site-products site-product-deck" aria-label="製品カテゴリ" data-product-deck>
             <div class="site-product-viewport" data-product-viewport>
-                <section class="site-product-slide" id="certificates-and-icp" aria-labelledby="platform-products-title" data-product-slide>
-                    <header class="site-product-slide-head">
-                        <h2 id="platform-products-title">証明書とICP届出</h2>
-                        <p>WebサイトのHTTPS証明書を管理し、中国本土の拠点へ展開する前にICP届出を確認できます。</p>
-                    </header>
-                    <div class="site-product-grid">
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">TLS</span><h3>SSL証明書の自動化</h3></div>
-                            <p>複数のドメインのSSL/TLS証明書を一元的に購入・管理できます。</p>
+                <section class="site-product-slide" id="ssl" aria-labelledby="ssl-title" data-product-slide data-product-alias="certificates-and-icp">
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="ssl-title">SSL証明書の自動化</h2>
+                                <p>複数のドメインのSSL/TLS証明書を一元的に購入・管理できます。</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>DNSの自動検証とCDNへの自動配備に対応</li>
                                 <li>プラットフォーム管理、自社作成のCSR、社内ネットワークのエージェントに対応</li>
                             </ul>
-                            <a class="site-text-link" href="/ja/ssl/">SSL証明書の自動化を見る <span aria-hidden="true">→</span></a>
-                        </article>
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">ICP</span><h3>ICP届出情報の照会</h3></div>
-                            <p>中国本土でのドメインのICP届出状況と届出情報を照会できます。</p>
+                            <a class="site-button site-button-primary" href="/ja/ssl/">SSL証明書の自動化を見る</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-ssl.webp" width="640" height="640" alt="" decoding="async">
+                    </div>
+                </section>
+                <section class="site-product-slide" id="icp-check" aria-labelledby="icp-check-title" data-product-slide>
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="icp-check-title">ICP届出情報の照会</h2>
+                                <p>中国本土でのドメインのICP届出状況と届出情報を照会できます。</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>届出番号、届出主体、登録状況を確認</li>
                                 <li>中国本土の拠点へ展開する前に確認</li>
                             </ul>
-                            <a class="site-text-link" href="/ja/icp-check/">ICP届出の照会を見る <span aria-hidden="true">→</span></a>
-                        </article>
+                            <a class="site-button site-button-primary" href="/ja/icp-check/">ICP届出の照会を見る</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-icp.webp" width="640" height="640" alt="" decoding="async">
                     </div>
                 </section>
-                <section class="site-product-slide" id="diagnostic-tools" aria-labelledby="diagnostic-tools-title" data-product-slide>
-                    <header class="site-product-slide-head">
-                        <h2 id="diagnostic-tools-title">ドメイン診断と接続テスト</h2>
-                        <p>ドメインの外部公開状況を確認したり、通信事業者ごとの接続品質を比較したりできます。</p>
-                    </header>
-                    <div class="site-product-grid">
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">EASM</span><h3>EASM 外部公開リスク評価</h3></div>
-                            <p>公開情報を基に、ドメインの外部公開リスクを無料で診断できます。</p>
+                <section class="site-product-slide" id="easm" aria-labelledby="easm-title" data-product-slide data-product-alias="diagnostic-tools">
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="easm-title">EASM 外部公開リスク評価</h2>
+                                <p>公開情報を基に、ドメインの外部公開リスクを無料で診断できます。</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>サブドメイン、TLS証明書、メール認証を確認</li>
                                 <li>検出結果をリスクレベル別に表示</li>
                             </ul>
-                            <a class="site-text-link" href="/ja/easm/">EASM評価を見る <span aria-hidden="true">→</span></a>
-                        </article>
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">3回線</span><h3>中国3大キャリア回線の測定</h3></div>
-                            <p>地域ごとに接続を測定し、国境を越える通信のボトルネックを特定します。</p>
+                            <a class="site-button site-button-primary" href="/ja/easm/">EASM評価を見る</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-easm.webp" width="640" height="640" alt="" decoding="async">
+                    </div>
+                </section>
+                <section class="site-product-slide" id="speedtest" aria-labelledby="speedtest-title" data-product-slide>
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="speedtest-title">中国3大キャリア回線の測定</h2>
+                                <p>地域ごとに接続を測定し、国境を越える通信のボトルネックを特定します。</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>中国電信・中国聯通・中国移動の結果を個別に確認</li>
                                 <li>遅延、ジッター、パケット損失を比較</li>
                             </ul>
-                            <a class="site-text-link" href="/ja/speedtest/">中国3大キャリアの速度測定を見る <span aria-hidden="true">→</span></a>
-                        </article>
+                            <a class="site-button site-button-primary" href="/ja/speedtest/">中国3大キャリアの速度測定を見る</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-speed.webp" width="640" height="640" alt="" decoding="async">
                     </div>
                 </section>
                 <section class="site-product-slide" id="enterprise-services" aria-labelledby="enterprise-title" data-product-slide>
@@ -160,8 +172,10 @@
             <div class="site-product-pagination" aria-label="製品ページの切り替え" role="group" data-product-pagination hidden>
                 <button class="site-page-arrow" type="button" aria-label="前のページ" data-product-prev>←</button>
                 <div class="site-page-markers">
-                    <button type="button" aria-label="証明書とICP届出" aria-controls="certificates-and-icp" data-product-page>証明書とICP届出</button>
-                    <button type="button" aria-label="ドメイン診断と接続テスト" aria-controls="diagnostic-tools" data-product-page>診断と速度測定</button>
+                    <button type="button" aria-controls="ssl" data-product-page>SSL</button>
+                    <button type="button" aria-controls="icp-check" data-product-page>ICP</button>
+                    <button type="button" aria-controls="easm" data-product-page>EASM</button>
+                    <button type="button" aria-controls="speedtest" data-product-page>回線速度測定</button>
                     <button type="button" aria-label="企業向けネットワークとクラウド" aria-controls="enterprise-services" data-product-page>企業向けサービス</button>
                 </div>
                 <button class="site-page-arrow" type="button" aria-label="次のページ" data-product-next>→</button>
@@ -173,7 +187,7 @@
     <footer class="site-footer">
         <div class="site-wrap site-footer-inner">
             <a class="logo" href="/ja/">Kinetic<span>links</span></a>
-            <div>
+            <div id="about">
                 <a class="site-footer-label" href="/ja/about/">会社情報</a>
                 <p>Kineticlinks Digital Technology CO., LTD.</p>
                 <p>台湾統一番号 61933373</p>

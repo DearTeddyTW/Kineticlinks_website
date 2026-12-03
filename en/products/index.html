@@ -33,10 +33,10 @@
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <script src="/js/company-site.js?v=89059281"></script>
+    <script src="/js/company-site.js?v=58671b69"></script>
     <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
 
-    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <link rel="stylesheet" href="/css/company-site.css?v=a7e43bb1">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -92,56 +92,68 @@
 
         <section class="site-products site-product-deck" aria-label="Product categories" data-product-deck>
             <div class="site-product-viewport" data-product-viewport>
-                <section class="site-product-slide" id="certificates-and-icp" aria-labelledby="platform-products-title" data-product-slide>
-                    <header class="site-product-slide-head">
-                        <h2 id="platform-products-title">Certificates and ICP filings</h2>
-                        <p>Manage HTTPS certificates and check ICP filings before deploying to nodes in mainland China.</p>
-                    </header>
-                    <div class="site-product-grid">
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">TLS</span><h3>SSL certificate automation</h3></div>
-                            <p>Purchase and manage SSL/TLS certificates for multiple domains in one place.</p>
+                <section class="site-product-slide" id="ssl" aria-labelledby="ssl-title" data-product-slide data-product-alias="certificates-and-icp">
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="ssl-title">SSL certificate automation</h2>
+                                <p>Purchase and manage SSL/TLS certificates for multiple domains in one place.</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>Automated DNS validation and CDN deployment</li>
                                 <li>Managed keys, your own CSR, or an on-premises agent</li>
                             </ul>
-                            <a class="site-text-link" href="/en/ssl/">Explore SSL automation <span aria-hidden="true">→</span></a>
-                        </article>
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">ICP</span><h3>ICP filing lookup</h3></div>
-                            <p>Look up a domain’s ICP filing status and registration details in China.</p>
+                            <a class="site-button site-button-primary" href="/en/ssl/">Explore SSL automation</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-ssl.webp" width="640" height="640" alt="" decoding="async">
+                    </div>
+                </section>
+                <section class="site-product-slide" id="icp-check" aria-labelledby="icp-check-title" data-product-slide>
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="icp-check-title">ICP filing lookup</h2>
+                                <p>Look up a domain’s ICP filing status and registration details in China.</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>Verify the filing number, registrant and status</li>
                                 <li>Check before deploying to mainland China nodes</li>
                             </ul>
-                            <a class="site-text-link" href="/en/icp-check/">Explore ICP filing lookup <span aria-hidden="true">→</span></a>
-                        </article>
+                            <a class="site-button site-button-primary" href="/en/icp-check/">Explore ICP filing lookup</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-icp.webp" width="640" height="640" alt="" decoding="async">
                     </div>
                 </section>
-                <section class="site-product-slide" id="diagnostic-tools" aria-labelledby="diagnostic-tools-title" data-product-slide>
-                    <header class="site-product-slide-head">
-                        <h2 id="diagnostic-tools-title">Domain checks and connectivity testing</h2>
-                        <p>Find publicly exposed assets on your domain or compare connection quality across carriers.</p>
-                    </header>
-                    <div class="site-product-grid">
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">EASM</span><h3>EASM Exposure Assessment</h3></div>
-                            <p>Run a free check for publicly visible risks on your domain.</p>
+                <section class="site-product-slide" id="easm" aria-labelledby="easm-title" data-product-slide data-product-alias="diagnostic-tools">
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="easm-title">EASM Exposure Assessment</h2>
+                                <p>Run a free check for publicly visible risks on your domain.</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>Check subdomains, TLS certificates and email authentication</li>
                                 <li>Review findings grouped by severity</li>
                             </ul>
-                            <a class="site-text-link" href="/en/easm/">Explore EASM assessment <span aria-hidden="true">→</span></a>
-                        </article>
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">3 ISP</span><h3>Three-network speed test</h3></div>
-                            <p>Test from different regions to identify cross-border network bottlenecks.</p>
+                            <a class="site-button site-button-primary" href="/en/easm/">Explore EASM assessment</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-easm.webp" width="640" height="640" alt="" decoding="async">
+                    </div>
+                </section>
+                <section class="site-product-slide" id="speedtest" aria-labelledby="speedtest-title" data-product-slide>
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="speedtest-title">Three-network speed test</h2>
+                                <p>Test from different regions to identify cross-border network bottlenecks.</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>See separate results for China Telecom, China Unicom and China Mobile</li>
                                 <li>Compare latency, jitter and packet loss</li>
                             </ul>
-                            <a class="site-text-link" href="/en/speedtest/">Explore the three-network speed test <span aria-hidden="true">→</span></a>
-                        </article>
+                            <a class="site-button site-button-primary" href="/en/speedtest/">Explore the three-network speed test</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-speed.webp" width="640" height="640" alt="" decoding="async">
                     </div>
                 </section>
                 <section class="site-product-slide" id="enterprise-services" aria-labelledby="enterprise-title" data-product-slide>
@@ -160,8 +172,10 @@
             <div class="site-product-pagination" aria-label="Product pages" role="group" data-product-pagination hidden>
                 <button class="site-page-arrow" type="button" aria-label="Previous page" data-product-prev>←</button>
                 <div class="site-page-markers">
-                    <button type="button" aria-label="Certificates and ICP filings" aria-controls="certificates-and-icp" data-product-page>Certificates and ICP filings</button>
-                    <button type="button" aria-label="Domain checks and connectivity testing" aria-controls="diagnostic-tools" data-product-page>Checks and speed tests</button>
+                    <button type="button" aria-controls="ssl" data-product-page>SSL</button>
+                    <button type="button" aria-controls="icp-check" data-product-page>ICP</button>
+                    <button type="button" aria-controls="easm" data-product-page>EASM</button>
+                    <button type="button" aria-controls="speedtest" data-product-page>Speed test</button>
                     <button type="button" aria-label="Enterprise networking and cloud" aria-controls="enterprise-services" data-product-page>Enterprise services</button>
                 </div>
                 <button class="site-page-arrow" type="button" aria-label="Next page" data-product-next>→</button>
@@ -173,7 +187,7 @@
     <footer class="site-footer">
         <div class="site-wrap site-footer-inner">
             <a class="logo" href="/en/">Kinetic<span>links</span></a>
-            <div>
+            <div id="about">
                 <a class="site-footer-label" href="/en/about/">Company information</a>
                 <p>Kineticlinks Digital Technology CO., LTD.</p>
                 <p>Tax ID 61933373</p>

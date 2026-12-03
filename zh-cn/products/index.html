@@ -33,10 +33,10 @@
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <script src="/js/company-site.js?v=89059281"></script>
+    <script src="/js/company-site.js?v=58671b69"></script>
     <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
 
-    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <link rel="stylesheet" href="/css/company-site.css?v=a7e43bb1">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -92,56 +92,68 @@
 
         <section class="site-products site-product-deck" aria-label="产品分类" data-product-deck>
             <div class="site-product-viewport" data-product-viewport>
-                <section class="site-product-slide" id="certificates-and-icp" aria-labelledby="platform-products-title" data-product-slide>
-                    <header class="site-product-slide-head">
-                        <h2 id="platform-products-title">证书与备案</h2>
-                        <p>管理网站 HTTPS 证书，也能在部署中国大陆节点前查验 ICP 备案。</p>
-                    </header>
-                    <div class="site-product-grid">
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">TLS</span><h3>SSL 证书自动化</h3></div>
-                            <p>集中购买和管理多个域名的 SSL/TLS 证书。</p>
+                <section class="site-product-slide" id="ssl" aria-labelledby="ssl-title" data-product-slide data-product-alias="certificates-and-icp">
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="ssl-title">SSL 证书自动化</h2>
+                                <p>集中购买和管理多个域名的 SSL/TLS 证书。</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>支持 DNS 自动验证和 CDN 部署</li>
                                 <li>平台托管、使用自有 CSR 或部署内网代理</li>
                             </ul>
-                            <a class="site-text-link" href="/zh-cn/ssl/">了解 SSL 证书自动化 <span aria-hidden="true">→</span></a>
-                        </article>
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">ICP</span><h3>ICP 备案查询</h3></div>
-                            <p>查询域名在中国大陆的 ICP 备案状态和备案信息。</p>
+                            <a class="site-button site-button-primary" href="/zh-cn/ssl/">了解 SSL 证书自动化</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-ssl.webp" width="640" height="640" alt="" decoding="async">
+                    </div>
+                </section>
+                <section class="site-product-slide" id="icp-check" aria-labelledby="icp-check-title" data-product-slide>
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="icp-check-title">ICP 备案查询</h2>
+                                <p>查询域名在中国大陆的 ICP 备案状态和备案信息。</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>核对备案号、主体和状态</li>
                                 <li>部署中国大陆节点前先确认</li>
                             </ul>
-                            <a class="site-text-link" href="/zh-cn/icp-check/">了解 ICP 备案查询 <span aria-hidden="true">→</span></a>
-                        </article>
+                            <a class="site-button site-button-primary" href="/zh-cn/icp-check/">了解 ICP 备案查询</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-icp.webp" width="640" height="640" alt="" decoding="async">
                     </div>
                 </section>
-                <section class="site-product-slide" id="diagnostic-tools" aria-labelledby="diagnostic-tools-title" data-product-slide>
-                    <header class="site-product-slide-head">
-                        <h2 id="diagnostic-tools-title">域名安全检查与连接测试</h2>
-                        <p>从外部检查域名的暴露面，或比较不同运营商的连接质量。</p>
-                    </header>
-                    <div class="site-product-grid">
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">EASM</span><h3>EASM 曝险评估</h3></div>
-                            <p>通过公开信息免费检查域名对外暴露的风险。</p>
+                <section class="site-product-slide" id="easm" aria-labelledby="easm-title" data-product-slide data-product-alias="diagnostic-tools">
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="easm-title">EASM 曝险评估</h2>
+                                <p>通过公开信息免费检查域名对外暴露的风险。</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>检查子域名、TLS 证书和邮件身份验证</li>
                                 <li>按风险等级整理检查结果</li>
                             </ul>
-                            <a class="site-text-link" href="/zh-cn/easm/">了解 EASM 曝险评估 <span aria-hidden="true">→</span></a>
-                        </article>
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">三网</span><h3>三网测速平台</h3></div>
-                            <p>从不同地区测试连接，定位跨境网络瓶颈。</p>
+                            <a class="site-button site-button-primary" href="/zh-cn/easm/">了解 EASM 曝险评估</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-easm.webp" width="640" height="640" alt="" decoding="async">
+                    </div>
+                </section>
+                <section class="site-product-slide" id="speedtest" aria-labelledby="speedtest-title" data-product-slide>
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="speedtest-title">三网测速平台</h2>
+                                <p>从不同地区测试连接，定位跨境网络瓶颈。</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>分别查看中国电信、中国联通和中国移动的结果</li>
                                 <li>比较延迟、抖动和丢包率</li>
                             </ul>
-                            <a class="site-text-link" href="/zh-cn/speedtest/">了解三网测速 <span aria-hidden="true">→</span></a>
-                        </article>
+                            <a class="site-button site-button-primary" href="/zh-cn/speedtest/">了解三网测速</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-speed.webp" width="640" height="640" alt="" decoding="async">
                     </div>
                 </section>
                 <section class="site-product-slide" id="enterprise-services" aria-labelledby="enterprise-title" data-product-slide>
@@ -160,8 +172,10 @@
             <div class="site-product-pagination" aria-label="产品分页" role="group" data-product-pagination hidden>
                 <button class="site-page-arrow" type="button" aria-label="上一页" data-product-prev>←</button>
                 <div class="site-page-markers">
-                    <button type="button" aria-label="证书与备案" aria-controls="certificates-and-icp" data-product-page>证书与备案</button>
-                    <button type="button" aria-label="域名安全检查与连接测试" aria-controls="diagnostic-tools" data-product-page>安全检查与测速</button>
+                    <button type="button" aria-controls="ssl" data-product-page>SSL</button>
+                    <button type="button" aria-controls="icp-check" data-product-page>ICP</button>
+                    <button type="button" aria-controls="easm" data-product-page>EASM</button>
+                    <button type="button" aria-controls="speedtest" data-product-page>三网测速</button>
                     <button type="button" aria-label="企业网络与云服务" aria-controls="enterprise-services" data-product-page>企业服务</button>
                 </div>
                 <button class="site-page-arrow" type="button" aria-label="下一页" data-product-next>→</button>
@@ -173,7 +187,7 @@
     <footer class="site-footer">
         <div class="site-wrap site-footer-inner">
             <a class="logo" href="/zh-cn/">Kinetic<span>links</span></a>
-            <div>
+            <div id="about">
                 <a class="site-footer-label" href="/zh-cn/about/">公司信息</a>
                 <p>一隻小貓貓數位科技有限公司</p>
                 <p>统一编号 61933373</p>

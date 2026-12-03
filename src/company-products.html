@@ -5,56 +5,68 @@
 
         <section class="site-products site-product-deck" aria-label="{{ company_pages.products.categories }}" data-product-deck>
             <div class="site-product-viewport" data-product-viewport>
-                <section class="site-product-slide" id="certificates-and-icp" aria-labelledby="platform-products-title" data-product-slide>
-                    <header class="site-product-slide-head">
-                        <h2 id="platform-products-title">{{ company_pages.products.certs_title }}</h2>
-                        <p>{{ company_pages.products.certs_desc }}</p>
-                    </header>
-                    <div class="site-product-grid">
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">TLS</span><h3>{{ board.ssl_name }}</h3></div>
-                            <p>{{ company_pages.products.ssl_desc }}</p>
+                <section class="site-product-slide" id="ssl" aria-labelledby="ssl-title" data-product-slide data-product-alias="certificates-and-icp">
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="ssl-title">{{ board.ssl_name }}</h2>
+                                <p>{{ company_pages.products.ssl_desc }}</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>{{ company_pages.products.ssl_dns }}</li>
                                 <li>{{ company_pages.products.ssl_modes }}</li>
                             </ul>
-                            <a class="site-text-link" href="{{ lang_path }}ssl/">{{ company_pages.products.ssl_link }} <span aria-hidden="true">→</span></a>
-                        </article>
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">ICP</span><h3>{{ board.icp_name }}</h3></div>
-                            <p>{{ company_pages.products.icp_desc }}</p>
+                            <a class="site-button site-button-primary" href="{{ lang_path }}ssl/">{{ company_pages.products.ssl_link }}</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-ssl.webp" width="640" height="640" alt="" decoding="async">
+                    </div>
+                </section>
+                <section class="site-product-slide" id="icp-check" aria-labelledby="icp-check-title" data-product-slide>
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="icp-check-title">{{ board.icp_name }}</h2>
+                                <p>{{ company_pages.products.icp_desc }}</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>{{ company_pages.products.icp_record }}</li>
                                 <li>{{ company_pages.products.icp_deploy }}</li>
                             </ul>
-                            <a class="site-text-link" href="{{ lang_path }}icp-check/">{{ company_pages.products.icp_link }} <span aria-hidden="true">→</span></a>
-                        </article>
+                            <a class="site-button site-button-primary" href="{{ lang_path }}icp-check/">{{ company_pages.products.icp_link }}</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-icp.webp" width="640" height="640" alt="" decoding="async">
                     </div>
                 </section>
-                <section class="site-product-slide" id="diagnostic-tools" aria-labelledby="diagnostic-tools-title" data-product-slide>
-                    <header class="site-product-slide-head">
-                        <h2 id="diagnostic-tools-title">{{ company_pages.products.tools_title }}</h2>
-                        <p>{{ company_pages.products.tools_desc }}</p>
-                    </header>
-                    <div class="site-product-grid">
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">EASM</span><h3>{{ board.audit_name }}</h3></div>
-                            <p>{{ company_pages.products.easm_desc }}</p>
+                <section class="site-product-slide" id="easm" aria-labelledby="easm-title" data-product-slide data-product-alias="diagnostic-tools">
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="easm-title">{{ board.audit_name }}</h2>
+                                <p>{{ company_pages.products.easm_desc }}</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>{{ company_pages.products.easm_checks }}</li>
                                 <li>{{ company_pages.products.easm_results }}</li>
                             </ul>
-                            <a class="site-text-link" href="{{ lang_path }}easm/">{{ company_pages.products.easm_link }} <span aria-hidden="true">→</span></a>
-                        </article>
-                        <article class="site-panel site-product-card">
-                            <div class="site-product-identity"><span class="site-product-mark" aria-hidden="true">{{ company_pages.products.speed_mark }}</span><h3>{{ board.spd_name }}</h3></div>
-                            <p>{{ company_pages.products.speed_desc }}</p>
+                            <a class="site-button site-button-primary" href="{{ lang_path }}easm/">{{ company_pages.products.easm_link }}</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-easm.webp" width="640" height="640" alt="" decoding="async">
+                    </div>
+                </section>
+                <section class="site-product-slide" id="speedtest" aria-labelledby="speedtest-title" data-product-slide>
+                    <div class="site-product-feature">
+                        <div>
+                            <header class="site-product-slide-head">
+                                <h2 id="speedtest-title">{{ board.spd_name }}</h2>
+                                <p>{{ company_pages.products.speed_desc }}</p>
+                            </header>
                             <ul class="site-product-points">
                                 <li>{{ company_pages.products.speed_carriers }}</li>
                                 <li>{{ company_pages.products.speed_metrics }}</li>
                             </ul>
-                            <a class="site-text-link" href="{{ lang_path }}speedtest/">{{ company_pages.products.speed_link }} <span aria-hidden="true">→</span></a>
-                        </article>
+                            <a class="site-button site-button-primary" href="{{ lang_path }}speedtest/">{{ company_pages.products.speed_link }}</a>
+                        </div>
+                        <img class="site-product-art" src="/assets/images/paopao/product-speed.webp" width="640" height="640" alt="" decoding="async">
                     </div>
                 </section>
                 <section class="site-product-slide" id="enterprise-services" aria-labelledby="enterprise-title" data-product-slide>
@@ -73,8 +85,10 @@
             <div class="site-product-pagination" aria-label="{{ company_pages.products.pagination }}" role="group" data-product-pagination hidden>
                 <button class="site-page-arrow" type="button" aria-label="{{ company_pages.products.prev }}" data-product-prev>←</button>
                 <div class="site-page-markers">
-                    <button type="button" aria-label="{{ company_pages.products.certs_title }}" aria-controls="certificates-and-icp" data-product-page>{{ company_pages.products.certs_title }}</button>
-                    <button type="button" aria-label="{{ company_pages.products.tools_title }}" aria-controls="diagnostic-tools" data-product-page>{{ company_pages.products.tools_tab }}</button>
+                    <button type="button" aria-controls="ssl" data-product-page>SSL</button>
+                    <button type="button" aria-controls="icp-check" data-product-page>ICP</button>
+                    <button type="button" aria-controls="easm" data-product-page>EASM</button>
+                    <button type="button" aria-controls="speedtest" data-product-page>{{ company_pages.products.speed_tab }}</button>
                     <button type="button" aria-label="{{ company_pages.products.enterprise_title }}" aria-controls="enterprise-services" data-product-page>{{ company_pages.products.enterprise_tab }}</button>
                 </div>
                 <button class="site-page-arrow" type="button" aria-label="{{ company_pages.products.next }}" data-product-next>→</button>
