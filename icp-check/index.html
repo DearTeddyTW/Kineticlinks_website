@@ -18,6 +18,12 @@
     <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/icp-check/" />
     <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/icp-check/" />
     <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/icp-check/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/icp-check/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/icp-check/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/icp-check/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/icp-check/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/icp-check/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/icp-check/" />
     <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/icp-check/" />
 
     <!-- Open Graph / Facebook / Line -->
@@ -86,8 +92,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "平台產品",
-          "item": "https://www.kineticlinks.net/#platforms"
+          "name": "產品與工具",
+          "item": "https://www.kineticlinks.net/products/"
         },
         {
           "@type": "ListItem",
@@ -150,18 +156,21 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/style.css?v=f5269ac5">
-    <link rel="stylesheet" href="/css/pages.css?v=4c1815cf">
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/pages.css?v=820116a6">
     <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
     <!-- Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
     <script>
@@ -177,43 +186,45 @@
 </head>
 
 <body class="p-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="主選單">
             <a href="/" class="logo">Kinetic<span>links</span></a>
             <div class="nav-links" id="primary-nav">
-                <a href="/#home">首頁</a>
-                <a href="/#services">服務項目</a>
-                <a href="/#platforms">平台產品</a>
+                <a href="/">首頁</a>
+                <a href="/products/" aria-current="location">產品與工具</a>
                 <a href="/blog/">技術文章</a>
-                <a href="/#about">關於我們</a>
-                <a href="/#contact" class="btn btn-outline">聯絡我們</a>
-
-                <!-- Language Switcher -->
+                <a href="/about/">關於公司</a>
+                <a href="/contact/">聯絡我們</a>
                 <div class="lang-switcher">
-                    <button class="lang-btn">繁體中文 ▼</button>
-                    <div class="lang-dropdown">
-                        <a href="/icp-check/">繁體中文</a>
-                        <a href="/en/icp-check/">English</a>
-                        <a href="/zh-cn/icp-check/">简体中文</a>
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">繁體中文 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/icp-check/" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁體中文</a>
+                        <a href="/en/icp-check/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/icp-check/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/icp-check/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/icp-check/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/icp-check/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/icp-check/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/icp-check/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/icp-check/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
                     </div>
                 </div>
             </div>
-            <button class="mobile-menu-btn" type="button" aria-label="開啟選單"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="切換淺色" data-theme-dark="切換深色" hidden>切換淺色</button>
+                <button class="mobile-menu-btn" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
         <div class="container breadcrumb">
             <a href="/">首頁</a>
             <span>/</span>
-            <a href="/#platforms">平台產品</a>
+            <a href="/products/">產品與工具</a>
             <span>/</span>
             <span class="current">ICP 備案狀態即時查詢</span>
         </div>
@@ -229,7 +240,7 @@
                 <p>Kineticlinks ICP 檢查工具提供快速、即時的中國工信部（MIIT）備案狀態查詢服務，協助企業與開發者在部署中國節點、CDN 加速或網域轉移前，即時確認備案有效性，避免因備案失效或資訊不符造成業務中斷。</p>
                 <div class="hero-actions">
                     <a href="https://icp-check.kineticlinks.net/" target="_blank" rel="noopener" class="btn btn-primary">立即查詢 ICP 備案</a>
-                    <a href="/#platforms" class="btn btn-secondary">查看其他平台產品</a>
+                    <a href="/products/" class="btn btn-secondary">查看其他平台產品</a>
                 </div>
                 <div class="inline-tool" data-inline-tool hidden
                      data-api="https://icp-check.kineticlinks.net/api/check"
@@ -465,7 +476,7 @@
                     <a href="/speedtest/">全球三網測速平台</a>
                     <a href="/icp-check/">ICP 備案狀態即時查詢</a>
                     <a href="/blog/">技術文章</a>
-                    <a href="/#contact">聯絡我們</a>
+                    <a href="/contact/">聯絡我們</a>
                     <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
                 </div>
             </div>
@@ -477,7 +488,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="/js/main.js?v=d13ff082" defer></script>
+    <script src="/js/main.js?v=1472438d" defer></script>
 </body>
 
 </html>

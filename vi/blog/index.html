@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Blog kỹ thuật - Kineticlinks</title>
+    <meta name="title" content="Blog kỹ thuật - Kineticlinks">
+    <meta name="description" content="Bài viết thực hành về tự động hóa SSL, chất lượng mạng quốc tế, quản lý tên miền và vận hành trung tâm dữ liệu.">
+    <meta name="keywords" content="Blog kỹ thuật IT, Hướng dẫn CDN, Hướng dẫn mua VPS, Di chuyển đám mây, Quản lý chứng chỉ SSL, Cơ sở hạ tầng">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/blog/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/blog/">
+    <meta property="og:title" content="Blog kỹ thuật - Kineticlinks">
+    <meta property="og:description" content="Bài viết thực hành về tự động hóa SSL, chất lượng mạng quốc tế, quản lý tên miền và vận hành trung tâm dữ liệu.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/blog/">
+    <meta property="twitter:title" content="Blog kỹ thuật - Kineticlinks">
+    <meta property="twitter:description" content="Bài viết thực hành về tự động hóa SSL, chất lượng mạng quốc tế, quản lý tên miền và vận hành trung tâm dữ liệu.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Blog -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Blog kỹ thuật - Kineticlinks",
+      "description": "Bài viết thực hành về tự động hóa SSL, chất lượng mạng quốc tế, quản lý tên miền và vận hành trung tâm dữ liệu.",
+      "url": "https://www.kineticlinks.net/vi/blog/",
+      "inLanguage": "vi",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): ItemList of articles -->
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "url": "https://www.kineticlinks.net/vi/blog/bulk-icp-filing-lookup/",
+      "name": "Kiểm tra các tài liệu ICP trong khối mà không bị chặn"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "url": "https://www.kineticlinks.net/vi/blog/buying-a-pre-filed-domain/",
+      "name": "6 điều cần kiểm tra trước khi mua một tên miền đã được sắp xếp"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "url": "https://www.kineticlinks.net/vi/blog/icp-lookup-api-accuracy/",
+      "name": "Tìm Baidu không có nghĩa là tìm tên miền mà bạn quan tâm"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "url": "https://www.kineticlinks.net/vi/blog/icp-filing-cancelled/",
+      "name": "Các tài liệu ICP thường bị hủy vì bạn đã thay đổi chủ, không phải vì bạn vi phạm một quy tắc"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "url": "https://www.kineticlinks.net/vi/blog/hong-kong-server-icp-filing/",
+      "name": "Các máy chủ Hong Kong cần đăng ký ICP? Sự trừu tượng không phải là về nơi bạn mua nó"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "url": "https://www.kineticlinks.net/vi/blog/http-caching-headers/",
+      "name": "no-cache không có nghĩa là không cache: những gì các headers caching HTTP thực sự nói"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "url": "https://www.kineticlinks.net/vi/blog/geodns-resolver-location/",
+      "name": "Tại sao GeoDNS gửi người dùng đến nút sai: Nó nhìn thấy giải pháp, không phải bạn"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "url": "https://www.kineticlinks.net/vi/blog/free-vs-paid-ssl-certificates/",
+      "name": "Miễn phí vs chứng chỉ trả tiền: Nó không phải là sức mạnh mã hóa, và nó không phải là Wildcards"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "url": "https://www.kineticlinks.net/vi/blog/nginx-certificate-configuration/",
+      "name": "nginx -t đi qua không có nghĩa là chứng chỉ là đúng: ba cơ chế mà phân chia cấu hình từ thực tế"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "url": "https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/",
+      "name": "Cài đặt OCSP Stapling? Lời bài hát: Let's Encrypt Switched It Off"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "url": "https://www.kineticlinks.net/vi/blog/incomplete-certificate-chain/",
+      "name": "Nó mở trong trình duyệt của bạn, Vì vậy chứng chỉ là tốt? Chẩn đoán thiếu người trung gian"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "url": "https://www.kineticlinks.net/vi/blog/icp-filing-explained/",
+      "name": "ICP Đăng ký và Domains Pre-Filed: Rules, Timelines and Real Risk"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "url": "https://www.kineticlinks.net/vi/blog/dns-record-types/",
+      "name": "Tại sao thay đổi DNS của bạn không có hiệu quả: Loại ghi, TTL và Apex Limit"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "url": "https://www.kineticlinks.net/vi/blog/domain-hijacking-protection/",
+      "name": "Chuyển Lock của bạn sẽ không dừng lại một Hijack: Những cài đặt bảo mật miền nào thực sự bao gồm"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "url": "https://www.kineticlinks.net/vi/blog/connection-quality-monitoring/",
+      "name": "Một thử nghiệm chứng minh không có gì: Tại sao chất lượng xuyên biên giới cần giám sát liên tục"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "url": "https://www.kineticlinks.net/vi/blog/reading-speed-test-results/",
+      "name": "Kết quả kiểm tra tốc độ đọc: Tại sao băng rộng đủ vẫn cảm thấy chậm rãi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "url": "https://www.kineticlinks.net/vi/blog/acme-challenge-types/",
+      "name": "Tại sao tự động hóa chứng chỉ thực sự phá vỡ: Chọn loại ACME Challenge"
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "url": "https://www.kineticlinks.net/vi/blog/certificate-expiry-monitoring/",
+      "name": "Kiểm tra chứng chỉ: Một sự đổi mới thành công không có nghĩa là người dùng nhận được chứng chỉ mới"
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "url": "https://www.kineticlinks.net/vi/blog/domain-transfer-guide/",
+      "name": "Chuyển đổi một tên miền sẽ không mất trang web của bạn xuống: quá trình, mã âm và thời gian"
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "url": "https://www.kineticlinks.net/vi/blog/domain-name-guide/",
+      "name": "Bạn không mua một tên miền, bạn thuê nó: đổi mới, chuyển nhượng khóa và phí trả tiền"
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "url": "https://www.kineticlinks.net/vi/blog/china-network-latency/",
+      "name": "Tại sao các mối quan hệ với Trung Quốc lại chậm đến vậy? Không chỉ là firewall"
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "url": "https://www.kineticlinks.net/vi/blog/vps-buying-guide/",
+      "name": "Làm thế nào để chọn một VPS: đọc các Specs, đặt ngân sách, và tránh những con đường"
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "url": "https://www.kineticlinks.net/vi/blog/idc-explained/",
+      "name": "IDC là gì? Vị trí, thuê xe và các cơ sở được xây dựng theo mục đích so sánh"
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "url": "https://www.kineticlinks.net/vi/blog/ssl-certificate-validity-200-days/",
+      "name": "Tuổi thọ của chứng nhận SSL bây giờ là 200 ngày - và 47 đến 2029. Nhóm của bạn nên làm gì?"
+    }
+  ]
+}
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bài viết",
+          "item": "https://www.kineticlinks.net/vi/blog/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="g-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/" aria-current="page">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/blog/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <span class="current">Bài viết</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <!-- The title block. The badge above it said "技術文章" over a heading
+         that already said "技術文章", so it is gone. -->
+    <section class="g-head">
+        <div class="container">
+            <h1 class="g-enter">Blog kỹ thuật</h1>
+            <p class="g-lead g-enter">Các ghi chú cơ sở hạ tầng từ đường trước</p>
+            <p>Kinh nghiệm thực tế và phát triển công nghiệp trên CDN, VPS, trung tâm dữ liệu xây dựng, kiến trúc đám mây, và quản lý chứng chỉ - viết cho các nhóm đưa ra quyết định công nghệ thực sự.</p>
+        </div>
+    </section>
+
+    <!-- What this site's own platforms return, on the first screen. -->
+    <div class="container">
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Taipei → Thượng Hải (ví dụ)</div>
+            <div class="f-row"><span class="f-k">Trung Quốc Telecom</span><span class="f-v"><code>68 ms · 0.0%</code></span></div>
+            <div class="f-row"><span class="f-k">Trung Quốc Unicom</span><span class="f-v"><code>91 ms · 0.2%</code></span></div>
+            <div class="f-row"><span class="f-k">Trung Quốc Mobile</span><span class="f-v"><code>77 ms · 0.0%</code></span></div>
+        </div>
+        <figcaption>Đọc 3 mạng riêng biệt. Một người trung bình ẩn một vấn đề trên một trong số họ, và một du khách chỉ gặp lại bản thân. Giá trị ví dụ</figcaption>
+    </figure>
+    </div>
+
+    <!-- The list: one row per article, the row itself the link. -->
+    <section class="g-list-wrap">
+        <div class="container">
+            <div class="g-list">
+                <a href="/vi/blog/bulk-icp-filing-lookup/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Trung Quốc Networking</span>
+                        <time datetime="2026-10-05">5 tháng 10, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Kiểm tra các tài liệu ICP trong khối mà không bị chặn</h2>
+                    <p>Tình trạng đăng ký biến mất mà không có cảnh báo, vì vậy nó phải được thu hồi lại. Thay qua một số lượng nhất định của các miền, kiểm tra bằng tay dừng hoạt động - và phần cứng là giới hạn tỷ lệ và sai lầm phân loại, không phải tốc độ.</p>
+                </a>
+                <a href="/vi/blog/buying-a-pre-filed-domain/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Trung Quốc Networking</span>
+                        <time datetime="2026-10-05">5 tháng 10, 2026</time>
+                        · 10 phút đọc
+                    </div>
+                    <h2>6 điều cần kiểm tra trước khi mua một tên miền đã được sắp xếp</h2>
+                    <p>Sự khác biệt giá giữa các miền được đăng ký trước là hiếm khi về miền. Nó là về tình trạng của việc nộp đơn - và hầu hết những điều có thể được kiểm tra trước khi bạn trả tiền.</p>
+                </a>
+                <a href="/vi/blog/icp-lookup-api-accuracy/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Trung Quốc Networking</span>
+                        <time datetime="2026-09-29">29 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Tìm Baidu không có nghĩa là tìm tên miền mà bạn quan tâm</h2>
+                    <p>Mười mươi tên miền có trạng thái được biết đến, chạy chống lại một API tìm kiếm đăng ký ICP. Thất bại tồi tệ nhất không phải là một thiếu sót - đó là HTTP 200 với dòng lỗi ngồi trong trường số ICP.</p>
+                </a>
+                <a href="/vi/blog/icp-filing-cancelled/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Trung Quốc Networking</span>
+                        <time datetime="2026-09-13">13 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Các tài liệu ICP thường bị hủy vì bạn đã thay đổi chủ, không phải vì bạn vi phạm một quy tắc</h2>
+                    <p>Bạn di chuyển lưu trữ, nhà cung cấp cũ xóa sổ truy cập, bạn không đăng nhập truy cập với mới - và đăng ký trở thành một cái bẫy chờ hủy bỏ. Trang web hoạt động bình thường trên toàn bộ.</p>
+                </a>
+                <a href="/vi/blog/hong-kong-server-icp-filing/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Trung Quốc Networking</span>
+                        <time datetime="2026-09-13">13 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Các máy chủ Hong Kong cần đăng ký ICP? Sự trừu tượng không phải là về nơi bạn mua nó</h2>
+                    <p>Hồng Kông nằm bên ngoài lục địa của các quy tắc nộp đơn, vì vậy không cần nộp đơn. Nhưng sự miễn trừ bao gồm các giấy tờ hơn là bất kỳ quy định nào - và nó thường bị mất khi một nút lục địa được chuyển đổi để tốc độ.</p>
+                </a>
+                <a href="/vi/blog/http-caching-headers/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Chất lượng mạng</span>
+                        <time datetime="2026-09-13">13 tháng 9, 2026</time>
+                        · 10 phút đọc
+                    </div>
+                    <h2>no-cache không có nghĩa là không cache: những gì các headers caching HTTP thực sự nói</h2>
+                    <p>Những người đến không có cache để ngăn chặn caching thực sự cho phép lưu trữ - nó đòi hỏi phải được tái sử dụng trước khi tái sử dụng. không có cửa hàng là thứ mà cấm lưu trữ, và sự khác biệt có hậu quả thực sự.</p>
+                </a>
+                <a href="/vi/blog/geodns-resolver-location/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Chất lượng mạng</span>
+                        <time datetime="2026-09-13">13 tháng 9, 2026</time>
+                        · 10 phút đọc
+                    </div>
+                    <h2>Tại sao GeoDNS gửi người dùng đến nút sai: Nó nhìn thấy giải pháp, không phải bạn</h2>
+                    <p>Hướng dẫn địa lý có vẻ đơn giản - gửi mọi người đến nút gần nhất. Nhưng máy chủ ủy quyền chỉ nhìn thấy giải pháp tái phát, vì vậy một người dùng trên 8.8.8 là một người thực sự vô danh.</p>
+                </a>
+                <a href="/vi/blog/free-vs-paid-ssl-certificates/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý chứng chỉ</span>
+                        <time datetime="2026-09-13">13 tháng 9, 2026</time>
+                        · 10 phút đọc
+                    </div>
+                    <h2>Miễn phí vs chứng chỉ trả tiền: Nó không phải là sức mạnh mã hóa, và nó không phải là Wildcards</h2>
+                    <p>”Các chứng chỉ thanh toán an toàn hơn” và ”các chứng chỉ thanh toán là một lừa đảo” đều sai. Đường thực là mức độ xác nhận và giới hạn hoạt động - và các thẻ hoang dã là miễn phí, điều này làm cho mọi người ngạc nhiên.</p>
+                </a>
+                <a href="/vi/blog/nginx-certificate-configuration/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý chứng chỉ</span>
+                        <time datetime="2026-09-12">12 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>nginx -t đi qua không có nghĩa là chứng chỉ là đúng: ba cơ chế mà phân chia cấu hình từ thực tế</h2>
+                    <p>Config được chỉnh sửa, bài kiểm tra đi qua và người dùng vẫn nhận được chứng chỉ cũ hoặc một cho một miền khác. Vấn đề không phải là chứng chỉ - đó là cách Nginx tải và chọn chúng.</p>
+                </a>
+                <a href="/vi/blog/ocsp-stapling-deprecated/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý chứng chỉ</span>
+                        <time datetime="2026-09-12">12 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Cài đặt OCSP Stapling? Lời bài hát: Let's Encrypt Switched It Off</h2>
+                    <p>Hướng dẫn vẫn cho bạn biết để bật ssl_stapling, nhưng Let's Encrypt đóng cửa dịch vụ OCSP vào tháng 8 năm 2025 và chứng chỉ không còn mang URL - hướng dẫn này bây giờ không làm gì cả.</p>
+                </a>
+                <a href="/vi/blog/incomplete-certificate-chain/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý chứng chỉ</span>
+                        <time datetime="2026-09-11">11 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Nó mở trong trình duyệt của bạn, Vì vậy chứng chỉ là tốt? Chẩn đoán thiếu người trung gian</h2>
+                    <p>”Điều này trông tốt trên máy của tôi” - trong khi ứng dụng không thể kết nối và API ném lỗi chứng nhận. Không có bên nào nói dối: trình duyệt máy tính để bàn bình tĩnh sửa chữa các trung gian thiếu, và mã của bạn không.</p>
+                </a>
+                <a href="/vi/blog/icp-filing-explained/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Trung Quốc Networking</span>
+                        <time datetime="2026-09-07">7 tháng 9, 2026</time>
+                        · 10 phút đọc
+                    </div>
+                    <h2>ICP Đăng ký và Domains Pre-Filed: Rules, Timelines and Real Risk</h2>
+                    <p>Việc đăng ký mất vài tuần, vì vậy có một thị trường trong các miền đã đăng ký trước. Dưới đây là các quy tắc thực tế, những gì quy định thay đổi chủ đề nói, làm thế nào xác minh thực sự hoạt động, và khi không có yêu cầu đăng ký là không cần thiết.</p>
+                </a>
+                <a href="/vi/blog/dns-record-types/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý Domain</span>
+                        <time datetime="2026-09-06">6 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Tại sao thay đổi DNS của bạn không có hiệu quả: Loại ghi, TTL và Apex Limit</h2>
+                    <p>”Thời gian truyền tải” là giải thích thông thường, nhưng thường truyền tải không phải là vấn đề - TTL không bị giảm trước, và giảm nó chỉ giúp nếu được thực hiện trước. Ngoài ra, các miền apex không thể sử dụng CNAME. Đây là một mức độ protocol.</p>
+                </a>
+                <a href="/vi/blog/domain-hijacking-protection/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý Domain</span>
+                        <time datetime="2026-09-06">6 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Chuyển Lock của bạn sẽ không dừng lại một Hijack: Những cài đặt bảo mật miền nào thực sự bao gồm</h2>
+                    <p>Hầu hết mọi người cho phép chuyển khóa và cảm thấy được bảo vệ. Nhưng khóa đó sống bên trong tài khoản đăng ký của bạn – và một kẻ tấn công lấy tài khoản chỉ đơn giản là tắt nó.</p>
+                </a>
+                <a href="/vi/blog/connection-quality-monitoring/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Chất lượng mạng</span>
+                        <time datetime="2026-09-06">6 tháng 9, 2026</time>
+                        · 8 phút đọc
+                    </div>
+                    <h2>Một thử nghiệm chứng minh không có gì: Tại sao chất lượng xuyên biên giới cần giám sát liên tục</h2>
+                    <p>Các vấn đề xuyên biên giới là quá nhiều thời gian hàng ngày. Bạn kiểm tra khi người dùng phàn nàn và mọi thứ trông tốt - họ không sai, bạn đang đo lường vào giờ sai.</p>
+                </a>
+                <a href="/vi/blog/reading-speed-test-results/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Chất lượng mạng</span>
+                        <time datetime="2026-09-06">6 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Kết quả kiểm tra tốc độ đọc: Tại sao băng rộng đủ vẫn cảm thấy chậm rãi</h2>
+                    <p>Hầu hết mọi người đọc một bài kiểm tra tốc độ như một số — tải về Mbps. Đây là con số ít hữu ích nhất cho các dịch vụ xuyên biên giới. Sự chậm trễ và mất gói quyết định những gì người dùng cảm thấy, và hiệu ứng của họ tăng lên thay vì thêm.</p>
+                </a>
+                <a href="/vi/blog/acme-challenge-types/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý chứng chỉ</span>
+                        <time datetime="2026-09-06">6 tháng 9, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Tại sao tự động hóa chứng chỉ thực sự phá vỡ: Chọn loại ACME Challenge</h2>
+                    <p>Mọi người giả định cài đặt Certbot có nghĩa là tự động hóa được thực hiện. Điều thực sự ngăn chặn chúng là chọn loại thách thức sai - HTTP-01 thất bại sau một CDN, và chứng chỉ Wildcard không thể sử dụng nó.</p>
+                </a>
+                <a href="/vi/blog/certificate-expiry-monitoring/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý chứng chỉ</span>
+                        <time datetime="2026-08-28">28 tháng 8, 2026</time>
+                        · 8 phút đọc
+                    </div>
+                    <h2>Kiểm tra chứng chỉ: Một sự đổi mới thành công không có nghĩa là người dùng nhận được chứng chỉ mới</h2>
+                    <p>Hầu hết các đội theo dõi liệu việc tái tạo đã thành công hay không. Điều thực sự gây ra các sự cố là sự tái tạo thành công trong khi chứng chỉ không bao giờ đạt đến mỗi điểm cuối - và chỉ có một loại kiểm tra nắm bắt nó.</p>
+                </a>
+                <a href="/vi/blog/domain-transfer-guide/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý Domain</span>
+                        <time datetime="2026-08-27">27 tháng 8, 2026</time>
+                        · 8 phút đọc
+                    </div>
+                    <h2>Chuyển đổi một tên miền sẽ không mất trang web của bạn xuống: quá trình, mã âm và thời gian</h2>
+                    <p>Nhiều người ở lại với một đăng ký xấu vì họ sợ một chuyển giao sẽ phá vỡ trang web của họ. Nó sẽ không - một thay đổi chuyển giao quản lý đăng ký, không phải nơi trang web được lưu trữ. Đây là quá trình thực tế và khi nào không làm điều đó.</p>
+                </a>
+                <a href="/vi/blog/domain-name-guide/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý Domain</span>
+                        <time datetime="2026-08-24">24 tháng 8, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Bạn không mua một tên miền, bạn thuê nó: đổi mới, chuyển nhượng khóa và phí trả tiền</h2>
+                    <p>Hầu hết mọi người coi việc đăng ký một tên miền như mua một tên. Đó là một khoản thuê - và những điều thực sự không đúng là không bao giờ trong năm một: giá đổi mới, khóa chuyển nhượng, và phí trả tiền chạy qua 80 đô la.</p>
+                </a>
+                <a href="/vi/blog/china-network-latency/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Mạng Architecture</span>
+                        <time datetime="2026-08-19">19 tháng 8, 2026</time>
+                        · 10 phút đọc
+                    </div>
+                    <h2>Tại sao các mối quan hệ với Trung Quốc lại chậm đến vậy? Không chỉ là firewall</h2>
+                    <p>Hầu hết mọi người đổ lỗi cho Great Firewall đầu tiên. Trong thực tế, sự chậm trễ và mất gói thường đến từ ba yếu tố cấu trúc không liên quan đến kiểm duyệt: chai giữa các tàu, cổng quốc tế tập trung, và chất lượng đường về.</p>
+                </a>
+                <a href="/vi/blog/vps-buying-guide/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Hosting lựa chọn</span>
+                        <time datetime="2026-08-18">18 tháng 8, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>Làm thế nào để chọn một VPS: đọc các Specs, đặt ngân sách, và tránh những con đường</h2>
+                    <p>Điều gì thực sự phân biệt lưu trữ chung, VPS và máy chủ dành riêng? CPU và bộ nhớ cần bao nhiêu? Tại sao luật pháp lại được tái lập? Một quá trình lặp lại để chọn một VPS.</p>
+                </a>
+                <a href="/vi/blog/idc-explained/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Trung tâm dữ liệu</span>
+                        <time datetime="2026-08-18">18 tháng 8, 2026</time>
+                        · 9 phút đọc
+                    </div>
+                    <h2>IDC là gì? Vị trí, thuê xe và các cơ sở được xây dựng theo mục đích so sánh</h2>
+                    <p>IDC, chỗ ngồi, và thuê rack được sử dụng một cách trao đổi, nhưng giới hạn trách nhiệm của họ khác nhau đáng kể. Đây là những gì một IDC thực sự là, làm thế nào để đọc Uptime Tier xếp hạng, và khi một cơ sở đánh bại đám mây công cộng.</p>
+                </a>
+                <a href="/vi/blog/ssl-certificate-validity-200-days/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">Quản lý chứng chỉ</span>
+                        <time datetime="2026-08-15">15 tháng 8, 2026</time>
+                        · 8 phút đọc
+                    </div>
+                    <h2>Tuổi thọ của chứng nhận SSL bây giờ là 200 ngày - và 47 đến 2029. Nhóm của bạn nên làm gì?</h2>
+                    <p>Từ ngày 15 tháng 3 năm 2026, thời gian sống tối đa cho một chứng chỉ TLS được tin cậy công khai giảm từ 398 ngày xuống còn 200 ngày, với hai giảm thêm dự kiến cho năm 2027 và 2029. Đây là dòng thời gian, lý luận đằng sau nó, và tại sao việc đổi mới thủ công sẽ không tồn tại giai đoạn tiếp theo.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/contact/">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>なぜNginx -tを通過するのに十分ではないのか</title>
+    <meta name="title" content="なぜNginx -tを通過するのに十分ではないのか">
+    <meta name="description" content="nginx -t は、合成とキーパイリングのみを有効にします。 ステール証明書は、SNIとデフォルト_サーバーが証明書を選択する方法、そしてなぜファイル注文が重要なのかを記…">
+    <meta name="keywords" content="nginx 証明書構成、 nginx -t、ssl_certificate、default_server、SNI、 nginx reload、証明書注文">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/blog/nginx-certificate-configuration/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/nginx-certificate-configuration/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/blog/nginx-certificate-configuration/">
+    <meta property="og:title" content="なぜNginx -tを通過するのに十分ではないのか">
+    <meta property="og:description" content="nginx -t は、合成とキーパイリングのみを有効にします。 ステール証明書は、SNIとデフォルト_サーバーが証明書を選択する方法、そしてなぜファイル注文が重要なのかを記…">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-12">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/blog/nginx-certificate-configuration/">
+    <meta property="twitter:title" content="なぜNginx -tを通過するのに十分ではないのか">
+    <meta property="twitter:description" content="nginx -t は、合成とキーパイリングのみを有効にします。 ステール証明書は、SNIとデフォルト_サーバーが証明書を選択する方法、そしてなぜファイル注文が重要なのかを記…">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "nginx -t 通過することは、証明書が正しいことを意味しない:現実から構成を分解する3つのメカニズム",
+      "description": "nginx -t は、合成とキーパイリングのみを有効にします。 ステール証明書は、SNIとデフォルト_サーバーが証明書を選択する方法、そしてなぜファイル注文が重要なのかを記…",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-12",
+      "dateModified": "2026-09-12",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ja/blog/nginx-certificate-configuration/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術記事",
+          "item": "https://www.kineticlinks.net/ja/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "nginx -t 通過することは、証明書が正しいことを意味しない:現実から構成を分解する3つのメカニズム",
+          "item": "https://www.kineticlinks.net/ja/blog/nginx-certificate-configuration/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="メインメニュー">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/">ホーム</a>
+                <a href="/ja/products/">製品とツール</a>
+                <a href="/ja/blog/" aria-current="location">技術記事</a>
+                <a href="/ja/about/">会社情報</a>
+                <a href="/ja/contact/">お問い合わせ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">日本語 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/nginx-certificate-configuration/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/nginx-certificate-configuration/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/nginx-certificate-configuration/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/nginx-certificate-configuration/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/blog/nginx-certificate-configuration/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/nginx-certificate-configuration/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/nginx-certificate-configuration/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/nginx-certificate-configuration/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/nginx-certificate-configuration/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="ライトモード" data-theme-dark="ダークモード" hidden>ライトモード</button>
+                <button class="mobile-menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ja/">ホーム</a>
+            <span>/</span>
+            <a href="/ja/blog/">技術記事</a>
+            <span>/</span>
+            <span class="current">Nginx 証明書の設定</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">証明チェーン(例)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3 を参照</code></span></div>
+            <div class="f-row"><span class="f-k">発行された</span><span class="f-v"><code>グーグスル DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">介入</span><span class="f-v"><code>ラストラストRSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">信頼の根</span><span class="f-v"><code>セクティゴ(AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">終了</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>チェーンは完成したときにのみ信頼される。 間接とデスクトップブラウザを失うことは、電話やコマンドラインツールができない間に、あなたのためにしばしばそれを捕まえる - 「それは私の機械で動作する」から来る。 例値</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>nginx -t 通過することは、証明書が正しいことを意味しない:現実から構成を分解する3つのメカニズム</h1>
+                <div class="article-meta">
+                    <span class="a-cat">認証管理</span>
+                    <span>·</span>
+                    <time datetime="2026-09-12">2026年9月12日</time>
+                    <span>·</span>
+                    <span>約9分で読めます</span>
+                </div>
+                <p class="article-lead"><code>nginx -t</code> 印刷 <code>test is successful</code>だから、証明書の構成は順調でなければならない。 範囲はほとんどの人々が推測するよりも狭いが、 <strong>シンタックスをチェックし、証明書とプライベートキーがカップルであることを確認しますが、実際にどの証明書ユーザーが受け取るかはわかりません。</strong>. 3つのNGINX特性のメカニズムが間隔して、それぞれ「コンフィギュアは正しい」と「ユーザーは正しい証明書を取得する」から分離することができます。</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>何がNginx -t を実際に確認するか</h2>
+                <p><code>nginx -t</code> は設定ファイルを解析し、証明書と秘密鍵を読み込みます。<strong>両者のモジュラス（法）を比較して、組み合わせが正しいか確認します。</strong> そのため、証明書に対応しない秘密鍵を設定した場合は、このテストで検出できます。</p>
+                <p>そこでその範囲が終わる。 どのドメインがあなたの証明書をカバーしているかは知らない、チェーンが完了しているかどうかをチェックしませんし、ユーザーが何を結ぶかを見るために実際の接続をシミュレートすることはできません。 <strong>構成が何を生み出すかではなく、構成が何を積み重ねることができることを確認します。</strong></p>
+
+                <!-- Timeline table -->
+                <p>テーブルには、実際に何をカバーしているかとともに、美しく見える4つの状況が記載されています。 2番目のラインは、最も一般的なものです。</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>見るもの</th>
+                                    <th>実際に確認されたもの</th>
+                                    <th>覆われていないもの</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>ヒンクス -t 報告成功</td>
+                                    <td>有効な合成;証明書とキーパイアを正しく</td>
+                                    <td>チェーン・カバーとドメインカバー</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>証明書はすでに新しく</td>
+                                    <td>ディスク上のファイルが更新されました。</td>
+                                    <td>再充電するまで、古い記憶証明書が提供されます。</td>
+                                </tr>
+                                <tr class="">
+                                    <td>server_name が正しく設定されている</td>
+                                    <td>このドメインの要望がこのブロックに触れる</td>
+                                    <td>未満のリクエストがデフォルトサーバーに落ちる</td>
+                                </tr>
+                                <tr class="">
+                                    <td>証明書と中間共有 1 ファイル</td>
+                                    <td>内容はすべて存在する</td>
+                                    <td>間違ったオーダーがNingxが間違ったオーダーを選ぶ</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>4つの設定が正しく見えるが、ユーザーはまだエラーを打つことがあります。</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>現実から分解する3つのメカニズム</h2>
+                <p>すべての3つの設定は完全に正しいと、ユーザーはまだエラーを発見しています:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>証明書は記憶に残り、ファイルには残らない。</strong>
+                        <span>Nginx は、スタートまたは再ロード時に証明書を記憶に読み、そのコピーを使用し続けます。 ファイルを置き換えるリニューアルは、実行プロセスに何も変更されません - 再充電信号が必要です。 これは「証明書が更新されたが、まだ有効期限について警告している」という最も一般的な原因であり、サービスそのものが完全に健康であるため、見つけるのは難しい。</span>
+                    </li>
+                    <li>
+                        <strong>TLSのハンドシェイクは、Nginxがドメインを知る前に起こります。</strong>
+                        <span>この文書は直接:ブラウザがHTTPリクエストを送信する前にSSL接続が確立されますので、Nginxはまだどのサーバー名が要求され、デフォルトサーバーの証明書のみを提供することができません。 SNIは、手袋に名前を持ち込むことによって、その名前を修正しますが、要求に合致しない。 <code>server_name</code> 既定サーバーにまだ着陸しており、そのブロックの証明書を受け取ります。</span>
+                    </li>
+                    <li>
+                        <strong>Nginx は、ファイル内の最初の証明書のみをサーバー証明書として扱います。</strong>
+                        <span>ファイル名: <code>ssl_certificate</code> 複数の証明書を取得できるが、 <strong>サーバー証明書はまず来る。</strong>仲介者に続いて 文書には、その注文を明示的に要求する。 彼らを逆の道で回転させ、Nginxはあなたのプライベートキーと中間を組み合わせようとし、その後、キー値が不一致で始めることができず、実際の問題が注文しているときにキーに指摘するエラーです。</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>なぜデフォルトサーバーが終了するのか</h2>
+                <p>同じ待ち受けアドレスで、どの <code>server</code> ブロックにも <code>default_server</code> を指定しなければ、<strong>最初のブロックが既定になります</strong>。そのため、どの設定にも一致しない接続で提示される証明書は、ブロックの並び順で決まります。</p>
+                <p>結果的な症状は簡単に誤解する:ドメインが完璧に構成され、ユーザーは証明書が他のドメインに属しているという警告を受けています。 典型的な原因は、DNSがすでにここに表示されている新しく追加されたドメインです。 <code>server_name</code> まだ正しくない、あるいはIPアドレスで接続している人がいる - 既定のサーバーに両方着陸します。</p>
+
+                <aside class="callout">
+                    <p>実践において、 <strong>デフォルト_サーバーを明確に宣言し、それをブロックにするだけで、唯一の仕事は不適合のリクエストを捕まえることです。</strong>実際のサービスが役割を偶然に相続することを許すより。 そのブロックは444(接続を閉じる)または明確なエラーページを返すことができますので、症状は「このドメインは構成されていない」ではなく「証明書は他人のものだ」で表示されます - 後者は完全に間違った方向に診断を送ります。</p>
+                </aside>
+
+                <p>注目する SNI は普遍的ではありません。 TLS 1.3 は実施することを義務付けられ、現代のブラウザはすべてそれを送信しますが、いくつかの高齢のクライアント - と IP アドレスで接続するもの - は行わない。 デフォルトサーバーの証明書は、彼らがいつでも受け取る唯一のものです。</p>
+
+                <!-- Why manual fails -->
+                <h2>実際にユーザーが受け取るものを確認する</h2>
+                <p>原則は全体的に同じです: <strong>コフィグを読まないで、サーバーが送るものを見てください。</strong>. <code>openssl s_client -connect domain:443 -servername domain</code> 実行する本物のハンドシェイクと印刷証明書、および <code>-servername</code> 旗はSNIが送るものです。 それを無視しないでください - 無く、あなたはSNIを受け取らないクライアントが何をテストしているか、それはデフォルトサーバーの証明書です。</p>
+                <p>再充電が有効になったことを確認するには、証明書の比較を <code>notBefore</code> 日付 サービスされたものがまだ古いスタート日付を持ち続ける場合、プロセスは再充電されていません。 これは、ファイルが長い間更新されていたため、ファイルの変更時間をチェックするよりも信頼性が高いです。</p>
+
+                <!-- How to respond -->
+                <h2>3 設定チェックのレベル</h2>
+                <p>信頼性の向上:</p>
+
+                <h3>1. 最初のゲートとしてのみのNGINX -Tを扱う</h3>
+                <p>それは合成エラーと不適切なキーカップルを捕まえ、それぞれの変更後に実行する価値があります。 しかし、通過するということは、構成が充電できることを意味し、それが正しいとは言わない。 必要で、不十分です。 清掃に値するのは、もはや何もしない構成である - <a href="/ja/blog/ocsp-stapling-deprecated/">ステップアップ</a> 一般的なケースである。</p>
+
+                <h3>2. 常に証明書を変更した後に再充電し、確認する</h3>
+                <p><code>nginx -s reload</code> 同等のサービスコマンド 何が大事 <strong>接続後、確認する</strong> 再充電は構成エラーに失敗する可能性がありますが、古いプロセスはかなり幸せに機能し続け、外側から異常なものを見せません。</p>
+
+                <h3>3. デフォルト_サーバーと監査カバーを表示する</h3>
+                <p>このマシンに解決するすべてのドメインをリストし、それぞれが一つに合うことを確認します。 <code>server_name</code>別に、別にデフォルト_サーバーを指定します。 未発見のドメインは消えていません - 彼らは静かに他人の証明書を受け取ります。</p>
+
+                <!-- Checklist -->
+                <h2>診断する際に確認するべき3つのこと</h2>
+                <p>証明書の問題が報告された場合、これらはそれをすぐに縮小します:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>単に欠けているリロードなのか。</strong>
+                        <span>サービスされた証明書の notBefore をファイルと比較します。 誤った試合とは、負荷されていないことを意味し、「再生されたが実現しない」の圧倒的な多数を占める。</span>
+                    </li>
+                    <li>
+                        <strong>要求されたドメインがマッチングブロックを持っているかどうか</strong>
+                        <span>エラーが証明書が別のドメインに属していると述べた場合、チェックしてください。 <code>server_name</code> 証明書を疑う前に、 その「他人の証明書」は通常デフォルトサーバーのものです。</span>
+                    </li>
+                    <li>
+                        <strong>ファイル内の証明書の順序</strong>
+                        <span>Nginx がキー値の不一致で始めることができない場合は、キーを疑う前に注文をチェックします - サーバー証明書はまず来なければなりません。 このエラーメッセージは、間違った場所を見ている人々を送ります。</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>まとめに</h2>
+                <p><code>nginx -t</code> 通行は必要で、十分ではない。 設定が重いかどうかを確認する場合、 <strong>記憶に生きる証明書、ドメインを知る前に手を振り、サーバーのどの証明書が決定するファイルオーダー</strong> すべてが、検証しているもの以外に起こる。</p>
+                <p>これらのメカニズムのいずれも、それ自体が間違っているわけではありません;問題は、正しく見えるコンフィギュアを作り出す偽りの信頼です。 各デストレーションでこれらのいずれかを確認しない場合は、SSL自動化プラットフォームは、手動の設定編集ステップを削除し、発行時に各ノードに完全なチェーンを押します。</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>源泉</h3>
+                    <ul>
+                        <li><a href="https://nginx.org/en/docs/http/configuring_https_servers.html" target="_blank" rel="noopener">nginx - HTTPS サーバーの設定</a></li>
+                        <li><a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html" target="_blank" rel="noopener">nginx — ngx_http_ssl_module</a></li>
+                        <li><a href="https://nginx.org/en/docs/control.html" target="_blank" rel="noopener">nginx - コントロール nginx (信号と再充電)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>関連サービス&読書</h2>
+                <p class="article-related-desc">これらのページは、上記のテーマに直接リンクします。</p>
+                <div class="related-grid">
+                    <a href="/ja/blog/incomplete-certificate-chain/" class="related-card">
+                        <h3>未完成の証明チェーン</h3>
+                        <p>なぜブラウザがアプリが失敗する間に動作するのか - 注文とファイルの選択の問題。</p>
+                    </a>
+                    <a href="/ja/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>証明書終了監視</h3>
+                        <p>「ファイル更新、サービス再充電されていない」は、監視が捕まえるべき正確なものです。</p>
+                    </a>
+                    <a href="/ja/ssl/" class="related-card">
+                        <h3>SSL証明書自動化</h3>
+                        <p>自動的に発行時に各ノードに押し、手動設定が少なくなります。</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>手動編集のステップを削除する</h2>
+                <p>Kineticlinks SSL 自動化プラットフォームは、発行時に各ノードに完全なチェーンを押し付けるが、サーバーごとに手動で更新はありません。</p>
+                <div class="hero-actions">
+                    <a href="/ja/ssl/" class="btn btn-primary">SSLプラットフォームを検索する</a>
+                    <a href="/ja/blog/" class="btn btn-secondary">すべての記事に戻る</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/contact/">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

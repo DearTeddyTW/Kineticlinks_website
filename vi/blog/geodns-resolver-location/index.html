@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Giới hạn GeoDNS - Địa điểm và Mạng lưới khách hàng EDNS</title>
+    <meta name="title" content="Giới hạn GeoDNS - Địa điểm và Mạng lưới khách hàng EDNS">
+    <meta name="description" content="GeoDNS hướng về giải quyết vị trí, không phải của người dùng. Mỗi phương pháp điều khiển sử dụng gì, cách DNS công cộng phá vỡ nó, và ECS làm gì và không sửa…">
+    <meta name="keywords" content="GeoDNS, định tuyến địa lý, EDNS Client Subnet, ECS, DNS lưu lượng truy cập, định tuyến latency, kiểm tra sức khỏe, lỗi">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/blog/geodns-resolver-location/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/geodns-resolver-location/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/geodns-resolver-location/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/blog/geodns-resolver-location/">
+    <meta property="og:title" content="Giới hạn GeoDNS - Địa điểm và Mạng lưới khách hàng EDNS">
+    <meta property="og:description" content="GeoDNS hướng về giải quyết vị trí, không phải của người dùng. Mỗi phương pháp điều khiển sử dụng gì, cách DNS công cộng phá vỡ nó, và ECS làm gì và không sửa…">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-13">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/blog/geodns-resolver-location/">
+    <meta property="twitter:title" content="Giới hạn GeoDNS - Địa điểm và Mạng lưới khách hàng EDNS">
+    <meta property="twitter:description" content="GeoDNS hướng về giải quyết vị trí, không phải của người dùng. Mỗi phương pháp điều khiển sử dụng gì, cách DNS công cộng phá vỡ nó, và ECS làm gì và không sửa…">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Tại sao GeoDNS gửi người dùng đến nút sai: Nó nhìn thấy giải pháp, không phải bạn",
+      "description": "GeoDNS hướng về giải quyết vị trí, không phải của người dùng. Mỗi phương pháp điều khiển sử dụng gì, cách DNS công cộng phá vỡ nó, và ECS làm gì và không sửa…",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-13",
+      "dateModified": "2026-09-13",
+      "inLanguage": "vi",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/vi/blog/geodns-resolver-location/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bài viết",
+          "item": "https://www.kineticlinks.net/vi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tại sao GeoDNS gửi người dùng đến nút sai: Nó nhìn thấy giải pháp, không phải bạn",
+          "item": "https://www.kineticlinks.net/vi/blog/geodns-resolver-location/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/" aria-current="location">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/geodns-resolver-location/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/geodns-resolver-location/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/geodns-resolver-location/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/geodns-resolver-location/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/geodns-resolver-location/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/geodns-resolver-location/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/geodns-resolver-location/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/blog/geodns-resolver-location/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/geodns-resolver-location/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/blog/">Bài viết</a>
+            <span>/</span>
+            <span class="current">GeoDNS và giao thông quản lý</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Tính năng của bản ghi (example)</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>2001:db8::10</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>Trang chủ » example.com</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 bài viết ”sectigo.com”</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAA quyết định CA nào có thể phát hành cho tên miền; không có tập hợp, không ai trong số họ có thể. Địa chỉ đến từ các ranh giới RFCs dự trữ cho tài liệu.</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Tại sao GeoDNS gửi người dùng đến nút sai: Nó nhìn thấy giải pháp, không phải bạn</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Chất lượng mạng</span>
+                    <span>·</span>
+                    <time datetime="2026-09-13">13 tháng 9, 2026</time>
+                    <span>·</span>
+                    <span>10 phút đọc</span>
+                </div>
+                <p class="article-lead">Một màn hình cấu hình GeoDNS làm cho nó trông giống như hệ thống biết người dùng đang ở đâu. Trong thực tế <strong>- Máy chủ có thẩm quyền không bao giờ nhìn thấy người dùng</strong> - Chỉ có người tái quyết giải quyết yêu cầu thay mặt họ. Khi hai người được cùng vị trí nó hoạt động tốt; khi họ không, người dùng ở Đài Loan được chuyển sang một nút Mỹ và không có gì trong hồ sơ của bạn trông sai. Đây là những gì mỗi phương pháp điều khiển thực sự sử dụng, khi nó sai lầm, và tại sao ECS không phải là một sửa chữa hoàn chỉnh.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>DNS có thể làm nhiều hơn là trả về một địa chỉ</h2>
+                <p>Tính cách DNS là “give a name, get an address”. Dịch vụ DNS được quản lý – NS1, UltraDNS và tương tự – biến câu trả lời đó thành một điểm quyết định có thể lập trình: cùng tên có thể trả về các địa chỉ khác nhau tùy thuộc vào nơi truy vấn đến từ, độ chậm đo lường cho mỗi điểm kết thúc, và sức khỏe hiện tại.</p>
+                <p>Điều này thực sự hữu ích cho kiến trúc xuyên biên giới: Người dùng châu Á đến các nút châu Á, châu Âu đến châu Âu, với không có gì cần thiết trong lớp ứng dụng. <strong>Nhưng toàn bộ cơ chế nằm trên một giả định mà thường không giữ</strong> - dòng thứ ba bên dưới là nơi nó phá vỡ.</p>
+
+                <!-- Timeline table -->
+                <p>Đầu tiên, mỗi phương pháp quản lý thực sự quyết định về những gì.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Phương pháp</th>
+                                    <th>Điều gì nó quyết định</th>
+                                    <th>giới hạn</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>vòng Robin</td>
+                                    <td>Lấy lại từng địa chỉ</td>
+                                    <td>Không biết vị trí và sức khỏe hoàn toàn</td>
+                                </tr>
+                                <tr class="">
+                                    <td>phân phối nặng</td>
+                                    <td>Tỷ lệ giao thông được xác định trước</td>
+                                    <td>Cảnh sát phân chia, vẫn không biết vị trí</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>Địa lý (Geographic)</td>
+                                    <td>Địa điểm của người giải quyết yêu cầu</td>
+                                    <td>Không phải vị trí của người dùng – trừ khi ECS hiện diện</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Latency dựa</td>
+                                    <td>- Độ dài đo đến mỗi điểm cuối</td>
+                                    <td>- Được đo bằng người giải quyết, không phải người dùng</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Chẩn đoán sức khỏe thất bại</td>
+                                    <td>Nếu một điểm cuối vượt qua kiểm tra sức khỏe</td>
+                                    <td>Chuyển đổi được ràng buộc bởi TTL, không phải ngay lập tức</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Các phương pháp quản lý DNS phổ biến và những gì mỗi quyết định dựa trên.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 Tình huống gây sai lầm</h2>
+                <p>Tất cả ba đều chung, và tất cả đều chia sẻ một tài sản: người dùng và giải quyết không ở cùng một nơi.</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Người dùng chuyển sang một công khai giải quyết</strong>
+                        <span>Các giải pháp công cộng như 8.8.8.8 và 1.1.1.1 chạy trên anycast, được phân phối trên toàn cầu. Một người dùng ở Thái Lan hỏi 8.8.8.8 có thể thực sự được trả lời từ Singapore hoặc Hồng Kông, và đó là vị trí mà máy chủ ủy quyền của bạn thấy. Một dòng thay đổi trong cài đặt mạng của họ đánh bại định tuyến địa lý của bạn, hoàn toàn ngoài sự kiểm soát của bạn.</span>
+                    </li>
+                    <li>
+                        <strong>Công ty giải quyết tập trung tại trụ sở</strong>
+                        <span>Nhiều tổ chức tìm kiếm DNS trong các giải pháp nội bộ tại văn phòng chính. Vì vậy, nhân viên trong ngành Tokyo tạo ra các truy vấn đến từ Taipei, và GeoDNS gửi tất cả chúng đến nút Taipei. Không có gì trông sai trong các hồ sơ, bởi vì từ quan điểm của máy chủ ủy quyền, những câu hỏi đó thực sự là những câu hỏi từ Taipei.</span>
+                    </li>
+                    <li>
+                        <strong>- Động cơ và mạng di động giải quyết vị trí</strong>
+                        <span>Các giải pháp điều hành không nhất thiết phải được triển khai trong khu vực người dùng chiếm đóng, mà hiển thị hầu hết trong các kịch bản xuyên biên giới. Ba nhà vận chuyển của Trung Quốc mỗi cấu trúc giải quyết của họ khác nhau, đó là một lý do tại sao cùng một trang web hoạt động không liên tục giữa Telecom và người dùng di động.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>ECS Fixes và nó không làm gì</h2>
+                <p>EDNS Client Subnet (ECS, được xác định trong RFC 7871) tồn tại cho chính xác vấn đề này: giải quyết tái phát trước một <strong>Mã phân đoạn IP của người dùng</strong> Cùng với truy vấn, để cho máy chủ ủy quyền quyết định về người dùng thay vì giải quyết. Tài liệu của NS1 nói rất nhiều - bộ lọc địa lý của nó hoạt động tốt nhất khi các giải pháp hỗ trợ ECS.</p>
+                <p>Nó có ba giới hạn. Đầu tiên, <strong>Không phải tất cả các giải pháp đều gửi nó</strong> - Những mối quan tâm về quyền riêng tư có nghĩa là một số cố ý không, và bạn không thể buộc họ. Thứ hai, nó mang một mạng lưới dưới thay vì một địa chỉ đầy đủ, do đó độ chính xác được giới hạn. Thứ ba, nó làm tăng tải caching trên mặt ủy quyền, vì một tên bây giờ cần các câu trả lời khác nhau cho mỗi mạng lưới.</p>
+
+                <aside class="callout">
+                    <p>Kết quả thực tế: <strong>Độ chính xác của GeoDNS là khả năng, không được đảm bảo</strong>. Nó hoạt động cho hầu hết người dùng, nhưng một số phần luôn đạt đến một nút tối ưu, và các sổ ghi chép của riêng bạn không thể nói với bạn những gì hoặc tỷ lệ nào. Việc đối xử với nó như là tối ưu hóa nỗ lực tốt nhất là hợp lý; việc đối xử với nó như là kiểm soát giao thông chính xác sẽ khiến bạn không thể giải thích các trường hợp đi sai.</p>
+                </aside>
+
+                <p>Khi sự chính xác địa lý thật sự quan trọng, <strong>anycast có cấu trúc tốt hơn GeoDNS</strong>. Chuyển hướng Anycast xảy ra trên lớp mạng dọc theo con đường BGP thực sự, phản ánh nơi người dùng thực sự không có giải pháp giữa. Đó là lý do tại sao CDN thường không dựa vào GeoDNS cho sự lựa chọn node.</p>
+
+                <!-- Why manual fails -->
+                <h2>Chất bại kiểm tra sức khỏe chậm hơn nó dường như</h2>
+                <p>Kiểm tra sức khỏe DNS được quản lý phát hiện một điểm kết thúc thất bại và bắt đầu trả lại một địa chỉ sao lưu. Nhưng sự thay đổi đó chỉ có hiệu lực một lần. <strong>Câu trả lời người dùng đã giữ kết thúc</strong> - TTL của hồ sơ. Với TTL 300 giây, người dùng có thể tiếp tục đạt đến điểm kết thúc thất bại trong tối đa năm phút.</p>
+                <p>Vì vậy, trình độ thất bại DNS phù hợp với các rào cản kéo dài vài phút hoặc nhiều hơn, không phải là quy mô thứ hai có sẵn cao. Đối với điều này, một máy cân bằng tải hoặc mạng anycast làm việc thay thế. Điều này được thực hiện trực tiếp từ hành vi TTL, cơ chế tương tự điều khiển bất kỳ thay đổi DNS nào.</p>
+
+                <!-- How to respond -->
+                <h2>3 Tỷ lệ đánh giá</h2>
+                <p>Khi đánh giá GeoDNS, làm việc qua những điều này để:</p>
+
+                <h3>1. Các giải pháp nào mà người dùng của bạn sử dụng?</h3>
+                <p>Điều này quyết định chính xác GeoDNS sẽ là như thế nào cho bạn. Người tiêu dùng sử dụng DNS công cộng nặng nề; người dùng doanh nghiệp thường đi qua các giải pháp nội bộ - cả hai đều làm giảm độ chính xác. Nếu người dùng tập trung ở một vài khu vực và chủ yếu sử dụng giải pháp vận chuyển địa phương, độ chính xác là cao hơn đáng kể.</p>
+
+                <h3>2. Làm thế nào nghiêm trọng để đạt được nút sai?</h3>
+                <p>Nếu hậu quả là một chút latency cao hơn, độ chính xác khả năng là chấp nhận được. Nếu nó liên quan đến việc lưu trú dữ liệu hoặc phân chia quy định - một số dữ liệu không rời khỏi thẩm quyền - GeoDNS không thể dựa vào. Điều này đòi hỏi phải có một quyết định rõ ràng trong ứng dụng, không phải là một cơ chế mà người dùng không bao giờ nhìn thấy.</p>
+
+                <h3>3. Bạn đã trở thành sau khi tối ưu hóa hoặc thất bại?</h3>
+                <p>Hai người muốn đối mặt với TTL. Tối ưu hóa thích TTL dài hơn để giảm truy vấn; thất bại hơn những ngắn hơn để chuyển đổi nhanh hơn. Làm cả hai có nghĩa là làm hỏng, hoặc chuyển giao thất bại đến một lớp thấp hơn.</p>
+
+                <!-- Checklist -->
+                <h2>3 điều cần xác nhận trước khi thiết lập</h2>
+                <p>Những người này quyết định liệu nó có thể đáp ứng kỳ vọng của bạn hay không:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>rằng nhà cung cấp của bạn hỗ trợ ECS và nó được kích hoạt</strong>
+                        <span>Hỗ trợ và cho phép là riêng biệt; một số dịch vụ yêu cầu thay đổi nó một cách rõ ràng. Nếu không, mỗi câu hỏi được đánh giá trên giải quyết vị trí.</span>
+                    </li>
+                    <li>
+                        <strong>TTL đáp ứng yêu cầu chuyển đổi của bạn</strong>
+                        <span>Quyết định những gì thay đổi chậm trễ là chấp nhận được, sau đó làm việc trở lại với một TTL. Khám phá sau đó rằng nó quá lâu không giúp - câu trả lời đã được đưa ra không hết hạn vì bạn đã thay đổi một thiết lập.</span>
+                    </li>
+                    <li>
+                        <strong>Để bạn có thể kiểm tra hành vi thực tế</strong>
+                        <span>Tìm kiếm từ các khu vực khác nhau và giải quyết khác nhau và xem địa chỉ nào trở lại. Kiểm tra chỉ từ mạng của riêng bạn luôn mang lại câu trả lời tương tự, điều này không chứng minh gì về việc định tuyến địa lý có hoạt động hay không.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>trong tổng kết</h2>
+                <p>Giới hạn cơ bản của GeoDNS là: <strong>máy chủ ủy quyền không thể nhìn thấy người dùng, chỉ có các giải pháp</strong>. ECS làm giảm điều này mà không loại bỏ nó, bởi vì liệu ECS được gửi là quyết định của người giải quyết, không phải của bạn. Như tối ưu hóa nỗ lực tốt nhất nó là hợp lý; như kiểm soát giao thông chính xác nó sẽ để bạn không thể giải thích các thất bại.</p>
+                <p>Nếu bạn cần là gần gũi đáng tin cậy thay vì một sự đoán trước khả năng, anycast phù hợp hơn về mặt cấu trúc - quyết định định hướng xảy ra trên lớp mạng, dọc theo con đường thực của người dùng chứ không phải vị trí của giải quyết. CDN của chúng tôi hoạt động theo cách này, và có thể được triển khai mà không kết nối các nút Trung Quốc lục địa.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Nguồn</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc7871.html" target="_blank" rel="noopener">IETF RFC 7871 - Client Subnet trong DNS Queries</a></li>
+                        <li><a href="https://www.ibm.com/products/ns1-connect/addons/dns-traffic-steering" target="_blank" rel="noopener">IBM NS1 Connect - Quản lý lưu lượng truy cập DNS</a></li>
+                        <li><a href="https://docs.ultradns.com/Content/MSP_User_Guide/Content/User%20Guides/MSP_User_Guide/Pools/Directional%20Pool.htm" target="_blank" rel="noopener">UltraDNS - Bể bơi hướng</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Dịch vụ & Reading</h2>
+                <p class="article-related-desc">Các trang này liên kết trực tiếp với chủ đề trên</p>
+                <div class="related-grid">
+                    <a href="/vi/blog/dns-record-types/" class="related-card">
+                        <h3>DNS Records và TTL</h3>
+                        <p>Tính cách TTL quyết định thời gian thực sự mất bao lâu để thất bại.</p>
+                    </a>
+                    <a href="/vi/blog/china-network-latency/" class="related-card">
+                        <h3>Tại sao Trung Quốc kết nối chậm</h3>
+                        <p>Giải quyết các sự khác biệt kiến trúc giữa ba người vận chuyển.</p>
+                    </a>
+                    <a href="/vi/cdn/" class="related-card">
+                        <h3>CDN Content Delivery Network - Mạng giao hàng nội dung</h3>
+                        <p>Chọn nút ở lớp mạng, bất kể vị trí giải quyết.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Cần một sự gần gũi đáng tin cậy hơn là một giả định?</h2>
+                <p>Kineticlinks CDN chọn các nút trên lớp mạng, không bị ảnh hưởng bởi vị trí giải quyết, và triển khai mà không có các nút Trung Quốc lục địa.</p>
+                <div class="hero-actions">
+                    <a href="/vi/cdn/" class="btn btn-primary">Tìm hiểu Dịch vụ CDN</a>
+                    <a href="/vi/blog/" class="btn btn-secondary">Trở lại tất cả các bài viết</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/contact/">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

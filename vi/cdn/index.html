@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>CDN xuyên biên giới và chống DDoS</title>
+    <meta name="title" content="CDN xuyên biên giới và chống DDoS">
+    <meta name="description" content="Giảm độ trễ với các nút toàn cầu và định tuyến tối ưu. Lọc lưu lượng DDoS để duy trì khả năng truy cập website.">
+    <meta name="keywords" content="CDN tăng tốc, mạng lưới giao hàng nội dung, bảo vệ DDoS, web site tăng tốc, edge nodes, CDN provider Asia">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/cdn/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/cdn/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/cdn/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/cdn/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/cdn/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/cdn/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/cdn/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/cdn/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/cdn/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/cdn/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/cdn/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/cdn/">
+    <meta property="og:title" content="CDN xuyên biên giới và chống DDoS">
+    <meta property="og:description" content="Giảm độ trễ với các nút toàn cầu và định tuyến tối ưu. Lọc lưu lượng DDoS để duy trì khả năng truy cập website.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/cdn/">
+    <meta property="twitter:title" content="CDN xuyên biên giới và chống DDoS">
+    <meta property="twitter:description" content="Giảm độ trễ với các nút toàn cầu và định tuyến tối ưu. Lọc lưu lượng DDoS để duy trì khả năng truy cập website.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Tăng tốc CDN",
+      "name": "CDN xuyên biên giới và chống DDoS",
+      "description": "Giảm độ trễ với các nút toàn cầu và định tuyến tối ưu. Lọc lưu lượng DDoS để duy trì khả năng truy cập website.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/vi/cdn/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dịch vụ",
+          "item": "https://www.kineticlinks.net/vi/products/#enterprise-services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tăng tốc CDN",
+          "item": "https://www.kineticlinks.net/vi/cdn/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "CDN có giá trị cho một trang web nhỏ không?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Có Lợi ích của CDN không giới hạn ở các trang web lớn - ngay cả một trang web nhỏ hoặc vừa với du khách ở nước ngoài hoặc ở các khu vực khác sẽ thấy sự cải thiện đáng chú ý trong thời gian tải và trải nghiệm người dùng." }
+        },
+        {
+          "@type": "Question",
+          "name": "CDN có phức tạp không? Tôi cần thay đổi host hoặc mã?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Không cần thay đổi hosting. Trong hầu hết các trường hợp, bạn chỉ cần cập nhật DNS của miền của mình để hướng lưu lượng truy cập đến CDN – máy chủ nguồn và cơ sở mã của bạn vẫn không bị chạm, và cài đặt thường được hoàn thành trong vòng một ngày kinh doanh." }
+        },
+        {
+          "@type": "Question",
+          "name": "CDN cũng bảo vệ chống lại các cuộc tấn công DDoS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Có CDN trên đường chúng tôi tái phân phối các scrub ở quy mô terabit, lọc lưu lượng truy cập độc hại ở cạnh trước khi nó đạt đến nguồn gốc của bạn. Những gì bất kỳ kế hoạch nào hấp thụ phụ thuộc vào kế hoạch, vì vậy chúng tôi xác nhận hồ sơ lưu lượng truy cập của bạn trước tiên." }
+        },
+        {
+          "@type": "Question",
+          "name": "Các khu vực nào được CDN bao gồm?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hiện tại chúng tôi đang hoạt động các nút trên khắp châu Á Thái Bình Dương (bao gồm cả Đài Loan, Hồng Kông và các khu vực xung quanh Trung Quốc lục địa), Bắc Mỹ và Châu Âu, với việc bao phủ ngày càng mở rộng dựa trên nhu cầu của khách hàng và một sự tập trung đặc biệt vào chất lượng truy cập trong thị trường Đài Loan và Trung Quốc." }
+        },
+        {
+          "@type": "Question",
+          "name": "Làm thế nào để tôi biết kế hoạch CDN nào tôi cần?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Chia sẻ khối lượng lưu lượng truy cập hiện tại của bạn, nơi khách truy cập của bạn nằm, và kiểu nội dung của bạn với chúng tôi, và kiến trúc sư của chúng tôi sẽ đề nghị một cấu hình nút và kế hoạch giá phù hợp." }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/pages.css?v=820116a6">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="p-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/" aria-current="location">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/cdn/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/cdn/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/cdn/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/cdn/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/cdn/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/cdn/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/cdn/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/cdn/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/cdn/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/products/#enterprise-services">Dịch vụ</a>
+            <span>/</span>
+            <span class="current">Tăng tốc CDN</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content glass-panel">
+                <h1>Tăng tốc CDN</h1>
+                <p class="page-hero-subtitle">Tốc độ cấp trên toàn cầu cho sự hiện diện web nhanh hơn và bền vững hơn</p>
+                <p>Giảm độ trễ với các nút toàn cầu và định tuyến tối ưu. Lọc lưu lượng DDoS để duy trì khả năng truy cập website.</p>
+                <div class="hero-actions">
+                    <a href="/vi/contact/" class="btn btn-primary">Yêu cầu một bản ghi tốc độ</a>
+                    <a href="/vi/products/#enterprise-services" class="btn btn-secondary">Xem các dịch vụ khác</a>
+                </div>
+            </div>
+            <figure class="p-hero-pic">
+                <img src="/assets/kddi-chikura-cable-landing-station.jpg" width="1920" height="1440" decoding="async"
+                     alt="Một trạm hạ cánh cáp trắng dưới bầu trời xanh, một tấm tên trên tường và một tháp truyền sóng microwave bên cạnh nó">
+            </figure>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="section prose-section">
+        <div class="container">
+            <div class="section-header" style="text-align:left; margin-bottom: 2rem;">
+                <h2>CDN là gì?</h2>
+            </div>
+            <div class="prose glass-panel">
+                <p>Một mạng lưới giao hàng nội dung (CDN) là một mạng lưới các máy chủ cạnh được phân phối trên nhiều khu vực. Khi một người dùng truy cập trang web của bạn, CDN hướng các yêu cầu đến nút gần nhất về thể chất với họ thay vì buộc mỗi yêu cầu trở lại một máy chủ nguồn duy nhất, làm ngắn con đường dữ liệu, giảm độ chậm trễ và giảm tải lên cơ sở hạ tầng nguồn của bạn.</p>
+                <p>Kineticlinks hoạt động trên 100 nút cạnh trên khắp châu Á Thái Bình Dương, Bắc Mỹ và Châu Âu, sử dụng định tuyến thông minh để liên tục đo lường và ngưng băng ở mỗi nút và tự động chọn con đường nhanh nhất. Cho dù người dùng của bạn ở Thái Lan, Trung Quốc lục địa, Đông Nam Á hoặc thị trường phương Tây, họ có thể truy cập tốc độ gần một máy chủ địa phương. Bao nhiêu mà thực sự cung cấp phụ thuộc rất nhiều vào các tiêu đề caching nguồn gốc của bạn gửi - đặt sai, họ để lại một CDN làm hầu như không có gì, như <a href="/vi/blog/http-caching-headers/">Hướng dẫn của chúng tôi để HTTP caching headers</a> giải thích</p>
+                <p>Dịch vụ công cộng cũng là đường đầu tiên chống lại các cuộc tấn công từ chối dịch vụ. Mạng lưới upstream chúng tôi tái phân phối có thể scroub ở quy mô terabit, lọc lưu lượng tấn công ở cạnh trước khi nó đạt đến nguồn gốc của bạn.</p>
+            </div>
+        </div>
+    </section>
+
+    <figure class="p-band">
+        <img src="/assets/kddi-chikura-cable-landing-station.jpg" width="1920" height="1440" loading="lazy"
+             decoding="async" alt="Một trạm hạ cánh cáp trắng dưới bầu trời xanh, một tấm tên trên tường và một tháp truyền sóng microwave bên cạnh nó">
+        <figcaption>Trạm hạ cánh cáp Chikura của KDDI. Các dây tàu ngầm sẽ được thả trong các tòa nhà như thế này trước khi chúng đạt đến mạng lưới đất - ai đó phải đặt con đường trước khi bất cứ điều gì có thể đi qua nó.</figcaption>
+    </figure>
+
+    <!-- Use Cases: a two-column list. Three card grids in a row was the
+         template showing; each of these three sections now takes the shape
+         of what it actually holds. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sử dụng Cases</h2>
+                <p>Từ các trang web nặng nội dung đến các ứng dụng tương tác cao, một CDN cung cấp lợi nhuận hiệu suất có thể đo lường</p>
+            </div>
+            <dl class="p-defs">
+                <div class="p-def">
+                    <dt>E-commerce & bán lẻ</dt>
+                    <dd>Giảm trang sản phẩm và thời gian tải checkout để giảm tỷ lệ tăng và cải thiện chuyển đổi.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Video & Streaming Media</dt>
+                    <dd>Caching Edge cho các tập tin lớn và video stream làm giảm sự buffering cho một trải nghiệm xem mịn hơn.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Game & Real-time Apps</dt>
+                    <dd>Các nút cạnh gần giảm độ chậm kết nối, cải thiện tính phản ứng cho các dịch vụ đa người chơi và thời gian thực.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Các trang web & APIs</dt>
+                    <dd>Cung cấp tốc độ truy cập nhất quán cho các văn phòng và khách hàng toàn cầu trong khi lọc lưu lượng truy cập độc hại và các cuộc tấn công DDoS.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- Differentiators: the heading holds one column, the reasons the
+         other. This is the section with the most to say, so it gets the
+         widest measure on the page. -->
+    <section class="section p-why-section">
+        <div class="container p-why">
+            <div class="p-why-head">
+                <h2>Tại sao chọn Kineticlinks CDN</h2>
+                <p>So sánh với máy chủ caching tự lưu trữ hoặc các kế hoạch tăng tốc một khu vực</p>
+            </div>
+            <div class="p-why-list">
+                <div class="p-why-item">
+                    <h3>Áo-Thái Bình Dương-Chuyên Edge Coverage</h3>
+                    <p>Việc bao phủ nút Denser xung quanh Đài Loan, Hồng Kông và Trung Quốc lục địa làm giảm độ chậm rãi xuyên biên giới ở một quy mô khó tái tạo trong nhà.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>- Các kế hoạch linh hoạt, dựa trên sử dụng</h3>
+                    <p>Tăng tốc kế hoạch của bạn đến lưu lượng truy cập thực tế mà không cần đầu tư lớn trong phần cứng và băng thông.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>Tích hợp SSL Automation</h3>
+                    <p>Các chứng chỉ được phát hành thông qua nền tảng SSL của chúng tôi đẩy trực tiếp đến các nút CDN, loại bỏ tải lên thủ công và theo dõi việc cập nhật.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>Một người để đạt được, không phải một con quái</h3>
+                    <p>Các nút và scrubbing được theo dõi quanh đồng hồ bởi NOC hàng đầu; chúng tôi xử lý cấu hình, liên lạc bằng tiếng Trung và phối hợp khi có điều gì đó không ổn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Types: four names and a line each, read across. No box
+         around them — they are an index of who this is for, not four
+         separate things to compare. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ai là vì</h2>
+                <p>Các ngành công nghiệp đã dựa vào sự gia tăng của CDN như một phần của cơ sở hạ tầng của họ</p>
+            </div>
+            <ul class="p-who">
+                <li>
+                    <h3>Giao dịch thương mại điện tử Cross-Border</h3>
+                    <p>Các cửa hàng phục vụ Đài Loan, Trung Quốc lục địa và Đông Nam Á cần truy cập ổn định, nhanh xuyên biên giới.</p>
+                </li>
+                <li>
+                    <h3>Media & Content Platforms - Các nền tảng nội dung</h3>
+                    <p>Các trang tin tức, blog và cộng đồng nội dung xử lý lưu lượng hình ảnh và video nặng.</p>
+                </li>
+                <li>
+                    <h3>SaaS & Nhà cung cấp phần mềm</h3>
+                    <p>Các đội cần một dịch vụ liên tục, độ chậm thấp cho khách hàng được lan rộng trên khắp các khu vực.</p>
+                </li>
+                <li>
+                    <h3>Game Nhà phát triển & Publishers</h3>
+                    <p>Trò chơi trực tuyến và các nền tảng thể thao ở đó latency là kinh doanh quan trọng.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Related Pages (contextual internal links) -->
+    <section class="section related-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dịch vụ & Reading</h2>
+                <p>Các trang này liên kết trực tiếp với chủ đề trên</p>
+            </div>
+            <div class="related-grid">
+                <a href="/vi/ssl/" class="related-card glass-panel">
+                    <span class="related-kicker">nền tảng</span>
+                    <h3>SSL chứng chỉ tự động hóa</h3>
+                    <p>Giấy chứng nhận được phát hành tự động đẩy đến các nút CDN, loại bỏ tải lên thủ công và theo dõi việc tái tạo.</p>
+                </a>
+                <a href="/vi/speedtest/" class="related-card glass-panel">
+                    <span class="related-kicker">nền tảng</span>
+                    <h3>Thử nghiệm tốc độ mạng 3</h3>
+                    <p>Kiểm tra chất lượng kết nối thực tế trên toàn bộ China Telecom, Unicom và Mobile với dữ liệu đo lường.</p>
+                </a>
+                <a href="/vi/cloud/" class="related-card glass-panel">
+                    <span class="related-kicker">Dịch vụ</span>
+                    <h3>Công cộng Cloud Architecture</h3>
+                    <p>Nhiều đám mây và thiết kế hybrid mà cầu trên các nguồn cung cấp và công cộng đám mây.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" style="background-color: var(--bg-darker);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Những câu hỏi thường xuyên</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item glass-panel">
+                    <summary>CDN có giá trị cho một trang web nhỏ không?</summary>
+                    <p>Có Lợi ích của CDN không giới hạn ở các trang web lớn - ngay cả một trang web nhỏ hoặc vừa với du khách ở nước ngoài hoặc ở các khu vực khác sẽ thấy sự cải thiện đáng chú ý trong thời gian tải và trải nghiệm người dùng.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>CDN có phức tạp không? Tôi cần thay đổi host hoặc mã?</summary>
+                    <p>Không cần thay đổi hosting. Trong hầu hết các trường hợp, bạn chỉ cần cập nhật DNS của miền của mình để hướng lưu lượng truy cập đến CDN – máy chủ nguồn và cơ sở mã của bạn vẫn không bị chạm, và cài đặt thường được hoàn thành trong vòng một ngày kinh doanh.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>CDN cũng bảo vệ chống lại các cuộc tấn công DDoS?</summary>
+                    <p>Có CDN trên đường chúng tôi tái phân phối các scrub ở quy mô terabit, lọc lưu lượng truy cập độc hại ở cạnh trước khi nó đạt đến nguồn gốc của bạn. Những gì bất kỳ kế hoạch nào hấp thụ phụ thuộc vào kế hoạch, vì vậy chúng tôi xác nhận hồ sơ lưu lượng truy cập của bạn trước tiên.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Các khu vực nào được CDN bao gồm?</summary>
+                    <p>Hiện tại chúng tôi đang hoạt động các nút trên khắp châu Á Thái Bình Dương (bao gồm cả Đài Loan, Hồng Kông và các khu vực xung quanh Trung Quốc lục địa), Bắc Mỹ và Châu Âu, với việc bao phủ ngày càng mở rộng dựa trên nhu cầu của khách hàng và một sự tập trung đặc biệt vào chất lượng truy cập trong thị trường Đài Loan và Trung Quốc.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Làm thế nào để tôi biết kế hoạch CDN nào tôi cần?</summary>
+                    <p>Chia sẻ khối lượng lưu lượng truy cập hiện tại của bạn, nơi khách truy cập của bạn nằm, và kiểu nội dung của bạn với chúng tôi, và kiến trúc sư của chúng tôi sẽ đề nghị một cấu hình nút và kế hoạch giá phù hợp.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section cta-banner-section">
+        <div class="container">
+            <div class="cta-banner glass-panel">
+                <h2>Bạn đã sẵn sàng để tăng tốc dịch vụ của mình?</h2>
+                <p>Đặt đầy đủ biểu mẫu yêu cầu của chúng tôi và kiến trúc sư của chúng tôi sẽ thiết kế kế CDN phù hợp cho bạn.</p>
+                <a href="/vi/contact/" class="btn btn-primary">Nói chuyện với chúng tôi</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/contact/">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="credits">Nguồn ảnh: <a href="https://commons.wikimedia.org/w/index.php?curid=170135418">&ldquo;KDDI CHIKURA Cable Landing Station&rdquo;</a> by 妖精書士, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en/">CC0</a>, via Wikimedia Commons.</p>
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

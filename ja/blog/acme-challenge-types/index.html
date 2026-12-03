@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>HTTP-01 vs DNS-01 vs TLS-ALPN-01: ACME チャレンジを選択する</title>
+    <meta name="title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01: ACME チャレンジを選択する">
+    <meta name="description" content="HTTP-01 は CDN の背後に失敗し、ワイルドカードは DNS-01 を介してのみ発行できます。">
+    <meta name="keywords" content="ACME チャレンジ、HTTP-01,DNS-01,TLS-ALPN-01,ワイルドカード証明書、Certbot、自動証明書更新、Let's Encrypt">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/blog/acme-challenge-types/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/acme-challenge-types/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/blog/acme-challenge-types/">
+    <meta property="og:title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01: ACME チャレンジを選択する">
+    <meta property="og:description" content="HTTP-01 は CDN の背後に失敗し、ワイルドカードは DNS-01 を介してのみ発行できます。">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-06">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/blog/acme-challenge-types/">
+    <meta property="twitter:title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01: ACME チャレンジを選択する">
+    <meta property="twitter:description" content="HTTP-01 は CDN の背後に失敗し、ワイルドカードは DNS-01 を介してのみ発行できます。">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "証明書自動化が実際に破壊される場所:ACMEチャレンジタイプを選択",
+      "description": "HTTP-01 は CDN の背後に失敗し、ワイルドカードは DNS-01 を介してのみ発行できます。",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-09-06",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ja/blog/acme-challenge-types/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術記事",
+          "item": "https://www.kineticlinks.net/ja/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "証明書自動化が実際に破壊される場所:ACMEチャレンジタイプを選択",
+          "item": "https://www.kineticlinks.net/ja/blog/acme-challenge-types/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="メインメニュー">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/">ホーム</a>
+                <a href="/ja/products/">製品とツール</a>
+                <a href="/ja/blog/" aria-current="location">技術記事</a>
+                <a href="/ja/about/">会社情報</a>
+                <a href="/ja/contact/">お問い合わせ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">日本語 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/acme-challenge-types/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/acme-challenge-types/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/acme-challenge-types/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/acme-challenge-types/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/blog/acme-challenge-types/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/acme-challenge-types/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/acme-challenge-types/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/acme-challenge-types/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/acme-challenge-types/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="ライトモード" data-theme-dark="ダークモード" hidden>ライトモード</button>
+                <button class="mobile-menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ja/">ホーム</a>
+            <span>/</span>
+            <a href="/ja/blog/">技術記事</a>
+            <span>/</span>
+            <span class="current">ACME チャレンジを選択</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">証明チェーン(例)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3 を参照</code></span></div>
+            <div class="f-row"><span class="f-k">発行された</span><span class="f-v"><code>グーグスル DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">介入</span><span class="f-v"><code>ラストラストRSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">信頼の根</span><span class="f-v"><code>セクティゴ(AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">終了</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>チェーンは完成したときにのみ信頼される。 間接とデスクトップブラウザを失うことは、電話やコマンドラインツールができない間に、あなたのためにしばしばそれを捕まえる - 「それは私の機械で動作する」から来る。 例値</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>証明書自動化が実際に破壊される場所:ACMEチャレンジタイプを選択</h1>
+                <div class="article-meta">
+                    <span class="a-cat">認証管理</span>
+                    <span>·</span>
+                    <time datetime="2026-09-06">2026年9月6日</time>
+                    <span>·</span>
+                    <span>約9分で読めます</span>
+                </div>
+                <p class="article-lead">「Certbotをインストールするだけ」は、証明書自動化に関する最も一般的な誤解です。 ツールは難しい部分ではありません。 実際に何が人をブロックするのか <strong>間違った挑戦の選択</strong> 問題は通常、インストール時に現れません。 サービスをCDNの後ろに置くとき、またはワイルドカード証明書を要求する最初の時には表面を表示します。 3つの挑戦タイプのそれぞれが、あなたが約束する前に知る価値のある厳しい制限を持っています。</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>ブロッカーは挑戦タイプであり、ツールではない。</h2>
+                <p>ACME プロトコルは、ドメインを管理していることを証明する前に証明書を発行する必要があります。 その証拠は課題であり、それぞれ異なる場所に特定のコンテンツを置くよう求めている3つの主要なタイプがあります:あなたのウェブサイト上のパス、DNS TXT レコード、または TLS ハンドシェイクそのもの。</p>
+                <p>ほとんどのトゥトリオールは、単一のCertbotコマンドを提供し、HTTP-01にデフォルトされます。 インターネットに直接対面する単一の機械で、それは機能します。 しかし、建築の複雑さ(前面のCDN、いくつかのバックエンド、または野生のカードの必要性)を追加し、HTTP-01は失敗し始めますが、通常、「あなたは別の挑戦タイプを使用するべきだ」というエラーがありません。</p>
+
+                <!-- Timeline table -->
+                <p>下の表では、それぞれがどのように機能し、何がそれを制限するかを説明します。 第三の柱は、その決定を動かすべきである。</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>挑戦</th>
+                                    <th>どのように機能するか</th>
+                                    <th>コスト</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>HTTP-01</td>
+                                    <td>ファイルを特定のコースでサービスする CA を捕獲する</td>
+                                    <td>ポート80が開く必要があり、CDNやマルチノードの設定に欠陥し、ワイルドカードがない。</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>DNS-01</td>
+                                    <td>ドメインの下で特定の TXT レコードを公開する</td>
+                                    <td>野生のカードのみのオプション; DNS API アクセスと拡散の待機が必要</td>
+                                </tr>
+                                <tr class="">
+                                    <td>TLS-ALPN-01</td>
+                                    <td>TLSハンドシェイクの間に特別証明書を提供する</td>
+                                    <td>ポート443の直接コントロールが必要; CDNの後ろに使用できない; 野生のカードなし</td>
+                                </tr>
+                                <tr class="">
+                                    <td>ドナルド ペルシスト-01</td>
+                                    <td>1 固定許可記録、繰り返し更新なし</td>
+                                    <td>IETF プロジェクト; 現在の生産可用性のために、Let's Encrypt をチェック</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>3つのACME挑戦タイプがどのように機能し、その厳しい制限をどのようにするか。 第4行は、まだ生産していない新型です。</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>HTTP-01が失敗した3つの状況</h2>
+                <p>HTTP-01 は、CA が公共のインターネット上でサーバーから特定のファイルを読み取ることを要求します。 この3つの建築物がその仮定を破る:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>サービスはCDNの背後に座っている</strong>
+                        <span>CAの要請は、最初にCDNノードを打ち、認証ファイルは起源に生きています。 CDNが設定されていない限り、 <code>/.well-known/acme-challenge/</code> 出身まで、CAはキャッシュされた反応または404を取得します。 これは台湾と香港のチームにとって最も一般的なケースであり、国境を越えるサービスはほとんど常にCDNに直面している。</span>
+                    </li>
+                    <li>
+                        <strong>複数のバックエンドサーバーがあります。</strong>
+                        <span>負荷バランスは、CAの要求を一台の機械にランダムにリダイレクトしますが、認証ファイルは、どの機械が要求を開始したかのみ存在します。 これは1インNヒット率であり、それぞれのリトリーはどこか別の場所に着陸することができます。 この失敗は、それが中断的であるため、特に刺激的です - 時にはそれが通過し、時にはそれがありません。</span>
+                    </li>
+                    <li>
+                        <strong>ポート80は公開されていない。</strong>
+                        <span>セキュリティポリシーがポート80を閉鎖する場合、またはサービスが内部でのみ提供される場合、HTTP-01は単に機能しません。 これには、特定のソースからアクセスできるだけ欲しいAPIドメインが含まれています。</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>DNS-01 は何がかかるか</h2>
+                <p>DNS-01 は上記のすべてを解決します - サーバーにアクセスするには CA が必要ではありません、DNS レコードを解決するだけです。 CDNの背後にあるかどうか、どれだけの機械を走っているか、ポート80が開いているかどうかは関係ありません。 だから、複数のノードアーキテクチャは、ほとんど常にDNS-01で終わるのです。</p>
+                <p>しかも、自らの費用を負担している。 各発行には、TXT記録を追加する必要があります、つまり自動化は持続しなければなりません。 <strong>DNS プロバイダー API 認証</strong>. これらの認証は、更新を実行するすべての機械またはCI環境に到達しなければならない - DNS アクセスはリスクが高いので、それを保持することは、ドメインを再指定することができることを意味します。 <a href="/ja/ssl/">プラットフォームがDNS認証を実行する場合</a> もうひとつの選択肢です( )</p>
+
+                <aside class="callout">
+                    <p>もう一つの実用的な痛みは、拡散遅延です。 TXT レコードは、すべての DNS サーバーで即時表示されていないので、自動化は待つ必要があり、どのくらいの期間に標準的な回答はありません。 過短、認証が失敗し、過長、発行がすべて引き下げる。 寿命が短くなり、再生が増えると、蓄積した待機は重要になる。</p>
+                </aside>
+
+                <p>注目すべき:2026年2月には、Let's Encryptが提案されました。 <strong>ドナルド ペルシスト-01</strong>繰り返し更新を単一の固定許可記録で置き換え、特定のACMEアカウントに結びついており、上記の両方の痛み点に四角的にターゲット。 それはまだIETFのプロジェクトであり、発表された生産目標はQ22026だったので、現在の利用可能性についてLet's Encryptの独自の発表をチェックしてください。 また、許可が持続可能である場合、ACMEアカウントの保護は関連する重要な事項をさらに強化します。</p>
+
+                <!-- Why manual fails -->
+                <h2>ワイルドカードのハード・コンストラント</h2>
+                <p>もし、ワイルドカードが必要なら <code>*.example.com</code>すでに決定が下されている: <strong>DNS-01 だけが 1 つを発行できます。</strong>. HTTP-01 や TLS-ALPN-01 は、ワイルドカード証明書を生産することはできません。 これは構成問題ではなく、プロトコルレベルの制限です。</p>
+                <p>早めに知る価値があるので、DNSプロバイダーの選択に戻って動作します。 登録者または DNS サービスが API を提供していない場合、DNS-01 を自動化することはできません、それは自動的にリニューアルされた Wildcard がありません - あなたは TXT レコードを毎回手動で追加します。 寿命はすでに200日で、47日まで、手動処理は長期的に実行可能な計画ではありません。</p>
+
+                <!-- How to respond -->
+                <h2>3 実施決定</h2>
+                <p>実践では、選択は3つの質問に縮小します。</p>
+
+                <h3>1. 前のCDNか負荷バランスがあるのか?</h3>
+                <p>もしそうなら、HTTP-01 と TLS-ALPN-01 を無効にし、DNS-01 を使用します。 あなたは、CDNを構成して、認証コースを通過するために、HTTP-01を動作させることができますが、それは維持するための特別なケースルールであり、それは簡単に関連していないCDNの変更によって破壊されます。</p>
+
+                <h3>2. ワイルドカード証明書が必要ですか?</h3>
+                <p>もしそうなら、DNS-01は唯一の選択肢です。 あなたのサブドメインが少ないと安定している場合、それらをすべてリストするSAN証明書は野生のカードを避ける - しかし、それぞれの新しいサブドメインは再度リズウムを必要とするので、それに対してどれだけ頻繁に変更するかを重ねます。</p>
+
+                <h3>3. DNSプロバイダーがAPIを暴露するのか?</h3>
+                <p>これはDNS01の前提条件です。 登録者またはDNSサービスを選択する際には、APIサポートをボーナスではなく要求として扱います(証明書自体の支払いについて、見る) <a href="/ja/blog/free-vs-paid-ssl-certificates/">無料対有料証明書</a>). クレジットストレージも計画する - DNS API キーを各サーバーの構成ファイルに直接置くことで、証明書の自動化がセキュリティの弱点となります。</p>
+
+                <!-- Checklist -->
+                <h2>まず3つのことを確立する</h2>
+                <p>何かを設定する前に、これらを設定してください:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>証明書を必要とする各ドメインとサブドメインのリスト</strong>
+                        <span>これは、あなたが野生のカードを必要としているかどうかを決定し、それは挑戦の種類を決定します。 野生カードの要件を発見すると、その流れ全体を再構築することを意味します。</span>
+                    </li>
+                    <li>
+                        <strong>DNSプロバイダーのAPIと許可のグラノラリティをチェック</strong>
+                        <span>API が存在するかどうかを超えて、特定のドメインで TXT レコードに限定されたスコットを発行できるかどうかを確認してください。 機械に分散する完全アクセスキーは、あまりにもリスクを伴います。</span>
+                    </li>
+                    <li>
+                        <strong>認定と発行が分離されていることを認識する</strong>
+                        <span>証明書の取得はステップ1です。 それはまだ、すべてのTLS終了点に到達し、効果を発揮しなければならないが、一般的にACMEツールはそれを処理していない。 あなたが始める前に、その半分を誰が所有するかを決める。</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>まとめに</h2>
+                <p>証明書自動化の難しい部分は、Certbotをインストールすることはありませんでした;それはあなたの実際の建築に適切な挑戦を選択することです。 論理は短い: <strong>前のCDNまたは野生カードの要件は、DNS-01を意味します。</strong> つまり、DNS-01 に従うことは、まず、DNS プロバイダーが API を持っていることを確認し、その鍵を慎重に管理することです。</p>
+                <p>DNS API キー配布と複数のノードの配布を自分で処理しない場合は、SSL 自動化プラットフォームは一流で認証と配達を組み合わせます:プラットフォームは DNS 認証を実行し、発行された証明書を CDN ノードに直接押します。</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>源泉</h3>
+                    <ul>
+                        <li><a href="https://letsencrypt.org/docs/challenge-types/" target="_blank" rel="noopener">チャレンジタイプ - Challenge Types</a></li>
+                        <li><a href="https://letsencrypt.org/2026/02/18/dns-persist-01" target="_blank" rel="noopener">暗号化する - DNS-PERSIST-01:DNSベースの挑戦認証のための新しいモデル</a></li>
+                        <li><a href="https://www.ietf.org/archive/id/draft-ietf-acme-dns-persist-00.html" target="_blank" rel="noopener">IETF(ACME Persistent DNS Challenge)の略。</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>関連サービス&読書</h2>
+                <p class="article-related-desc">これらのページは、上記のテーマに直接リンクします。</p>
+                <div class="related-grid">
+                    <a href="/ja/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>証明書終了監視</h3>
+                        <p>自動化が実行された後、実際に効果を発揮したことを確認する方法。</p>
+                    </a>
+                    <a href="/ja/blog/ssl-certificate-validity-200-days/" class="related-card">
+                        <h3>SSL寿命を200日まで削減</h3>
+                        <p>なぜ手動証明書の処理が実行可能にならないのか。</p>
+                    </a>
+                    <a href="/ja/ssl/" class="related-card">
+                        <h3>SSL証明書自動化</h3>
+                        <p>DNS 認証と複数のノードの圧力は、API キーを自分で配布せずに。</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>DNS APIキーとMulti-Node デポレーションを管理しないより?</h2>
+                <p>Kineticlinks SSL 自動化プラットフォームは、複数のブランド CDN プッシュと DNS 認証を組み合わせます - 単一流で実行される認証。</p>
+                <div class="hero-actions">
+                    <a href="/ja/ssl/" class="btn btn-primary">SSLプラットフォームを検索する</a>
+                    <a href="/ja/blog/" class="btn btn-secondary">すべての記事に戻る</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/contact/">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

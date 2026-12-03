@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>OCSP Stapling ยังคงจําเป็น? หลังจากที่เราเข้ารหัสการสนับสนุนเสร็จสิ้น</title>
+    <meta name="title" content="OCSP Stapling ยังคงจําเป็น? หลังจากที่เราเข้ารหัสการสนับสนุนเสร็จสิ้น">
+    <meta name="description" content="ลองเข้ารหัสปิด OCSP ในเดือนสิงหาคม 2025 และ CA / Browser Forum ทําให้มันเป็นตัวเลือกก่อนหน้านี้ สี่กลไกการยกเลิกและสิ่งที่ต้องตรวจสอบ">
+    <meta name="keywords" content="OCSP stapling, ssl_stapling, OCSP Must-Staple, CRL, การยกเลิกใบรับรอง, Let's Encrypt, CRLSets">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/">
+    <meta property="og:title" content="OCSP Stapling ยังคงจําเป็น? หลังจากที่เราเข้ารหัสการสนับสนุนเสร็จสิ้น">
+    <meta property="og:description" content="ลองเข้ารหัสปิด OCSP ในเดือนสิงหาคม 2025 และ CA / Browser Forum ทําให้มันเป็นตัวเลือกก่อนหน้านี้ สี่กลไกการยกเลิกและสิ่งที่ต้องตรวจสอบ">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-12">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/">
+    <meta property="twitter:title" content="OCSP Stapling ยังคงจําเป็น? หลังจากที่เราเข้ารหัสการสนับสนุนเสร็จสิ้น">
+    <meta property="twitter:description" content="ลองเข้ารหัสปิด OCSP ในเดือนสิงหาคม 2025 และ CA / Browser Forum ทําให้มันเป็นตัวเลือกก่อนหน้านี้ สี่กลไกการยกเลิกและสิ่งที่ต้องตรวจสอบ">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "ยังคงกําหนดค่า OCSP Stapling? เรามีการเข้ารหัส Switched It Off",
+      "description": "ลองเข้ารหัสปิด OCSP ในเดือนสิงหาคม 2025 และ CA / Browser Forum ทําให้มันเป็นตัวเลือกก่อนหน้านี้ สี่กลไกการยกเลิกและสิ่งที่ต้องตรวจสอบ",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-12",
+      "dateModified": "2026-09-12",
+      "inLanguage": "th",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "หน้าแรก",
+          "item": "https://www.kineticlinks.net/th/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.kineticlinks.net/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ยังคงกําหนดค่า OCSP Stapling? เรามีการเข้ารหัส Switched It Off",
+          "item": "https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="เมนูหลัก">
+            <a href="/th/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/th/">หน้าแรก</a>
+                <a href="/th/products/">ผลิตภัณฑ์และเครื่องมือ</a>
+                <a href="/th/blog/" aria-current="location">บทความ</a>
+                <a href="/th/about/">เกี่ยวกับเรา</a>
+                <a href="/th/contact/">ติดต่อเรา</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">ไทย <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/ocsp-stapling-deprecated/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/ocsp-stapling-deprecated/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/ocsp-stapling-deprecated/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/ocsp-stapling-deprecated/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/ocsp-stapling-deprecated/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/ocsp-stapling-deprecated/" lang="th" hreflang="th" aria-current="page">ไทย</a>
+                        <a href="/vi/blog/ocsp-stapling-deprecated/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/ocsp-stapling-deprecated/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/ocsp-stapling-deprecated/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="โหมดสว่าง" data-theme-dark="โหมดมืด" hidden>โหมดสว่าง</button>
+                <button class="mobile-menu-btn" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/th/">หน้าแรก</a>
+            <span>/</span>
+            <a href="/th/blog/">บทความ</a>
+            <span>/</span>
+            <span class="current">OCSP Stapling เป็นสิ้นสุด</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">ใบรับรองโซ่ (ตัวอย่าง)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">โพสต์โดย</span><span class="f-v"><code>โคเกตSSL DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">ระหว่าง</span><span class="f-v"><code>คู่มือการเชื่อมต่อ RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">ความเชื่อมั่นราก</span><span class="f-v"><code>ช่วง (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">ปลาย</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>เชือกจะถูกเชื่อถือได้เมื่อเสร็จสิ้น ปิดเบราว์เซอร์กลางและเครื่องมือเดสก์ท็อปมักจะทําให้มันสําหรับคุณในขณะที่โทรศัพท์และเครื่องมือสายคําสั่งไม่ได้ - ซึ่งคือ ”มันทํางานบนเครื่องของฉัน” จากนั้นมาถึง หมายเลขตัวอย่าง</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>ยังคงกําหนดค่า OCSP Stapling? เรามีการเข้ารหัส Switched It Off</h1>
+                <div class="article-meta">
+                    <span class="a-cat">การจัดการใบรับรอง</span>
+                    <span>·</span>
+                    <time datetime="2026-09-12">12 กันยายน 2026</time>
+                    <span>·</span>
+                    <span>ใช้เวลาอ่าน 9 นาที</span>
+                </div>
+                <p class="article-lead">หากการกําหนดค่า Nginx ของคุณมี <code>ssl_stapling on;</code> และใบรับรองของคุณมาจาก Let's Encrypt, <strong>สายนี้ไม่ได้ทําอะไรตั้งแต่เดือนเมษายน 2025</strong>. การรับรองไม่ได้มี URL OCSP ดังนั้นเซิร์ฟเวอร์ไม่มีอะไรที่จะถามและไม่มีอะไรที่จะสํารอง นี่ไม่ใช่การกําหนดค่าผิด - กลไกได้รับการต้อนรับ นี่คือสิ่งที่เกิดขึ้นสิ่งที่ต้องตรวจสอบและวิธีการที่การยกเลิกทํางานตอนนี้</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>วิธีการตรวจสอบการปฏิเสธทํางานจริง ๆ</h2>
+                <p>การรับรองสามารถยกเลิกได้ก่อนที่จะหมดอายุ - ปุ่มส่วนตัวที่ล้มเหลว, มือที่เปลี่ยนโดเมนหรือข้อผิดพลาดเป็นเหตุผลทั้งหมด สิ่งที่ทําให้คําถามที่เรียบง่าย: วิธีการผู้รับรองจะรู้ว่าใบรับรองก่อนที่จะได้รับยกเลิกได้หรือไม่ คําถามนี้มีคําตอบที่แตกต่างกันหลาย ๆ ปี</p>
+                <p>OCSP เป็นหนึ่งที่โดดเด่น: เมื่อเชื่อมต่อลูกค้าถามเซิร์ฟเวอร์ CA หากใบรับรองนี้ยังคงถูกต้อง มันมีปัญหาทางโครงสร้างแม้ว่า - <strong>CA ดังนั้นจะเรียนรู้ที่อยู่ IP ที่กําลังเยี่ยมชมเว็บไซต์ใด</strong>, การใส่ผู้ชมบุคคลที่สามในแต่ละเชื่อมต่อ</p>
+
+                <!-- Timeline table -->
+                <p>ตารางระบุกลไกสี่และที่แต่ละคนยืน เถื่อนที่สองคือหนึ่งที่สอนผู้แนะนําส่วนใหญ่และไม่ได้ทํางานอีกต่อไป</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>หลักสูตร</th>
+                                    <th>วิธีการทํางาน</th>
+                                    <th>สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>คําถาม OSP ฯลฯ</td>
+                                    <td>ลูกค้าถาม CA ในเวลาจริงเกี่ยวกับการเชื่อมต่อ</td>
+                                    <td>ปัญหาความเป็นส่วนตัวที่ชัดเจน; ส่วนใหญ่ถูกยกเลิกโดยเบราว์เซอร์</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>สแตนเลส</td>
+                                    <td>เซิร์ฟเวอร์ถามคําถามในนามของลูกค้าและเชื่อมต่อผล</td>
+                                    <td>เราเข้ารหัสปิดบริการใน Aug 2025</td>
+                                </tr>
+                                <tr class="">
+                                    <td>รายการการยกเลิก CRL</td>
+                                    <td>CA โพสต์รายการที่ผู้รับรองจะจับตัวเอง</td>
+                                    <td>ต้องการโดย CA / B โฟอรัมตั้งแต่เดือนมีนาคม 2024</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Chrome CRLSets</td>
+                                    <td>Google ทําความสะอาดชุดชั้นนําและจัดส่งกับเบราว์เซอร์</td>
+                                    <td>สิ่งที่ Chrome ได้ใช้เสมอ</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>สี่กลไกการยกเลิกและสถานะของพวกเขาในปี 2026</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>The Three Dates ใน Let's Encrypt's Shutdown</h2>
+                <p>มันไม่ได้ถูกปิดทันที สามขั้นตอนทั้งหมดในปัจจุบันในอนาคต:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>30 มกราคม 2025: การขอ Must-Staple ใหม่หยุด</strong>
+                        <span>Must-Staple เป็นสัญญาณในใบรับรองที่ต้องให้ลูกค้าเห็นการตอบสนองที่ถูกต้องก่อนที่จะยอมรับการเชื่อมต่อ มันถูกออกแบบมาเพื่อปิดช่องว่าง ”การสั่นสะเทือนล้มเหลวดําเนินการทุกอย่าง” โดยค่าใช้จ่ายที่การสั่นสะเทือนล้มเหลวจะนําเว็บไซต์ลงไปตรง จากจุดนี้ส่วนใหญ่ของบัญชีไม่สามารถขอใบรับรองที่นําจดหมาย</span>
+                    </li>
+                    <li>
+                        <strong>7 พฤษภาคม 2025: URL OCSP ระยําจากใบรับรอง</strong>
+                        <span>ขั้นตอนที่รู้สึกกว้างที่สุด ด้วยไม่มี URL OCSP ในใบรับรองเซิร์ฟเวอร์ไม่มีอะไรที่จะถามและคําแนะนําเช่น <code>ssl_stapling on;</code> หยุดมีผลใด ๆ - ไม่มีข้อผิดพลาดเพียงการเงียบ ไฟล์การกําหนดค่าจํานวนมากยังคงมีเส้นเหล่านี้ในวันนี้</span>
+                    </li>
+                    <li>
+                        <strong>6 สิงหาคม 2025: ผู้ตอบ OCSP ถูกยกเลิก</strong>
+                        <span>เซิร์ฟเวอร์ตอบสนองไปไม่ออกดังนั้นแม้กระทั่งใบรับรองที่เก่ายังคงมี URL OCSP เริ่มไม่สามารถค้นหาได้ ในอายุการใช้งานของใบรับรองปัจจุบันเหล่านี้เป็นเวลานานตั้งแต่สิ้นสุดและถูกแทนที่</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>ทําไมต้องยกเลิกกลไกความปลอดภัย</h2>
+                <p>เหตุผลที่กล่าวถึงครั้งแรกคือ <strong>ความส่วนตัว</strong>. Let's Encrypt แสดงให้เห็นว่าเมื่อผู้เข้าชมเข้าถึงเว็บไซต์ผู้เข้าชมที่ใช้งาน OCSP ตอบสนองทันทีจะรู้ว่าเว็บไซต์ใดที่กําลังเข้าชมจากที่อยู่ IP ของผู้เข้าชมนั้น สําหรับหน่วยงานที่ได้ออกใบรับรองหลายร้อยล้านซึ่งเป็นรายชื่อการท่องเว็บที่ใหญ่มาก</p>
+                <p>ประการที่สองคือ <strong>ค่าใช้จ่ายในการดําเนินงาน</strong> การดําเนินการบริการค้นหาในเวลาจริงทั่วโลกใช้ทรัพยากรที่สําคัญซึ่งสามารถใช้ได้ในสถานที่อื่น ๆ</p>
+
+                <aside class="callout">
+                    <p>ควรสังเกตเห็นว่าการวาง OCSP มีอยู่เพื่อแก้ปัญหาความเป็นส่วนตัวนี้โดยมีเซิร์ฟเวอร์คําถามในนามของลูกค้า แต่การวางสินค้าต้องกําหนดเว็บไซต์แต่ละแห่งให้ถูกต้องและอัตราการติดตั้งไม่เคยสูงดังนั้นปัญหาความเป็นส่วนตัวยังคงอยู่สําหรับเว็บไซต์ส่วนใหญ่ที่ไม่เคยตั้งค่า CRLs โดยตรงกันข้ามปกป้องเว็บไซต์แต่ละแห่งอย่างเท่าเทียมกันและไม่จําเป็นต้องมีการกําหนดค่าเซิร์ฟเวอร์</p>
+                </aside>
+
+                <p>แนวทางที่กําหนดก่อนหน้านี้ ในปี 2023 โฟอรั่ม CA / Browser ได้รับการลงคะแนนเพื่อ <strong>ทําให้ OCSP เป็นตัวเลือกและ CRLs เป็นที่จําเป็น</strong>, มีผลในเดือนมีนาคม 2024. ลอง Encrypt ความตัดสินใจตามที่มันแทนที่จะยืนอยู่คนเดียว</p>
+
+                <!-- Why manual fails -->
+                <h2>สิ่งที่ต้องตรวจสอบตอนนี้</h2>
+                <p>เริ่มต้นด้วยซ้ายในการกําหนดค่าของคุณ กินซ์ <code>ssl_stapling on;</code> และ <code>ssl_stapling_verify on;</code>แพคเกจ <code>SSLUseStapling on</code> - ด้วยไม่มี URL OCSP ในใบรับรองเหล่านี้ไม่ได้ทําให้เกิดข้อผิดพลาด แต่พวกเขาไม่ได้ทําอะไรอีกต่อไป การปล่อยพวกเขาไม่มีอันตราย; พวกเขาเป็นเพียงไม่หมายถึงตอนนี้</p>
+                <p>นอกจากนี้ยังยืนยันว่า <strong>การรับรองทางธุรกิจทําหน้าที่แตกต่างกัน</strong>. นี่คือคําตัดสินใจของ Let's Encrypt และ CAs ธุรกิจบางแห่งยังคงดําเนินการบริการ OCSP หากคุณจัดการทั้งใบรับรองฟรีและเชิงพาณิชย์ทั้งสองจะทําหน้าที่แตกต่างกัน - ตรวจสอบว่าใบรับรองที่ระบุมี URL OCSP ก่อนที่จะเสร็จสิ้นอะไร</p>
+
+                <!-- How to respond -->
+                <h2>สามระดับการตอบสนอง</h2>
+                <p>จัดการแต่ละกรณีตามเงื่อนไขของตัวเอง:</p>
+
+                <h3>1. กําหนดว่าใบรับรองมี URL OCSP</h3>
+                <p>สิ่งนี้จะกําหนดทุกสิ่งอื่น ๆ ไม่ใช่ URL ซึ่งหมายความว่าการกําหนดค่าการวางไว้เป็นโมท URL ที่อยู่ (มักจะรับรองเชิงพาณิชย์) คือการวางไว้ยังคงทํางานและสามารถอยู่ อย่าคิดว่ามันยังคงทํางานเพราะมันได้รับการกําหนดค่าครั้งเดียว</p>
+
+                <h3>2. ปลั๊กอินที่ตายไม่จําเป็นต้อง</h3>
+                <p>การวางแผนด้านซ้ายไม่ได้ทําให้เกิดความล้มเหลวดังนั้นไม่มีอะไรต้องแก้ไขในวันนี้ แต่ลบพวกเขาเมื่อคุณสัมผัสไฟล์ต่อไป - การปล่อยให้พวกเขาทําให้ทุกคนที่เป็นพันธมิตรของระบบเชื่อว่าการสั่นสะเทือนเป็นกิจกรรมและการปลดลวงจากข้อตกลงที่ซ่อนอยู่จะสูญเสียเวลามาก</p>
+
+                <h3>3. ทําความเข้าใจว่าการยกเลิกจะครอบคลุมอะไร</h3>
+                <p>อย่าคิดว่าการยกเลิกจะเกิดขึ้นทันที CRLs และ CRLSets ทั้งสองมีรอบการปรับปรุงและ CRLSets ของ Chrome เป็นชุดชั้นในที่ได้รับการรักษามากกว่ารายการที่สมบูรณ์ นี่เป็นส่วนหนึ่งของพื้นหลังในการลดอายุการใช้งานของใบรับรอง - ชีวิตที่สั้นขึ้นการยกเลิกน้อยลงจะต้องดําเนินการ</p>
+
+                <!-- Checklist -->
+                <h2>สามสิ่งที่จะตั้งค่าครั้งแรก</h2>
+                <p>เมื่อสิ่งบางอย่างที่เกี่ยวข้องกับการยกเลิกหรือการวางแผนจะผิดแล้วให้แก้ไขเหล่านี้ก่อนอื่น ๆ:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>ที่ CA ได้รับการรับรองนี้</strong>
+                        <span>เรามองเข้ารหัสและ CAs ธุรกิจตอนนี้ทําหน้าที่ที่แตกต่างกันอย่างสมบูรณ์ที่นี่ การรับผู้ส่งออกผิดส่งการตรวจสอบทั้งหมดออกจากหลักสูตร</span>
+                    </li>
+                    <li>
+                        <strong>หาก stapling ทํางานจริงหรือไม่</strong>
+                        <span>การกําหนดค่าไม่เหมือนกับการทํางาน Nginx เข้ารหัสการเตือนแทนที่จะปฏิเสธที่จะเริ่มต้นเมื่อมันไม่สามารถรับคําตอบ OCSP ดังนั้นบริการดูดีเยี่ยม อ่านบันทึกและไม่ไฟล์ config</span>
+                    </li>
+                    <li>
+                        <strong>ไม่ว่าปัญหาเกี่ยวข้องกับการยกเลิกทั้งหมด</strong>
+                        <span>เชือกที่ไม่มีการสิ้นสุดและข้อผิดพลาดของชื่อโฮสต์ทําให้เกิดข้อผิดพลาดที่คล้ายกันและมีผลกระทบต่อความผิดปกติมากขึ้น ใบอนุญาตให้ออกก่อนที่จะดําเนินการยกเลิก</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>ในคํานวณ</h2>
+                <p>”จําไว้ที่จะเปิดใช้งานการสกรู OCSP” เป็นคําแนะนําที่ถูกต้องและไม่ได้ใช้สําหรับใบรับรองของเรากับเข้ารหัส - <strong>ไม่มีการ URL OCSP ในใบรับรองดังนั้นการรับรองไม่ทําให้เกิดข้อผิดพลาดและเงียบสงบทําอะไร</strong>. การแนะนําที่ล้าสมัยเช่นนี้ไหลอย่างกว้างขวางและความเสียหายของมันไม่ได้ทําลายบริการ มันจะทําให้คนเชื่อว่าการป้องกันจะทํางานเมื่อมันไม่ได้</p>
+                <p>การปฏิเสธจะสัดส่วนกับ CRLs และอายุการใช้งานใบรับรองที่สั้นขึ้น หากคุณไม่ต้องการติดตามการเปลี่ยนแปลงของระบบนิเวศเช่นนี้แพลตฟอร์มอัตโนมัติ SSL ของเราจัดการการส่งออกและการนําเสนอเพื่อให้การจัดการใบรับรองปฏิบัติตามมาตรฐานโดยไม่ต้องตรวจสอบการเปลี่ยนแปลงแต่ละครั้ง</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>หลักสูตร</h3>
+                    <ul>
+                        <li><a href="https://letsencrypt.org/2024/12/05/ending-ocsp/" target="_blank" rel="noopener">เรียนรู้ - ปิดการสนับสนุน OCSP ในปี 2025</a></li>
+                        <li><a href="https://cabforum.org/2023/07/14/ballot-sc063v4-make-ocsp-optional-require-crls-and-incentivize-automation/" target="_blank" rel="noopener">โฟลู๊ม CA/Browser — Ballot SC-063: ทํา OCSP ตัวเลือก, ต้องการ CRLs</a></li>
+                        <li><a href="https://www.chromium.org/Home/chromium-security/crlsets/" target="_blank" rel="noopener">โครงการโครเมียม - CRLSets</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>บริการที่เกี่ยวข้องและอ่าน</h2>
+                <p class="article-related-desc">หน้าเหล่านี้เชื่อมต่อโดยตรงกับหัวข้อด้านบน</p>
+                <div class="related-grid">
+                    <a href="/th/blog/ssl-certificate-validity-200-days/" class="related-card">
+                        <h3>ชีวิต SSL ลดลงไป 200 วัน</h3>
+                        <p>ชีวิตที่สั้นขึ้นเป็นส่วนหนึ่งของเหตุผลที่การยกเลิกสามารถทําได้ง่ายขึ้น</p>
+                    </a>
+                    <a href="/th/blog/incomplete-certificate-chain/" class="related-card">
+                        <h3>เชือกใบรับรองที่ไม่มีการเสร็จสิ้น</h3>
+                        <p>ประเภทที่พบมากของความล้มเหลวการรับรองมากกว่าการยกเลิก</p>
+                    </a>
+                    <a href="/th/ssl/" class="related-card">
+                        <h3>การอัตโนมัติ SSL Certificate</h3>
+                        <p>การส่งออกการรับรองและการวางหลายแกนในไหลเดียว</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>ให้การรับรองจัดการตามมาตรฐาน</h2>
+                <p>พื้นที่การอัตโนมัติของ Kineticlinks SSL จัดการการส่งผลการรับรองและการวางหลายแกนดังนั้นการเปลี่ยนแปลงระบบนิเวศไม่เป็นของคุณเพื่อติดตาม</p>
+                <div class="hero-actions">
+                    <a href="/th/ssl/" class="btn btn-primary">ค้นหาแพลตฟอร์ม SSL</a>
+                    <a href="/th/blog/" class="btn btn-secondary">กลับไปบทความทั้งหมด</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>โครงสร้างพื้นฐานสำหรับการให้บริการเว็บไซต์</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/th/cdn/">เครือข่ายการส่งมอบเนื้อหา (CDN)</a>
+                    <a href="/th/vps/">เซิร์ฟเวอร์ส่วนตัวเสมือน (VPS)</a>
+                    <a href="/th/idc/">การก่อสร้าง IDC</a>
+                    <a href="/th/cloud/">โซลูชั่น Cloud Public</a>
+                    <a href="/th/ssl/">จัดการใบรับรอง SSL อัตโนมัติ</a>
+                    <a href="/th/speedtest/">ทดสอบเครือข่ายจีน 3 ค่าย</a>
+                    <a href="/th/icp-check/">ตรวจสอบการจดทะเบียน ICP</a>
+                    <a href="/th/blog/">บทความ</a>
+                    <a href="/th/contact/">ติดต่อเรา</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. สงวนลิขสิทธิ์</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

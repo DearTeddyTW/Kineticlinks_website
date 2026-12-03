@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Jenis rekod DNS dan TTL - Mengapa perubahan tidak memberi kesan</title>
+    <meta name="title" content="Jenis rekod DNS dan TTL - Mengapa perubahan tidak memberi kesan">
+    <meta name="description" content="A, AAAA, CNAME, MX, TXT dan NS menjelaskan. Mengapa TTL perlu dikurangkan sebelum perubahan berkuatkuasa, dan mengapa domain apex tidak boleh memegang rekod…">
+    <meta name="keywords" content="Rekod DNS, Rekod A, CNAME, MX, TXT, NS, TTL, Penyebaran DNS, apex CNAME, rekod ALIAS">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ms-my/blog/dns-record-types/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/dns-record-types/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ms-my/blog/dns-record-types/">
+    <meta property="og:title" content="Jenis rekod DNS dan TTL - Mengapa perubahan tidak memberi kesan">
+    <meta property="og:description" content="A, AAAA, CNAME, MX, TXT dan NS menjelaskan. Mengapa TTL perlu dikurangkan sebelum perubahan berkuatkuasa, dan mengapa domain apex tidak boleh memegang rekod…">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-06">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ms-my/blog/dns-record-types/">
+    <meta property="twitter:title" content="Jenis rekod DNS dan TTL - Mengapa perubahan tidak memberi kesan">
+    <meta property="twitter:description" content="A, AAAA, CNAME, MX, TXT dan NS menjelaskan. Mengapa TTL perlu dikurangkan sebelum perubahan berkuatkuasa, dan mengapa domain apex tidak boleh memegang rekod…">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Mengapa Perubahan DNS Anda Tidak Berpengaruh: Jenis Rekod, TTL dan Apex Limit",
+      "description": "A, AAAA, CNAME, MX, TXT dan NS menjelaskan. Mengapa TTL perlu dikurangkan sebelum perubahan berkuatkuasa, dan mengapa domain apex tidak boleh memegang rekod…",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-09-06",
+      "inLanguage": "ms-MY",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ms-my/blog/dns-record-types/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman utama",
+          "item": "https://www.kineticlinks.net/ms-my/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artikel",
+          "item": "https://www.kineticlinks.net/ms-my/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mengapa Perubahan DNS Anda Tidak Berpengaruh: Jenis Rekod, TTL dan Apex Limit",
+          "item": "https://www.kineticlinks.net/ms-my/blog/dns-record-types/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu utama">
+            <a href="/ms-my/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ms-my/">Laman utama</a>
+                <a href="/ms-my/products/">Produk dan alat</a>
+                <a href="/ms-my/blog/" aria-current="location">Artikel</a>
+                <a href="/ms-my/about/">Tentang kami</a>
+                <a href="/ms-my/contact/">Hubungi kami</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Bahasa Melayu (Malaysia) <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/dns-record-types/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/dns-record-types/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/dns-record-types/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/dns-record-types/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/dns-record-types/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/dns-record-types/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/dns-record-types/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/dns-record-types/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/dns-record-types/" lang="ms-MY" hreflang="ms-MY" aria-current="page">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Mod cerah" data-theme-dark="Mod gelap" hidden>Mod cerah</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ms-my/">Laman utama</a>
+            <span>/</span>
+            <a href="/ms-my/blog/">Artikel</a>
+            <span>/</span>
+            <span class="current">Rekod DNS dan TTL</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Kumpulan rekod ( contoh )</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>Perbezaan : Db8 : 10</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>www.com dan contoh</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 maklum balas daripada ”sectigo.com”</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAA memutuskan mana CA boleh mengeluarkan untuk domain; dengan tiada set, mana-mana daripada mereka boleh. Alamat-alamat yang berasal daripada rangkaian RFCs cadangan untuk dokumentasi.</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Mengapa Perubahan DNS Anda Tidak Berpengaruh: Jenis Rekod, TTL dan Apex Limit</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Pengurusan Domain</span>
+                    <span>·</span>
+                    <time datetime="2026-09-06">6 September 2026</time>
+                    <span>·</span>
+                    <span>9 min bacaan</span>
+                </div>
+                <p class="article-lead">”Perubahan DNS belum mengambil - masih menyebar, betul?” setengah benar, dan ia menyembunyikan punca sebenar. Tidak ada mekanisme dalam DNS yang dipanggil propagasi. <strong>Perubahan mengambil masa kerana rekod lama masih disimpan, dan berapa lama ia kekal disimpan ditetapkan oleh TTL anda sendiri.</strong> Ini bermakna sesuatu yang kontra-intuitif: untuk membuat perubahan berkuatkuasa dengan cepat, anda bertindak *sebelum* membuatnya. Ini meliputi enam jenis rekod, bagaimana TTL sebenarnya perlu digunakan, dan had apex yang anda tidak boleh merancang di sekeliling.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>6 Rekod yang Akan Anda Gunakan</h2>
+                <p>Terdapat puluhan jenis rekod DNS; operasi harian melibatkan kira-kira enam. Setiap menjawab soalan yang berbeza: IP mana nama ini menunjuk, nama ini alias untuk yang lain, di mana e-mel untuk domain ini pergi, dan siapa yang diberi kuasa untuk menjawab soalan mengenai itu.</p>
+                <p>Mengganggu jenis-jenis adalah sumber kesilapan yang paling biasa, dan gejala-gejala jarang jelas - menulis rekod A di mana CNAME milik berfungsi dengan sempurna sehingga akhir yang lain mengubah IP, yang mungkin berbulan-bulan kemudian.</p>
+
+                <!-- Timeline table -->
+                <p>Jadual ini menyenaraikan semua enam dengan kesilapan yang paling kerap dijemput. Kolom ketiga ialah yang dibaca.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Jenis</th>
+                                    <th>Tujuan</th>
+                                    <th>Kesilapan yang biasa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>A</td>
+                                    <td>Menandakan nama pada alamat IPv4</td>
+                                    <td>Hard-coding rekod A apabila IP sasaran bergerak</td>
+                                </tr>
+                                <tr class="">
+                                    <td>AAAA</td>
+                                    <td>Menentukan nama pada alamat IPv6</td>
+                                    <td>Seting hanya A, meninggalkan pengguna IPv6 tidak dapat mencapai anda</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>CNAME</td>
+                                    <td>Mencipta nama alias untuk nama lain</td>
+                                    <td>Meletakkan satu di apex - protokol melarang ia</td>
+                                </tr>
+                                <tr class="">
+                                    <td>MX</td>
+                                    <td>Nama pelayan pos dan keutamaan mereka</td>
+                                    <td>Menerima IP daripada nama tuan rumah; menukar keutamaan</td>
+                                </tr>
+
+                                <tr>
+                                    <td>TXT</td>
+                                    <td>Mengekalkan tali pengesahan (SPF, DKIM, ACME)</td>
+                                    <td>Rekod SPF yang melanggar validasi</td>
+                                </tr>
+                                <tr>
+                                    <td>NS</td>
+                                    <td>Nama yang mempunyai kuasa untuk domain</td>
+                                    <td>Mengedit NS pada kedua-dua pendaftaran dan host DNS, bertentangan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>6 rekod DNS biasa dan mod kegagalan tipikal mereka. Kadar CNAME adalah tahap protokol dan tidak boleh diproses.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>Mengapa Apex Tidak Boleh Menggunakan CNAME</h2>
+                <p>Ini adalah orang yang terikat yang paling kerap ditemui, dan ia bukan masalah konfigurasi - ia adalah tingkah laku yang ditentukan:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>CNAME tidak boleh bersatu dengan rekod lain</strong>
+                        <span>Spesifikasi DNS memerlukan bahawa jika nama mempunyai CNAME, ia tidak boleh mempunyai jenis rekod lain dengan nama yang sama. Peraturan itu sendiri adalah mudah; masalahnya ialah bagaimana ia bertentangan dengan apa yang domain apex tidak semestinya mengandungi.</span>
+                    </li>
+                    <li>
+                        <strong>Apex mesti mempunyai rekod SOA dan NS</strong>
+                        <span>Setiap domain mempunyai apex (<code>example.com</code> (d) mesti membawa rekod SOA dan NS - itulah yang menjadikannya boleh diselesaikan sama sekali. Oleh kerana apex sentiasa mempunyai yang, peraturan terdahulu bermakna CNAME tidak boleh ditambah di sana. Kedua-duanya tidak boleh bersama-sama</span>
+                    </li>
+                    <li>
+                        <strong>Jadi menandakan apex kepada nama memerlukan alternatif</strong>
+                        <span>Kebanyakan pembekal DNS menawarkan ALIAS, ANAME, atau ”CNAME flattening”: secara luaran ia kelihatan seperti rekod A, tetapi pembekal menyelesaikan nama sasaran di belakang adegan dan mengembalikan IP semasa. Kesan ini mendekati CNAME sementara tetap mematuhi. Perhatikan ini ialah <strong>Bukan ciri standard</strong> - nama dan tingkah laku berbeza-beza mengikut pembekal, jadi semak semula apabila menukar.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>TTL: menyesuaikan sebelum perubahan</h2>
+                <p>TTL (Time To Live) ialah cara anda memberitahu setiap penyelesai di dunia berapa lama rekod ini boleh disimpan. Set 3600 dan untuk jam seterusnya, mana-mana penyelesai yang telah diminta tidak akan bertanya lagi - ia berkhidmat jawapan tersembunyi.</p>
+                <p>Jadi apabila perubahan tidak kelihatan berkesan, sebabnya biasanya bukan ”propagasi mengambil masa”, ia adalah bahawa <strong>Rekod TTTL yang lama tidak berakhir</strong>. Dan yang penting: mengurangkan TTL kini terlalu terlambat, kerana penyelesai salinan memegang TTL yang berkuatkuasa apabila mereka menangkapnya.</p>
+
+                <aside class="callout">
+                    <p>Memperlakukan TTL sebagai sesuatu yang perlu dirancang. Jika migrasi datang, turun TTL <strong>Setidaknya satu tempoh TTL lama sebelum</strong> Perubahan (bercakap 3600 turun kepada 300). Sebaik sahaja cache lama telah tamat dan semua orang memegang versi TTL pendek, buat perubahan sebenar - dan kini ia berkuatkuasa dalam tempoh lima minit. Meningkatkan TTL sekali lagi apabila perkara-perkara stabil, untuk mengelakkan beban pertanyaan yang tidak perlu.</p>
+                </aside>
+
+                <p>Secara operasional, rekod yang jarang berubah (MX, NS) boleh membawa TTL yang lebih lama, manakala rekod yang anda mungkin perlu beralih dalam kecemasan (satu rekod penunjuk pada asal) adalah bernilai untuk kekal pendek. Ini merupakan pertikaian antara kestabilan dan kelancaran, tanpa satu jawapan yang betul.</p>
+
+                <!-- Why manual fails -->
+                <h2>Dua Langkah Praktis Dalam Rekod TXT</h2>
+                <p>TXT adalah jenis messiest, kerana ia adalah di mana semua jenis data pengesahan berakhir: bukti pemilikan domain, SPF, DKIM, DMARC, dan nilai cabaran ACME DNS-01 yang digunakan dalam automatik sijil. Format yang berbeza, semua berkongsi satu nama.</p>
+                <p>Perangkap pertama ialah <strong>SPF mesti satu rekod</strong>. Menambah entri SPF kedua untuk perkhidmatan e-mel baru tidak bermakna kedua-duanya digunakan - pengesahan hanya gagal. Semua sumber yang dimiliki digabungkan ke dalam satu rekod. Yang kedua ialah yang <strong>Sijil pengesahan rekod TXT berubah kerap</strong>Jadi tanpa API pembekal DNS anda tidak boleh mengautomatikkan - dan kerana jangka hayat sijil dikurangkan, ia menjadi kerja manual beberapa kali setahun.</p>
+
+                <!-- How to respond -->
+                <h2>3 Penghakiman praktikal</h2>
+                <p>Tetapkan ini sebelum mengkonfigurasi apa-apa:</p>
+
+                <h3>1. Adakah IP sasaran akan berubah?</h3>
+                <p>Jika anda mahu, gunakan CNAME yang menunjuk nama tuan rumah pembekal dan biarkan mereka menguruskan IP; hanya gunakan rekod A apabila ia tidak. Ini paling penting bagi CDN dan pengimbing beban awan, IP yang dijangka bergerak - keras-kod rekod A di sana meletakkan ralat yang meletus pada masa yang tidak dapat diramalkan.</p>
+
+                <h3>2. Berapa kerap rekod ini akan berubah?</h3>
+                <p>Ini ialah apa yang ditetapkan oleh TTL. Rekod yang jarang disentuh mengambil nilai yang lebih lama (3600+); apa-apa yang anda mungkin perlu untuk menukar dengan segera mengambil satu yang lebih pendek (kira-kira 300). Titik ini ialah <strong>Tentukan pendek sebelum anda perlu pendek</strong>Bukan semasa kejadian itu.</p>
+
+                <h3>3. Siapa yang mempunyai kuasa untuk domain ini?</h3>
+                <p>Rekod NS menentukan siapa yang menjawab soalan. Satu kekeliruan biasa: NS diedit sekali di pendaftaran dan sekali lagi dalam panel pembekal DNS, meninggalkan kedua-duanya tidak konsisten. Apa yang berlaku ialah salinan rekod - yang ditetapkan pada pendaftaran anda. Ini paling sukar apabila memindahkan domain atau menukar pembekal DNS.</p>
+
+                <!-- Checklist -->
+                <h2>3 Perkara Yang Perlu Diperiksa Sebelum Mengubah Apa-apa</h2>
+                <p>Ketiga-tiga ini menjimatkan masa debug yang besar:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Periksa TTL semasa</strong>
+                        <span>Ia meletakkan maksimum tunggu anda. Jika ia adalah 86400 (satu hari) dan anda tidak menurunkan ia terlebih dahulu, bersedia untuk menunggu satu hari — berulang kali memperbaharui pelayar tidak akan membantu.</span>
+                    </li>
+                    <li>
+                        <strong>Mengesahkan lapisan mana yang anda editing</strong>
+                        <span>Pendaftaran, DNS host dan CDN masing-masing boleh menampilkan panel ”Pengaturan DNS”. Semak di mana NS menunjuk terlebih dahulu; hanya seting pembekal akan berkuat kuasa. Mengedit di pembekal bukan pihak berkuasa tidak menghasilkan hasil tidak kira berapa kali anda cuba.</span>
+                    </li>
+                    <li>
+                        <strong>Periksa terhadap pelayan yang diberi kuasa</strong>
+                        <span><code>dig @authoritative-server name TYPE</code> menyiasat pelayan yang diberi kuasa secara langsung, melepasi setiap cache, dan segera mengesahkan sama ada rekod itu sendiri betul. Jika jawapan yang sah tetapi tidak betul di tempat lain, anda hanya menunggu TTL.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>dalam ringkasan</h2>
+                <p>Menunggu perubahan DNS tidak misteri - tunggu adalah TTL yang anda tetapkan. Sebaik sahaja ini jelas, perintah migrasi yang betul mengikuti: <strong>turun TTL, tunggu satu tempoh lama, kemudian buat perubahan.</strong> Menerapkan TTL selepas itu tidak bermakna apa-apa untuk perubahan yang anda buat sekarang.</p>
+                <p>Perkara lain yang patut disimpan ialah apex tidak boleh mengambil CNAME. Ini adalah tahap protokol; ALIAS dan pembekal ciri-ciri yang menawarkan adalah pekerja mereka sendiri, bukan standard. Apabila memilih pembekal DNS, kedua-dua ciri dan ketersediaan API - prasyarat untuk automatik sijil - patut disahkan.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Sumber</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener">IETF RFC 1034 - Nama domain: Konsep dan kemudahan</a></li>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc2181" target="_blank" rel="noopener">IETF RFC 2181 - Penjelasan kepada Spesifikasi DNS</a></li>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener">IETF RFC 7208 - Rangka Kerja Dasar Penghantar (SPF)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Perkhidmatan & Pembacaan</h2>
+                <p class="article-related-desc">Halaman ini menghubungkan secara langsung kepada topik di atas</p>
+                <div class="related-grid">
+                    <a href="/ms-my/blog/domain-name-guide/" class="related-card">
+                        <h3>Anda tidak membeli domain</h3>
+                        <p>Pembaharuan harga, kunci pemindahan dan tempoh penyelamatan.</p>
+                    </a>
+                    <a href="/ms-my/blog/acme-challenge-types/" class="related-card">
+                        <h3>Pilihan ACME Challenge</h3>
+                        <p>Mengapa API DNS merupakan prasyarat untuk automatik sijil.</p>
+                    </a>
+                    <a href="/ms-my/blog/domain-hijacking-protection/" class="related-card">
+                        <h3>Domain Penghinaan Pertahanan</h3>
+                        <p>Rekod NS yang berubah adalah antara tanda-tanda yang paling jelas daripada penculikan.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Tiada API DNS, jadi sijil diperbaharui secara manual?</h2>
+                <p>Platform automatik Kineticlinks SSL menggabungkan pengesahan DNS dengan push multi-node, jadi rekod TXT untuk pengesahan bukan satu yang anda edit setiap kali.</p>
+                <div class="hero-actions">
+                    <a href="/ms-my/ssl/" class="btn btn-primary">Menjelajahi Platform SSL</a>
+                    <a href="/ms-my/blog/" class="btn btn-secondary">Kembali ke semua artikel</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Infrastruktur untuk perkhidmatan web rentas sempadan.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ms-my/cdn/">Rangkaian Penghantaran Kandungan (CDN)</a>
+                    <a href="/ms-my/vps/">Pelayan Peribadi Virtual (VPS)</a>
+                    <a href="/ms-my/idc/">Pembinaan IDC</a>
+                    <a href="/ms-my/cloud/">Penyelesaian awan awam</a>
+                    <a href="/ms-my/ssl/">Automasi sijil SSL</a>
+                    <a href="/ms-my/speedtest/">Ujian kelajuan tiga rangkaian China</a>
+                    <a href="/ms-my/icp-check/">Semakan pendaftaran ICP</a>
+                    <a href="/ms-my/blog/">Artikel</a>
+                    <a href="/ms-my/contact/">Hubungi kami</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Hak cipta terpelihara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

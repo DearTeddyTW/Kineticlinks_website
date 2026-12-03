@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Máy chủ VPS dùng SSD NVMe - Kineticlinks</title>
+    <meta name="title" content="Máy chủ VPS dùng SSD NVMe - Kineticlinks">
+    <meta name="description" content="Máy chủ ảo SSD NVMe tại khu vực Châu Á – Thái Bình Dương. Hỗ trợ mở rộng, sao lưu snapshot và toàn quyền root.">
+    <meta name="keywords" content="VPS hosting, server tư nhân ảo, NVMe SSD VPS, server đám mây, VPS dành riêng, VPS Taiwan">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/vps/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/vps/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/vps/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/vps/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/vps/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/vps/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/vps/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/vps/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/vps/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/vps/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/vps/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/vps/">
+    <meta property="og:title" content="Máy chủ VPS dùng SSD NVMe - Kineticlinks">
+    <meta property="og:description" content="Máy chủ ảo SSD NVMe tại khu vực Châu Á – Thái Bình Dương. Hỗ trợ mở rộng, sao lưu snapshot và toàn quyền root.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/vps/">
+    <meta property="twitter:title" content="Máy chủ VPS dùng SSD NVMe - Kineticlinks">
+    <meta property="twitter:description" content="Máy chủ ảo SSD NVMe tại khu vực Châu Á – Thái Bình Dương. Hỗ trợ mở rộng, sao lưu snapshot và toàn quyền root.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Dịch vụ VPS",
+      "name": "Máy chủ VPS dùng SSD NVMe - Kineticlinks",
+      "description": "Máy chủ ảo SSD NVMe tại khu vực Châu Á – Thái Bình Dương. Hỗ trợ mở rộng, sao lưu snapshot và toàn quyền root.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/vi/vps/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dịch vụ",
+          "item": "https://www.kineticlinks.net/vi/products/#enterprise-services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dịch vụ VPS",
+          "item": "https://www.kineticlinks.net/vi/vps/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Sự khác biệt giữa VPS và Hosting chung là gì?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Chia sẻ lưu trữ có nghĩa là nhiều người dùng rút ra từ cùng một bể tài nguyên phần cứng, vì vậy bạn có thể bị ảnh hưởng bởi lưu lượng truy cập của các trang web khác. VPS sử dụng ảo hóa để cung cấp cho mỗi người dùng một phân bổ chuyên dụng của CPU, bộ nhớ và lưu trữ – hiệu suất ổn định hơn và kiểm soát toàn bộ hệ thống." }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể nâng cấp VPS specs của tôi sau này không?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Có Khi doanh nghiệp của bạn phát triển và cần nhiều máy tính hơn, bạn có thể điều chỉnh CPU, bộ nhớ và dung lượng đĩa trực tuyến, và trong hầu hết các trường hợp, nâng cấp hoàn thành mà không có thời gian rời khỏi hoặc tái cài đặt." }
+        },
+        {
+          "@type": "Question",
+          "name": "Bảo mật dữ liệu được xử lý như thế nào trên VPS?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Mỗi ví dụ VPS bao gồm các bản sao lưu tự động và snapshots, giữ nhiều điểm phục hồi lịch sử để bạn có thể khôi phục nhanh nếu có điều gì đó không ổn, giảm thiểu sự cố hoạt động." }
+        },
+        {
+          "@type": "Question",
+          "name": "VPS có phù hợp với việc chạy một cơ sở dữ liệu không?",
+          "acceptedAnswer": { "@type": "Answer", "text": "rất nhiều như vậy. Kineticlinks VPS chạy hoàn toàn trên SSD NVMe, cung cấp IOPS cao và độ chậm thấp mà kết quả truy vấn và viết cơ sở dữ liệu phụ thuộc vào." }
+        },
+        {
+          "@type": "Question",
+          "name": "Bạn có thể giúp tôi thiết lập các thứ nếu tôi không quen thuộc với quản lý máy chủ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Có Nhóm kỹ thuật của chúng tôi có thể giúp đỡ với thiết lập môi trường ban đầu và bước đi, và chúng tôi cũng có thể bao gồm một sắp xếp dịch vụ được quản lý tùy chỉnh nếu bạn cần hỗ trợ hoạt động liên tục." }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/pages.css?v=820116a6">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="p-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/" aria-current="location">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/vps/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/vps/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/vps/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/vps/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/vps/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/vps/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/vps/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/vps/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/vps/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/products/#enterprise-services">Dịch vụ</a>
+            <span>/</span>
+            <span class="current">Dịch vụ VPS</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content glass-panel">
+                <h1>Dịch vụ VPS</h1>
+                <p class="page-hero-subtitle">Các nguồn lực dành riêng và hiệu suất cao nhất cho các ứng dụng ổn định, có thể mở rộng</p>
+                <p>Máy chủ ảo SSD NVMe tại khu vực Châu Á – Thái Bình Dương. Hỗ trợ mở rộng, sao lưu snapshot và toàn quyền root.</p>
+                <div class="hero-actions">
+                    <a href="/vi/contact/" class="btn btn-primary">Yêu cầu Hosting Quote</a>
+                    <a href="/vi/products/#enterprise-services" class="btn btn-secondary">Xem các dịch vụ khác</a>
+                </div>
+            </div>
+            <figure class="p-hero-pic">
+                <img src="/assets/a-system-administrator-s-workstation-within-a.jpg" width="1365" height="2048" decoding="async"
+                     alt="Một trung tâm dữ liệu bị cắm trống với những chiếc đốm đen trên một sàn được nâng lên màu trắng">
+            </figure>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="section prose-section">
+        <div class="container">
+            <div class="section-header" style="text-align:left; margin-bottom: 2rem;">
+                <h2>VPS là gì?</h2>
+            </div>
+            <div class="prose glass-panel">
+                <p>VPS (Virtual Private Server) sử dụng ảo hóa để chia một máy chủ vật lý duy nhất thành nhiều môi trường ảo độc lập. Không giống như hosting chung, một VPS cung cấp cho mỗi người dùng một phân bổ chuyên dụng của các cốt lõi CPU, bộ nhớ và lưu trữ, cung cấp hiệu suất gần kim loại với kiểm soát hệ thống đầy đủ - một phần chi phí của việc đứng lên máy chủ vật lý của riêng bạn.</p>
+                <p>Các ví dụ VPS Kineticlinks chạy hoàn toàn trên lưu trữ SSD NVMe, vượt quá mức độ SATA SSD và HDD truyền thống trong tốc độ đọc/tự viết, được kết hợp với CPU tốc độ cao thời gian hiện đại để cắt giảm thời gian trả lời cho truy vấn cơ sở dữ liệu, trang rendering và ứng dụng tải công việc. Mỗi kế hoạch hỗ trợ việc quy mô trực tuyến CPU, bộ nhớ và không gian đĩa để phù hợp với sự tăng trưởng lưu lượng truy cập mà không có thời gian rời.</p>
+                <p>Để giảm thiểu nguy cơ mất dữ liệu, mỗi VPS bao gồm các bản sao lưu tự động và snapshots, giữ lại nhiều điểm phục hồi để bạn có thể phục hồi nhanh chóng sau một sự cố - để nhóm của bạn tập trung vào việc xây dựng sản phẩm thay vì cơ sở hạ tầng thường xuyên.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Use Cases: a two-column list. Three card grids in a row was the
+         template showing; each of these three sections now takes the shape
+         of what it actually holds. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sử dụng Cases</h2>
+                <p>Từ các dự án cá nhân đến các công việc của doanh nghiệp, VPS cung cấp số lượng tính năng linh hoạt phù hợp</p>
+            </div>
+            <dl class="p-defs">
+                <div class="p-def">
+                    <dt>Website & App Hosting</dt>
+                    <dd>Phát triển WordPress, nền tảng thương mại điện tử, hoặc các ứng dụng web được xây dựng tùy chỉnh với nguồn lực dành riêng và hiệu suất ổn định.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Game Server Hosting</dt>
+                    <dd>Mạng lưới độ chậm thấp với máy tính chuyên dụng, phù hợp tốt cho các máy chủ trò chơi đa cầu thủ.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Dev & Test môi trường</dt>
+                    <dd>Chuyển sang và đổ nước mắt vào môi trường cách biệt nhanh chóng để phát triển, kiểm tra và lưu lượng công việc CI/CD.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Cơ sở dữ liệu & Backend Services</dt>
+                    <dd>IOPS cao từ SSD NVMe là một phù hợp mạnh mẽ cho tải công việc đọc/tự viết nặng cơ sở dữ liệu.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- Differentiators: the heading holds one column, the reasons the
+         other. This is the section with the most to say, so it gets the
+         widest measure on the page. -->
+    <section class="section p-why-section">
+        <div class="container p-why">
+            <div class="p-why-head">
+                <h2>Tại sao chọn Kineticlinks VPS</h2>
+                <p>So sánh với hosting chung hoặc các kế hoạch vượt qua lưu trữ tốc độ cao</p>
+            </div>
+            <div class="p-why-list">
+                <div class="p-why-item">
+                    <h3>Tất cả NVMe SSD lưu trữ Lineup</h3>
+                    <p>Không giống như các kế hoạch vẫn chạy trên SSD SATA truyền thống, mỗi cấp độ nhận được một tăng đáng kể cho I/O đĩa và thời gian phản ứng cơ sở dữ liệu.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>Tài nguyên dành riêng, không có chuyển đổi</h3>
+                    <p>CPU và bộ nhớ được phân bổ độc lập theo ví dụ, tránh sự cãi cãi tài nguyên phổ biến trên lưu trữ chung.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>Live Scaling, No Migration Downtime (Không có thời gian di chuyển)</h3>
+                    <p>Điều chỉnh các đặc điểm trực tuyến khi doanh nghiệp của bạn phát triển, mà không có sự lạm dụng tái phát của bản nâng cấp lưu trữ truyền thống.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>Hỗ trợ kỹ thuật địa phương</h3>
+                    <p>Một đội ngũ kỹ thuật quen thuộc với các điều kiện mạng của Đài Loan và Châu Á-Thái Bình Dương, với hỗ trợ thời gian thực tại Trung Quốc.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Types: four names and a line each, read across. No box
+         around them — they are an index of who this is for, not four
+         separate things to compare. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ai là vì</h2>
+                <p>Các loại người dùng sau đây có được nhiều nhất từ VPS hosting</p>
+            </div>
+            <ul class="p-who">
+                <li>
+                    <h3>Startups & SMBs</h3>
+                    <p>Các đội cần một môi trường lưu trữ có thể mở rộng linh hoạt trong khi giữ chi phí cơ sở hạ tầng giai đoạn sớm trong kiểm tra.</p>
+                </li>
+                <li>
+                    <h3>Nhà phát triển độc lập</h3>
+                    <p>Người dùng kỹ thuật cần truy cập hệ thống đầy đủ để triển khai và quản lý các ứng dụng của riêng họ.</p>
+                </li>
+                <li>
+                    <h3>Game Studio</h3>
+                    <p>Hosting các máy chủ đa người chơi riêng hoặc quy mô nhỏ với yêu cầu độ chậm và ổn định thực sự.</p>
+                </li>
+                <li>
+                    <h3>Cơ quan kỹ thuật số</h3>
+                    <p>Các cơ quan web và tiếp thị cần các môi trường lưu trữ riêng biệt, dành riêng cho mỗi dự án khách hàng.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Related Pages (contextual internal links) -->
+    <section class="section related-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dịch vụ & Reading</h2>
+                <p>Các trang này liên kết trực tiếp với chủ đề trên</p>
+            </div>
+            <div class="related-grid">
+                <a href="/vi/idc/" class="related-card glass-panel">
+                    <span class="related-kicker">Dịch vụ</span>
+                    <h3>Trung tâm dữ liệu IDC Buildout</h3>
+                    <p>Khi quy mô đòi hỏi một môi trường vật lý chuyên dụng, đánh giá một cơ sở được xây dựng theo mục đích.</p>
+                </a>
+                <a href="/vi/cloud/" class="related-card glass-panel">
+                    <span class="related-kicker">Dịch vụ</span>
+                    <h3>Công cộng Cloud Architecture</h3>
+                    <p>Nhiều đám mây và thiết kế hybrid mà cầu trên các nguồn cung cấp và công cộng đám mây.</p>
+                </a>
+                <a href="/vi/cdn/" class="related-card glass-panel">
+                    <span class="related-kicker">Dịch vụ</span>
+                    <h3>CDN Content Delivery Network - Mạng giao hàng nội dung</h3>
+                    <p>Tốc độ tăng tốc toàn cầu và bảo vệ DDoS có thể kết hợp với dịch vụ này.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" style="background-color: var(--bg-darker);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Những câu hỏi thường xuyên</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item glass-panel">
+                    <summary>Sự khác biệt giữa VPS và Hosting chung là gì?</summary>
+                    <p>Chia sẻ lưu trữ có nghĩa là nhiều người dùng rút ra từ cùng một bể tài nguyên phần cứng, vì vậy bạn có thể bị ảnh hưởng bởi lưu lượng truy cập của các trang web khác. VPS sử dụng ảo hóa để cung cấp cho mỗi người dùng một phân bổ chuyên dụng của CPU, bộ nhớ và lưu trữ – hiệu suất ổn định hơn và kiểm soát toàn bộ hệ thống.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Tôi có thể nâng cấp VPS specs của tôi sau này không?</summary>
+                    <p>Có Khi doanh nghiệp của bạn phát triển và cần nhiều máy tính hơn, bạn có thể điều chỉnh CPU, bộ nhớ và dung lượng đĩa trực tuyến, và trong hầu hết các trường hợp, nâng cấp hoàn thành mà không có thời gian rời khỏi hoặc tái cài đặt.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Bảo mật dữ liệu được xử lý như thế nào trên VPS?</summary>
+                    <p>Mỗi ví dụ VPS bao gồm các bản sao lưu tự động và snapshots, giữ nhiều điểm phục hồi lịch sử để bạn có thể khôi phục nhanh nếu có điều gì đó không ổn, giảm thiểu sự cố hoạt động.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>VPS có phù hợp với việc chạy một cơ sở dữ liệu không?</summary>
+                    <p>rất nhiều như vậy. Kineticlinks VPS chạy hoàn toàn trên SSD NVMe, cung cấp IOPS cao và độ chậm thấp mà kết quả truy vấn và viết cơ sở dữ liệu phụ thuộc vào.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Bạn có thể giúp tôi thiết lập các thứ nếu tôi không quen thuộc với quản lý máy chủ?</summary>
+                    <p>Có Nhóm kỹ thuật của chúng tôi có thể giúp đỡ với thiết lập môi trường ban đầu và bước đi, và chúng tôi cũng có thể bao gồm một sắp xếp dịch vụ được quản lý tùy chỉnh nếu bạn cần hỗ trợ hoạt động liên tục.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section cta-banner-section">
+        <div class="container">
+            <div class="cta-banner glass-panel">
+                <h2>Bạn đã sẵn sàng nâng cấp hosting của mình chưa?</h2>
+                <p>Hãy cho chúng tôi biết nhu cầu hiệu suất và ngân sách của bạn, và chúng tôi sẽ thiết kế kế VPS phù hợp cho bạn.</p>
+                <a href="/vi/contact/" class="btn btn-primary">Nói chuyện với chúng tôi</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/contact/">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="credits">Nguồn ảnh: <a href="https://wordpress.org/photos/photo/61563ef3d9/">&ldquo;A system administrator’s workstation within a data processing centre with rack cabinets and servers inside.&rdquo;</a> by Javier Salinas, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via WordPress Photo Directory.</p>
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

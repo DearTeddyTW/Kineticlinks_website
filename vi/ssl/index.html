@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Tự động hóa chứng chỉ SSL - Kineticlinks</title>
+    <meta name="title" content="Tự động hóa chứng chỉ SSL - Kineticlinks">
+    <meta name="description" content="Tự động cấp, triển khai và xác minh chứng chỉ SSL. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.">
+    <meta name="keywords" content="Tự động hóa chứng chỉ SSL, quản lý chứng chỉ, tự động đổi mới, DV SSL, triển khai SSL CDN, API SSL, kiểm toán chứng chỉ, quản lý khóa tư nhân">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/ssl/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/ssl/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/ssl/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/ssl/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/ssl/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/ssl/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/ssl/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/ssl/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/ssl/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/ssl/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/ssl/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/ssl/">
+    <meta property="og:title" content="Tự động hóa chứng chỉ SSL - Kineticlinks">
+    <meta property="og:description" content="Tự động cấp, triển khai và xác minh chứng chỉ SSL. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/ssl/">
+    <meta property="twitter:title" content="Tự động hóa chứng chỉ SSL - Kineticlinks">
+    <meta property="twitter:description" content="Tự động cấp, triển khai và xác minh chứng chỉ SSL. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Tự động hóa SSL và chọn nơi lưu khóa riêng",
+      "name": "Tự động hóa chứng chỉ SSL - Kineticlinks",
+      "description": "Tự động cấp, triển khai và xác minh chứng chỉ SSL. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/vi/ssl/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): WebApplication -->
+    <script type="application/ld+json">
+    {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "Tự động hóa SSL và chọn nơi lưu khóa riêng",
+          "url": "https://app.kineticlinks.net/register",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "Tự động cấp, triển khai và xác minh chứng chỉ SSL. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.",
+          "publisher": {
+                "@type": "Organization",
+                "name": "Kineticlinks",
+                "url": "https://www.kineticlinks.net/"
+          },
+          "mainEntityOfPage": "https://www.kineticlinks.net/vi/ssl/"
+    }
+    </script>
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nền tảng",
+          "item": "https://www.kineticlinks.net/vi/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tự động hóa SSL và chọn nơi lưu khóa riêng",
+          "item": "https://www.kineticlinks.net/vi/ssl/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Có thể thấy chìa khóa riêng của tôi không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Điều đó phụ thuộc vào chế độ bạn chọn. Các khóa được quản lý bởi nền tảng được tạo ra và lưu trữ mã hóa, không thể tải về theo mặc định, và cần một người quản trị để kích hoạt cho tài khoản đó - sau đó mỗi tải xuống được viết vào sổ kiểm toán. Với bring-your-own-CSR, chìa khóa không bao giờ đến nền tảng. Trong chế độ đại lý, chìa khóa được tạo ra bởi đại lý trong các đống của riêng bạn và vẫn còn trên máy của bạn; nó không bao giờ được tải lên."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Các nhà cung cấp DNS nào có thể được xác nhận tự động?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mười hiện tại: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix và Akamai Edge DNS. Danh sách tiếp tục phát triển - nếu không có của bạn, bạn có thể xác nhận bằng tay hoặc nói chuyện với chúng tôi về việc thêm nó."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CDN nào có thể triển khai chứng chỉ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bảy hiện tại: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext và CDN5. Một khi triển khai kết thúc, nền tảng kết nối từ nhiều nút cạnh để xác nhận chuỗi và rằng chứng chỉ thực sự đang sống, thay vì chỉ báo cáo rằng một cuộc gọi API đã thành công."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Nó có thể triển khai trên các máy chủ không thể truy cập từ Internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có, sử dụng các đại lý trên. Một máy Linux chạy các đại lý như một trung tâm và cài đặt chứng chỉ qua SSH trên các máy mà bạn liệt kê. Các máy chủ Linux (nginx, haproxy, Apache) và IIS trên Windows Server 2022 đều được thử nghiệm; các phiên bản Windows trước đó vẫn chưa được xác minh, vì vậy hãy thử một bạn có thể tự do phá vỡ đầu tiên. Chìa khóa được tạo ra trên hub và chỉ đi du lịch trong mạng của bạn; nền tảng không thể nhìn thấy nó. Các gói đại lý được ký, vì vậy bạn có thể kiểm tra chúng với ssh-keygen -Y xác minh. Chức năng này đòi hỏi kế hoạch doanh nghiệp."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ai sẽ phát hành chứng chỉ, và các trình duyệt sẽ tin tưởng nó?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Các chứng chỉ được phát hành bởi GoGetSSL DV CA, kết nối thông qua USERTrust đến một nguồn Sectigo được tin cậy công khai. Nó root ship trong các cửa hàng tin cậy của mỗi trình duyệt chính thống và hệ điều hành, vì vậy không ai phải cài đặt bất cứ điều gì."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kế toán làm việc như thế nào? Có phí hàng tháng không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chứng chỉ một tên miền từ US$30 mỗi năm, chứng chỉ wildcard từ US$90 mỗi năm. Chi phí trừ vào số dư tài khoản. Cấp lại trong thời hạn hiệu lực không mất thêm phí. Basic miễn phí. Pro (US$20 mỗi tháng) hỗ trợ triển khai CDN, xác thực DNS và kiểm tra nút biên cho tối đa 5 thành viên. Enterprise (US$100 mỗi tháng) bổ sung tác nhân tại chỗ và số thành viên không giới hạn. Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí."
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/ssl.css?v=920b1ac6">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="s-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/" aria-current="location">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/ssl/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/ssl/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/ssl/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/ssl/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/ssl/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/ssl/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/ssl/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/ssl/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/ssl/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Hero: the control that shows where the key lives -->
+    <header class="s-hero">
+        <div class="s-hero-said">
+            <h1 class="s-hero-title"><span>Tự động hóa chứng chỉ SSL.</span><span>Giữ khóa riêng trong mạng nội bộ.</span></h1>
+            <p class="s-hero-sentence">Bạn có thể dùng chế độ do nền tảng quản lý, cung cấp CSR của mình hoặc chạy tác nhân trong mạng nội bộ. Chế độ tác nhân tạo và giữ khóa riêng trong mạng của bạn.</p>
+            <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action">Tạo tài khoản</a>
+            <p class="s-hero-note">Bạn được hoàn tiền toàn bộ cho chứng chỉ đầu tiên nếu chứng chỉ không phù hợp.</p>
+        </div>
+
+        <div class="s-hero-stage">
+            <div class="s-key" data-ui data-key-picker>
+                <p class="s-key-label" id="s-key-label">Chọn một chế độ và xem chìa khóa thực sự sống ở đâu</p>
+
+                <div class="s-key-modes" role="radiogroup" aria-labelledby="s-key-label">
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m1" checked
+                               data-where="Được tạo ra bởi nền tảng, lưu trữ trong các trường mã hóa" data-path="Từ nền tảng đến máy chủ của bạn qua TLS"
+                               data-reach="Không thể tải về theo mặc định. Một người quản trị phải bật nó cho tài khoản, sau đó mỗi tải xuống được viết vào sổ kiểm toán" data-verdict="nền tảng giữ nó">
+                        <span>Platform quản lý</span>
+                    </label>
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m2"
+                               data-where="Bạn tạo ra nó; chỉ CSR mới đạt đến chúng ta" data-path="Khóa riêng được giữ trong hệ thống của bạn, không truyền đi"
+                               data-reach="Không bao giờ đạt đến nền tảng" data-verdict="- Platform không thể thấy">
+                        <span>Đưa CSR của riêng bạn</span>
+                    </label>
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m3"
+                               data-where="Được tạo ra bởi đại lý trong các đống của riêng bạn và giữ ở đó" data-path="Gửi qua SSH đến các máy đã chỉ định, chỉ trong mạng nội bộ"
+                               data-reach="Không bao giờ upload" data-verdict="- Platform không thể thấy">
+                        <span>Agent</span>
+                    </label>
+                </div>
+
+                <dl class="s-key-out" aria-live="polite">
+                    <div class="s-key-row">
+                        <dt>Nơi chìa khóa được tạo ra</dt>
+                        <dd data-key-where>Được tạo ra bởi nền tảng, lưu trữ trong các trường mã hóa</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>Nơi chìa khóa đi du lịch</dt>
+                        <dd data-key-path>Từ nền tảng đến máy chủ của bạn qua TLS</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>- Có thể nền tảng đọc</dt>
+                        <dd data-key-reach>Không thể tải về theo mặc định. Một người quản trị phải bật nó cho tài khoản, sau đó mỗi tải xuống được viết vào sổ kiểm toán</dd>
+                    </div>
+                </dl>
+
+                <p class="s-key-verdict" data-key-verdict>nền tảng giữ nó</p>
+                <p class="s-key-plan">Mẫu Agent yêu cầu kế hoạch doanh nghiệp</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- how-it-works: call and response -->
+    <section class="s-flow" aria-labelledby="s-flow-h">
+        <div class="s-wrap">
+            <h2 id="s-flow-h">Một nhà khai thác thực sự làm gì</h2>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">Trước tiên, hãy cho nó một miền.</p>
+                <div class="s-call"><span class="s-call-label">Bạn kiểu</span>example.com</div>
+                <div class="s-resp" data-ui><p>Nhà cung cấp DNS phát hiện: Cloudflare. _acme-challenge TXT ghi được tạo, chờ để truyền bá.</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">Sau đó nó xác nhận và giải quyết vấn đề của riêng mình.</p>
+                <div class="s-call"><span class="s-call-label">Bạn không làm gì</span>chờ đợi</div>
+                <div class="s-resp" data-ui><p>Giấy chứng nhận được cấp (GoGetSSL DV CA). Khung: lá đến UserTrust to Sectigo. Có hiệu lực từ 2026-10-25 đến 2027-05-13.</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">Cuối cùng, nó triển khai và kiểm tra công việc của riêng mình.</p>
+                <div class="s-call"><span class="s-call-label">Những mục tiêu mà bạn đã đánh dấu</span>Alibaba Cloud, Tencent Cloud CDN, Apeiro8</div>
+                <div class="s-resp s-resp-wide" data-ui>
+                    <p class="s-resp-title">Edge kiểm tra</p>
+                    <ul class="s-edges">
+                        <li><span class="s-edge-cc">TW</span><span class="s-edge-n">台北</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">JP</span><span class="s-edge-n">東京</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">DE</span><span class="s-edge-n">法蘭克福</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">US</span><span class="s-edge-n">弗吉尼亞</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">SG</span><span class="s-edge-n">新加坡</span><span class="s-edge-ok">OK</span></li>
+                    </ul>
+                    <p class="s-resp-note">Một đẩy thành công không phải là bằng chứng rằng nó hoạt động. Các nền tảng kết nối từ một số nút cạnh để xác nhận.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- the chain of trust, in the material it used to be made of -->
+    <section class="s-chain" aria-labelledby="s-chain-h">
+        <div class="s-wrap">
+            <h2 id="s-chain-h">Giấy chứng nhận thực sự trông như thế nào</h2>
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Chế độ chứng nhận (example)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">phát hành bởi</span><span class="f-v"><code>Góc Đã Đã</code></span></div>
+            <div class="f-row"><span class="f-k">trung gian</span><span class="f-v"><code>Đánh giá RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">Tin tưởng root</span><span class="f-v"><code>Đánh giá (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">trễ</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>Một chuỗi chỉ được tin tưởng khi nó hoàn thành. Mất một trình duyệt giữa và máy tính để bàn thường thu hút nó cho bạn trong khi điện thoại và các công cụ dòng lệnh không — đó là nơi “được làm việc trên máy của tôi” đến từ. Giá trị ví dụ</figcaption>
+    </figure>
+        </div>
+    </section>
+
+    <!-- proof: the integrations as large tiles -->
+    <section class="s-int" aria-labelledby="s-int-h">
+        <div class="s-wrap">
+            <div class="s-int-head">
+                <h2 id="s-int-h">Nó đạt được những gì bạn đã sử dụng</h2>
+                <p>Các nhà cung cấp DNS hoàn thành xác thực tên miền, mục tiêu CDN nhận được triển khai, không có khóa API để phân phối bằng tay.</p>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">DNS xác nhận <span class="s-int-count">10</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">GoDaddy</li>
+                    <li class="s-tile">NS1</li>
+                    <li class="s-tile">Namecheap</li>
+                    <li class="s-tile">Cloudflare</li>
+                    <li class="s-tile">AWS Route 53</li>
+                    <li class="s-tile">Tencent DNSPod</li>
+                    <li class="s-tile">Google Cloud DNS</li>
+                    <li class="s-tile">UltraDNS</li>
+                    <li class="s-tile">Constellix</li>
+                    <li class="s-tile">Akamai Edge DNS</li>
+                </ul>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">Phát triển CDN <span class="s-int-count">7</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">Apeiro8 CDN</li>
+                    <li class="s-tile">Skycloud CDNRay</li>
+                    <li class="s-tile">CDNetworks</li>
+                    <li class="s-tile">Alibaba Cloud</li>
+                    <li class="s-tile">Tencent Cloud / EdgeOne</li>
+                    <li class="s-tile">EdgeNext</li>
+                    <li class="s-tile">CDN5</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Security -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>an ninh và quản trị</h2>
+                <p>Và hiện nay nền tảng đang làm gì. Tính viết đầy đủ, bao gồm những gì vẫn còn thiếu, được xuất bản trên trang bảo mật của nền tảng.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass-panel interactive">
+                    <h3>MFA và bảo vệ sign-in</h3>
+                    <p>Các ứng dụng xác thực và mã phục hồi; một chủ sở hữu có thể yêu cầu nó trên toàn đội, và có thể thiết lập idle timeout và các mạng nào có thể đăng ký.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>5 Chức năng, giấy phép</h3>
+                    <p>Chủ sở hữu, quản trị viên, nhà điều hành, kế toán và người xem. Mỗi tuyến API phải tuyên bố sự cho phép cần thiết hoặc một thử nghiệm tự động không thành công.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>Khóa API</h3>
+                    <p>Giới hạn với những gì bạn đánh và không bao giờ vượt quá sự cho phép của người sáng tạo của họ; họ mất một phạm vi IP hết hạn và nguồn, và chết khi người sáng tạo của họ rời khỏi đội.</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>Lệnh phê duyệt và kiểm toán log</h3>
+                    <p>Lệnh từ các nhà điều hành và API Key có thể yêu cầu sự chấp thuận trước. Đăng ký, thay đổi quyền và tải xuống khóa được ghi lại, xuất khẩu như CSV hoặc qua API.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pricing -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kế hoạch và giá cả</h2>
+                <p>Giấy chứng nhận được tính theo chứng chỉ; tự động hóa đi kèm với đăng ký</p>
+            </div>
+            <div class="services-grid pricing-grid">
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Basic</h3>
+                    <p class="price"><span class="price-amount">miễn phí</span> <span class="price-unit"></span></p>
+                    <p>Bạn có thể yêu cầu và quản lý chứng chỉ. Gói này chưa có tự động hóa. Tài khoản chuyển về Basic khi hết thời gian dùng thử.</p>
+                </div>
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Pro</h3>
+                    <p class="price"><span class="price-amount">US$20</span> <span class="price-unit">/month</span></p>
+                    <p>Triển khai lên CDN, xác thực DNS và kiểm tra các nút biên, với tối đa 5 thành viên. Thanh toán hằng năm US$200, tiết kiệm tương đương 2 tháng.</p>
+                </div>
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Enterprise</h3>
+                    <p class="price"><span class="price-amount">US$100</span> <span class="price-unit">/month</span></p>
+                    <p>Bao gồm các tính năng của Pro, thêm tác nhân tại chỗ và số thành viên không giới hạn. Thanh toán hằng năm US$1.000, tiết kiệm tương đương 2 tháng.</p>
+                </div>
+            </div>
+            <div class="glass-panel price-includes">
+                <h3>Giấy chứng nhận được tính riêng biệt, với mức giá tương tự trên mỗi kế hoạch</h3>
+                <ul class="feature-list">
+                    <li>Chứng chỉ một tên miền từ US$30 mỗi năm, chứng chỉ wildcard từ US$90 mỗi năm. Chi phí trừ vào số dư tài khoản. Cấp lại trong thời hạn hiệu lực không mất thêm phí.</li>
+                    <li>Được phát hành bởi GoGetSSL DV CA, kết nối với một gốc Sectigo được công khai tin cậy</li>
+                    <li>Theo dõi hết hạn, với các chuyến bay trong thời gian có hiệu lực mà không có phí thêm</li>
+                    <li>Chứng chỉ đa tên miền (SAN) và thời hạn 12, 24 hoặc 36 tháng được báo giá theo yêu cầu. Có chiết khấu theo số lượng.</li>
+                    <li>Không có dấu hiệu về số lượng giấy chứng nhận trên bất kỳ kế hoạch nào</li>
+                </ul>
+                <p class="price-note">Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí. Bạn được hoàn tiền toàn bộ cho chứng chỉ đầu tiên nếu chứng chỉ không phù hợp. Có thể nạp tiền qua chuyển khoản ngân hàng bằng TWD hoặc USD, với phí do người gửi chịu, hoặc bằng tiền mã hóa. Chúng tôi xuất hóa đơn theo mẫu thống nhất của Đài Loan (統一發票). Thanh toán bằng thẻ đang được triển khai.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- faq: question index, one answer -->
+    <section class="s-faq" aria-labelledby="s-faq-h">
+        <div class="s-wrap">
+            <h2 id="s-faq-h">Câu hỏi thường xuyên</h2>
+            <div class="s-faq-grid" data-faq>
+                <details class="s-q" open>
+                    <summary>Có thể thấy chìa khóa riêng của tôi không?</summary>
+                    <div class="s-a"><p>Điều đó phụ thuộc vào chế độ bạn chọn. Các khóa được quản lý bởi nền tảng được tạo ra và lưu trữ mã hóa, không thể tải về theo mặc định, và cần một người quản trị để kích hoạt cho tài khoản đó - sau đó mỗi tải xuống được viết vào sổ kiểm toán. Với bring-your-own-CSR, chìa khóa không bao giờ đến nền tảng. Trong chế độ đại lý, chìa khóa được tạo ra bởi đại lý trong các đống của riêng bạn và vẫn còn trên máy của bạn; nó không bao giờ được tải lên.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Các nhà cung cấp DNS nào có thể được xác nhận tự động?</summary>
+                    <div class="s-a"><p>Mười hiện tại: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix và Akamai Edge DNS. Danh sách tiếp tục phát triển - nếu không có của bạn, bạn có thể xác nhận bằng tay hoặc nói chuyện với chúng tôi về việc thêm nó.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>CDN nào có thể triển khai chứng chỉ?</summary>
+                    <div class="s-a"><p>Bảy hiện tại: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext và CDN5. Một khi triển khai kết thúc, nền tảng kết nối từ nhiều nút cạnh để xác nhận chuỗi và rằng chứng chỉ thực sự đang sống, thay vì chỉ báo cáo rằng một cuộc gọi API đã thành công.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Nó có thể triển khai trên các máy chủ không thể truy cập từ Internet?</summary>
+                    <div class="s-a"><p>Có, sử dụng các đại lý trên. Một máy Linux chạy các đại lý như một trung tâm và cài đặt chứng chỉ qua SSH trên các máy mà bạn liệt kê. Các máy chủ Linux (nginx, haproxy, Apache) và IIS trên Windows Server 2022 đều được thử nghiệm; các phiên bản Windows trước đó vẫn chưa được xác minh, vì vậy hãy thử một bạn có thể tự do phá vỡ đầu tiên. Chìa khóa được tạo ra trên hub và chỉ đi du lịch trong mạng của bạn; nền tảng không thể nhìn thấy nó. Các gói đại lý được ký, vì vậy bạn có thể kiểm tra chúng với ssh-keygen -Y xác minh. Chức năng này đòi hỏi kế hoạch doanh nghiệp.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Ai sẽ phát hành chứng chỉ, và các trình duyệt sẽ tin tưởng nó?</summary>
+                    <div class="s-a"><p>Các chứng chỉ được phát hành bởi GoGetSSL DV CA, kết nối thông qua USERTrust đến một nguồn Sectigo được tin cậy công khai. Nó root ship trong các cửa hàng tin cậy của mỗi trình duyệt chính thống và hệ điều hành, vì vậy không ai phải cài đặt bất cứ điều gì.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Kế toán làm việc như thế nào? Có phí hàng tháng không?</summary>
+                    <div class="s-a"><p>Chứng chỉ một tên miền từ US$30 mỗi năm, chứng chỉ wildcard từ US$90 mỗi năm. Chi phí trừ vào số dư tài khoản. Cấp lại trong thời hạn hiệu lực không mất thêm phí. Basic miễn phí. Pro (US$20 mỗi tháng) hỗ trợ triển khai CDN, xác thực DNS và kiểm tra nút biên cho tối đa 5 thành viên. Enterprise (US$100 mỗi tháng) bổ sung tác nhân tại chỗ và số thành viên không giới hạn. Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí.</p></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- cta -->
+    <section class="s-cta">
+        <div class="s-wrap s-cta-grid">
+            <div class="s-cta-said">
+                <h2>Bạn cần phải vượt qua kiểm toán của mình?</h2>
+                <p>Tải về bảo mật của nền tảng là công khai, bao gồm những gì chúng tôi chưa xây dựng. Tạo một tài khoản để yêu cầu chứng chỉ đầu tiên của bạn - hoàn toàn có thể hoàn lại nếu không phù hợp - hoặc chỉ cần gửi cho chúng tôi câu hỏi.</p>
+            </div>
+            <div class="s-cta-act">
+                <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">Tạo tài khoản</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/contact/">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

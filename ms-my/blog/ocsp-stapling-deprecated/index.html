@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Adakah OCSP Stapling Masih Diperlukan?</title>
+    <meta name="title" content="Adakah OCSP Stapling Masih Diperlukan?">
+    <meta name="description" content="Mari kita menyulitkan penutupan OCSP pada bulan Ogos 2025 dan CA/Browser Forum membuatnya opsional sebelum itu.">
+    <meta name="keywords" content="OCSP stapling, ssl_stapling, OCSP mesti-stapling, CRL, penarikan sijil, Let's Encrypt, CRLSets">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/ocsp-stapling-deprecated/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/">
+    <meta property="og:title" content="Adakah OCSP Stapling Masih Diperlukan?">
+    <meta property="og:description" content="Mari kita menyulitkan penutupan OCSP pada bulan Ogos 2025 dan CA/Browser Forum membuatnya opsional sebelum itu.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-12">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/">
+    <meta property="twitter:title" content="Adakah OCSP Stapling Masih Diperlukan?">
+    <meta property="twitter:description" content="Mari kita menyulitkan penutupan OCSP pada bulan Ogos 2025 dan CA/Browser Forum membuatnya opsional sebelum itu.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Masih mengkonfigurasi OCSP Stapling? Kami akan menyulitkan Switched It Off",
+      "description": "Mari kita menyulitkan penutupan OCSP pada bulan Ogos 2025 dan CA/Browser Forum membuatnya opsional sebelum itu.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-12",
+      "dateModified": "2026-09-12",
+      "inLanguage": "ms-MY",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman utama",
+          "item": "https://www.kineticlinks.net/ms-my/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artikel",
+          "item": "https://www.kineticlinks.net/ms-my/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Masih mengkonfigurasi OCSP Stapling? Kami akan menyulitkan Switched It Off",
+          "item": "https://www.kineticlinks.net/ms-my/blog/ocsp-stapling-deprecated/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu utama">
+            <a href="/ms-my/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ms-my/">Laman utama</a>
+                <a href="/ms-my/products/">Produk dan alat</a>
+                <a href="/ms-my/blog/" aria-current="location">Artikel</a>
+                <a href="/ms-my/about/">Tentang kami</a>
+                <a href="/ms-my/contact/">Hubungi kami</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Bahasa Melayu (Malaysia) <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/ocsp-stapling-deprecated/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/ocsp-stapling-deprecated/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/ocsp-stapling-deprecated/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/ocsp-stapling-deprecated/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/ocsp-stapling-deprecated/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/ocsp-stapling-deprecated/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/ocsp-stapling-deprecated/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/ocsp-stapling-deprecated/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/ocsp-stapling-deprecated/" lang="ms-MY" hreflang="ms-MY" aria-current="page">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Mod cerah" data-theme-dark="Mod gelap" hidden>Mod cerah</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ms-my/">Laman utama</a>
+            <span>/</span>
+            <a href="/ms-my/blog/">Artikel</a>
+            <span>/</span>
+            <span class="current">Pihak SPK telah selesai</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Rangkaian Pengesahan ( Contoh )</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">Diterbitkan oleh</span><span class="f-v"><code>Perbezaan Dw</code></span></div>
+            <div class="f-row"><span class="f-k">Perantara</span><span class="f-v"><code>Pengenalan kepada RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">Percayalah root</span><span class="f-v"><code>Perbezaan antara AAA (</code></span></div>
+            <div class="f-row"><span class="f-k">Tamat</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>Rantaian hanya dipercayai apabila ia selesai. Kegagalan pelayar tengah dan desktop sering menangkapnya untuk anda sementara telefon dan alat baris perintah tidak — yang merupakan tempat “ini berfungsi pada mesin saya” berasal. nilai contoh yang</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Masih mengkonfigurasi OCSP Stapling? Kami akan menyulitkan Switched It Off</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Pengurusan Sijil</span>
+                    <span>·</span>
+                    <time datetime="2026-09-12">12 September 2026</time>
+                    <span>·</span>
+                    <span>9 min bacaan</span>
+                </div>
+                <p class="article-lead">Jika konfigurasi Nginx anda mengandungi <code>ssl_stapling on;</code> dan sijil anda datang daripada Let's Encrypt, <strong>tiada apa-apa yang telah dilakukan sejak Mei 2025</strong>. Sijil tidak lagi membawa URL OCSP, jadi pelayan tidak mempunyai apa-apa untuk diminta dan tiada apa-apa untuk dicetak. Ini bukan kesilapan konfigurasi - mekanisme itu telah bersara. Berikut adalah apa yang berlaku, apa yang perlu diperiksa, dan bagaimana penarikan berfungsi sekarang.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>Bagaimana pemeriksaan penarikan sebenarnya berfungsi</h2>
+                <p>Sijil boleh ditarik balik sebelum tamat tempoh - kunci peribadi yang terlepas, tangan domain yang berubah, atau kesilapan adalah semua sebab. Yang menimbulkan soalan yang mudah: bagaimana pihak yang mengesahkan tahu sijil di hadapan itu telah ditarik balik? Soalan ini mempunyai beberapa jawapan yang berbeza dalam tempoh dua puluh tahun.</p>
+                <p>OCSP adalah yang dominan: pada sambungan, pelanggan bertanya kepada pelayan CA sama ada sijil ini masih sah. Ia mempunyai masalah struktural, walaupun - <strong>WEB yang mana alamat IP yang anda kunjungi</strong>, memasukkan pengamat pihak ketiga ke dalam setiap sambungan.</p>
+
+                <!-- Timeline table -->
+                <p>Jadual ini menentukan empat mekanisme dan di mana setiap berdiri. Kedua ialah yang paling banyak panduan masih mengajar dan yang tidak lagi berfungsi.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mekanisme</th>
+                                    <th>Bagaimana ia berfungsi</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>Permintaan langsung OCSP</td>
+                                    <td>Pelanggan meminta CA dalam masa nyata pada sambungan</td>
+                                    <td>Masalah privasi yang jelas; sebahagian besar ditinggalkan oleh pelayar</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>OPS yang berkelas</td>
+                                    <td>Server bertanya atas nama pelanggan dan melampirkan hasil</td>
+                                    <td>Let's Encrypt menutup perkhidmatan pada Aug 2025</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Senarai pembatalan CRL</td>
+                                    <td>CA menerbitkan senarai yang validator menangkap diri mereka sendiri</td>
+                                    <td>Diperlukan oleh CA/B Forum sejak Mac 2024</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Chrome untuk CRLSets</td>
+                                    <td>Google memperbaiki subset dan membekalkan dengan pelayar</td>
+                                    <td>Apa yang Chrome sentiasa benar-benar menggunakan</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Empat mekanisme pembatalan dan status mereka pada 2026.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 Tarikh dalam Let's Encrypt's Shutdown</h2>
+                <p>Ia tidak diselesaikan sekaligus. 3 tahap, semua sekarang dalam masa lalu:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>30 Januari 2025: Permintaan Must-Staple baru dihentikan</strong>
+                        <span>Must-Staple ialah bendera dalam sijil yang memerlukan pelanggan untuk melihat tindak balas yang sah sebelum menerima sambungan. Ia dimaksudkan untuk menutup jurang ”kegagalan melompat, memegang bagaimanapun”, dengan kos bahawa sebarang kegagalan melompat mengambil tapak ke bawah secara langsung. Dari titik ini kebanyakan akaun tidak lagi boleh meminta sijil yang membawa bendera.</span>
+                    </li>
+                    <li>
+                        <strong>7 Mei 2025: URL OCSP dikeluarkan daripada sijil</strong>
+                        <span>Langkah yang paling terperinci. Dengan tiada URL OCSP dalam sijil, pelayan tidak mempunyai apa-apa untuk diminta, dan arahan seperti <code>ssl_stapling on;</code> berhenti mempunyai sebarang kesan - tiada kesilapan, hanya diam. Banyak fail konfigurasi masih membawa garis-garis itu hari ini.</span>
+                    </li>
+                    <li>
+                        <strong>6 Ogos 2025: Pihak-pihak yang menjawab OCSP ditutup</strong>
+                        <span>Pelayan tindak balas pergi offline, jadi walaupun sijil yang lebih tua masih membawa URL OCSP mula gagal carian mereka. Pada jangka hayat sijil semasa, yang telah lama tamat tempoh dan telah digantikan.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Mengapa Mengeluarkan Mekanisme Keselamatan</h2>
+                <p>Sebab pertama yang dinyatakan ialah <strong>Peribadi</strong>. Let's Encrypt meletakkan ini dengan jelas: apabila pengunjung mengakses laman web, CA yang mengendalikan respons OCSP segera mengetahui laman mana yang sedang dikunjungi dari alamat IP tertentu pengunjung itu. Bagi pihak berkuasa yang telah mengeluarkan beratus-ratus juta sijil, ini merupakan rekod pelayaran yang luar biasa besar.</p>
+                <p>Yang kedua ialah <strong>Kos Operasi</strong> Mengendalikan perkhidmatan pencarian masa nyata di peringkat global menghabiskan sumber yang besar yang boleh digunakan di tempat lain.</p>
+
+                <aside class="callout">
+                    <p>Perlu diingat: penapisan OCSP wujud tepat untuk menyelesaikan masalah privasi itu, dengan mempunyai pelayan meminta bagi pihak pelanggan. Tetapi penetapan memerlukan setiap laman untuk mengkonfigurasikannya dengan betul, dan kadar pelaksanaan tidak pernah tinggi - jadi masalah privasi berterusan untuk kebanyakan laman yang tidak pernah mengkonfigurasikannya. CRL, sebaliknya, melindungi setiap laman web sama dan tidak memerlukan konfigurasi pelayan sama sekali.</p>
+                </aside>
+
+                <p>Arahan telah ditetapkan lebih awal. Pada tahun 2023 Forum CA/Browser mengundi untuk <strong>menjadikan OCSP opsional dan CRL wajib</strong>berlaku pada bulan Mac 2024. Mari kita membuat keputusan Encrypt mengikut itu, bukannya berdiri sendiri.</p>
+
+                <!-- Why manual fails -->
+                <h2>Apa yang perlu diperiksa sekarang</h2>
+                <p>Mulakan dengan kiri-kanan dalam konfigurasi anda. daripada Nginx <code>ssl_stapling on;</code> dan <code>ssl_stapling_verify on;</code>daripada Apache <code>SSLUseStapling on</code> - dengan tiada URL OCSP dalam sijil ini tidak menyebabkan sebarang kesilapan, tetapi mereka tidak lagi melakukan apa-apa juga. Meninggalkan mereka tidak membahayakan; mereka hanya tidak bermakna sekarang.</p>
+                <p>Ia juga mengesahkan bahawa <strong>Perkhidmatan perdagangan bertindak berbeza</strong>. Ini adalah keputusan Let's Encrypt, dan beberapa syarikat komersial masih menjalankan perkhidmatan OCSP. Jika anda menguruskan kedua-dua sijil percuma dan komersial, kedua-duanya akan bertindak berbeza - semak sama ada sijil yang diberikan sebenarnya membawa URL OCSP sebelum menamatkan apa-apa.</p>
+
+                <!-- How to respond -->
+                <h2>3 Tahap Jawapan</h2>
+                <p>Menguruskan setiap kes mengikut syarat-syarat mereka sendiri:</p>
+
+                <h3>1. Menentukan sama ada sijil mempunyai URL OCSP</h3>
+                <p>Ini menentukan semua yang lain. Tidak ada URL bermakna konfigurasi stapling adalah mot; URL yang hadir (biasanya sijil komersial) bermakna stapling masih berfungsi dan boleh kekal. Jangan menganggap ia masih berfungsi kerana ia telah dikonfigurasi sekali.</p>
+
+                <h3>2. Membersihkan konfigurasi mati, tanpa kecemasan</h3>
+                <p>Langkah-langkah yang melengkung ke kiri tidak menyebabkan kegagalan, jadi tiada apa yang perlu diselesaikan hari ini. Tetapi menghapuskan mereka pada kali seterusnya anda menyentuh fail - meninggalkan mereka membuat sesiapa yang mewarisi sistem percaya bahawa penarikan aktif, dan membuang daripada prasangka palsu membazirkan banyak masa.</p>
+
+                <h3>3. Memahami apa yang sebenarnya penarikan meliputi</h3>
+                <p>Jangan menganggap pembatalan berlaku segera. CRL dan CRLSets kedua-duanya mempunyai kitaran kemas kini, dan CRLSets Chrome adalah subset yang disembuhkan daripada senarai lengkap. Ini adalah sebahagian daripada latar belakang untuk mengurangkan hayat sijil - semakin pendek hayat, semakin sedikit penarikan perlu dibawa.</p>
+
+                <!-- Checklist -->
+                <h2>3 Perkara Yang Perlu Dipertimbangkan Pertama</h2>
+                <p>Apabila sesuatu yang berkaitan dengan penarikan atau penarikan salah, selesaikan ini sebelum apa-apa lagi:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>yang telah mengeluarkan sijil ini</strong>
+                        <span>Mari kita Crypto dan CAs komersial kini berkelakuan sama sekali berbeza di sini. Mendapatkan penerbit yang salah menghantar keseluruhan siasatan keluar kursus.</span>
+                    </li>
+                    <li>
+                        <strong>Adakah Stapling sebenarnya berfungsi</strong>
+                        <span>Konfigurasi tidak sama seperti kerja. Nginx logkan amaran daripada menolak untuk memulakan apabila ia tidak dapat mendapatkan jawapan OCSP, jadi perkhidmatan kelihatan sihat. Baca log, bukan fail pengesahan.</span>
+                    </li>
+                    <li>
+                        <strong>Adakah masalah ini melibatkan penarikan sepenuhnya</strong>
+                        <span>Rantai yang tidak lengkap, ketibaan dan nama tuan rumah yang salah menghasilkan kesilapan yang kelihatan serupa dan jauh lebih biasa. Mengeluarkan mereka sebelum mengejar pembatalan.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>dalam ringkasan</h2>
+                <p>”Ingat untuk membolehkan OCSP stapling” pernah menjadi nasihat yang betul dan tidak lagi terpakai kepada Let's Encrypt sijil - <strong>tidak ada URL OCSP dalam sijil, jadi direktif tidak menimbulkan sebarang kesilapan dan diam-diam tidak melakukan apa-apa</strong>. Panduan yang tertidur seperti ini merebak secara meluas, dan kerusakan tidak rosak perkhidmatan; ia adalah meninggalkan orang-orang meyakinkan perlindungan berjalan apabila ia tidak.</p>
+                <p>Penarikan berkonvergensi pada CRL dan jangka hayat sijil yang lebih pendek. Jika anda lebih suka tidak menjejaki perubahan ekosistem seperti ini, platform automatik SSL kami mengendalikan pengeluaran dan pelaksanaan supaya pengurusan sijil mengikuti piawaian tanpa anda menonton setiap perubahan.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Sumber</h3>
+                    <ul>
+                        <li><a href="https://letsencrypt.org/2024/12/05/ending-ocsp/" target="_blank" rel="noopener">Let's Encrypt - Mengakhiri Sokongan OCSP pada 2025</a></li>
+                        <li><a href="https://cabforum.org/2023/07/14/ballot-sc063v4-make-ocsp-optional-require-crls-and-incentivize-automation/" target="_blank" rel="noopener">Forum CA/Browser — Ballot SC-063: Membuat OCSP Pilihan, Permintaan CRL</a></li>
+                        <li><a href="https://www.chromium.org/Home/chromium-security/crlsets/" target="_blank" rel="noopener">Projek Chromium - CRLSets</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Perkhidmatan & Pembacaan</h2>
+                <p class="article-related-desc">Halaman ini menghubungkan secara langsung kepada topik di atas</p>
+                <div class="related-grid">
+                    <a href="/ms-my/blog/ssl-certificate-validity-200-days/" class="related-card">
+                        <h3>Kehidupan SSL dikurangkan kepada 200 hari</h3>
+                        <p>Kehidupan yang lebih pendek adalah sebahagian daripada mengapa pembatalan boleh disederhanakan.</p>
+                    </a>
+                    <a href="/ms-my/blog/incomplete-certificate-chain/" class="related-card">
+                        <h3>Rantaian sijil yang tidak lengkap</h3>
+                        <p>Kelas kegagalan sijil yang lebih biasa daripada penarikan.</p>
+                    </a>
+                    <a href="/ms-my/ssl/" class="related-card">
+                        <h3>Pengesahan SSL</h3>
+                        <p>Pengeluaran, pengesahan dan penyebaran pelbagai nod dalam satu aliran.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Pastikan Pengurusan Sijil Mengikut Standard</h2>
+                <p>Platform automatik Kineticlinks SSL mengendalikan pengeluaran, pengesahan dan pelaksanaan multi-node, jadi peralihan ekosistem tidak milik anda untuk menjejaki.</p>
+                <div class="hero-actions">
+                    <a href="/ms-my/ssl/" class="btn btn-primary">Menjelajahi Platform SSL</a>
+                    <a href="/ms-my/blog/" class="btn btn-secondary">Kembali ke semua artikel</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Infrastruktur untuk perkhidmatan web rentas sempadan.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ms-my/cdn/">Rangkaian Penghantaran Kandungan (CDN)</a>
+                    <a href="/ms-my/vps/">Pelayan Peribadi Virtual (VPS)</a>
+                    <a href="/ms-my/idc/">Pembinaan IDC</a>
+                    <a href="/ms-my/cloud/">Penyelesaian awan awam</a>
+                    <a href="/ms-my/ssl/">Automasi sijil SSL</a>
+                    <a href="/ms-my/speedtest/">Ujian kelajuan tiga rangkaian China</a>
+                    <a href="/ms-my/icp-check/">Semakan pendaftaran ICP</a>
+                    <a href="/ms-my/blog/">Artikel</a>
+                    <a href="/ms-my/contact/">Hubungi kami</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Hak cipta terpelihara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

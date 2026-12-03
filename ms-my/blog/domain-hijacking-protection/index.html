@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ms-MY">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Cara Mencegah Rampasan Domain</title>
+    <meta name="title" content="Cara Mencegah Rampasan Domain">
+    <meta name="description" content="Lencana pemindahan terletak di dalam akaun pendaftaran, jadi ia jatuh dengan akaun.">
+    <meta name="keywords" content="pencurian domain, kunci pemindahan, kunci rekod, DNSSEC, keselamatan domain, domain dicuri, clientTransferProhibited, pengesahan dua faktor">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ms-my/blog/domain-hijacking-protection/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/domain-hijacking-protection/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ms-my/blog/domain-hijacking-protection/">
+    <meta property="og:title" content="Cara Mencegah Rampasan Domain">
+    <meta property="og:description" content="Lencana pemindahan terletak di dalam akaun pendaftaran, jadi ia jatuh dengan akaun.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-06">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ms-my/blog/domain-hijacking-protection/">
+    <meta property="twitter:title" content="Cara Mencegah Rampasan Domain">
+    <meta property="twitter:description" content="Lencana pemindahan terletak di dalam akaun pendaftaran, jadi ia jatuh dengan akaun.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Lock Transfer Anda Tidak Akan Berhenti Dengan Hijack: Seting Keselamatan Domain Yang Sebenarnya Menutupi",
+      "description": "Lencana pemindahan terletak di dalam akaun pendaftaran, jadi ia jatuh dengan akaun.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-09-06",
+      "inLanguage": "ms-MY",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ms-my/blog/domain-hijacking-protection/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman utama",
+          "item": "https://www.kineticlinks.net/ms-my/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Artikel",
+          "item": "https://www.kineticlinks.net/ms-my/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lock Transfer Anda Tidak Akan Berhenti Dengan Hijack: Seting Keselamatan Domain Yang Sebenarnya Menutupi",
+          "item": "https://www.kineticlinks.net/ms-my/blog/domain-hijacking-protection/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu utama">
+            <a href="/ms-my/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ms-my/">Laman utama</a>
+                <a href="/ms-my/products/">Produk dan alat</a>
+                <a href="/ms-my/blog/" aria-current="location">Artikel</a>
+                <a href="/ms-my/about/">Tentang kami</a>
+                <a href="/ms-my/contact/">Hubungi kami</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Bahasa Melayu (Malaysia) <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/domain-hijacking-protection/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/domain-hijacking-protection/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/domain-hijacking-protection/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/domain-hijacking-protection/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/domain-hijacking-protection/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/domain-hijacking-protection/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/domain-hijacking-protection/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/domain-hijacking-protection/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/domain-hijacking-protection/" lang="ms-MY" hreflang="ms-MY" aria-current="page">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Mod cerah" data-theme-dark="Mod gelap" hidden>Mod cerah</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ms-my/">Laman utama</a>
+            <span>/</span>
+            <a href="/ms-my/blog/">Artikel</a>
+            <span>/</span>
+            <span class="current">Domain Penghinaan Pertahanan</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Kumpulan rekod ( contoh )</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>Perbezaan : Db8 : 10</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>www.com dan contoh</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 maklum balas daripada ”sectigo.com”</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAA memutuskan mana CA boleh mengeluarkan untuk domain; dengan tiada set, mana-mana daripada mereka boleh. Alamat-alamat yang berasal daripada rangkaian RFCs cadangan untuk dokumentasi.</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Lock Transfer Anda Tidak Akan Berhenti Dengan Hijack: Seting Keselamatan Domain Yang Sebenarnya Menutupi</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Pengurusan Domain</span>
+                    <span>·</span>
+                    <time datetime="2026-09-06">6 September 2026</time>
+                    <span>·</span>
+                    <span>9 min bacaan</span>
+                </div>
+                <p class="article-lead">Dalam hampir setiap kes pencurian domain, mangsa mempunyai kunci pemindahan diaktifkan. Masalahnya ialah di mana kunci itu duduk: <strong>ia adalah tetapan di dalam akaun pendaftaran anda, dan akaun adalah apa yang sedang diserang</strong>. Sebaik sahaja seseorang masuk, mematikan kunci ialah satu klik. Ini meliputi apa yang sebenarnya dilindungi oleh empat perlindungan umum, dan mengapa beberapa langkah yang sangat disyorkan tidak mempertahankan terhadap kompromi peringkat akaun sama sekali.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>Terdapat dua kunci, dan kebanyakan orang hanya mempunyai satu yang luar.</h2>
+                <p>Locking pemindahan domain wujud pada dua peringkat dengan nama yang serupa dan kekuatan yang sangat berbeza. Tagggle dalam dashboard pendaftaran biasa ialah <strong>PelangganPenghantaranTidak dilarang</strong>, ditetapkan dan dihapuskan oleh pendaftar. Yang lain ialah A <strong>Rekod Lock</strong>, yang dijalankan oleh pendaftaran yang menjalankan domain peringkat teratas.</p>
+                <p>Perbezaan ialah siapa yang boleh menghapuskannya. Yang pertama boleh dihapuskan daripada dalam akaun anda; yang kedua tidak boleh. Seorang penyerang yang memegang pengesahan pendaftaran anda boleh mematikan klienTransferProhibited sendiri, manakala mengangkat kunci pendaftaran memerlukan kakitangan pendaftaran untuk meminta dari pendaftaran dan lulus out-of-band verification - dalam amalan sering panggilan telefon dengan kata laluan.</p>
+
+                <!-- Timeline table -->
+                <p>Jadual ini merangkumi empat langkah yang sama. Kolom ketiga ialah titik - apa yang setiap satu <strong>gagal berhenti</strong> Di mana pelanggaran sebenarnya berlaku.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Pengukuran</th>
+                                    <th>Tindakan</th>
+                                    <th>Tidak berhenti</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>Penghantaran Lock (tingkat pendaftaran)</td>
+                                    <td>Permohonan pemindahan yang tidak dibenarkan</td>
+                                    <td>Penghapusan oleh sesiapa yang memegang akaun</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Pengesahan dua faktor</td>
+                                    <td>Log masuk langsung daripada kata laluan yang terlepas</td>
+                                    <td>Kejuruteraan Sosial terhadap kakitangan sokongan</td>
+                                </tr>
+                                <tr class="">
+                                    <td>DNSSEC</td>
+                                    <td>Tampering dengan jawapan DNS dalam transit</td>
+                                    <td>Perubahan tahap akaun (tidak membantu sama sekali)</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>Rekod Lock</td>
+                                    <td>Perubahan walaupun akaun telah rosak</td>
+                                    <td>(Pembukaan manual; biasanya hanya pendaftaran perniagaan)</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>4 Perlindungan Domain yang boleh dilindungi Hanya rekod kunci bertahan akaun yang terjejas.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 Tanda Awal Orang Miskin</h2>
+                <p>Pencurian jarang berlaku secara instan - biasanya terdapat tempoh di mana ia boleh dihentikan. 3 isyarat yang perlu diperiksa dengan segera:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Kata laluan set semula e-mel yang anda tidak diminta</strong>
+                        <span>Pemberitahuan pengesahan semula daripada pendaftar anda bahawa anda tidak melancarkan bermakna seseorang sedang cuba untuk mengambil akaun. E-mel sahaja tidak bermakna mereka berjaya, tetapi ia adalah isyarat yang paling awal. Semak pada masa yang sama sama ada alamat kenalan akaun telah berubah - penyerang sering bertukar e-mel terlebih dahulu, selepas itu tiada pemberitahuan lanjut mencapai anda.</span>
+                    </li>
+                    <li>
+                        <strong>Maklumat kenalan atau pelayan nama berubah</strong>
+                        <span>WHOIS data kenalan atau tetapan pelayan nama yang berubah tanpa tindakan anda adalah bukti kompromi yang jelas. Perubahan nama pelayan sangat berbahaya, kerana mereka mengarahkan semula trafik sementara domain tetap didaftarkan kepada anda - itulah sebabnya orang sering menganggap ”domain masih milik saya, jadi ia mesti baik-baik saja”.</span>
+                    </li>
+                    <li>
+                        <strong>Kod suara atau pemberitahuan pemindahan yang anda tidak memulakan</strong>
+                        <span>Pemberitahuan bahawa kod auth EPP telah dikeluarkan, atau pengesahan pemindahan yang anda tidak meminta, bermakna pemindahan sudah dalam proses. Jadual di sini adalah penting - jika pendaftaran yang kalah tidak mengambil tindakan, pemindahan itu disetujui secara automatik selepas lima hari, dan lima hari itu adalah tetingkap anda untuk menghentikan.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Mengapa Perlindungan Tingkat Pendaftaran Tidak Cukup</h2>
+                <p>Tiga tanda-tanda ini berkongsi harta: <strong>Semua berlaku selepas penyerang sudah dalam akaun</strong>. Dan apabila akaun hilang, setiap tetapan di dalamnya boleh berubah - kunci pemindahan, alamat kenalan, pelayan nama, semua. Itulah sebabnya ”saya mempunyai kunci diaktifkan” bukan jaminan keselamatan.</p>
+                <p>Pengesahan dua faktor benar-benar menaikkan bar dan tergolong dalam setiap domain. Tetapi ia mempertahankan daripada kata laluan yang terlepas, bukan kejuruteraan sosial - seorang penyerang yang mengimpor pendaftaran untuk menyokong kakitangan melampaui orang, bukan sistem. Dalam pencurian domain korporat, laluan itu jauh daripada jarang.</p>
+
+                <aside class="callout">
+                    <p>Jika ia berlaku, kelajuan menentukan hasilnya. Pengalaman praktikal meletakkan kebangkitan yang paling berjaya dalam tempoh 24 hingga 48 jam, dengan peluang jatuh semakin lama ia mengambil masa. Jadi apabila anda mendapati sesuatu yang salah, pesanan adalah: hubungi penyalahgunaan atau pasukan keselamatan pendaftaran anda dengan serta-merta dan meminta mereka untuk menyekat domain, sementara menyimpan bukti (sejarah WHOIS, screenshots, garis masa, bukti pemilikan) - daripada cuba untuk mengubah tetapan kembali diri anda terlebih dahulu. Jika ia telah dipindahkan keluar, hubungi pendaftar yang menang juga, dan pertimbangkan Dasar Penyelesaian Pertikaian Pemindahan ICANN.</p>
+                </aside>
+
+                <p>Mengenai kunci rekod, ia adalah satu-satunya langkah yang bertahan kompromi akaun - pada kos fleksibiliti. Unlocking ialah proses manual yang mengambil jam untuk hari perniagaan, yang sesuai dengan domain yang jarang berubah tetapi tidak boleh gagal. <strong>Perhatikan bahawa perkhidmatan ini biasanya ditawarkan oleh pendaftaran perniagaan atau korporat; kebanyakan pendaftaran pengguna tidak menyediakan</strong>Oleh itu, mengesahkan ketersediaan sebelum bergantung kepada itu.</p>
+
+                <!-- Why manual fails -->
+                <h2>Apa yang DNSSEC Biasanya Salah Untuk</h2>
+                <p>DNSSEC muncul pada hampir setiap senarai semak keselamatan domain, tetapi masalah yang diselesaikan tidak dicuri. Tujuannya ialah untuk membolehkan penyelesai mengesahkan bahawa tindak balas DNS benar-benar datang daripada pelayan yang diberi kuasa domain dan tidak berubah dalam transit - ia mempertahankan terhadap keracunan cache dan man-in-the-middle tampering.</p>
+                <p>Tetapi jika penyerang log masuk ke akaun pendaftaran anda dan secara terbuka mengubah rekod NS, rekod baru itu juga ditandatangani dengan betul. <strong>DNSSEC tidak menimbulkan sebarang kebimbangan, kerana dari perspektif protokol yang merupakan perubahan yang sah yang dibuat oleh pemilik domain.</strong>. Jadi membolehkan DNSSEC, tetapi jangan mengira ia sebagai sebahagian daripada pertahanan anti-penipuan anda - mereka menangani ancaman yang berbeza.</p>
+
+                <!-- How to respond -->
+                <h2>3 lapisan pertahanan</h2>
+                <p>Dengan kos dan keberkesanan, membina dalam perintah ini:</p>
+
+                <h3>1. Menganggap akaun pendaftaran sebagai kritikal</h3>
+                <p>Ini adalah lapisan yang paling asas dan paling berkesan, kerana ia adalah permukaan serangan sebenar. Memungkinkan pengesahan dua faktor, menggunakan kata laluan yang unik, dan <strong>memastikan alamat kenalan akaun tidak dihoskan di domain itu sendiri</strong> - jika tidak, masalah dengan domain membiarkan anda tidak dapat menerima e-mel pengesahan, deadlock.</p>
+
+                <h3>2. Membolehkan setiap kunci yang tersedia, dan semak semula secara berkala</h3>
+                <p>Lock Transfer tidak menghentikan kompromi akaun, tetapi ia menghentikan permintaan pemindahan yang tidak dibenarkan, dan ia tidak kos apa-apa. Kunci ialah <strong>Periksa semula</strong> - kunci dikeluarkan ”sempurna” semasa migrasi dan tidak pernah dipulihkan. Masukkan ke dalam senarai seminggu.</p>
+
+                <h3>3. Menilai kunci rekod untuk domain kritikal</h3>
+                <p>Jika kehilangan domain akan menghentikan operasi, kunci rekod adalah bernilai untuk dinilai. Ia menjadikan perubahan rutin yang rumit, yang merupakan titik yang tepat. Jika ini berkaitan dengan anda, mengesahkan pendaftaran anda menawarkan sebelum melakukan.</p>
+
+                <!-- Checklist -->
+                <h2>3 Perkara Yang Perlu Diperiksa Sekarang</h2>
+                <p>Tiada alat yang diperlukan - login pendaftaran adalah cukup:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Adakah status domain termasuk clientTransferProhibited</strong>
+                        <span>Menampilkan dalam medan Status Domain untuk pencarian WHOIS. Ketiadaan bermakna kunci pemindahan telah dibuka, dan sesiapa sahaja yang mendapat kod auth boleh memulakan pemindahan.</span>
+                    </li>
+                    <li>
+                        <strong>Adakah akaun e-mel adalah bebas daripada domain ini</strong>
+                        <span>Jika akaun pendaftaran menggunakan <code>admin@your-domain</code>Dan domain itu ialah apa yang anda melindungi, anda mempunyai ketergantungan bulat. Bergerak ke alamat bebas tidak kos apa-apa dan penting secara besar-besaran.</span>
+                    </li>
+                    <li>
+                        <strong>Adakah pengesahan dua faktor</strong>
+                        <span>Periksa <strong>Kedua-duanya</strong> akaun pendaftaran dan akaun e-mel yang ia dikaitkan. Melindungi pendaftar semasa meninggalkan kotak pos pada kata laluan sahaja meninggalkan bypass pengesahan kata laluan terbuka.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>dalam ringkasan</h2>
+                <p>Kelemahan sebenar dalam keselamatan domain bukanlah domain - ia adalah <strong>akaun yang menguruskan</strong>. Lock Transfer dan DNSSEC masing-masing mempunyai nilai, tetapi tidak mempertahankan terhadap penangkapan akaun, dan penangkapan akaun adalah laluan sebenar dalam majoriti yang melampau daripada penculikan.</p>
+                <p>Jadi keutamaan ialah: melindungi akaun pendaftaran seperti yang anda akan apa-apa pengesahan kritikal (2FA, e-mel bebas, kata laluan unik), kemudian pertimbangkan yang lain. Jika anda menilai pendaftaran, sokongan untuk pilihan ini patut dibandingkan - panduan pendaftaran domain kami meliputi kriteria lain yang patut dipertimbangkan.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Sumber</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Registrar-Lock" target="_blank" rel="noopener">Wikipedia - Pengenalan kepada</a></li>
+                        <li><a href="https://www.namesilo.com/blog/en/domain-security/inside-a-domain-hijack-attempt-how-attackers-exploit-registrar-gaps-and-how-to-stop-them" target="_blank" rel="noopener">NameSilo — Dalam usaha hijack domain</a></li>
+                        <li><a href="https://www.icann.org/resources/pages/about-transfer-policy-2017-10-10-en" target="_blank" rel="noopener">ICANN - Dasar Penghantaran</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Perkhidmatan & Pembacaan</h2>
+                <p class="article-related-desc">Halaman ini menghubungkan secara langsung kepada topik di atas</p>
+                <div class="related-grid">
+                    <a href="/ms-my/blog/domain-name-guide/" class="related-card">
+                        <h3>Anda tidak membeli domain</h3>
+                        <p>Pembaharuan harga, kunci pemindahan dan tempoh penyelamatan.</p>
+                    </a>
+                    <a href="/ms-my/blog/domain-transfer-guide/" class="related-card">
+                        <h3>Domain Transfers Terangkan</h3>
+                        <p>Kod suara, kelulusan diri lima hari, dan mengapa pemindahan tidak menyebabkan masa tamat tempoh.</p>
+                    </a>
+                    <a href="/ms-my/ssl/" class="related-card">
+                        <h3>Pengesahan SSL</h3>
+                        <p>Kawalan DNS juga merupakan prasyarat untuk automatik sijil.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Apa yang lain anda perlu membandingkan dalam pendaftaran?</h2>
+                <p>Selain pilihan keselamatan, harga pembaharuan, dasar pemindahan dan pengurusan DNS semua bentuk kos jangka panjang. Panduan pendaftaran kami berfungsi melalui setiap.</p>
+                <div class="hero-actions">
+                    <a href="/ms-my/blog/domain-name-guide/" class="btn btn-primary">Baca panduan domain</a>
+                    <a href="/ms-my/blog/" class="btn btn-secondary">Kembali ke semua artikel</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Infrastruktur untuk perkhidmatan web rentas sempadan.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ms-my/cdn/">Rangkaian Penghantaran Kandungan (CDN)</a>
+                    <a href="/ms-my/vps/">Pelayan Peribadi Virtual (VPS)</a>
+                    <a href="/ms-my/idc/">Pembinaan IDC</a>
+                    <a href="/ms-my/cloud/">Penyelesaian awan awam</a>
+                    <a href="/ms-my/ssl/">Automasi sijil SSL</a>
+                    <a href="/ms-my/speedtest/">Ujian kelajuan tiga rangkaian China</a>
+                    <a href="/ms-my/icp-check/">Semakan pendaftaran ICP</a>
+                    <a href="/ms-my/blog/">Artikel</a>
+                    <a href="/ms-my/contact/">Hubungi kami</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Hak cipta terpelihara.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

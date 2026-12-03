@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Hướng dẫn chuyển giao miền Auth Codes, Timing & Zero Downtime</title>
+    <meta name="title" content="Hướng dẫn chuyển giao miền Auth Codes, Timing & Zero Downtime">
+    <meta name="description" content="Chuyển đổi không gây ra thời gian ngừng: các máy chủ tên mang theo bất đắc dĩ. Mã âm thanh, cửa sổ tự phê duyệt năm ngày, và lệnh để làm mọi thứ trong.">
+    <meta name="keywords" content="chuyển đổi tên miền, mã EPP auth, đăng ký chuyển đổi, quá trình chuyển đổi tên miền, khóa chuyển đổi, bao lâu một chuyển đổi tên miền mất">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/blog/domain-transfer-guide/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/domain-transfer-guide/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/blog/domain-transfer-guide/">
+    <meta property="og:title" content="Hướng dẫn chuyển giao miền Auth Codes, Timing & Zero Downtime">
+    <meta property="og:description" content="Chuyển đổi không gây ra thời gian ngừng: các máy chủ tên mang theo bất đắc dĩ. Mã âm thanh, cửa sổ tự phê duyệt năm ngày, và lệnh để làm mọi thứ trong.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-08-27">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/blog/domain-transfer-guide/">
+    <meta property="twitter:title" content="Hướng dẫn chuyển giao miền Auth Codes, Timing & Zero Downtime">
+    <meta property="twitter:description" content="Chuyển đổi không gây ra thời gian ngừng: các máy chủ tên mang theo bất đắc dĩ. Mã âm thanh, cửa sổ tự phê duyệt năm ngày, và lệnh để làm mọi thứ trong.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Chuyển đổi một tên miền sẽ không mất trang web của bạn xuống: quá trình, mã âm và thời gian",
+      "description": "Chuyển đổi không gây ra thời gian ngừng: các máy chủ tên mang theo bất đắc dĩ. Mã âm thanh, cửa sổ tự phê duyệt năm ngày, và lệnh để làm mọi thứ trong.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-08-27",
+      "dateModified": "2026-08-27",
+      "inLanguage": "vi",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/vi/blog/domain-transfer-guide/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bài viết",
+          "item": "https://www.kineticlinks.net/vi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chuyển đổi một tên miền sẽ không mất trang web của bạn xuống: quá trình, mã âm và thời gian",
+          "item": "https://www.kineticlinks.net/vi/blog/domain-transfer-guide/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/" aria-current="location">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/domain-transfer-guide/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/domain-transfer-guide/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/domain-transfer-guide/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/domain-transfer-guide/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/domain-transfer-guide/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/domain-transfer-guide/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/domain-transfer-guide/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/blog/domain-transfer-guide/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/domain-transfer-guide/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/blog/">Bài viết</a>
+            <span>/</span>
+            <span class="current">Hướng dẫn chuyển đổi Domain</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Tính năng của bản ghi (example)</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>2001:db8::10</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>Trang chủ » example.com</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 bài viết ”sectigo.com”</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAA quyết định CA nào có thể phát hành cho tên miền; không có tập hợp, không ai trong số họ có thể. Địa chỉ đến từ các ranh giới RFCs dự trữ cho tài liệu.</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Chuyển đổi một tên miền sẽ không mất trang web của bạn xuống: quá trình, mã âm và thời gian</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Quản lý Domain</span>
+                    <span>·</span>
+                    <time datetime="2026-08-27">27 tháng 8, 2026</time>
+                    <span>·</span>
+                    <span>8 phút đọc</span>
+                </div>
+                <p class="article-lead">”Tôi muốn thay đổi các đăng ký nhưng tôi lo lắng rằng trang web sẽ đi xuống giữa chuyển giao” là một mối quan tâm phổ biến, và lý do nhiều người chịu đựng dịch vụ kém hoặc tăng giá tái tạo. Trong thực tế, một chuyển giao domain <strong>Không</strong> Nhấn vào DNS của bạn – miễn là bạn không thay đổi tên máy chủ của mình, trang web và thư của bạn vẫn chạy trong suốt thời gian. Điều thực sự cần sự chú ý không phải là thời gian ngừng; đó là các quy tắc thời gian và khóa.</p>
+                <aside class="affiliate-note">Bài viết này chứa liên kết liên kết. Nếu bạn đăng ký thông qua một liên kết ở đây, Kineticlinks có thể kiếm được một khoản phí tham khảo mà không có chi phí bổ sung cho bạn. Điều này không ảnh hưởng đến nội dung kỹ thuật hoặc khuyến nghị - các caveats được nâng lên áp dụng cho mỗi đăng ký một cách bình đẳng.</aside>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>Chuyển đổi thực sự thay đổi gì</h2>
+                <p>Cách nhanh nhất để tiêu diệt mối lo lắng về thời gian rời là phải rõ ràng về những gì một chuyển giao thực sự ảnh hưởng. Đăng ký của một miền và giải pháp DNS của nó là những điều riêng biệt: người đăng ký xử lý thứ nhất (người sở hữu tên miền này, ai bạn trả tiền), và các máy chủ tên xử lý thứ hai (máy nào đánh dấu tên miền này).</p>
+                <p>Một chuyển đổi chỉ thay đổi cái đầu tiên. Cài đặt máy chủ tên của bạn mang theo không bị chạm, vì vậy trang web, thư và chứng nhận xác thực tất cả vẫn hoạt động. Bảng dưới đây chỉ ra chính xác những gì thay đổi và những gì không.</p>
+
+                <!-- Timeline table -->
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>mục</th>
+                                    <th>Sau khi chuyển</th>
+                                    <th>Ghi chú</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>Đăng ký</td>
+                                    <td>Thay đổi</td>
+                                    <td>Tính toán, bảng điều khiển và hỗ trợ chuyển sang đăng ký mới</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>Tên / DNS</td>
+                                    <td>không thay đổi</td>
+                                    <td>Trừ khi bạn tự thay đổi chúng, trang web và thư chạy trong suốt</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Ngày hết hạn</td>
+                                    <td>mở rộng 1 năm</td>
+                                    <td>Thêm vào ngày hết hạn hiện tại, không khởi động lại từ ngày chuyển giao</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Thông tin đăng ký</td>
+                                    <td>không thay đổi</td>
+                                    <td>Chủ sở hữu không bị ảnh hưởng; người đăng ký WHOIS vẫn như nó đã</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Chuyển đổi tên miền thay đổi và không. Hầu như tất cả nỗi sợ hãi trong thời gian rời đi đến từ việc đọc sai dòng thứ hai.</figcaption>
+                </figure>
+
+                <p>Một trong những nguyên nhân gây ra thời gian giảm là <strong>Thay đổi tên máy chủ cùng lúc chuyển</strong>. Hãy làm hai điều này riêng biệt, một vài ngày riêng biệt, và không có nguy cơ ngừng lại.</p>
+
+
+                <!-- Why -->
+                <h2>3 điều cần chọn trước</h2>
+                <p>Một chuyển giao không có bất kỳ trong số này, vì vậy xác nhận tất cả ba trước khi bắt đầu:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>1. Xóa khóa đăng ký</strong>
+                        <span>Tải về khóa đăng ký (<code>clientTransferProhibited</code>) trong bảng điều khiển của người đăng ký hiện tại của bạn. Lâu này thường nên giữ lại để ngăn chặn việc bắt cóc - bạn chỉ nâng nó để chuyển. Khi bị xóa, status Whois hiển thị <code>ok</code> hoặc <code>clientTransferPeriod</code>.</span>
+                    </li>
+                    <li>
+                        <strong>2. Nhận mã EPP auth</strong>
+                        <span>Mã EPP (còn được gọi là mã auth hoặc chìa khóa chuyển đổi) là một dòng được tạo ra bởi người đăng ký hiện tại của bạn chứng minh rằng bạn được phép di chuyển tên miền. Hầu hết các đăng ký hiển thị nó trong bảng hoặc gửi email cho địa chỉ quản trị. Theo quy định của ICANN, người đăng ký phải tiết lộ cho bạn <strong>Trong vòng 5 ngày lịch</strong> Không thể bị bỏ trốn mà không có nguyên nhân.</span>
+                    </li>
+                    <li>
+                        <strong>3. Chứng nhận bạn có thể nhận được email tại địa chỉ admin</strong>
+                        <span>Email xác nhận sẽ được gửi đến liên hệ quản trị trong WHOIS. Nếu hộp thư đó đã bị bỏ rơi trong một thời gian dài - hoặc tệ hơn, được lưu trữ trên chính miền bạn đang di chuyển - bạn sẽ không nhận được nó và các deadlock chuyển giao. Cập nhật nó đến một địa chỉ bạn thực sự sử dụng và đó không phụ thuộc vào tên miền này. Lưu ý rằng thay đổi các chi tiết đăng ký có thể kích hoạt một khóa 60 ngày, vì vậy hãy làm điều này <strong>tốt trước</strong>.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Quy trình và thời gian</h2>
+                <p>Với các điều kiện hiện tại, quá trình đơn giản: đặt hàng chuyển giao tại <strong>mới</strong> đăng ký, nhập mã ô tô, trả tiền (một chuyển giao thường có giá tương tự như một năm nâng cấp), và chờ đợi xác nhận. Người đăng ký mới sẽ gửi email xác nhận cho bạn để phê duyệt, và người đăng ký hiện tại của bạn cũng sẽ thông báo cho bạn.</p>
+                <p>Sau đó bạn chờ đợi. Người đăng ký thua lỗ có thể phát hành tên miền ngay lập tức, hoàn thành chuyển giao trong vài phút. Nếu không có hành động, quy tắc ICANN có nghĩa là chuyển giao <strong>tự động chấp thuận sau 5 ngày</strong>. Thời gian chờ đó là cố ý: nó cho người giữ thực sự thời gian để tìm và dừng một chuyển giao không được phép.</p>
+
+                <aside class="callout">
+                    <p>Sự liên quan thực tế: nếu người đăng ký hiện tại của bạn không có nút ”thỏa thuận” hoặc bạn không thể tìm thấy nó, chỉ cần đợi năm ngày - chuyển giao hoàn thành bất kể, và hỗ trợ theo đuổi sẽ không tăng tốc. Ngược lại, nếu bạn nhận được thông báo chuyển giao mà bạn không khởi động, năm ngày đó là cửa sổ của bạn để dừng nó, vì vậy hãy đăng nhập vào hồ sơ hiện tại và từ chối ngay lập tức.</p>
+                </aside>
+
+                <p>Khi hoàn thành, thời hạn mới là thời hạn cũ plus một năm. Lưu ý rằng một số TLD - đặc biệt là các miền mã quốc gia - tuân theo các quy tắc khác nhau, với thời gian và phí riêng của họ, vì vậy nó là đáng để kiểm tra chính sách của TLD trước khi bạn bắt đầu.</p>
+
+                <!-- Why manual fails -->
+                <h2>Khi không chuyển</h2>
+                <p>Ba tình huống làm cho một chuyển giao thất bại hoặc chi phí nhiều hơn. Đầu tiên, <strong>Trong một khóa 60 ngày</strong>: Trong vòng 60 ngày kể từ khi đăng ký ban đầu, chuyển giao trước đó hoặc thay đổi thông tin đăng ký, miền không thể di chuyển. Thứ hai, <strong>- Đã quá gần với kết thúc</strong>Một chuyển giao mất nhiều ngày, và bắt đầu một vài ngày trước khi hết hạn có nguy cơ domain lạm dụng quá trình giữa, đưa bạn vào việc đổi mới hoặc thậm chí trả lại.</p>
+                <p>Thứ ba, tên miền <strong>đã ở trong thời kỳ ân sủng hoặc sự cứu rỗi</strong>. Một khi người đăng ký hiện tại đã bắt đầu xóa, họ phải khôi phục tên miền trước (có thể cho một khoản phí trả tiền) trước khi bất kỳ chuyển nhượng. Vì vậy, nếu bạn đang lên kế hoạch chuyển đổi và hết hạn đã gần, lệnh đúng là <strong>đổi mới tại hồ sơ hiện tại trước, sau đó chuyển sang nghỉ mát của bạn</strong> - chuyển giao thêm một năm bất cứ khi nào, vì vậy không có gì bị lãng phí.</p>
+
+                <!-- How to respond -->
+                <h2>3 thói quen giữ bạn trực tuyến</h2>
+                <p>Bản thân chuyển giao không liên quan đến DNS, nhưng những điều này có giá trị làm theo mọi cách:</p>
+
+                <h3>1. Backup DNS của bạn đầu tiên</h3>
+                <p>Nếu bạn sử dụng dịch vụ DNS của người đăng ký hiện tại của mình thay vì một nhà cung cấp bên ngoài, những hồ sơ đó có thể không theo dõi tên miền trên. Tạo hoặc xuất mỗi A, CNAME, MX, và TXT ghi lại đầu tiên để bạn có thể xây dựng lại nhanh chóng nếu cần thiết. Trên DNS bên ngoài, điều này không áp dụng.</p>
+
+                <h3>2. Không thay đổi tên máy chủ cùng một lúc</h3>
+                <p>Chuyển đổi và thay đổi DNS là các hoạt động độc lập – làm chúng riêng biệt. Hoàn thành chuyển giao, xác nhận mọi thứ hoạt động trong vài ngày, sau đó thay đổi DNS nếu bạn vẫn cần. Cùng nhau, bất kỳ vấn đề nào sẽ khiến bạn không thể nói nguyên nhân nào gây ra nó.</p>
+
+                <h3>3. Giữ quyền truy cập vào tài khoản đăng ký cũ</h3>
+                <p>Đừng vội vàng đóng tài khoản cũ một khi chuyển khoản hoàn thành. Để nó trong vài tuần nếu bạn cần kiểm tra cài đặt lịch sử hoặc hồ sơ thanh toán. Phải xử lý nó sau khi đăng ký mới đã chứng minh ổn định.</p>
+
+                <!-- Checklist -->
+                <h2>Danh sách kiểm tra chuyển giao</h2>
+                <p>Trước khi bắt đầu, hãy xác nhận ba điều này:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Bạn không nằm trong bất kỳ khoảng thời gian khóa</strong>
+                        <span>Kiểm tra ngày đăng ký, ngày chuyển giao trước đó và liệu chi tiết đăng ký đã thay đổi gần đây hay không. Bất kỳ trong 60 ngày nào cũng chặn chuyển động.</span>
+                    </li>
+                    <li>
+                        <strong>Có thời gian thoải mái trước khi hết hạn</strong>
+                        <span>Để lại ít nhất 15 ngày buffer. Nếu hết hạn là gần, hãy đổi mới trước thay vì nguy cơ mất trung chuyển.</span>
+                    </li>
+                    <li>
+                        <strong>Admin mailbox thực sự nhận được email</strong>
+                        <span>Hãy gửi cho mình một tin nhắn thử nghiệm. Đặc biệt, hãy kiểm tra xem hộp thư đó có được lưu trữ trên miền bạn đang chuyển - đó là chìa khóa điển hình.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>trong tổng kết</h2>
+                <p>Chuyển đổi tên miền đơn giản hơn nhiều so với hầu hết mọi người mong đợi: mở khóa, nhận mã auth, đặt hàng tại đăng ký mới, chờ đến năm ngày. Trang web không đi xuống, bởi vì DNS chưa bao giờ là một phần của việc chuyển giao. Điều thực sự cần chăm sóc là hai vấn đề thời gian - thời gian khóa và ngày hết hạn - và tránh những gì làm cho quá trình gần như không thể bỏ qua.</p>
+                <p>Nếu bạn đang di chuyển bởi vì các bản cập nhật đã tốn kém, hãy nhớ kiểm tra đăng ký mới <strong>Giá đổi mới tiêu chuẩn</strong> Thay vì năm đầu tiên của sự khuyến mãi. Hướng dẫn đăng ký tên miền của chúng tôi bao gồm chi tiết, và nó cũng áp dụng sau khi chuyển đổi.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Nguồn</h3>
+                    <ul>
+                        <li><a href="https://www.icann.org/resources/pages/name-holder-faqs-2017-10-10-en" target="_blank" rel="noopener">ICANN – FAQs for Registrants: Transfer Your Domain Name (Các câu hỏi cho người đăng ký: Chuyển tên miền của bạn)</a></li>
+                        <li><a href="https://www.icann.org/resources/pages/about-transfer-policy-2017-10-10-en" target="_blank" rel="noopener">ICANN – 5 điều mỗi người đăng ký tên miền nên biết về chính sách chuyển nhượng</a></li>
+                        <li><a href="https://www.namesilo.com/blog/en/domain-transfer/domain-transfer-epp-codes-locks-and-timing" target="_blank" rel="noopener">NameSilo — Domain Transfer: EPP Codes, Lock và Timing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Dịch vụ & Reading</h2>
+                <p class="article-related-desc">Các trang này liên kết trực tiếp với chủ đề trên</p>
+                <div class="related-grid">
+                    <a href="/vi/blog/domain-name-guide/" class="related-card">
+                        <h3>Bạn không mua một tên miền, bạn thuê nó</h3>
+                        <p>Đọc trước khi chuyển: các mảnh tái tạo, vòng đời hết hạn, và thiết lập bảo vệ.</p>
+                    </a>
+                    <a href="/vi/ssl/" class="related-card">
+                        <h3>SSL chứng chỉ tự động hóa</h3>
+                        <p>Nếu bạn đang tái thiết lập tự động hóa chứng chỉ sau một chuyển động, hỗ trợ DNS API là yếu tố quyết định.</p>
+                    </a>
+                    <a href="/vi/cdn/" class="related-card">
+                        <h3>CDN Content Delivery Network - Mạng giao hàng nội dung</h3>
+                        <p>Tốc độ và bảo vệ DDoS một khi các miền điểm ở các nút cạnh.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Chuyển một miền ở nơi khác?</h2>
+                <p>Namecheap là một điểm đến phổ biến cho chuyển giao. Hãy kiểm tra giá đổi mới tiêu chuẩn của họ và chính sách chuyển giao của TLD trước tiên - đó là những gì bài viết này khuyên bạn nên làm với bất kỳ đăng ký nào.</p>
+                <div class="hero-actions">
+                    <a href="https://namecheap.pxf.io/zzD7Be" target="_blank" rel="sponsored noopener" class="btn btn-primary">Xem Namecheap</a>
+                    <a href="/vi/blog/" class="btn btn-secondary">Trở lại tất cả các bài viết</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/contact/">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

@@ -15,10 +15,7 @@
     <link rel="canonical" href="https://www.kineticlinks.net{{ lang_path }}{{ service_slug_path }}">
 
     <!-- Hreflang Tags for SEO -->
-    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/{{ service_slug_path }}" />
-    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/{{ service_slug_path }}" />
-    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/{{ service_slug_path }}" />
-    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/{{ service_slug_path }}" />
+{{ hreflang_links }}
 
     <!-- Open Graph / Facebook / Line -->
     <meta property="og:type" content="website">
@@ -68,7 +65,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "{{ nav.services }}",
-          "item": "https://www.kineticlinks.net{{ lang_path }}#services"
+          "item": "https://www.kineticlinks.net{{ nav_services_url }}"
         },
         {
           "@type": "ListItem",
@@ -116,9 +113,7 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+{{ site_icons }}
 
     <!-- Self-hosted fonts (no external font CDN) -->
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -127,46 +122,17 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/css/style.css?v={{ css_v }}">
     <link rel="stylesheet" href="/css/pages.css?v={{ pages_css_v }}">
-{{ analytics }}</head>
+{{ site_theme_assets }}{{ site_header_css }}{{ analytics }}</head>
 
 <body class="p-page">
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="{{ lang_path }}" class="logo">Kinetic<span>links</span></a>
-            <div class="nav-links" id="primary-nav">
-                <a href="{{ lang_path }}#home">{{ nav.home }}</a>
-                <a href="{{ lang_path }}#services">{{ nav.services }}</a>
-                <a href="{{ lang_path }}#platforms">{{ nav.platforms }}</a>
-                <a href="{{ lang_path }}blog/">{{ nav.blog }}</a>
-                <a href="{{ lang_path }}#about">{{ nav.about }}</a>
-                <a href="{{ lang_path }}#contact" class="btn btn-outline">{{ nav.contact }}</a>
-
-                <!-- Language Switcher -->
-                <div class="lang-switcher">
-                    <button class="lang-btn">{{ current_lang_name }} ▼</button>
-                    <div class="lang-dropdown">
-                        <a href="/{{ service_slug_path }}">繁體中文</a>
-                        <a href="/en/{{ service_slug_path }}">English</a>
-                        <a href="/zh-cn/{{ service_slug_path }}">简体中文</a>
-                    </div>
-                </div>
-            </div>
-            <button class="mobile-menu-btn" type="button" aria-label="{{ nav.menu }}"
-                aria-expanded="false" aria-controls="primary-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+{{ site_header }}
 
     <!-- Breadcrumb -->
     <div class="breadcrumb-bar">
         <div class="container breadcrumb">
             <a href="{{ lang_path }}">{{ nav.home }}</a>
             <span>/</span>
-            <a href="{{ lang_path }}#services">{{ nav.services }}</a>
+            <a href="{{ nav_services_url }}">{{ nav.services }}</a>
             <span>/</span>
             <span class="current">{{ page.hero.title }}</span>
         </div>
@@ -181,8 +147,8 @@
                 <p class="page-hero-subtitle">{{ page.hero.subtitle }}</p>
                 <p>{{ page.hero.desc }}</p>
                 <div class="hero-actions">
-                    <a href="{{ lang_path }}#contact" class="btn btn-primary">{{ page.hero.cta_primary }}</a>
-                    <a href="{{ lang_path }}#services" class="btn btn-secondary">{{ page.hero.cta_secondary }}</a>
+                    <a href="{{ nav_contact_url }}" class="btn btn-primary">{{ page.hero.cta_primary }}</a>
+                    <a href="{{ nav_services_url }}" class="btn btn-secondary">{{ page.hero.cta_secondary }}</a>
                 </div>
             </div>
 {{ hero_pic }}        </div>
@@ -357,7 +323,7 @@
             <div class="cta-banner glass-panel">
                 <h2>{{ page.cta.title }}</h2>
                 <p>{{ page.cta.desc }}</p>
-                <a href="{{ lang_path }}#contact" class="btn btn-primary">{{ page.cta.button }}</a>
+                <a href="{{ nav_contact_url }}" class="btn btn-primary">{{ page.cta.button }}</a>
             </div>
         </div>
     </section>
@@ -381,7 +347,7 @@
                     <a href="{{ lang_path }}speedtest/">{{ platforms.speedtest.title }}</a>
                     <a href="{{ lang_path }}icp-check/">{{ platforms.icp_check.title }}</a>
                     <a href="{{ lang_path }}blog/">{{ nav.blog }}</a>
-                    <a href="{{ lang_path }}#contact">{{ nav.contact }}</a>
+                    <a href="{{ nav_contact_url }}">{{ nav.contact }}</a>
                     <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
                 </div>
             </div>

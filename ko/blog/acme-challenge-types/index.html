@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>HTTP-01 vs DNS-01 vs TLS-ALPN-01 : ACME 도전을 선택</title>
+    <meta name="title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01 : ACME 도전을 선택">
+    <meta name="description" content="HTTP-01은 CDN 뒤에 실패하고, 야생 카드는 DNS-01을 통해서만 발행될 수 있습니다. ACME의 세 가지 도전 유형이 어떻게 작동하는지, 각각을 제한하는 것과 선택하는 방법.">
+    <meta name="keywords" content="ACME 도전, HTTP-01, DNS-01, TLS-ALPN-01, 야생 카드 인증서, Certbot, 자동 인증서 갱신, 암호화 하자">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ko/blog/acme-challenge-types/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/acme-challenge-types/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/acme-challenge-types/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ko/blog/acme-challenge-types/">
+    <meta property="og:title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01 : ACME 도전을 선택">
+    <meta property="og:description" content="HTTP-01은 CDN 뒤에 실패하고, 야생 카드는 DNS-01을 통해서만 발행될 수 있습니다. ACME의 세 가지 도전 유형이 어떻게 작동하는지, 각각을 제한하는 것과 선택하는 방법.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-06">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ko/blog/acme-challenge-types/">
+    <meta property="twitter:title" content="HTTP-01 vs DNS-01 vs TLS-ALPN-01 : ACME 도전을 선택">
+    <meta property="twitter:description" content="HTTP-01은 CDN 뒤에 실패하고, 야생 카드는 DNS-01을 통해서만 발행될 수 있습니다. ACME의 세 가지 도전 유형이 어떻게 작동하는지, 각각을 제한하는 것과 선택하는 방법.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "인증서 자동화가 실제로 붕괴되는 곳 : ACME 도전 유형을 선택하는 방법",
+      "description": "HTTP-01은 CDN 뒤에 실패하고, 야생 카드는 DNS-01을 통해서만 발행될 수 있습니다. ACME의 세 가지 도전 유형이 어떻게 작동하는지, 각각을 제한하는 것과 선택하는 방법.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-09-06",
+      "inLanguage": "ko",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ko/blog/acme-challenge-types/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://www.kineticlinks.net/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "기술 문서",
+          "item": "https://www.kineticlinks.net/ko/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "인증서 자동화가 실제로 붕괴되는 곳 : ACME 도전 유형을 선택하는 방법",
+          "item": "https://www.kineticlinks.net/ko/blog/acme-challenge-types/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="주 메뉴">
+            <a href="/ko/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ko/">홈</a>
+                <a href="/ko/products/">제품 및 도구</a>
+                <a href="/ko/blog/" aria-current="location">기술 문서</a>
+                <a href="/ko/about/">회사 소개</a>
+                <a href="/ko/contact/">문의하기</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">한국어 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/acme-challenge-types/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/acme-challenge-types/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/acme-challenge-types/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/acme-challenge-types/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/acme-challenge-types/" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+                        <a href="/th/blog/acme-challenge-types/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/acme-challenge-types/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/acme-challenge-types/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/acme-challenge-types/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="라이트 모드" data-theme-dark="다크 모드" hidden>라이트 모드</button>
+                <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ko/">홈</a>
+            <span>/</span>
+            <a href="/ko/blog/">기술 문서</a>
+            <span>/</span>
+            <span class="current">ACME 도전을 선택하는 방법</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">인증 체인 (예제)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">발행된</span><span class="f-v"><code>GoGetSSL DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">중간</span><span class="f-v"><code>USERTrust RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">신뢰 뿌리</span><span class="f-v"><code>Sectigo (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">만료일</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>체인은 완성되면 신뢰할 수 있습니다. 중간 인증서가 빠져 있으면 데스크톱 브라우저는 이를 자동으로 가져오는 경우가 많지만, 휴대전화나 명령줄 도구에서는 연결에 실패할 수 있습니다. 내 컴퓨터에서만 연결되는 이유가 여기에 있습니다. 예제 가치</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>인증서 자동화가 실제로 붕괴되는 곳 : ACME 도전 유형을 선택하는 방법</h1>
+                <div class="article-meta">
+                    <span class="a-cat">인증서 관리</span>
+                    <span>·</span>
+                    <time datetime="2026-09-06">2026년 9월 6일</time>
+                    <span>·</span>
+                    <span>약 9분 소요</span>
+                </div>
+                <p class="article-lead">”Certbot을 설치하십시오”는 인증서 자동화에 관한 가장 일반적인 오해입니다. 도구는 어려운 부분이 아닙니다. 사람을 막는 것은 무엇인가 <strong>잘못된 도전의 유형을 선택하는 방법</strong> - 그리고 문제는 일반적으로 설치 시간에 나타나지 않습니다. 그것은 CDN 뒤에 서비스를 넣거나, 야생 카드 인증서를 처음으로 요청할 때 발생합니다. 세 가지 도전 유형의 각각은 당신이 약속하기 전에 알아야 할 어려운 제한을 가지고 있습니다.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>블록은 도전 유형이 아니라 도구입니다.</h2>
+                <p>ACME 프로토콜은 증명서 발행하기 전에 도메인을 통제하는 것을 증명해야합니다. 그 증거는 도전이며, 각각 다른 곳에 지정된 콘텐츠를 배치하도록 요청하는 세 가지 주요 유형이 있습니다 : 귀하의 웹 사이트에 경로, DNS TXT 레코드 또는 TLS 자체의 손가락.</p>
+                <p>대부분의 튜토리얼은 단일 Certbot 명령을 제공합니다.이 명령은 HTTP-01으로 기본적으로 사용됩니다. 인터넷을 직접 직면 한 단일 기계에서, 그것은 작동합니다. 그러나 건축적 복잡성을 추가하십시오 - 앞에 CDN, 여러 배경 지점 또는 야생 카드에 대한 필요성 - 그리고 HTTP-01은 실패하기 시작합니다, 일반적으로 ”당신은 다른 도전 유형을 사용해야한다”고 말하는 오류가 없습니다.</p>
+
+                <!-- Timeline table -->
+                <p>아래의 테이블은 각각의 작업을 어떻게하고 무엇이 그것을 제한하는지 설명합니다. 세 번째 열은 결정이 어떻게 진행되는지에 관한 것입니다.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>도전</th>
+                                    <th>어떻게 작동하는지</th>
+                                    <th>억제</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>HTTP-01</td>
+                                    <td>CA를 위해 특정 경로에 파일을 제공하여 캡처</td>
+                                    <td>포트 80 개방이 필요합니다; CDN 및 멀티 노드 설정 뒤에 실패; 야생 카드 없음</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>DNS-01</td>
+                                    <td>도메인 아래에 지정된 TXT 레코드를 게시</td>
+                                    <td>야생지도에 대한 옵션만; DNS API 액세스 및 확산 기다림이 필요합니다.</td>
+                                </tr>
+                                <tr class="">
+                                    <td>TLS-ALPN-01</td>
+                                    <td>TLS 손 삭감 기간 동안 특별한 인증서를 제공합니다.</td>
+                                    <td>포트 443의 직접 통제가 필요합니다; CDN 뒤에 사용되지 않습니다; 야생 카드 없음</td>
+                                </tr>
+                                <tr class="">
+                                    <td>DNS-PERSIST 01의 발음을 DNS-PERSIST 01 [en]</td>
+                                    <td>1개의 지속적인 승인 기록, 반복 업데이트 없음</td>
+                                    <td>IETF 프로젝트; 현재 생산 가능성에 대해 Let's Encrypt를 확인합니다.</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>ACME의 세 가지 도전 유형이 어떻게 작동하고 그들의 단단한 제한이 어떻게 작동하는지. 네 번째 라인은 아직 생산되지 않은 새로운 유형입니다.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>HTTP-01 실패하는 세 가지 상황</h2>
+                <p>HTTP-01은 CA가 공공 인터넷을 통해 서버에서 특정 파일을 읽어야합니다. 이 세 가지 아키텍처가 그 가정을 깨뜨린다 :</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>서비스는 CDN 뒤에 앉아있다</strong>
+                        <span>CA의 요청은 CDN 노드가 먼저 공격되며, 유효 파일은 원본에 생존합니다. CDN이 통과하기 위해 구성되어 있지 않은 경우 <code>/.well-known/acme-challenge/</code> 출처로 통과하면 CA가 캐시 응답 또는 404를 얻습니다. 이것은 대만과 홍콩의 팀에 가장 일반적인 경우이며, 국경 간 서비스는 거의 항상 CDN에 직면하고 있기 때문에.</span>
+                    </li>
+                    <li>
+                        <strong>여러 종류의 서버가 있습니다.</strong>
+                        <span>부하 균형기는 CA의 요청을 우연히 하나의 기계로 이동하지만, 유효 파일은 요청을 시작한 기계에만 존재합니다. 이것은 1에서 N로 히트율이며, 각 리트리는 다른 곳에 착륙 할 수 있습니다. 이 실패는 특히 자극적이기 때문에 중단적입니다 - 때로는 통과하고 때로는 그렇지 않습니다.</span>
+                    </li>
+                    <li>
+                        <strong>포트 80은 공개되지 않습니다.</strong>
+                        <span>보안 정책이 포트 80을 닫거나 서비스가 내부적으로만 제공되는 경우 HTTP-01은 단순히 작동하지 않습니다. 이것은 특정 출처에서만 접근 할 수 있도록 원하는 API 도메인을 포함합니다.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>DNS-01 비용은 무엇입니까?</h2>
+                <p>DNS-01은 위의 모든 것을 해결합니다 - 그것은 당신의 서버에 도달하기 위해 CA가 필요하지 않습니다, 단지 DNS 기록을 해결하기 위해. 그래서 CDN 뒤에 있는지, 얼마나 많은 기계를 실행하는지, 또는 포트 80이 열려 있는지 상관없이. 그래서 다중 노드 아키텍처는 거의 항상 DNS-01에서 끝납니다.</p>
+                <p>그럼에도 불구하고, 그것은 자신의 비용을 지불합니다. 각 발행은 TXT 기록을 추가해야하며, 자동화가 유지되어야합니다. <strong>DNS 공급자 API 인증서</strong>. 이러한 인증서는 갱신을 수행하는 모든 기계 또는 CI 환경에 도달해야합니다 - DNS 액세스는 높은 위험이기 때문에 그것을 유지하는 것은 도메인을 다시 배치 할 수 있음을 의미합니다. (당신이 그 열쇠를 직접 배포하지 않는다면, <a href="/ko/ssl/">DNS 인증을 실행하는 플랫폼이 있는 경우</a> 하나의 대안이 될 수 있습니다.)</p>
+
+                <aside class="callout">
+                    <p>또 다른 실용적인 통증은 확산 지연입니다. TXT 레코드는 모든 DNS 서버에서 즉시 볼 수 없으므로 자동화가 기다려야하며 얼마나 오래 지속되는지에 대한 표준 답변이 없습니다. 너무 짧고 유효성은 실패하고 너무 길고 모든 발행은 흔들립니다. 삶의 기간이 줄어들고 갱신이 늘어나면서, 축적된 기다림은 상당해진다.</p>
+                </aside>
+
+                <p>참고할 가치가 있습니다 : 2 월 2026 Let's Encrypt 제안 <strong>DNS-PERSIST 01의 발음을 DNS-PERSIST 01 [en]</strong>, 반복되는 업데이트를 ACME 계정에 연결된 단일 고정 허가 기록으로 대체하는 - 위의 두 통증점에 쿼드로 대상. IETF 프로젝트로 남아 있으며, 발표된 생산 목표는 Q2 2026이었으므로 현재 이용 가능성에 대해 Let's Encrypt의 자신의 발표를 확인하십시오. 또한 허가가 지속되면 ACME 계정의 보호가 더 중요하다는 점을 명심하십시오.</p>
+
+                <!-- Why manual fails -->
+                <h2>Wildcards에 대한 까다로운 견해</h2>
+                <p>만약 당신이 원하는 경우에, 야생 카드 <code>*.example.com</code>이 결정은 이미 이루어졌습니다 : <strong>DNS-01만이 하나를 발행할 수 있습니다.</strong>. HTTP-01 또는 TLS-ALPN-01은 야생 카드 인증서를 생산할 수 없습니다. 이것은 구성 문제가 아닙니다; 그것은 프로토콜 수준의 제한입니다.</p>
+                <p>그것은 DNS 공급 업체의 선택에 뒤로 작동하기 때문에 일찍 알 가치가 있습니다. 등록기 또는 DNS 서비스가 API를 제공하지 않는 경우 DNS-01을 자동화할 수 없으며, 즉 자동으로 재생된 Wildcard이 없음을 의미합니다. 이미 200 일 동안 생명을 가지고 47 일까지, 수동 처리는 수행 가능한 장기 계획이 아닙니다.</p>
+
+                <!-- How to respond -->
+                <h2>3 실행 결정</h2>
+                <p>실제로 선택은 세 가지 질문으로 줄어듭니다 :</p>
+
+                <h3>1. 앞에 CDN 또는 부하 균형이 있습니까?</h3>
+                <p>그렇다면 HTTP-01 및 TLS-ALPN-01을 제거하고 DNS-01을 사용하십시오. HTTP-01을 작동하도록 강요할 수 있습니다 CDN을 구성하여 유효한 경로를 통과하여 출처로 통과하지만, 이것은 유지할 특별한 경우 규칙이며, CDN의 관련이없는 변화에 의해 쉽게 깨진다.</p>
+
+                <h3>2. Wildcard 인증서가 필요합니까?</h3>
+                <p>그렇다면 DNS-01은 유일한 옵션입니다. 당신의 하위 도메인이 작고 안정적이라면, 그들 모두를 나열하는 SAN 인증서는 야생 카드를 피하지만, 각각의 새로운 하위 도메인은 다시 녹을 필요가 있으므로 얼마나 자주 변경되는지에 대해 무게를 지불합니다.</p>
+
+                <h3>3. DNS 공급자가 API를 노출합니까?</h3>
+                <p>이것은 DNS-01의 원칙입니다. 등록자 또는 DNS 서비스를 선택할 때, 보너스가 아닌 요구 사항으로 API 지원을 취급하십시오 (증명서 자체에 대해 지불해야하는지 여부에 관해서는, 참조) <a href="/ko/blog/free-vs-paid-ssl-certificates/">무료 대 지불 인증서</a>). 또한 인증 저장 계획 - 각 서버에 DNS API 키를 직접 구성 파일에 넣으면 인증서 자동화가 보안 약점으로 변합니다.</p>
+
+                <!-- Checklist -->
+                <h2>세 가지를 먼저 설정해야합니다.</h2>
+                <p>무엇이든 구성하기 전에, 이들을 설정하십시오 :</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>인증서를 필요로하는 모든 도메인 및 하위 도메인을 목록</strong>
+                        <span>이것은 당신이 야생 카드가 필요한지 여부를 결정하고, 이는 도전 유형을 결정합니다. 나중에 야생 카드 요구 사항을 발견하면 전체 흐름을 재건하는 것을 의미합니다.</span>
+                    </li>
+                    <li>
+                        <strong>DNS 공급자의 API 및 허가의 크기를 확인하십시오.</strong>
+                        <span>API가 존재하는지 여부를 넘어서 특정 도메인에 있는 TXT 레코드에 제한된 스토크를 발행할 수 있는지 확인하십시오. 기계에 분배되는 완전한 액세스 키는 너무 많은 위험을 초래합니다.</span>
+                    </li>
+                    <li>
+                        <strong>인증 및 배치가 분리되어 있다는 것을 인정합니다.</strong>
+                        <span>인증서를 얻는 것은 단계 1입니다. 그것은 여전히 모든 TLS 종료 끝점에 도달하고 효과를 얻어야하며, ACME 도구는 일반적으로 처리하지 않습니다. 당신이 시작하기 전에 그 절반을 소유하는 사람을 결정하십시오.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>요약에 대하여</h2>
+                <p>인증서 자동화의 어려운 부분은 Certbot을 설치하지 않았으며 실제 건축을위한 올바른 도전을 선택하는 것입니다. 논리가 짧은 것: <strong>앞에 있는 CDN 또는 야생 카드 요구 사항은 DNS-01을 의미합니다.</strong> - 그리고 DNS-01에 헌신하는 것은 먼저 DNS 공급자가 API를 가지고 있는지 확인하고 그 열쇠를 신중하게 관리하는 것을 의미합니다.</p>
+                <p>DNS API 키 배포 및 멀티 노드 배포를 직접 처리하지 않는다면 SSL 자동화 플랫폼은 한 번의 유효성과 배달을 결합합니다 : 플랫폼은 DNS 유효성을 수행하고 발행 된 인증서를 CDN 노드로 직접 밀어 넣습니다.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>출처</h3>
+                    <ul>
+                        <li><a href="https://letsencrypt.org/docs/challenge-types/" target="_blank" rel="noopener">암호화 - 도전 유형</a></li>
+                        <li><a href="https://letsencrypt.org/2026/02/18/dns-persist-01" target="_blank" rel="noopener">암호화하자 - DNS-PERSIST-01 : DNS 기반 도전 검증을위한 새로운 모델</a></li>
+                        <li><a href="https://www.ietf.org/archive/id/draft-ietf-acme-dns-persist-00.html" target="_blank" rel="noopener">IETF - ACME 지속적인 DNS 도전 (인터넷 디자인)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>관련 서비스 & 읽기</h2>
+                <p class="article-related-desc">이 페이지는 위의 주제에 직접 연결됩니다.</p>
+                <div class="related-grid">
+                    <a href="/ko/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>인증서 종료 모니터링</h3>
+                        <p>자동화가 실행되면 실제로 효과가 어떻게 확인되었는지 확인합니다.</p>
+                    </a>
+                    <a href="/ko/blog/ssl-certificate-validity-200-days/" class="related-card">
+                        <h3>SSL 수명은 200일로 줄어든다.</h3>
+                        <p>왜 수동으로 인증서 처리가 생존 가능하지 않은지.</p>
+                    </a>
+                    <a href="/ko/ssl/" class="related-card">
+                        <h3>SSL 인증서 자동화</h3>
+                        <p>DNS 진정 및 다중 노드 눌러 API 키를 직접 배포하지 않고.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>DNS API 키와 멀티 노드 배치를 관리하지 않는 것보다?</h2>
+                <p>Kineticlinks SSL 자동화 플랫폼은 DNS 인증과 다중 브랜드 CDN 펄스와 결합합니다.</p>
+                <div class="hero-actions">
+                    <a href="/ko/ssl/" class="btn btn-primary">SSL 플랫폼을 탐색하십시오</a>
+                    <a href="/ko/blog/" class="btn btn-secondary">모든 기사로 돌아가기</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>웹 서비스 운영을 위한 네트워크 기반.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ko/cdn/">콘텐츠 배달 네트워크 (CDN)</a>
+                    <a href="/ko/vps/">가상 개인 서버 (VPS)</a>
+                    <a href="/ko/idc/">IDC 건설</a>
+                    <a href="/ko/cloud/">공공 클라우드 솔루션</a>
+                    <a href="/ko/ssl/">SSL 인증서 자동화</a>
+                    <a href="/ko/speedtest/">중국 3대 통신사 속도 측정</a>
+                    <a href="/ko/icp-check/">ICP 등록 조회</a>
+                    <a href="/ko/blog/">기술 문서</a>
+                    <a href="/ko/contact/">문의하기</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 모든 권리 보유.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

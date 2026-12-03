@@ -7,7 +7,6 @@ import subprocess
 import unicodedata
 
 BASE_URL = "https://www.kineticlinks.net"
-AUDIT_URL = "https://audit.kineticlinks.net/"
 
 # GA4 評估 ID。留空字串則完全不輸出追蹤腳本——沒有 ID 時不該讓
 # 空的 gtag 呼叫散落在頁面上。填入後所有頁面自動帶上。
@@ -52,7 +51,14 @@ LANGS = [
     {'file': 'zh-tw.json', 'lang_code': 'zh-TW', 'lang_path': '/', 'current_lang_name': '繁體中文'},
     {'file': 'en.json', 'lang_code': 'en', 'lang_path': '/en/', 'current_lang_name': 'English'},
     {'file': 'zh-cn.json', 'lang_code': 'zh-CN', 'lang_path': '/zh-cn/', 'current_lang_name': '简体中文'},
+    {'file': 'ja.json', 'lang_code': 'ja', 'lang_path': '/ja/', 'current_lang_name': '日本語'},
+    {'file': 'ko.json', 'lang_code': 'ko', 'lang_path': '/ko/', 'current_lang_name': '한국어'},
+    {'file': 'th.json', 'lang_code': 'th', 'lang_path': '/th/', 'current_lang_name': 'ไทย'},
+    {'file': 'vi.json', 'lang_code': 'vi', 'lang_path': '/vi/', 'current_lang_name': 'Tiếng Việt'},
+    {'file': 'en-sg.json', 'base_file': 'en.json', 'lang_code': 'en-SG', 'lang_path': '/en-sg/', 'current_lang_name': 'English (Singapore)'},
+    {'file': 'ms-my.json', 'lang_code': 'ms-MY', 'lang_path': '/ms-my/', 'current_lang_name': 'Bahasa Melayu (Malaysia)'},
 ]
+DEFAULT_LANG = LANGS[0]['lang_code']
 
 # Blog articles, newest first. Each becomes /blog/<slug>/ per language and is
 # listed on the blog index. content_key is looked up in the locale JSON.
@@ -105,11 +111,12 @@ PAGES = [
     {'template': 'src/service.html', 'slug': 'vps', 'content_key': 'vps_page'},
     {'template': 'src/service.html', 'slug': 'idc', 'content_key': 'idc_page'},
     {'template': 'src/service.html', 'slug': 'cloud', 'content_key': 'cloud_page'},
-    # 自營的三個平台放自己真的會回傳的東西；代理的四項服務沒有自家介面，
+    # 自營的平台放自己真的會回傳的東西；代理的四項服務沒有自家介面，
     # 所以不放，免得看起來像我們做的產品。
     {'template': 'src/ssl.html', 'slug': 'ssl', 'content_key': 'ssl_page', 'pic': 'cert'},
     {'template': 'src/platform.html', 'slug': 'speedtest', 'content_key': 'speedtest_page', 'pic': 'quality'},
     {'template': 'src/platform.html', 'slug': 'icp-check', 'content_key': 'icp_check_page', 'pic': 'china'},
+    {'template': 'src/platform.html', 'slug': 'easm', 'content_key': 'easm_page'},
     {'template': 'src/blog.html', 'slug': 'blog', 'content_key': None},
 ] + [
     {
@@ -121,8 +128,31 @@ PAGES = [
     for article in ARTICLES
 ]
 
+COMPANY_PAGES = [
+    {'slug': '', 'main': 'src/company-home.html'},
+    {'slug': 'products', 'main': 'src/company-products.html'},
+    {'slug': 'about', 'main': 'src/company-about.html'},
+    {'slug': 'contact', 'main': 'src/company-contact.html'},
+]
 
-def convert_emphasis(value, key):
+
+def pages_for_lang(code):
+    company_pages = [
+        {'template': 'src/company-site.html', 'content_key': None, **page}
+        for page in COMPANY_PAGES
+    ]
+    home = company_pages[0] if code == DEFAULT_LANG else PAGES[0]
+    return [home, *company_pages[1:], *PAGES[1:]]
+
+
+def company_page_seo(translations, slug):
+    return {
+        'title': f"{translations['nav'][slug]} - Kineticlinks",
+        'description': translations['company_pages'][slug]['intro'],
+    }
+
+
+def convert_emphasis(value, key, lang_path):
     """Turn **text** into <strong> and `text` into <code>, for HTML fields.
 
     Writing content in JSON invites markdown habits, and a literal ** or `
@@ -130,7 +160,7 @@ def convert_emphasis(value, key):
     chance of missing one. seo.* and the sources feed meta tags and JSON-LD,
     where markup would be wrong, so they are left alone and checked instead.
     """
-    if not isinstance(value, str) or ('**' not in value and '`' not in value):
+    if not isinstance(value, str) or not any(mark in value for mark in ('**', '`', '](/')):
         return value
     meta_field = (key.startswith('seo.') or '.seo.' in key
                   or key.endswith(('.title', '.name')))
@@ -142,6 +172,9 @@ def convert_emphasis(value, key):
         return value
     value = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', value)
     value = re.sub(r'`([^`]+)`', r'<code>\1</code>', value)
+    # English is the content source for the additional locale editions.
+    if lang_path not in ('/', '/en/', '/zh-cn/'):
+        value = value.replace('](/en/', f']({lang_path}')
     return re.sub(r'\[([^\]]+)\]\((/[^)\s]*)\)', r'<a href="\2">\1</a>', value)
 
 
@@ -268,14 +301,14 @@ def build_lead(flat):
         f'<p class="article-lead">{p}</p>' for p in paras)
 
 
-def flatten_dict(d, parent_key='', sep='.'):
+def flatten_dict(d, parent_key='', sep='.', lang_path='/'):
     items = []
     for k, v in d.items():
         new_key = f"{parent_key}{sep}{k}" if parent_key else k
         if isinstance(v, dict):
-            items.extend(flatten_dict(v, new_key, sep=sep).items())
+            items.extend(flatten_dict(v, new_key, sep=sep, lang_path=lang_path).items())
         else:
-            items.append((new_key, convert_emphasis(v, new_key)))
+            items.append((new_key, convert_emphasis(v, new_key, lang_path)))
     return dict(items)
 
 
@@ -553,7 +586,7 @@ def build_board(translations, lang_path):
                      b['spd_ui_label'], listed(b['spd_ui_rows']))
     icp_t = run_tile(f'{lang_path}icp-check/', b['icp_name'], b['icp_line'], b['icp_ui_label'],
                      result_preview(b['icp_ui_domain'], b['icp_ui_verdict'], b['icp_ui_note']))
-    audit_t = run_tile(AUDIT_URL, b['audit_name'], b['audit_line'], b['audit_ui_label'],
+    audit_t = run_tile(f'{lang_path}easm/', b['audit_name'], b['audit_line'], b['audit_ui_label'],
                        result_preview('example.com', b['audit_ui_result'], b['audit_ui_note']))
 
     resold = []
@@ -573,7 +606,7 @@ def build_board(translations, lang_path):
         f'                <p>{e(b["hero_desc"])}</p>',
         '                <div class="b-hero-actions">',
         f'                    <a class="btn btn-primary" href="{lang_path}ssl/">{e(b["hero_ssl"])}</a>',
-        f'                    <a class="btn btn-secondary" href="#contact">{e(translations["nav"]["contact"])}</a>',
+        f'                    <a class="btn btn-secondary" href="{lang_path}contact/">{e(translations["nav"]["contact"])}</a>',
         '                </div>',
         '            </div>',
         '            <figure class="b-tile b-pic">',
@@ -655,6 +688,11 @@ CREDIT_LABELS = {
     'zh-TW': '圖片來源：',
     'zh-CN': '图片来源：',
     'en': 'Pictures: ',
+    'ja': '画像出典：',
+    'ko': '이미지 출처: ',
+    'th': 'ที่มาของภาพ: ',
+    'vi': 'Nguồn ảnh: ',
+    'ms-MY': 'Sumber imej: ',
 }
 
 # llms.txt 的區塊標題。這個檔案是寫給語言模型讀的，不是頁面文案，所以
@@ -670,9 +708,17 @@ LLMS_LABELS = {
     'zh-CN': {'platforms': '自营平台', 'services': '代理服务',
               'articles': '技术文章', 'other': '其他语言',
               'intro': '以下为本站主要页面。'},
+    'ja': {'platforms': '自社運営プラットフォーム', 'services': '提供サービス',
+           'articles': '技術記事', 'other': '他の言語', 'intro': 'このサイトの主なページです。'},
+    'ko': {'platforms': '자체 운영 플랫폼', 'services': '제공 서비스',
+           'articles': '기술 문서', 'other': '다른 언어', 'intro': '이 사이트의 주요 페이지입니다.'},
+    'th': {'platforms': 'แพลตฟอร์มที่เราดูแล', 'services': 'บริการ',
+           'articles': 'บทความเทคนิค', 'other': 'ภาษาอื่น', 'intro': 'หน้าหลักของเว็บไซต์นี้'},
+    'vi': {'platforms': 'Nền tảng do chúng tôi vận hành', 'services': 'Dịch vụ',
+           'articles': 'Bài viết kỹ thuật', 'other': 'Ngôn ngữ khác', 'intro': 'Các trang chính của website.'},
+    'ms-MY': {'platforms': 'Platform kendalian kami', 'services': 'Perkhidmatan',
+              'articles': 'Artikel teknikal', 'other': 'Bahasa lain', 'intro': 'Halaman utama laman ini.'},
 }
-
-LANG_NAMES = {'zh-TW': '繁體中文', 'en': 'English', 'zh-CN': '简体中文'}
 
 _CREDITS_INDEX = None
 
@@ -948,54 +994,169 @@ def render(template, flat_translations):
     return out_html
 
 
+def load_locale(file_name):
+    with open(f"locales/{file_name}", encoding='utf-8') as source:
+        return json.load(source)
+
+
+def merge_locale(base, overrides):
+    merged = dict(base)
+    for key, value in overrides.items():
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+            merged[key] = merge_locale(merged[key], value)
+        else:
+            merged[key] = value
+    return merged
+
+
+def language_links(slug_path, current_lang, alternates=None, fallback=''):
+    return '\n'.join(
+        '                        <a href="%s%s" lang="%s" hreflang="%s"%s>%s</a>' % (
+            lang['lang_path'],
+            slug_path if alternates is None or lang['lang_code'] in alternates else fallback,
+            lang['lang_code'], lang['lang_code'],
+            ' aria-current="page"' if lang['lang_code'] == current_lang else '',
+            html_escape(lang['current_lang_name']),
+        )
+        for lang in LANGS
+    )
+
+
+def hreflang_links(alternates):
+    return '\n'.join(
+        f'    <link rel="alternate" hreflang="{code}" href="{url}" />'
+        for code, url in {**alternates, 'x-default': alternates[DEFAULT_LANG]}.items()
+    )
+
+
+def company_navigation(slug, lang_path, navigation, *, section=None):
+    pages = (('', 'home'), ('products', 'products'), ('blog', 'blog'),
+             ('about', 'about'), ('contact', 'contact'))
+    current = section or ('blog' if slug.startswith('blog/') else slug)
+    current_value = 'page' if slug == current else 'location'
+    links = []
+    for key, label in pages:
+        target = f'{key}/' if key else ''
+        active = f' aria-current="{current_value}"' if key == current else ''
+        links.append(f'                <a href="{lang_path}{target}"{active}>{html_escape(navigation[label])}</a>')
+    return '\n'.join(links)
+
+
 def build():
+    locales = []
+    for lang in LANGS:
+        translations = load_locale(lang['file'])
+        if lang.get('base_file'):
+            translations = merge_locale(load_locale(lang['base_file']), translations)
+        locales.append((lang, translations))
+
+    pages_by_lang = {lang['lang_code']: pages_for_lang(lang['lang_code']) for lang in LANGS}
+    template_paths = {
+        page['template'] for pages in pages_by_lang.values() for page in pages
+    } | {page['main'] for page in COMPANY_PAGES}
+    template_paths.update(('src/home-recommendations.html', 'src/contact-form.html',
+                           'src/company-structured-data.html', 'src/company-header.html', 'src/404.html'))
     templates = {}
-    for page in PAGES:
-        if page['template'] not in templates:
-            with open(page['template'], 'r', encoding='utf-8') as f:
-                templates[page['template']] = f.read()
+    for path in template_paths:
+        with open(path, encoding='utf-8') as source:
+            templates[path] = source.read()
+
+    theme_css = asset_version('css/site-theme.css')
+    theme_js = asset_version('js/company-site.js')
+    site_theme_assets = (
+        f'    <script src="/js/company-site.js?v={theme_js}"></script>\n'
+        f'    <link rel="stylesheet" href="/css/site-theme.css?v={theme_css}">\n'
+    )
+    company_css = asset_version('css/company-site.css')
+    site_header_css = f'    <link rel="stylesheet" href="/css/company-site.css?v={company_css}">\n'
+    favicon = asset_version('favicon.ico')
+    favicon_png = asset_version('assets/images/favicon-32.png')
+    touch_icon = asset_version('assets/images/apple-touch-icon.png')
+    site_icons = (
+        f'    <link rel="icon" href="/favicon.ico?v={favicon}" sizes="16x16 32x32 48x48">\n'
+        f'    <link rel="icon" href="/assets/images/favicon-32.png?v={favicon_png}" type="image/png" sizes="32x32">\n'
+        f'    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v={touch_icon}" sizes="180x180">'
+    )
+    header_template = templates['src/company-header.html']
 
     sitemap_urls = []  # (loc, alternates: {lang_code: href})
 
     # Collect URLs per page-slug across all languages first so the sitemap
     # can emit hreflang alternates for every URL in one pass.
-    page_urls = {page['slug']: {} for page in PAGES}
+    page_urls = {}
 
     for lang in LANGS:
-        for page in PAGES:
+        for page in pages_by_lang[lang['lang_code']]:
             slug_path = f"{page['slug']}/" if page['slug'] else ''
             loc = f"{BASE_URL}{lang['lang_path']}{slug_path}"
-            page_urls[page['slug']][lang['lang_code']] = loc
+            page_urls.setdefault(page['slug'], {})[lang['lang_code']] = loc
 
-    for lang in LANGS:
-        with open(f"locales/{lang['file']}", 'r', encoding='utf-8') as f:
-            translations = json.load(f)
-
+    for lang, translations in locales:
+        is_default = lang['lang_code'] == DEFAULT_LANG
         build_llms_txt(lang, translations, page_urls)
 
-        base_flat = flatten_dict(translations)
+        base_flat = flatten_dict(translations, lang_path=lang['lang_path'])
         base_flat['lang_code'] = lang['lang_code']
         base_flat['lang_path'] = lang['lang_path']
         base_flat['current_lang_name'] = lang['current_lang_name']
         base_flat['article_list'] = build_article_list(translations, lang['lang_path'])
         base_flat['homepage_articles'] = build_homepage_articles(translations, lang['lang_path'])
+        recommendations = (
+            render(templates['src/home-recommendations.html'], base_flat).rstrip() + '\n\n'
+            if 'recommendations' in translations else ''
+        )
+        base_flat['homepage_recommendations'] = recommendations
+        base_flat['blog_recommendation_link'] = ''
+        base_flat['recommendations_css'] = ''
+        base_flat['site_theme_assets'] = site_theme_assets
+        base_flat['site_header_css'] = site_header_css
+        base_flat['site_icons'] = site_icons
+        nav_targets = {'services': 'products/#enterprise-services', 'platforms': 'products/',
+                       'about': 'about/', 'contact': 'contact/'}
+        for key, target in nav_targets.items():
+            base_flat[f'nav_{key}_url'] = lang['lang_path'] + target
+        alternate_name = translations['company'].get('alt_name')
+        base_flat['company_alternate_name'] = (
+            f'      "alternateName": {json.dumps(alternate_name, ensure_ascii=False)},\n'
+            if alternate_name else ''
+        )
+        base_flat['site_structured_data'] = render(
+            templates['src/company-structured-data.html'], base_flat).rstrip()
         base_flat['blog_itemlist'] = build_blog_itemlist(translations, lang['lang_path'])
         base_flat['analytics'] = build_analytics_snippet()
         base_flat['css_v'] = asset_version('css/style.css')
         base_flat['js_v'] = asset_version('js/main.js')
 
-        for page in PAGES:
+        for page in pages_by_lang[lang['lang_code']]:
             flat = dict(base_flat)
             slug_path = f"{page['slug']}/" if page['slug'] else ''
             flat['service_slug'] = page['slug']
             flat['service_slug_path'] = slug_path
+            alternates = page_urls[page['slug']]
+            flat['hreflang_links'] = hreflang_links(alternates)
+            flat['language_links'] = language_links(slug_path, lang['lang_code'],
+                                                    alternates, page.get('fallback', ''))
+            is_product_detail = page['template'] in ('src/ssl.html', 'src/platform.html', 'src/service.html')
+            flat['site_navigation'] = company_navigation(
+                page['slug'], lang['lang_path'], translations['nav'],
+                section='products' if is_product_detail else None)
+            flat['site_header'] = render(header_template, flat).rstrip()
+            if not page['slug'] and recommendations:
+                version = asset_version('css/recommendations.css')
+                flat['recommendations_css'] = (
+                    f'    <link rel="stylesheet" href="/css/recommendations.css?v={version}">\n'
+                )
+            if is_default and page['slug'] == 'blog' and recommendations:
+                flat['blog_recommendation_link'] = (
+                    '            <a class="g-tools-link" id="recommended-tools" href="/#recommended-tools">'
+                    f"{flat['recommendations.title']} <span aria-hidden=\"true\">→</span></a>\n"
+                )
             flat['webapp_jsonld'] = ''
             flat['inline_tool'] = ''
             flat['table_col2_class'] = ' class="num"'
             flat['article_lead'] = ''
             flat['board'] = (build_board(translations, lang['lang_path'])
                              if page['template'] == 'src/index.html' else '')
-            flat['audit_url'] = AUDIT_URL
             flat['home_css_v'] = asset_version('css/home.css')
             flat['pages_css_v'] = asset_version('css/pages.css')
             flat['page_pics'] = ''
@@ -1023,7 +1184,7 @@ def build():
 
             if page['content_key']:
                 page_content = translations.get(page['content_key'], {})
-                flat.update(flatten_dict(page_content, parent_key='page'))
+                flat.update(flatten_dict(page_content, parent_key='page', lang_path=lang['lang_path']))
                 for slot, key in (('table_intro', 'intro'), ('table_note', 'p3')):
                     text = flat.get('page.s1.%s' % key)
                     if text:
@@ -1034,6 +1195,9 @@ def build():
                 if cta_href.startswith('http'):
                     flat['cta_href_full'] = cta_href
                     flat['cta_attrs'] = ' target="_blank" rel="sponsored noopener"'
+                elif cta_href in ('#contact', '#about', '#platforms', '#services'):
+                    flat['cta_href_full'] = flat[f'nav_{cta_href[1:]}_url']
+                    flat['cta_attrs'] = ''
                 else:
                     flat['cta_href_full'] = f"{lang['lang_path']}{cta_href}"
                     flat['cta_attrs'] = ''
@@ -1082,6 +1246,19 @@ def build():
                     if disclosure else ''
                 )
 
+            if 'main' in page:
+                if page['slug']:
+                    flat.update(flatten_dict(company_page_seo(translations, page['slug']), parent_key='seo'))
+                flat['paopao_css'] = ''
+                if page['slug'] in ('', 'about', 'contact'):
+                    version = asset_version('css/paopao.css')
+                    flat['paopao_css'] = f'    <link rel="stylesheet" href="/css/paopao.css?v={version}">\n'
+                if page['slug']:
+                    flat['site_structured_data'] = ''
+                if page['slug'] == 'contact':
+                    flat['contact_form'] = render(templates['src/contact-form.html'], flat).rstrip()
+                flat['site_main'] = render(templates[page['main']], flat).rstrip()
+
             check_meta_lengths(flat, out_label := f"{lang['lang_code']} /{slug_path}")
 
             out_html = render(templates[page['template']], flat)
@@ -1127,6 +1304,23 @@ def build():
             })
 
     build_sitemap(sitemap_urls)
+    default_lang, default_translations = locales[0]
+    default_navigation = default_translations['nav']
+    not_found_header = render(header_template, {
+        **flatten_dict(default_navigation, parent_key='nav'),
+        'lang_path': default_lang['lang_path'],
+        'current_lang_name': default_lang['current_lang_name'],
+        'site_navigation': company_navigation('404', default_lang['lang_path'], default_navigation),
+        'language_links': language_links('', None),
+    }).rstrip()
+    not_found = render(templates['src/404.html'], {
+        'site_header': not_found_header,
+        'site_header_css': site_header_css,
+        'site_theme_assets': site_theme_assets,
+        'site_icons': site_icons,
+    })
+    with open('404.html', 'w', encoding='utf-8') as output:
+        output.write(not_found)
 
 
 def _llms_title(seo_title):
@@ -1152,7 +1346,7 @@ def build_llms_txt(lang, translations, page_urls):
     English pages, not asked to guess the prefix.
     """
     code = lang['lang_code']
-    lab = LLMS_LABELS[code]
+    lab = LLMS_LABELS.get(code, LLMS_LABELS['en'])
     t = translations
 
     def url(slug):
@@ -1166,7 +1360,8 @@ def build_llms_txt(lang, translations, page_urls):
     out += ['> ' + ' '.join(t['seo']['description'].split()), '']
 
     c = t['company']
-    out += [f"{c['legal_name']} / {c['alt_name']}",
+    company_names = ' / '.join(filter(None, (c['legal_name'], c.get('alt_name'))))
+    out += [company_names,
             c['tax_id'],
             c['address'],
             'sales@kineticlinks.net',
@@ -1174,13 +1369,20 @@ def build_llms_txt(lang, translations, page_urls):
             '']
     out += [lab['intro'], '']
 
+    out += [f"## {t['nav']['primary']}", '']
+    for page in COMPANY_PAGES[1:]:
+        slug = page['slug']
+        seo = company_page_seo(t, slug)
+        out.append(entry(_llms_title(seo['title']), url(slug), seo['description']))
+    out.append('')
+
     out += [f"## {lab['platforms']}", '']
     for slug, key in (('ssl', 'ssl_page'),
                       ('icp-check', 'icp_check_page'),
+                      ('easm', 'easm_page'),
                       ('speedtest', 'speedtest_page')):
         seo = t[key]['seo']
         out.append(entry(_llms_title(seo['title']), url(slug), seo['description']))
-    out.append(entry(t['board']['audit_name'], AUDIT_URL, t['board']['audit_desc']))
     out.append('')
 
     out += [f"## {lab['services']}", '']
@@ -1202,10 +1404,11 @@ def build_llms_txt(lang, translations, page_urls):
     for other in LANGS:
         if other['lang_code'] == code:
             continue
-        out.append(f"- {LANG_NAMES[other['lang_code']]}: "
+        out.append(f"- {other['current_lang_name']}: "
                    f"{BASE_URL}{other['lang_path']}llms.txt")
 
     path = f"{lang['lang_path'].lstrip('/')}llms.txt"
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out).rstrip('\n') + '\n')
     print(f'Generated {path}')
@@ -1221,7 +1424,7 @@ def build_sitemap(urls):
         lines.append(f"    <loc>{entry['loc']}</loc>")
         for hreflang, href in entry['alternates'].items():
             lines.append(f'    <xhtml:link rel="alternate" hreflang="{hreflang}" href="{href}" />')
-        default_href = entry['alternates']['zh-TW']
+        default_href = entry['alternates'][DEFAULT_LANG]
         lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{default_href}" />')
         lines.append(f"    <lastmod>{entry['lastmod']}</lastmod>")
         lines.append('    <changefreq>monthly</changefreq>')

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>ドメインハイジャック 防衛 なぜ転送ロックが不十分なのか</title>
+    <meta name="title" content="ドメインハイジャック 防衛 なぜ転送ロックが不十分なのか">
+    <meta name="description" content="転送ロックは登録アカウントの内部に置かれ、その結果、アカウントと共に落ちます。 2FA、DNSSEC、および登録はそれぞれカバーを閉じ、それに取り組む価値のある兆候です。">
+    <meta name="keywords" content="ドメインハイジャック、転送ロック、登録ロック、DNSSEC、ドメインセキュリティ、盗まれたドメイン、クライアントトランスファー禁止、2つの要因認証">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/blog/domain-hijacking-protection/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/domain-hijacking-protection/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/domain-hijacking-protection/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/blog/domain-hijacking-protection/">
+    <meta property="og:title" content="ドメインハイジャック 防衛 なぜ転送ロックが不十分なのか">
+    <meta property="og:description" content="転送ロックは登録アカウントの内部に置かれ、その結果、アカウントと共に落ちます。 2FA、DNSSEC、および登録はそれぞれカバーを閉じ、それに取り組む価値のある兆候です。">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-06">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/blog/domain-hijacking-protection/">
+    <meta property="twitter:title" content="ドメインハイジャック 防衛 なぜ転送ロックが不十分なのか">
+    <meta property="twitter:description" content="転送ロックは登録アカウントの内部に置かれ、その結果、アカウントと共に落ちます。 2FA、DNSSEC、および登録はそれぞれカバーを閉じ、それに取り組む価値のある兆候です。">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "あなたのトランスファームロックはハイジャックを止めません:ドメインセキュリティ設定が実際にカバーしているもの",
+      "description": "転送ロックは登録アカウントの内部に置かれ、その結果、アカウントと共に落ちます。 2FA、DNSSEC、および登録はそれぞれカバーを閉じ、それに取り組む価値のある兆候です。",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-09-06",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/ja/blog/domain-hijacking-protection/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術記事",
+          "item": "https://www.kineticlinks.net/ja/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "あなたのトランスファームロックはハイジャックを止めません:ドメインセキュリティ設定が実際にカバーしているもの",
+          "item": "https://www.kineticlinks.net/ja/blog/domain-hijacking-protection/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="メインメニュー">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/">ホーム</a>
+                <a href="/ja/products/">製品とツール</a>
+                <a href="/ja/blog/" aria-current="location">技術記事</a>
+                <a href="/ja/about/">会社情報</a>
+                <a href="/ja/contact/">お問い合わせ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">日本語 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/domain-hijacking-protection/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/domain-hijacking-protection/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/domain-hijacking-protection/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/domain-hijacking-protection/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/blog/domain-hijacking-protection/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/domain-hijacking-protection/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/domain-hijacking-protection/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/domain-hijacking-protection/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/domain-hijacking-protection/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="ライトモード" data-theme-dark="ダークモード" hidden>ライトモード</button>
+                <button class="mobile-menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ja/">ホーム</a>
+            <span>/</span>
+            <a href="/ja/blog/">技術記事</a>
+            <span>/</span>
+            <span class="current">ドメインハイキング防衛</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">レコードセット(例)</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>例:www</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 エディション「sectigo.com」</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAAは、どのCAがドメインのために発行できるかを決定します; セットがありませんので、どちらも可能です。 アドレスは、文書化のためのRFCの予約の範囲から来ています。</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>あなたのトランスファームロックはハイジャックを止めません:ドメインセキュリティ設定が実際にカバーしているもの</h1>
+                <div class="article-meta">
+                    <span class="a-cat">ドメイン管理</span>
+                    <span>·</span>
+                    <time datetime="2026-09-06">2026年9月6日</time>
+                    <span>·</span>
+                    <span>約9分で読めます</span>
+                </div>
+                <p class="article-lead">ドメイン誘拐のほぼすべてのケースでは、被害者は転送ロックを有効にした。 問題は、そのロックがどこに座っているかです。 <strong>それはあなたの登録アカウントの内部の設定であり、アカウントは攻撃されているものです。</strong>. 誰かが入ると、ロックをオフにするのは1クリックです。 これは、4つの一般的な保護が実際に何をカバーしているか、そしてなぜ、いくつかの広く推奨される措置が、会計レベルの妥協に対して全く防衛しないのかをカバーしています。</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>二つのロックがあり、ほとんどの人は外部の1つしか持っていません。</h2>
+                <p>ドメイン転送ロックは、混乱的に似た名前と非常に異なる強さの2つのレベルで存在します。 通常の登録デスクボードのトグゲルは、 <strong>クライアント トランスファー 禁止</strong>登録者によって設定され、削除されます。 もう一つはA <strong>ロック登録</strong>トップレベルのドメインを実行する登録によって実施されます。</p>
+                <p>問題は、誰がそれを取り除くのか。 最初のアカウントはあなたのアカウント内から削除することができます; 二つ目はできません。 登録者の認証を保持する攻撃者はクライアントを切り離すことができますTransfer 自分自身が禁止され、登録のロックを取り除くには、登録スタッフが登録からそれを要求し、バンド外の確認を通過する必要があります - 実践では、しばしばパスワードを持つ電話通話。</p>
+
+                <!-- Timeline table -->
+                <p>表には、4つの一般的な措置が記載されています。 第三の柱は、ポイント(それぞれの点)です。 <strong>止めない</strong> 実際の破産が起こる場所です。</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>測定</th>
+                                    <th>ストップ</th>
+                                    <th>止まらない</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>転送ロック(レジストリレベル)</td>
+                                    <td>未承認の転送申請</td>
+                                    <td>会計を保有する者による削除</td>
+                                </tr>
+                                <tr class="">
+                                    <td>二つの要因の認証</td>
+                                    <td>リリースされたパスワードから直接ログイン</td>
+                                    <td>社会工学対サポートスタッフ</td>
+                                </tr>
+                                <tr class="">
+                                    <td>DNSSEC</td>
+                                    <td>トランジットにおけるDNS回答のタンパリング</td>
+                                    <td>会計レベルの変更(全く役に立たない)</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>ロック登録</td>
+                                    <td>口座が破損した場合でも変更</td>
+                                    <td>(手動解除、通常は企業登録のみ)</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>4 ドメイン保護がカバーされている 登録ロックだけが、損害を受けたアカウントを生存します。</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>3 初期の兆候 失われた人々</h2>
+                <p>誘拐は、ほとんどの場合、即時である - 通常、それを止めることができる間隔があります。 すぐに確認する価値のある3つの信号:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>パスワードをリセットしたメールは、あなたが要求しなかった</strong>
+                        <span>登録者からのリセット通知は、あなたがリリースしていないことを意味します誰かがアカウントを取ろうとしている。 メールだけでは成功したということはありませんが、最初の信号です。 同時に、アカウントの連絡先が変更されたかどうかを確認する - 攻撃者はしばしば最初にメールを交換し、その後、さらなる通知が届かない。</span>
+                    </li>
+                    <li>
+                        <strong>連絡先情報または名称サーバーが変更</strong>
+                        <span>あなたの行動なしに連絡先データや名称サーバーの設定が変更されることは、妥協の明確な証拠です。 名称サーバーの変更は特に危険であり、ドメインが登録されている間にトラフィックをリダイレクトするため、人々はしばしば「ドメインはまだ私のものなので、それは順調でなければならない」と仮定します。</span>
+                    </li>
+                    <li>
+                        <strong>あなたが開始していない音声コードまたは転送通知</strong>
+                        <span>EPPのオートコードが発行されたという通知、またはあなたが要求していない転送確認は、転送がすでに動いていることを意味します。 タイミングはここで重要です - 損失登録者が行動しない場合、転送は5日後に自動的に承認され、その5日間はそれを止めるためのあなたの窓です。</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>なぜ登録レベルの保護が不十分なのか</h2>
+                <p>財産を共有する3つの兆候: <strong>攻撃者がすでにアカウント内にある後に起こる。</strong>. そして、アカウントが失われた後、その内部のすべての設定は変更可能である - 転送ロック、連絡先アドレス、名称サーバー、それらすべて。 「私はロックを有効にしている」はセキュリティ保証ではありません。</p>
+                <p>2 要因の認証は、本質的にバーを上げ、それぞれのドメインに属します。 しかし、それはソーシャルエンジニアリングではなく、漏れたパスワードに対して防衛する――登録者をサポートするために登録者を押し付ける攻撃者は、システムではなく人々を迷わせる。 企業ドメインのハイジャックでは、この道は珍しくない。</p>
+
+                <aside class="callout">
+                    <p>もしそうなら、スピードが結果を決める。 実践的な経験は、24〜48時間以内に最も成功した回復を設定し、可能性は時間がかかるほど減少します。 したがって、何かが間違っていることを発見すると、注文は:登録者の虐待やセキュリティチームにすぐに連絡し、ドメインをロックするよう要求し、証拠(WHOISの歴史、スクリーンショット、タイムライン、所有権の証拠)を保存する代わりに、設定を変更しようとするのではなく、まず自分自身を返します。 すでに転送された場合は、受賞登録者にも連絡し、ICANNの転送紛争解決政策を検討してください。</p>
+                </aside>
+
+                <p>登録ロックに関しては、柔軟性の代償で、アカウントの妥協を生き延びる唯一の措置です。 解锁は、ビジネス日に数時間かかる手動プロセスであり、稀に変化するドメインに適していますが、絶対に失敗することはできません。 <strong>このサービスは通常、企業または企業登録者によって提供されますが、ほとんどの消費者登録者はそれを提供しません。</strong>利用可能なことを確認する前に、それに頼る。</p>
+
+                <!-- Why manual fails -->
+                <h2>一般的にDNSが誤っていること</h2>
+                <p>DNSSEC はほぼすべてのドメインセキュリティチェックリストに表示されますが、解決する問題は盗難ではありません。 その目的は、解決者がDNSの回答がドメインの権威あるサーバーから実際に来て、トランジットで変更されていないことを確認することを許可することです - キャッシュ中毒と人間中間タンパリングに対して防御します。</p>
+                <p>しかし、攻撃者が登録アカウントにログインし、NSレコードを公開的に変更した場合、新しいレコードも正しく署名されます。 <strong>DNSSECは、ドメイン所有者が行った正当な変更であるプロトコルの視点から、警告を引き起こさない。</strong>. だから、DNSSECを可能にしますが、それをあなたの防衛の部分として計算しないでください - 彼らはさまざまな脅威に対処します。</p>
+
+                <!-- How to respond -->
+                <h2>3 防衛の層</h2>
+                <p>コストと効率性によって、この順序で構築する:</p>
+
+                <h3>1. 登録者アカウントを重要なものとみなす</h3>
+                <p>これは、実際の攻撃表面であるため、最も基本的で最も効果的な層です。 二つの要因認証を可能にし、ユニークなパスワードを使用し、 <strong>アカウントの連絡先アドレスがドメイン自体にホストされていないことを確認する</strong> ドメインの問題が、確認メールを受け取ることができなくなり、デッドロックになります。</p>
+
+                <h3>2. すべての利用可能なロックを有効にし、定期的に再チェック</h3>
+                <p>転送ロックは、アカウントの妥協を止めませんが、許可されていない転送リクエストを止め、費用がかかることはありません。 鍵は <strong>再チェック</strong> ロックは移住中に「一時的に」取り除かれ、回復されない。 四半期チェックリストに載せます。</p>
+
+                <h3>3. 重要なドメインの登録ロックを評価する</h3>
+                <p>ドメインを失うことが作業を停止するなら、登録ロックは評価に値する。 ルーチン変化を大きくする、それが正確な点です。 もしこれがあなたにとって重要なら、登録者がそれを提供する前に確認してください。</p>
+
+                <!-- Checklist -->
+                <h2>3 チェックするべきこと</h2>
+                <p>ツールは必要ありません - 登録者ログインは十分です:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>ドメインの状態が clientTransfer を含むかどうか</strong>
+                        <span>ドメインの状態フィールドでWHOIS検索アップで見ることができます。 その欠席は、転送ロックがオフであり、ATHコードを取得する人は誰でも転送を開始することができます。</span>
+                    </li>
+                    <li>
+                        <strong>メールアカウントがこのドメインから独立しているかどうか</strong>
+                        <span>登録者アカウントが使用する場合 <code>admin@your-domain</code>そして、そのドメインはあなたが守っているもの、あなたは循環的な依存性を持っています。 独立したアドレスに移行することは、費用がかかるものではなく、非常に重要です。</span>
+                    </li>
+                    <li>
+                        <strong>二つの要因認証が存在するか</strong>
+                        <span>チェック <strong>2位</strong> 登録者アカウントとそれに結びついている電子メールアカウント。 パスワードだけにメールボックスを残す間に登録者を保護すると、パスワードのリセットバイパスが広く開きます。</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>まとめに</h2>
+                <p>ドメインセキュリティの本当の弱点はドメインではない - それは <strong>管理するアカウント</strong>. 転送ロックとDNSSECはそれぞれ価値を持っていますが、アカウントの引き出しに対して防衛するものではなく、アカウントの引き出しは、誘拐の圧倒的な多数の実際のルートです。</p>
+                <p>したがって、優先事項は:登録者アカウントを保護するためにあなたは重要な認証(2FA、独立したメール、ユニークなパスワード)、その後、他のことを検討します。 登録者を評価している場合は、これらのオプションのサポートは比較する価値があります - 私たちのドメイン登録ガイドは、重視する価値のある他の基準をカバーします。</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>源泉</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Registrar-Lock" target="_blank" rel="noopener">ウィキペディア - 登録ロック</a></li>
+                        <li><a href="https://www.namesilo.com/blog/en/domain-security/inside-a-domain-hijack-attempt-how-attackers-exploit-registrar-gaps-and-how-to-stop-them" target="_blank" rel="noopener">NameSilo - ドメインハイジャックの試みの中で</a></li>
+                        <li><a href="https://www.icann.org/resources/pages/about-transfer-policy-2017-10-10-en" target="_blank" rel="noopener">ICANN - 転送政策</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>関連サービス&読書</h2>
+                <p class="article-related-desc">これらのページは、上記のテーマに直接リンクします。</p>
+                <div class="related-grid">
+                    <a href="/ja/blog/domain-name-guide/" class="related-card">
+                        <h3>ドメインを買わない</h3>
+                        <p>価格の更新、転送ロック、解雇期間。</p>
+                    </a>
+                    <a href="/ja/blog/domain-transfer-guide/" class="related-card">
+                        <h3>ドメイン転送の説明</h3>
+                        <p>オーティコード、5日間の自動承認、そしてなぜ転送が終了時間を引き起こさないのか。</p>
+                    </a>
+                    <a href="/ja/ssl/" class="related-card">
+                        <h3>SSL証明書自動化</h3>
+                        <p>DNSコントロールは、証明書の自動化のための前提条件でもあります。</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>登録者に比べるものは何ですか?</h2>
+                <p>セキュリティオプションを超えて、更新価格、転送ポリシー、DNS管理は長期的なコストをすべて形作ります。 登録ガイドはそれぞれを通して動作します。</p>
+                <div class="hero-actions">
+                    <a href="/ja/blog/domain-name-guide/" class="btn btn-primary">ドメインガイドを読む</a>
+                    <a href="/ja/blog/" class="btn btn-secondary">すべての記事に戻る</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/contact/">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

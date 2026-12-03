@@ -190,7 +190,7 @@
        按鈕（"Request a Hosting Quote"）會把文字欄從 405px 撐到 571px，圖片
        跟著縮到不滿視窗三分之一，首屏就沒有主導元素了。中文按鈕短，所以
        同一個版面只在英文版壞掉。 */
-    .p-page .page-hero .container {
+    .p-page .page-hero .container:has(> :nth-child(2)) {
         grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
         align-items: center;
     }

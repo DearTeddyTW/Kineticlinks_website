@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Các loại ghi DNS và TTL, tại sao thay đổi không có hiệu quả</title>
+    <meta name="title" content="Các loại ghi DNS và TTL, tại sao thay đổi không có hiệu quả">
+    <meta name="description" content="A, AAAA, CNAME, MX, TXT và NS giải thích. Tại sao TTL phải được giảm trước khi một thay đổi có hiệu lực, và tại sao một miền apex không bao giờ có thể mang lại…">
+    <meta name="keywords" content="DNS ghi, A ghi, CNAME, MX, TXT, NS, TTL, DNS phổ biến, apex CNAME, ALIAS ghi">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/blog/dns-record-types/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/dns-record-types/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/blog/dns-record-types/">
+    <meta property="og:title" content="Các loại ghi DNS và TTL, tại sao thay đổi không có hiệu quả">
+    <meta property="og:description" content="A, AAAA, CNAME, MX, TXT và NS giải thích. Tại sao TTL phải được giảm trước khi một thay đổi có hiệu lực, và tại sao một miền apex không bao giờ có thể mang lại…">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-06">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/blog/dns-record-types/">
+    <meta property="twitter:title" content="Các loại ghi DNS và TTL, tại sao thay đổi không có hiệu quả">
+    <meta property="twitter:description" content="A, AAAA, CNAME, MX, TXT và NS giải thích. Tại sao TTL phải được giảm trước khi một thay đổi có hiệu lực, và tại sao một miền apex không bao giờ có thể mang lại…">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Tại sao thay đổi DNS của bạn không có hiệu quả: Loại ghi, TTL và Apex Limit",
+      "description": "A, AAAA, CNAME, MX, TXT và NS giải thích. Tại sao TTL phải được giảm trước khi một thay đổi có hiệu lực, và tại sao một miền apex không bao giờ có thể mang lại…",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-09-06",
+      "inLanguage": "vi",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/vi/blog/dns-record-types/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bài viết",
+          "item": "https://www.kineticlinks.net/vi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tại sao thay đổi DNS của bạn không có hiệu quả: Loại ghi, TTL và Apex Limit",
+          "item": "https://www.kineticlinks.net/vi/blog/dns-record-types/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/" aria-current="location">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/dns-record-types/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/dns-record-types/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/dns-record-types/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/dns-record-types/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/dns-record-types/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/dns-record-types/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/dns-record-types/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/blog/dns-record-types/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/dns-record-types/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/blog/">Bài viết</a>
+            <span>/</span>
+            <span class="current">DNS Records và TTL</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Tính năng của bản ghi (example)</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>2001:db8::10</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>Trang chủ » example.com</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 bài viết ”sectigo.com”</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAA quyết định CA nào có thể phát hành cho tên miền; không có tập hợp, không ai trong số họ có thể. Địa chỉ đến từ các ranh giới RFCs dự trữ cho tài liệu.</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Tại sao thay đổi DNS của bạn không có hiệu quả: Loại ghi, TTL và Apex Limit</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Quản lý Domain</span>
+                    <span>·</span>
+                    <time datetime="2026-09-06">6 tháng 9, 2026</time>
+                    <span>·</span>
+                    <span>9 phút đọc</span>
+                </div>
+                <p class="article-lead">“Các thay đổi DNS chưa được thực hiện – vẫn đang lan truyền, đúng không?” - Một nửa đúng, và nó ẩn nguyên nhân thực sự. Không có cơ chế nào trong DNS được gọi là phổ biến. <strong>Thay đổi mất thời gian bởi vì hồ sơ cũ vẫn được cache, và bao lâu nó vẫn được cache được đặt ra bởi TTL của riêng bạn.</strong> Điều này có nghĩa là một cái gì đó chống nhận thức: để làm cho một thay đổi có hiệu lực nhanh chóng, bạn hành động * trước khi* thực hiện nó. Điều này bao gồm sáu loại ghi, cách TTL thực sự nên được sử dụng, và giới hạn apex bạn không thể thiết kế xung quanh.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>6 bản ghi bạn sẽ thực sự sử dụng</h2>
+                <p>Có hàng chục loại ghi DNS; hoạt động hàng ngày liên quan đến khoảng sáu. Mỗi người trả lời một câu hỏi khác nhau: IP nào tên này chỉ ra, tên này là một alias cho tên khác, nơi mà mail cho tên miền này nên đi, và ai là thẩm quyền để trả lời các câu hỏi về nó.</p>
+                <p>Sự nhầm lẫn của các loại là nguồn lỗi phổ biến nhất, và các triệu chứng hiếm khi rõ ràng - viết một bản ghi A nơi một CNAME thuộc hoạt động hoàn hảo cho đến khi kết thúc khác thay đổi IP, mà có thể là vài tháng sau đó.</p>
+
+                <!-- Timeline table -->
+                <p>Bảng liệt kê tất cả sáu với lỗi mỗi người thường xuyên mời. Mục thứ ba là một trong những điều cần đọc.</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>loại</th>
+                                    <th>mục đích</th>
+                                    <th>Lỗi chung</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>A</td>
+                                    <td>Nhập tên vào địa chỉ IPv4</td>
+                                    <td>Mã hóa một hồ sơ A khi IP mục tiêu di chuyển</td>
+                                </tr>
+                                <tr class="">
+                                    <td>AAAA</td>
+                                    <td>Nhập tên vào địa chỉ IPv6</td>
+                                    <td>Chỉ đặt A, để lại người dùng IPv6 không thể tiếp cận bạn</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>CNAME</td>
+                                    <td>Tạo tên cho một alias cho một tên khác</td>
+                                    <td>Đặt một trong apex - Nghị định thư cấm nó</td>
+                                </tr>
+                                <tr class="">
+                                    <td>MX</td>
+                                    <td>Tên máy chủ email và ưu tiên của họ</td>
+                                    <td>Nhập một IP thay vì một tên chủ; chuyển đổi ưu tiên</td>
+                                </tr>
+
+                                <tr>
+                                    <td>TXT</td>
+                                    <td>Có dây xác minh (SPF, DKIM, ACME)</td>
+                                    <td>Nhiều hồ sơ SPF, phá vỡ xác thực</td>
+                                </tr>
+                                <tr>
+                                    <td>NS</td>
+                                    <td>Tên người được ủy quyền cho miền</td>
+                                    <td>Tạo NS ở cả registry và DNS host, xung đột</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>Sáu bản ghi DNS phổ biến và chế độ thất bại điển hình của họ. Mức giới hạn CNAME là mức giao thức và không thể được làm việc xung quanh.</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>Tại sao Apex không thể sử dụng CNAME</h2>
+                <p>Đây là những người bị hạn chế thường xuyên nhất, và đó không phải là một vấn đề cấu hình - đó là hành vi cụ thể:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Một CNAME không thể tồn tại với các hồ sơ khác</strong>
+                        <span>Thông số DNS yêu cầu rằng nếu một tên có CNAME, nó không thể có loại ghi khác với cùng tên. Quy tắc đó là đơn giản; vấn đề là cách nó đụng độ với những gì một domain apex nhất thiết có chứa.</span>
+                    </li>
+                    <li>
+                        <strong>Một apex nhất định có SOA và NS hồ sơ</strong>
+                        <span>Mỗi tên miền của APEX (<code>example.com</code> chính nó) phải mang lại các hồ sơ SOA và NS – đó là điều khiến nó hoàn toàn có thể giải quyết. Vì apex luôn có những, quy tắc trước đó có nghĩa là một CNAME không bao giờ có thể được thêm vào đó. Hai người không thể đồng tồn.</span>
+                    </li>
+                    <li>
+                        <strong>Vì vậy, chỉ ra một apex với một tên đòi hỏi một thay thế</strong>
+                        <span>Hầu hết các nhà cung cấp DNS cung cấp ALIAS, ANAME, hoặc ”CNAME flattening”: bên ngoài nó trông giống như một hồ sơ A, nhưng nhà cung cấp giải quyết tên mục tiêu sau các cảnh và trả về IP hiện tại của nó. Hiệu quả gần CNAME trong khi vẫn tuân thủ. Lưu ý đây là <strong>Không phải một tính năng tiêu chuẩn</strong> - tên và hành vi khác nhau theo nhà cung cấp, do đó kiểm tra lại khi chuyển đổi.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>TTL: Điều chỉnh nó trước khi thay đổi</h2>
+                <p>TTL (Time To Live) là cách bạn nói với mỗi giải quyết trên thế giới bao lâu hồ sơ này có thể được lưu trữ. Thiết lập 3600 và cho giờ tiếp theo, bất kỳ giải quyết nào đã được yêu cầu sẽ không hỏi lại - nó phục vụ câu trả lời được cache.</p>
+                <p>Vì vậy, khi một sự thay đổi dường như không có hiệu lực, nguyên nhân thường không phải là ”công trình mất thời gian”, đó là <strong>TTL của kỷ lục cũ đã không hết hạn</strong>. Và quan trọng: giảm TTL bây giờ là quá muộn, bởi vì các bộ giải quyết sao chép đang giữ đeo TTL mà đã có hiệu lực khi họ bắt nó.</p>
+
+                <aside class="callout">
+                    <p>Điều trị TTL như một cái gì đó để lên kế hoạch trước. Nếu một cuộc di cư đến, giảm TTL <strong>ít nhất một thời kỳ TTL cũ trước</strong> thay đổi (các câu 3600 xuống 300). Một khi các cache cũ đã hết hạn và mọi người đều giữ phiên bản TTL ngắn, thực hiện thay đổi thực tế - và bây giờ nó sẽ có hiệu lực trong năm phút. Tăng TTL một lần nữa khi mọi thứ ổn định, để tránh tải truy vấn không cần thiết.</p>
+                </aside>
+
+                <p>Về mặt hoạt động, các bản ghi hiếm khi thay đổi (MX, NS) có thể mang lại TTL dài hơn, trong khi các bản ghi bạn có thể cần chuyển đổi nhanh chóng (một bản ghi A ở nguồn gốc) là đáng để giữ ngắn. Đó là một giao dịch giữa sự ổn định và tính linh hoạt, không có câu trả lời đúng.</p>
+
+                <!-- Why manual fails -->
+                <h2>2 Lỗi thực tế trong TXT Records</h2>
+                <p>TXT là loại mù nhất, bởi vì đây là nơi tất cả các loại dữ liệu xác minh kết thúc: bằng chứng sở hữu miền, SPF, DKIM, DMARC, và các giá trị thử thách ACME DNS-01 được sử dụng trong tự động hóa chứng chỉ. Các định dạng khác nhau, tất cả chia sẻ một tên.</p>
+                <p>Cái cỏ đầu tiên là <strong>SPF phải là một kỷ lục duy nhất</strong>. Thêm một đầu vào SPF thứ hai cho một dịch vụ thư mới không có nghĩa là cả hai áp dụng - xác thực đơn giản là thất bại. Tất cả các nguồn thuộc về được kết hợp vào một kỷ lục. Thứ hai là điều <strong>Giấy chứng nhận xác thực TXT hồ sơ thay đổi thường xuyên</strong>Vì vậy, nếu không có API nhà cung cấp DNS, bạn không thể tự động hóa nó – và khi thời gian sống của chứng chỉ được rút ngắn, nó trở thành công việc thủ công nhiều lần một năm.</p>
+
+                <!-- How to respond -->
+                <h2>3 Quyết định thực tế</h2>
+                <p>Đặt chúng trước khi cấu hình bất cứ thứ gì:</p>
+
+                <h3>1. IP của mục tiêu sẽ thay đổi?</h3>
+                <p>Nếu muốn, hãy sử dụng CNAME chỉ định tên chủ của nhà cung cấp và cho phép họ quản lý IP; chỉ sử dụng hồ sơ A khi nó không. Điều này quan trọng nhất đối với CDN và máy cân bằng tải đám mây, IP của họ được dự kiến sẽ di chuyển - mã hóa một hồ sơ A khó có thể tạo ra một lỗi mà phát nổ vào một thời gian không thể đoán trước.</p>
+
+                <h3>2. Số lượng này sẽ thay đổi bao nhiêu lần?</h3>
+                <p>Điều này đặt ra TTL. Các bản ghi hiếm gặp có giá trị dài hơn (3600+); bất cứ điều gì bạn có thể cần phải chuyển đổi khẩn cấp sẽ mất một ngắn hơn (khoảng 300). Điểm là <strong>Đặt nó ngắn trước khi bạn cần nó ngắn</strong>Không phải trong vụ tai nạn.</p>
+
+                <h3>3. Ai là người có thẩm quyền cho lĩnh vực này?</h3>
+                <p>NS ghi lại quyết định ai trả lời các câu hỏi. Một sự lầm lẫn phổ biến: NS đã được chỉnh sửa một lần tại máy ghi và một lần nữa trong bảng điều khiển của nhà cung cấp DNS, để lại hai không phù hợp. Điều này có hiệu lực là bản sao của hồ sơ - bản sao được đặt tại hồ sơ của bạn. Điều này khó khăn nhất khi chuyển một tên miền hoặc chuyển đổi nhà cung cấp DNS.</p>
+
+                <!-- Checklist -->
+                <h2>3 điều cần kiểm tra trước khi thay đổi bất cứ điều gì</h2>
+                <p>Ba điều này tiết kiệm thời gian giải trí đáng kể:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Kiểm tra TTL hiện tại</strong>
+                        <span>Nó đặt ra thời gian chờ đợi tối đa của bạn. Nếu nó là 86400 (một ngày) và bạn không giảm nó trước, chuẩn bị để chờ đợi một ngày — tái cập trình duyệt sẽ không giúp.</span>
+                    </li>
+                    <li>
+                        <strong>Kiểm tra lớp nào bạn đang chỉnh sửa</strong>
+                        <span>Người đăng ký, DNS host và CDN có thể mỗi người có một bảng ”đặt cài đặt DNS”. Kiểm tra nơi NS điểm đầu tiên; chỉ có các cài đặt của nhà cung cấp có hiệu lực. Việc chỉnh sửa tại một nhà cung cấp không có thẩm quyền sẽ không mang lại kết quả bất kể bạn thử bao nhiêu lần.</span>
+                    </li>
+                    <li>
+                        <strong>Kiểm tra chống lại máy chủ ủy quyền</strong>
+                        <span><code>dig @authoritative-server name TYPE</code> truy vấn trực tiếp vào máy chủ ủy quyền, vượt qua mỗi cache, và ngay lập tức xác nhận liệu bản ghi chính nó có đúng không. Nếu câu trả lời có thẩm quyền là đúng nhưng ở nơi khác là không ổn định, bạn chỉ đang chờ đợi TTL.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>trong tổng kết</h2>
+                <p>Đợi cho một thay đổi DNS không phải là bí ẩn - chờ đợi là TTL bạn đặt. Khi điều đó rõ ràng, lệnh di cư đúng đắn được thực hiện như sau: <strong>giảm TTL, chờ một thời gian cũ, sau đó thực hiện thay đổi.</strong> Điều chỉnh TTL sau đó không làm gì cho sự thay đổi mà bạn đang thực hiện bây giờ.</p>
+                <p>Điều khác đáng để giữ lại là một apex không thể lấy CNAME. Đó là mức độ giao thức; ALIAS và các nhà cung cấp tính năng nổi bật là các công việc của riêng họ, không phải là tiêu chuẩn. Khi chọn một nhà cung cấp DNS, cả tính năng đó và khả năng sẵn dùng API – điều kiện tiên quyết cho tự động hóa chứng chỉ – đều đáng để xác nhận.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Nguồn</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener">IETF RFC 1034 - Tên miền: Khái niệm và tiện ích</a></li>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc2181" target="_blank" rel="noopener">IETF RFC 2181 - Sự rõ ràng về thông số DNS</a></li>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener">IETF RFC 7208 - Khung Chính sách Phát hành (SPF)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Dịch vụ & Reading</h2>
+                <p class="article-related-desc">Các trang này liên kết trực tiếp với chủ đề trên</p>
+                <div class="related-grid">
+                    <a href="/vi/blog/domain-name-guide/" class="related-card">
+                        <h3>Bạn không mua một Domain</h3>
+                        <p>Đổi lại giá, khóa chuyển giao và thời gian trả thù.</p>
+                    </a>
+                    <a href="/vi/blog/acme-challenge-types/" class="related-card">
+                        <h3>Chọn ACME Challenge</h3>
+                        <p>Tại sao một API DNS là điều kiện tiên quyết cho tự động hóa chứng chỉ.</p>
+                    </a>
+                    <a href="/vi/blog/domain-hijacking-protection/" class="related-card">
+                        <h3>Domain Hijacking Bảo vệ</h3>
+                        <p>Các hồ sơ NS thay đổi là một trong những dấu hiệu rõ ràng nhất của một vụ trộm.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Không có API DNS, Vì vậy các chứng chỉ được phục hồi bằng tay?</h2>
+                <p>Các nền tảng tự động hóa SSL của Kineticlinks kết hợp xác thực DNS với nhiều nút đẩy, vì vậy bản ghi TXT cho xác thực không phải là một bạn chỉnh sửa mỗi lần.</p>
+                <div class="hero-actions">
+                    <a href="/vi/ssl/" class="btn btn-primary">Khám phá nền tảng SSL</a>
+                    <a href="/vi/blog/" class="btn btn-secondary">Trở lại tất cả các bài viết</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/contact/">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

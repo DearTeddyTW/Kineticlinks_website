@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Domain Transfer Guide | Auth Codes, Timing & Zero Downtime</title>
+    <meta name="title" content="Domain Transfer Guide | Auth Codes, Timing & Zero Downtime">
+    <meta name="description" content="Transfers don't cause downtime: nameservers carry over untouched. Auth codes, the five-day auto-approval window, and the order to do things in.">
+    <meta name="keywords" content="domain transfer, EPP auth code, transfer registrar, domain transfer process, transfer lock, how long does a domain transfer take">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/en-sg/blog/domain-transfer-guide/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/domain-transfer-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/domain-transfer-guide/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/en-sg/blog/domain-transfer-guide/">
+    <meta property="og:title" content="Domain Transfer Guide | Auth Codes, Timing & Zero Downtime">
+    <meta property="og:description" content="Transfers don't cause downtime: nameservers carry over untouched. Auth codes, the five-day auto-approval window, and the order to do things in.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-08-27">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/en-sg/blog/domain-transfer-guide/">
+    <meta property="twitter:title" content="Domain Transfer Guide | Auth Codes, Timing & Zero Downtime">
+    <meta property="twitter:description" content="Transfers don't cause downtime: nameservers carry over untouched. Auth codes, the five-day auto-approval window, and the order to do things in.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Transferring a Domain Won't Take Your Site Down: Process, Auth Codes, and Timing",
+      "description": "Transfers don't cause downtime: nameservers carry over untouched. Auth codes, the five-day auto-approval window, and the order to do things in.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-08-27",
+      "dateModified": "2026-08-27",
+      "inLanguage": "en-SG",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/en-sg/blog/domain-transfer-guide/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.kineticlinks.net/en-sg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.kineticlinks.net/en-sg/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Transferring a Domain Won't Take Your Site Down: Process, Auth Codes, and Timing",
+          "item": "https://www.kineticlinks.net/en-sg/blog/domain-transfer-guide/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Main navigation">
+            <a href="/en-sg/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/en-sg/">Home</a>
+                <a href="/en-sg/products/">Products &amp; Tools</a>
+                <a href="/en-sg/blog/" aria-current="location">Blog</a>
+                <a href="/en-sg/about/">About</a>
+                <a href="/en-sg/contact/">Contact</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">English (Singapore) <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/domain-transfer-guide/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/domain-transfer-guide/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/domain-transfer-guide/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/domain-transfer-guide/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/domain-transfer-guide/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/domain-transfer-guide/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/domain-transfer-guide/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/domain-transfer-guide/" lang="en-SG" hreflang="en-SG" aria-current="page">English (Singapore)</a>
+                        <a href="/ms-my/blog/domain-transfer-guide/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Light mode" data-theme-dark="Dark mode" hidden>Light mode</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/en-sg/">Home</a>
+            <span>/</span>
+            <a href="/en-sg/blog/">Blog</a>
+            <span>/</span>
+            <span class="current">Domain Transfer Guide</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Record set (example)</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>2001:db8::10</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>www → example.com</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 issue &quot;sectigo.com&quot;</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAA decides which CA may issue for the domain; with none set, any of them may. Addresses come from the ranges RFCs reserve for documentation.</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Transferring a Domain Won't Take Your Site Down: Process, Auth Codes, and Timing</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Domain Management</span>
+                    <span>·</span>
+                    <time datetime="2026-08-27">August 27, 2026</time>
+                    <span>·</span>
+                    <span>8 min read</span>
+                </div>
+                <p class="article-lead">"I want to switch registrars but I'm worried the site will go down mid-transfer" is a common concern, and the reason many people tolerate poor service or steep renewal pricing. In practice a domain transfer does <strong>not</strong> touch your DNS — as long as you don't change nameservers yourself, your site and mail keep running throughout. What actually needs attention isn't downtime; it's timing and lock rules.</p>
+                <aside class="affiliate-note">This article contains affiliate links. If you register through a link here, Kineticlinks may earn a referral commission at no additional cost to you. This does not affect the technical content or recommendations — the caveats raised apply to every registrar equally.</aside>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>What a Transfer Actually Changes</h2>
+                <p>The fastest way to kill the downtime worry is to be clear about what a transfer actually touches. A domain's registration and its DNS resolution are separate things: the registrar handles the first (who owns this domain, who you pay), and the nameservers handle the second (which machine this domain points at).</p>
+                <p>A transfer only swaps the first one. Your nameserver settings carry over untouched, so site, mail, and certificate validation all keep working. The table below sets out exactly what changes and what doesn't.</p>
+
+                <!-- Timeline table -->
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>After transfer</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>Registrar</td>
+                                    <td>Changes</td>
+                                    <td>Billing, control panel, and support move to the new registrar</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>Nameservers / DNS</td>
+                                    <td>Unchanged</td>
+                                    <td>Unless you change them yourself, site and mail run throughout</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Expiry date</td>
+                                    <td>Extended by a year</td>
+                                    <td>Added to the existing expiry, not restarted from the transfer date</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Registrant details</td>
+                                    <td>Unchanged</td>
+                                    <td>Ownership isn't affected; the WHOIS registrant stays as it was</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>What a domain transfer changes and doesn't. Nearly all downtime fear comes from misreading the second row.</figcaption>
+                </figure>
+
+                <p>The one situation that does cause downtime is <strong>changing nameservers at the same time as transferring</strong>. Do those two things separately, a few days apart, and there is no interruption risk at all.</p>
+
+
+                <!-- Why -->
+                <h2>Three Things to Sort Out First</h2>
+                <p>A transfer stalls without any one of these, so confirm all three before starting:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>1. Remove the registrar lock</strong>
+                        <span>Turn off Registrar Lock (<code>clientTransferProhibited</code>) in your current registrar's control panel. This lock should normally stay on to prevent hijacking — you only lift it to transfer. Once removed, the WHOIS status shows <code>ok</code> or <code>clientTransferPeriod</code>.</span>
+                    </li>
+                    <li>
+                        <strong>2. Get the EPP auth code</strong>
+                        <span>The EPP code (also called an auth code or transfer key) is a string generated by your current registrar proving you're authorised to move the domain. Most registrars display it in the panel or email it to the admin address. Under ICANN rules the registrar must release it to you <strong>within five calendar days</strong> and may not stall without cause.</span>
+                    </li>
+                    <li>
+                        <strong>3. Confirm you can receive mail at the admin address</strong>
+                        <span>The confirmation email goes to the admin contact in WHOIS. If that mailbox is long abandoned — or worse, hosted on the very domain you're moving — you won't receive it and the transfer deadlocks. Update it to an address you actually use and that doesn't depend on this domain. Note that changing registrant details can trigger a 60-day lock, so do this <strong>well in advance</strong>.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>The Process and the Timing</h2>
+                <p>With the prerequisites in place the process is simple: order the transfer at the <strong>new</strong> registrar, enter the auth code, pay (a transfer usually costs the same as a one-year renewal), and wait for confirmation. The new registrar sends a confirmation email for you to approve, and your current registrar notifies you as well.</p>
+                <p>Then you wait. The losing registrar may release the domain immediately, completing the transfer in minutes. If it takes no action, ICANN rules mean the transfer <strong>auto-approves after five days</strong>. That waiting period is deliberate: it gives the genuine holder time to spot and stop an unauthorised transfer.</p>
+
+                <aside class="callout">
+                    <p>The practical implication: if your current registrar has no "approve" button, or you can't find it, just wait the five days — the transfer completes regardless, and chasing support won't speed it up. Conversely, if you receive a transfer notice you didn't initiate, those five days are your window to stop it, so log in to the current registrar and reject it immediately.</p>
+                </aside>
+
+                <p>Once complete, the new expiry is the old one plus a year. Note that some TLDs — country-code domains in particular — follow different rules, with their own timing and fees, so it's worth checking that TLD's policy before you start.</p>
+
+                <!-- Why manual fails -->
+                <h2>When Not to Transfer</h2>
+                <p>Three situations make a transfer fail or cost more. First, <strong>being inside a 60-day lock</strong>: within 60 days of initial registration, of a previous transfer, or of changing registrant details, the domain can't move. Second, <strong>being too close to expiry</strong>: a transfer takes days, and starting one a few days before expiry risks the domain lapsing mid-process, dropping you into renewal or even redemption.</p>
+                <p>Third, the domain <strong>already being in the grace or redemption period</strong>. Once the current registrar has begun deletion, it must restore the domain first (possibly for a redemption fee) before any transfer. So if you're planning to switch and expiry is close, the correct order is <strong>renew at the current registrar first, then transfer at your leisure</strong> — the transfer adds a year anyway, so nothing is wasted.</p>
+
+                <!-- How to respond -->
+                <h2>Three Habits That Keep You Online</h2>
+                <p>The transfer itself doesn't touch DNS, but these are worth doing anyway:</p>
+
+                <h3>1. Back up your DNS records first</h3>
+                <p>If you use your current registrar's own DNS service rather than an external provider, those records may not follow the domain across. Screenshot or export every A, CNAME, MX, and TXT record first so you can rebuild quickly if needed. On external DNS this doesn't apply at all.</p>
+
+                <h3>2. Don't change nameservers at the same time</h3>
+                <p>Transferring and changing DNS are independent operations — do them separately. Complete the transfer, confirm everything works for a few days, then change DNS if you still need to. Done together, any problem leaves you unable to tell which caused it.</p>
+
+                <h3>3. Keep access to the old registrar account</h3>
+                <p>Don't rush to close the old account once the transfer completes. Leave it for a few weeks in case you need to check historical settings or billing records. Deal with it after the new registrar has proven stable.</p>
+
+                <!-- Checklist -->
+                <h2>Pre-Transfer Checklist</h2>
+                <p>Before starting, confirm these three:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>You're not inside any lock period</strong>
+                        <span>Check the registration date, the date of any previous transfer, and whether registrant details changed recently. Any of those within 60 days blocks the move.</span>
+                    </li>
+                    <li>
+                        <strong>There's comfortable time before expiry</strong>
+                        <span>Leave at least 15 days of buffer. If expiry is close, renew first rather than risk lapsing mid-transfer.</span>
+                    </li>
+                    <li>
+                        <strong>The admin mailbox actually receives mail</strong>
+                        <span>Send yourself a test message. Check especially whether that mailbox is hosted on the domain you're about to move — that's the classic deadlock.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>In Summary</h2>
+                <p>A domain transfer is simpler than most people expect: unlock, get the auth code, order at the new registrar, wait up to five days. The site doesn't go down, because DNS was never part of the transfer. What genuinely needs care is the two timing issues — lock periods and expiry dates — and avoiding those makes the process near-foolproof.</p>
+                <p>If you're moving because renewals got expensive, remember to check the new registrar's <strong>standard renewal price</strong> rather than the first-year promotion. Our domain registration guide covers that in detail, and it applies equally after a transfer.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Sources</h3>
+                    <ul>
+                        <li><a href="https://www.icann.org/resources/pages/name-holder-faqs-2017-10-10-en" target="_blank" rel="noopener">ICANN — FAQs for Registrants: Transferring Your Domain Name</a></li>
+                        <li><a href="https://www.icann.org/resources/pages/about-transfer-policy-2017-10-10-en" target="_blank" rel="noopener">ICANN — 5 Things Every Domain Name Registrant Should Know About the Transfer Policy</a></li>
+                        <li><a href="https://www.namesilo.com/blog/en/domain-transfer/domain-transfer-epp-codes-locks-and-timing" target="_blank" rel="noopener">NameSilo — Domain Transfer: EPP Codes, Locks and Timing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Related Services & Reading</h2>
+                <p class="article-related-desc">These pages connect directly to the topic above</p>
+                <div class="related-grid">
+                    <a href="/en-sg/blog/domain-name-guide/" class="related-card">
+                        <h3>You Don't Buy a Domain, You Rent It</h3>
+                        <p>Read before transferring: renewal traps, the expiry lifecycle, and protective settings.</p>
+                    </a>
+                    <a href="/en-sg/ssl/" class="related-card">
+                        <h3>SSL Certificate Automation</h3>
+                        <p>If you're re-establishing certificate automation after a move, DNS API support is the deciding factor.</p>
+                    </a>
+                    <a href="/en-sg/cdn/" class="related-card">
+                        <h3>CDN Content Delivery Network</h3>
+                        <p>Acceleration and DDoS protection once the domain points at edge nodes.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Moving a Domain Elsewhere?</h2>
+                <p>Namecheap is a common destination for transfers. Check their standard renewal price and the TLD's transfer policy first — which is what this article recommends doing with any registrar.</p>
+                <div class="hero-actions">
+                    <a href="https://namecheap.pxf.io/zzD7Be" target="_blank" rel="sponsored noopener" class="btn btn-primary">View Namecheap</a>
+                    <a href="/en-sg/blog/" class="btn btn-secondary">Back to all articles</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Building the digital infrastructure of tomorrow.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/en-sg/cdn/">Content Delivery Network (CDN)</a>
+                    <a href="/en-sg/vps/">Virtual Private Server (VPS)</a>
+                    <a href="/en-sg/idc/">IDC Construction</a>
+                    <a href="/en-sg/cloud/">Public Cloud Solutions</a>
+                    <a href="/en-sg/ssl/">Automated SSL Platform</a>
+                    <a href="/en-sg/speedtest/">Global 3-Network Speed Test</a>
+                    <a href="/en-sg/icp-check/">Live ICP filing lookup</a>
+                    <a href="/en-sg/blog/">Blog</a>
+                    <a href="/en-sg/contact/">Contact</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>&copy; 2026 Kineticlinks. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

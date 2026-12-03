@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Kiểm thử độ chính xác của API tra cứu ICP</title>
+    <meta name="title" content="Kiểm thử độ chính xác của API tra cứu ICP">
+    <meta name="description" content="Mười mươi tên miền trạng thái được biết đến chạy chống lại một API tìm kiếm đăng ký ICP.">
+    <meta name="keywords" content="ICP file lookup, ICP file API, MIIT file check, ICP number lookup, beian lookup API, domain đã đăng ký">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/vi/blog/icp-lookup-api-accuracy/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/icp-lookup-api-accuracy/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/icp-lookup-api-accuracy/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/vi/blog/icp-lookup-api-accuracy/">
+    <meta property="og:title" content="Kiểm thử độ chính xác của API tra cứu ICP">
+    <meta property="og:description" content="Mười mươi tên miền trạng thái được biết đến chạy chống lại một API tìm kiếm đăng ký ICP.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-29">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/vi/blog/icp-lookup-api-accuracy/">
+    <meta property="twitter:title" content="Kiểm thử độ chính xác của API tra cứu ICP">
+    <meta property="twitter:description" content="Mười mươi tên miền trạng thái được biết đến chạy chống lại một API tìm kiếm đăng ký ICP.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Tìm Baidu không có nghĩa là tìm tên miền mà bạn quan tâm",
+      "description": "Mười mươi tên miền trạng thái được biết đến chạy chống lại một API tìm kiếm đăng ký ICP.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-29",
+      "dateModified": "2026-09-29",
+      "inLanguage": "vi",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/vi/blog/icp-lookup-api-accuracy/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://www.kineticlinks.net/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bài viết",
+          "item": "https://www.kineticlinks.net/vi/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tìm Baidu không có nghĩa là tìm tên miền mà bạn quan tâm",
+          "item": "https://www.kineticlinks.net/vi/blog/icp-lookup-api-accuracy/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Menu chính">
+            <a href="/vi/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/vi/">Trang chủ</a>
+                <a href="/vi/products/">Sản phẩm và công cụ</a>
+                <a href="/vi/blog/" aria-current="location">Bài viết</a>
+                <a href="/vi/about/">Giới thiệu</a>
+                <a href="/vi/contact/">Liên hệ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">Tiếng Việt <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/icp-lookup-api-accuracy/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/icp-lookup-api-accuracy/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/icp-lookup-api-accuracy/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/icp-lookup-api-accuracy/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/icp-lookup-api-accuracy/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/icp-lookup-api-accuracy/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/icp-lookup-api-accuracy/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+                        <a href="/en-sg/blog/icp-lookup-api-accuracy/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/icp-lookup-api-accuracy/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Chế độ sáng" data-theme-dark="Chế độ tối" hidden>Chế độ sáng</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/vi/">Trang chủ</a>
+            <span>/</span>
+            <a href="/vi/blog/">Bài viết</a>
+            <span>/</span>
+            <span class="current">Kiểm tra API Lookup</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Kết quả tìm kiếm (example)</div>
+            <div class="f-row"><span class="f-k">Domain Đề</span><span class="f-v"><code>example.com</code></span></div>
+            <div class="f-row"><span class="f-k">trạng thái</span><span class="f-v"><code>Không đăng ký</code></span></div>
+            <div class="f-row"><span class="f-k">Có thể giải quyết trong Trung Quốc</span><span class="f-v"><code>Không</code></span></div>
+        </div>
+        <figcaption>Một bản ghi liên kết các tài nguyên mà nó sử dụng, chứ không phải tên miền chính nó. Vì vậy, “để tên này có một bản ghi” là câu hỏi sai để bắt đầu từ. Giá trị ví dụ</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>Tìm Baidu không có nghĩa là tìm tên miền mà bạn quan tâm</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Trung Quốc Networking</span>
+                    <span>·</span>
+                    <time datetime="2026-09-29">29 tháng 9, 2026</time>
+                    <span>·</span>
+                    <span>9 phút đọc</span>
+                </div>
+                <p class="article-lead">Cách trực giác để kiểm tra xem một công cụ tìm kiếm ICP có hoạt động hay không là để ném <code>baidu.com</code> tại nó. Nó trở lại với số đăng ký, vì vậy công cụ trông tốt.</p>
+                <p class="article-lead">Thử nghiệm này hầu như không có quyền phân biệt. Tình huống mà bạn thực sự cần một trạng thái đăng ký - kích thước một miền đã đăng ký trước khi mua nó, xác nhận mối quan hệ lưu trữ vẫn hoạt động, kiểm tra những gì một đối tác nói với bạn - không bao giờ liên quan đến Baidu. Chúng liên quan đến các tên miền mà bạn chưa bao giờ nghe nói. Chúng tôi chạy 19 lĩnh vực trạng thái được biết đến thông qua hai công cụ, và việc tìm thấy nó đáng để viết không phải là một trong những lĩnh vực có bao phủ tốt hơn. Nó là <strong>chế độ thất bại mà im lặng viết dữ liệu sai vào cơ sở dữ liệu của bạn</strong>.</p>
+                <aside class="affiliate-note">Một trong những công cụ được so sánh ở đây là dịch vụ tìm kiếm đăng ký ICP Kineticlinks xây dựng và hoạt động, và chúng tôi thiết kế và chạy thử nghiệm của mình. Hãy coi đây là một phương pháp được công bố chứ không phải là một đánh giá trung lập. Mẫu, cuộc gọi và điểm kết thúc so sánh đều được mô tả dưới đây, vì vậy bạn có thể chạy lại nó với các miền mà trạng thái của họ bạn đã biết. Nếu kết quả của bạn khác nhau, chúng tôi muốn nghe về nó.</aside>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>19 Domains, 4 Thể loại</h2>
+                <p>Các mẫu được chia thành bốn nhóm, mỗi nhóm với một câu trả lời có thể được kiểm tra độc lập: <strong>10 tên miền mù quáng giữ các tài liệu hợp lệ</strong> (độ đăng ký và số đăng ký có thể xác minh chống lại hệ thống MIIT), <strong>một tên miền đã được đăng ký nhưng không còn là</strong>, <strong>5 trang web Trung Quốc</strong> (baidu, taobao, qq, zhihu, bilibili, số đăng ký của họ là công khai), và <strong>3 Domains mà chắc chắn không có đăng ký</strong> (google.com, github.com và kineticlinks.net của chúng tôi).</p>
+                <p>Ba cuối cùng là các kiểm soát ngược, và công việc của họ là để bắt được đoán – nếu một công cụ báo cáo chúng như đã đăng ký, những gì nó đang trở lại không phải là một kết quả tìm kiếm. Để so sánh, chúng tôi sử dụng một API tìm kiếm ICP công cộng, miễn phí, được gọi với khóa demo từ tài liệu của riêng mình. Cả hai công cụ đều thấy 19 tên miền tương tự.</p>
+
+                <!-- Timeline table -->
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Kineticlinks</th>
+                                    <th>Tính năng (free public API)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>Các tên miền mù, tất cả được đăng ký hợp lệ (10)</td>
+                                    <td class="num">10 / 10</td>
+                                    <td>1 chính xác; 8 báo cáo ”lookup thất bại hoặc không đăng ký”; 1 báo cáo thành công với ”lookup thất bại” như giá trị trường</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Trước đây đăng ký, bây giờ bị hủy (1)</td>
+                                    <td class="num">1 / 1</td>
+                                    <td>1 Đúng</td>
+                                </tr>
+                                <tr class="">
+                                    <td>Các trang web lớn của Trung Quốc (5)</td>
+                                    <td class="num">5 / 5</td>
+                                    <td>5 đúng, với phù hợp với số đăng ký và người đăng ký</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>Chắc chắn không được nhập (3, kiểm soát ngược)</td>
+                                    <td class="num">3 / 3</td>
+                                    <td>1 sai; 1 trả về lỗi có thể rút lại; 1 báo cáo như đã gửi</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>19 Domains cùng nhau thông qua cả hai công cụ. Dưới đây là loại mà hầu hết mọi người không bao giờ thử nghiệm.</figcaption>
+                </figure>
+
+                <p>Bắt đầu với dòng dưới. Hầu hết mọi người thử nghiệm một công cụ tìm kiếm bằng cách nuôi nó các tên miền có đăng ký, nhưng thể loại mà tiếp xúc với các vấn đề thường là kiểm soát ngược - đó là nơi câu trả lời đúng là ”không”.</p>
+
+
+                <!-- Why -->
+                <h2>3 phát hiện</h2>
+                <p>Ba điều trong dữ liệu này đáng để tách ra.</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Các nhóm thất bại trong thể loại duy nhất mà phân biệt đối xử</strong>
+                        <span>API so sánh đã có tất cả năm trang web lớn Trung Quốc, số đăng ký và tên đăng ký bao gồm - và nhận được một trong mười tên miền đăng ký tối tăm. Sự phân phối đó không phải là ngẫu nhiên. Nó nhấn mạnh về việc bao gồm: các miền phổ biến được chỉ định và duy trì, những miền không rõ ràng có thể chưa bao giờ nhập vào bộ dữ liệu. Các lĩnh vực mù quáng chính xác là những gì mọi người nhìn lên.</span>
+                    </li>
+                    <li>
+                        <strong>Báo cáo thành công, nhưng mỗi lĩnh vực nói ”lookup thất bại”</strong>
+                        <span>Một số truy vấn đã trở lại với HTTP 200 và một <code>code</code> 200 đồng, trong khi <code>icp</code>, <code>unit</code>, <code>domain</code> và <code>time</code> Mỗi người đều đặt vào dòng  truy vấn thất bại — “lookup failed”. Để gọi mã là một truy vấn thành công, và hai ký tự được lưu trữ như số đăng ký và tên đăng ký. Thật khó để nhận ra hơn một sai lầm rõ ràng.</span>
+                    </li>
+                    <li>
+                        <strong>cùng một tên miền cung cấp câu trả lời khác nhau tại các thời điểm khác nhau</strong>
+                        <span>Chúng tôi đã chạy bộ hai lần. Trong vòng đầu tiên <code>kineticlinks.net</code> trở lại với câu trả lời thành công nhưng không thành công được mô tả ở trên; trong lần thứ hai nó là đúng, và <code>google.com</code> và <code>0592tk.com</code> Thay vào đó, họ đã đưa ra phản ứng xấu. Hành vi là tạm thời, vì vậy đi qua một bài kiểm tra một lần không nói gì về cuộc gọi tiếp theo.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>Tại sao “sự thành công” nguy hiểm hơn thất bại</h2>
+                <p>Hãy hỏi API so sánh về <code>google.com</code> Và đây là một lần nữa - HTTP 200, <code>code</code> 200, một thành công tổng hợp hoàn hảo: <code>{"code": 200, "icp": "查询失败", "unit": "查询失败", "domain": "查询失败", "time": "查询失败"}</code></p>
+                <p><code>google.com</code> Chắc chắn không có ICP đăng ký. Nhưng không có gì trong câu trả lời đó nói rằng tìm kiếm thất bại: trạng thái là thành công và trường số gửi có giá trị. Mã viết như <code>if resp["icp"]: mark_as_filed()</code> - cách tự nhiên nhất để viết nó - đánh dấu google.com như đã đăng ký và lưu trữ ”lookup thất bại” như số đăng ký của nó.</p>
+
+                <aside class="callout">
+                    <p>Một API báo cáo thất bại dừng đường ống của bạn, và bạn sẽ tìm ra ngay lập tức. Một API báo cáo thành công với giá trị rác cho phép dữ liệu chảy sai vào cơ sở dữ liệu của bạn, báo cáo và quyết định của bạn, với không có gì biến đỏ ở bất cứ đâu.</p>
+                </aside>
+
+                <p>Hình thức phản ứng tương tự xuất hiện cho <code>0592tk.com</code> Một miền mà <strong>làm</strong> giữ một bản ghi hợp lệ. Vì vậy, giá trị trong trường đó không chứng minh sự hiện diện hay thiếu hụt của một bản ghi; nó chỉ đơn giản là một thông điệp lỗi chiếm một trường dữ liệu. Từ bên ngoài, hai tình huống ngược lại trông giống nhau. Đây không phải là vấn đề về tỷ lệ chính xác, đó là vấn đề về thiết kế phản ứng: lỗi không có cách nào để thể hiện bản thân. Bất kỳ API tìm kiếm nào cũng nên làm cho ”được định nghĩa”, ”không định nghĩa” và ”không thể nói cho bạn lần này” có thể phân biệt về mặt cấu trúc, hoặc người gọi không có gì để làm việc với.</p>
+
+                <!-- Why manual fails -->
+                <h2>Những gì bài kiểm tra này không chứng minh</h2>
+                <p>Mẫu là 19 miền, một công cụ so sánh, một điểm trong thời gian (Tháng 9 29, 2026). Điều này không đủ để xác định tính chính xác tổng thể của bất kỳ công cụ nào, và nó không nên được đọc như một quy tắc chung - đó là những gì đã xảy ra trong thử nghiệm này, không phải là kết luận ngành. Một số giới hạn cụ thể: các miền tối tăm tất cả đến từ một nguồn chứ không phải là một mẫu ngẫu nhiên, và so sánh sử dụng một điểm kết thúc miễn phí với một khóa demo được công bố, vì vậy một cấp độ trả tiền có thể thu hút dữ liệu hoàn toàn khác nhau. Chúng tôi cũng cố ý để lại tốc độ ra khỏi so sánh - rằng chìa khóa demo cho phép khoảng một truy vấn mỗi 20 giây, và chúng tôi làm chậm cuộc gọi của chúng tôi để tôn trọng nó, vì vậy trình bày thời gian đã bỏ qua như một kết quả hiệu suất sẽ là không công bằng.</p>
+                <p>Một điều khác cần phải nói rõ ràng: một trong những công cụ được thử nghiệm là của chúng tôi, và chúng tôi thiết kế và chạy thử nghiệm. Công cụ của chúng tôi đã có cùng một lớp vấn đề - trong các thử nghiệm trước đó nó trở lại <code>unknown</code> cho mỗi trang web lớn của Trung Quốc, và một chạy trước đó thất bại trong số lượng lớn dưới giới hạn tỷ lệ; cả hai được tìm thấy và cố định trong quá trình thử nghiệm này. Cuộc so sánh đầu tiên của chúng tôi cũng đã làm hỏng điểm cuối miễn phí đủ khó để kích hoạt giới hạn tỷ lệ, khiến nó chạy lỗi của chúng tôi, vì vậy chúng tôi đã bỏ qua nó và tái phát. Chúng tôi viết điều này xuống vì một so sánh chỉ cho thấy tác giả đánh giá các dấu hiệu đầy đủ không đáng để đọc. Phương pháp là phần đáng mất, không phải điểm số.</p>
+
+                <!-- How to respond -->
+                <h2>3 bước để kiểm tra một công cụ tìm kiếm cho chính mình</h2>
+                <p>Bất cứ công cụ nào bạn kết thúc với, ba bước này sẽ lọc ra những điều không thể sử dụng trước khi bạn kéo bất cứ thứ gì vào:</p>
+
+                <h3>1. Đặt các tên miền mờ và kiểm soát ngược trong mẫu</h3>
+                <p>Chỉ dùng các trang web được biết đến là không thử nghiệm. Tìm một vài miền mà trạng thái của bạn đã biết nhưng không ai nghe nói về, và thêm hai hoặc ba tên khác. <strong>Chắc chắn không có hồ sơ</strong>. Nhóm thứ hai bắt đầu đoán – nhiều vấn đề chỉ xuất hiện khi câu trả lời đúng là tiêu cực.</p>
+
+                <h3>2. Kiểm tra rằng ”lookup thất bại” và ”không đăng ký” có thể được phân biệt</h3>
+                <p>Hai người này có nghĩa là những điều ngược lại, nhưng rất nhiều APIs phá vỡ chúng thành một phản ứng. Thay vào đó, hãy cố ý gửi một tên miền không tồn tại, một dòng bị biến dạng hoặc một cuộc gọi trong khi tỷ lệ giới hạn, và xem những gì trở lại. Nếu văn bản lỗi có thể xuất hiện bên trong một trường dữ liệu, API không thể được kết nối trực tiếp vào bất cứ thứ gì viết vào một cơ sở dữ liệu.</p>
+
+                <h3>3. chạy cùng set hai lần</h3>
+                <p>Các phản ứng tạm thời không tốt không xuất hiện trong một hộp. Lại chạy lại cùng các miền sau khi một khoảng cách và so sánh hai bộ kết quả. Bất cứ nơi nào họ không đồng ý là một vấn đề bạn sẽ gặp trong sản xuất và chiến đấu để tái tạo.</p>
+
+                <!-- Checklist -->
+                <h2>3 câu hỏi cần đặt trước khi mua một API tìm kiếm</h2>
+                <p>Nếu bạn đang lưu trữ các tìm kiếm vào hệ thống của riêng bạn, ba điều này xác định xem bạn có thể tin tưởng nó hay không:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Dữ liệu trực tiếp hay snapshot</strong>
+                        <span>Hãy hỏi trực tiếp, và hỏi khoảng thời gian và bao phủ của snapshot. Điều này xác định xem các miền tối tăm có giải quyết hay không, và bao lâu một bản ghi bị bỏ qua sẽ mất để hiển thị.</span>
+                    </li>
+                    <li>
+                        <strong>Làm thế nào để phân biệt các thất bại từ ”không đăng ký”</strong>
+                        <span>Hãy nhìn vào cấu trúc phản ứng thực tế, không phải là câu nói trong tài liệu. Kiểm tra rằng các lỗi nhận được mã trạng thái hoặc trường của riêng họ thay vì được đóng gói vào trường số đăng ký.</span>
+                    </li>
+                    <li>
+                        <strong>Giới hạn tỷ lệ, quotas và hành vi timout</strong>
+                        <span>Những gì là mái nhà mỗi giây và hàng ngày, những gì trở lại khi bạn vượt quá chúng, và trên một thời gian upstream nó trả về một lỗi hoặc ”không đăng ký”. Đây là lần cuối cùng dễ dàng nhất để khám phá chỉ sau khi bạn sống.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>Trong tổng kết</h2>
+                <p>Phần của bài kiểm tra này đáng nhớ không phải là điểm, nó là hình thức thất bại: <strong>báo cáo thành công, trường có giá trị, giá trị là sai</strong>. Nó không tạo ra một ngoại lệ, vì vậy không ai nhận thấy, và nó yên tĩnh ghi lại ”những gì đã thất bại” như số đăng ký của một số miền. Tìm Baidu chứng minh rất ít; kiểm tra với các tên miền mà chắc chắn không có đăng ký cho bạn biết nhiều hơn về việc liệu một công cụ có thể được sử dụng hay không.</p>
+                <p>Tình trạng đăng ký không được xác định một khi bạn đã xem nó lên, hoặc - một nhà cung cấp lưu trữ rút truy cập, hoặc một đánh giá tuân thủ hủy hồ sơ, có thể làm cho nó biến mất mà không có cảnh báo. Nếu bạn đang đánh giá một tên miền đã đăng ký trước, hoặc truyền các tìm kiếm đăng ký vào dòng công việc của riêng bạn, hãy nói với chúng tôi những gì bạn đang làm việc với và chúng tôi sẽ xem xét nó với bạn.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Reference</h3>
+                    <ul>
+                        <li><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">MIIT - Hệ thống quản lý IP / IP Address / Domain Information Filing Management System</a></li>
+                        <li><a href="https://help.aliyun.com/zh/icp-filing/basic-icp-service/special-verification-of-icp-filing-information" target="_blank" rel="noopener">Alibaba Cloud – Kiểm tra đặc biệt thông tin đăng ký ICP</a></li>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc9457.html" target="_blank" rel="noopener">RFC 9457 - Thông tin về vấn đề cho HTTP APIs</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Đọc thêm và các dịch vụ liên quan</h2>
+                <p class="article-related-desc">liên quan trực tiếp đến chủ đề của trang này</p>
+                <div class="related-grid">
+                    <a href="/vi/blog/icp-filing-explained/" class="related-card">
+                        <h3>ICP file giải thích</h3>
+                        <p>Ai cần một, nó mất bao lâu, và làm thế nào giao dịch domain được đăng ký trước thực sự hoạt động.</p>
+                    </a>
+                    <a href="/vi/blog/icp-filing-cancelled/" class="related-card">
+                        <h3>Tại sao các bản ghi được hủy</h3>
+                        <p>Nguyên nhân thông thường không phải là một vi phạm, nó là thay đổi chủ sở hữu - không có cảnh báo nào.</p>
+                    </a>
+                    <a href="/vi/icp-check/" class="related-card">
+                        <h3>Live ICP file lookup</h3>
+                        <p>Kiểm tra MIIT đăng ký hợp lệ và chi tiết đăng ký trong một bước.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Bạn muốn chạy lại thử nghiệm này với tên miền của riêng bạn?</h2>
+                <p>Công cụ tìm kiếm đăng ký ICP mở để sử dụng trực tiếp - nhập một miền để xem trạng thái đăng ký MIIT hiện tại, số đăng ký và người đăng ký. Nếu bạn cần truy cập hàng qua một API, hãy gửi email cho chúng tôi với khối lượng dự kiến của bạn và sử dụng trường hợp.</p>
+                <div class="hero-actions">
+                    <a href="https://icp-check.kineticlinks.net/" target="_blank" rel="sponsored noopener" class="btn btn-primary">Kiểm tra tình trạng đăng ký ICP</a>
+                    <a href="/vi/blog/" class="btn btn-secondary">Trở lại tất cả các bài viết</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Hạ tầng cho các dịch vụ web xuyên biên giới.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/vi/cdn/">Mạng lưới giao hàng nội dung (CDN)</a>
+                    <a href="/vi/vps/">- Virtual Private Server (VPS) - Máy chủ tư nhân ảo</a>
+                    <a href="/vi/idc/">IDC xây dựng</a>
+                    <a href="/vi/cloud/">Giải pháp đám mây công cộng</a>
+                    <a href="/vi/ssl/">Tự động hóa chứng chỉ SSL</a>
+                    <a href="/vi/speedtest/">Đo tốc độ ba nhà mạng Trung Quốc</a>
+                    <a href="/vi/icp-check/">Tra cứu hồ sơ ICP</a>
+                    <a href="/vi/blog/">Bài viết</a>
+                    <a href="/vi/contact/">Liên hệ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

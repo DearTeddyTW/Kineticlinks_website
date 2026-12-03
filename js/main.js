@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = contactForm.querySelector('button[type="submit"]');
             const originalText = btn.textContent;
             
-            btn.textContent = '傳送中...';
+            btn.textContent = contactForm.dataset.sending;
             btn.style.opacity = '0.7';
             btn.disabled = true;
             
@@ -86,18 +86,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 
                 if (response.ok) {
-                    alert('感謝您的來信，我們將盡快與您聯繫！');
+                    alert(contactForm.dataset.success);
                     contactForm.reset();
                 } else {
                     const responseData = await response.json();
                     if (Object.hasOwn(responseData, 'errors')) {
                         alert(responseData["errors"].map(error => error["message"]).join(", "));
                     } else {
-                        alert('傳送失敗，請稍後再試或直接發送信件給我們。');
+                        alert(contactForm.dataset.failed);
                     }
                 }
             } catch (error) {
-                alert('網路錯誤，請稍後再試。');
+                alert(contactForm.dataset.networkError);
             } finally {
                 btn.textContent = originalText;
                 btn.style.opacity = '1';
@@ -155,9 +155,10 @@ document.querySelectorAll('.lang-switcher').forEach(sw => {
         }
     });
 
+    const withoutLocale = (path) => path.replace(/^\/[a-z]{2}(?:-[a-z]{2})?\//i, '/');
     const pageType = location.pathname.includes('/blog/')
         ? (location.pathname.split('/blog/')[1] ? 'article' : 'blog_index')
-        : (location.pathname.replace(/^\/(en|zh-cn)\//, '/').replace(/\//g, '') || 'home');
+        : (withoutLocale(location.pathname).replace(/\//g, '') || 'home');
 
     document.addEventListener('click', (e) => {
         const a = e.target.closest('a');
@@ -169,14 +170,14 @@ document.querySelectorAll('.lang-switcher').forEach(sw => {
             send('platform_click', { platform: href.split('//')[1].split('.')[0], from: pageType });
         } else if (href.includes('t.me/')) {
             send('telegram_click', { from: pageType });
-        } else if (/^\/(en\/|zh-cn\/)?(ssl|speedtest|cdn|vps|idc|cloud)\/$/.test(href)) {
+        } else if (/^\/(ssl|speedtest|cdn|vps|idc|cloud)\/$/.test(withoutLocale(href))) {
             // 導向服務或平台頁。位置要分開記：內文連結、延伸閱讀卡片與
             // 文末 CTA 的效果差很多，混在一起就看不出哪個placement有用。
             const placement = a.closest('.article-body') ? 'body'
                 : a.closest('.related-grid') ? 'related'
                 : a.classList.contains('btn-primary') ? 'cta'
                 : a.closest('footer') ? 'footer' : 'other';
-            send('service_click', { target: href.replace(/^\/(en|zh-cn)\//, '/'), placement: placement, from: pageType });
+            send('service_click', { target: withoutLocale(href), placement: placement, from: pageType });
         } else if (href.startsWith('http') && a.rel && a.rel.includes('sponsored')) {
             send('affiliate_click', { from: pageType });
         }

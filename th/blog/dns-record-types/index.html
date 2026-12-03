@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>ประเภทบันทึก DNS และ TTL หมายเหตุว่าทําไมการเปลี่ยนแปลงไม่ส่งผล</title>
+    <meta name="title" content="ประเภทบันทึก DNS และ TTL หมายเหตุว่าทําไมการเปลี่ยนแปลงไม่ส่งผล">
+    <meta name="description" content="A, AAAA, CNAME, MX, TXT และ NS แอธิบาย ทําไม TTL จะต้องลดลงก่อนการเปลี่ยนแปลงจะเกิดขึ้นและทําไมโดเมน apex ไม่สามารถมีบันทึก CNAME">
+    <meta name="keywords" content="การบันทึก DNS, A record, CNAME, MX, TXT, NS, TTL, การแพร่กระจาย DNS, apex CNAME, ALIAS record">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/th/blog/dns-record-types/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/dns-record-types/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/dns-record-types/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/th/blog/dns-record-types/">
+    <meta property="og:title" content="ประเภทบันทึก DNS และ TTL หมายเหตุว่าทําไมการเปลี่ยนแปลงไม่ส่งผล">
+    <meta property="og:description" content="A, AAAA, CNAME, MX, TXT และ NS แอธิบาย ทําไม TTL จะต้องลดลงก่อนการเปลี่ยนแปลงจะเกิดขึ้นและทําไมโดเมน apex ไม่สามารถมีบันทึก CNAME">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-09-06">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/th/blog/dns-record-types/">
+    <meta property="twitter:title" content="ประเภทบันทึก DNS และ TTL หมายเหตุว่าทําไมการเปลี่ยนแปลงไม่ส่งผล">
+    <meta property="twitter:description" content="A, AAAA, CNAME, MX, TXT และ NS แอธิบาย ทําไม TTL จะต้องลดลงก่อนการเปลี่ยนแปลงจะเกิดขึ้นและทําไมโดเมน apex ไม่สามารถมีบันทึก CNAME">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "ทําไมการเปลี่ยนแปลง DNS ของคุณไม่ได้รับผล: ประเภทบันทึก TTL และ Apex Limit",
+      "description": "A, AAAA, CNAME, MX, TXT และ NS แอธิบาย ทําไม TTL จะต้องลดลงก่อนการเปลี่ยนแปลงจะเกิดขึ้นและทําไมโดเมน apex ไม่สามารถมีบันทึก CNAME",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-09-06",
+      "inLanguage": "th",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/th/blog/dns-record-types/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "หน้าแรก",
+          "item": "https://www.kineticlinks.net/th/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "บทความ",
+          "item": "https://www.kineticlinks.net/th/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ทําไมการเปลี่ยนแปลง DNS ของคุณไม่ได้รับผล: ประเภทบันทึก TTL และ Apex Limit",
+          "item": "https://www.kineticlinks.net/th/blog/dns-record-types/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="เมนูหลัก">
+            <a href="/th/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/th/">หน้าแรก</a>
+                <a href="/th/products/">ผลิตภัณฑ์และเครื่องมือ</a>
+                <a href="/th/blog/" aria-current="location">บทความ</a>
+                <a href="/th/about/">เกี่ยวกับเรา</a>
+                <a href="/th/contact/">ติดต่อเรา</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">ไทย <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/dns-record-types/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/dns-record-types/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/dns-record-types/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/dns-record-types/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/dns-record-types/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/dns-record-types/" lang="th" hreflang="th" aria-current="page">ไทย</a>
+                        <a href="/vi/blog/dns-record-types/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/dns-record-types/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/dns-record-types/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="โหมดสว่าง" data-theme-dark="โหมดมืด" hidden>โหมดสว่าง</button>
+                <button class="mobile-menu-btn" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/th/">หน้าแรก</a>
+            <span>/</span>
+            <a href="/th/blog/">บทความ</a>
+            <span>/</span>
+            <span class="current">การบันทึก DNS และ TTL</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">ชุดบันทึก (ตัวอย่าง)</div>
+            <div class="f-row"><span class="f-k">A</span><span class="f-v"><code>203.0.113.10</code></span></div>
+            <div class="f-row"><span class="f-k">AAAA</span><span class="f-v"><code>2001:db8::10</code></span></div>
+            <div class="f-row"><span class="f-k">CNAME</span><span class="f-v"><code>www → ตัวอย่าง.com</code></span></div>
+            <div class="f-row"><span class="f-k">CAA</span><span class="f-v"><code>0 ครั้งที่เข้าดู ”sectigo.com”</code></span></div>
+            <div class="f-row"><span class="f-k">TTL</span><span class="f-v"><code>300</code></span></div>
+        </div>
+        <figcaption>CAA จะตัดสินใจว่า CA สามารถส่งสําหรับโดเมนใด ๆ กับชุดใด ๆ ไม่สามารถ ที่อยู่มาจาก RFCs เก็บสําหรับเอกสาร</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>ทําไมการเปลี่ยนแปลง DNS ของคุณไม่ได้รับผล: ประเภทบันทึก TTL และ Apex Limit</h1>
+                <div class="article-meta">
+                    <span class="a-cat">การจัดการโดเมน</span>
+                    <span>·</span>
+                    <time datetime="2026-09-06">6 กันยายน 2026</time>
+                    <span>·</span>
+                    <span>ใช้เวลาอ่าน 9 นาที</span>
+                </div>
+                <p class="article-lead">”การเปลี่ยนแปลง DNS ไม่ได้ใช้แล้ว - ยังคงแพร่กระจายไม่?” นึ่งจริงและมันซ่อนสาเหตุจริง ไม่มีกลไกใน DNS ที่เรียกว่าการแพร่กระจาย <strong>การเปลี่ยนแปลงใช้เวลาเพราะบันทึกเก่ายังคงถูกซ่อนอยู่และระยะเวลาที่ยังคงซ่อนอยู่จะกําหนดโดย TTL ของคุณเอง</strong> ซึ่งหมายความว่าสิ่งบางอย่างที่ต้านอนุมัติ: เพื่อให้การเปลี่ยนแปลงมีผลได้อย่างรวดเร็วคุณดําเนินการ *ก่อน* ทํามัน นี่ครอบคลุมหกประเภทการบันทึกวิธีการ TTL จะใช้ในความเป็นจริงและข้อ จํากัด apex ที่คุณไม่สามารถออกแบบรอบ ๆ</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>สี่บันทึกที่คุณจะใช้ในความเป็นจริง</h2>
+                <p>มีหลายสิบประเภทบันทึก DNS; การดําเนินการทุกวันเกี่ยวข้องกับประมาณหก ทุกคนตอบคําถามที่แตกต่างกัน: IP ที่ชื่อนี้หมายถึงคือชื่อนี้เป็นชื่อที่เรียกว่าอีกแห่งหนึ่งที่ควรส่งอีเมลสําหรับโดเมนนี้ไปและผู้ที่มีอํานาจในการตอบคําถามเกี่ยวกับมัน</p>
+                <p>การผสมผสานประเภทเป็นแหล่งผิดพลาดที่พบมากที่สุดและอาการไม่ค่อยเห็นได้ชัด - เขียนบันทึก A ที่ CNAME ที่อยู่ในทํางานอย่างสมบูรณ์แบบจนกว่าปลายอื่น ๆ เปลี่ยน IP ซึ่งอาจจะเป็นเดือนหลังจากนั้น</p>
+
+                <!-- Timeline table -->
+                <p>ตารางรายการทั้งหมดหกด้วยข้อผิดพลาดแต่ละคนมักจะนําไปสู่ หลักฐานที่สามคือหนึ่งที่จะอ่าน</p>
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ประเภท</th>
+                                    <th>เป้าหมาย</th>
+                                    <th>ข้อผิดพลาดทั่วไป</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>A</td>
+                                    <td>ระบุชื่อที่อยู่ IPv4</td>
+                                    <td>การเข้ารหัสหนักของบันทึก A เมื่อ IP ของเป้าหมายเคลื่อนย้าย</td>
+                                </tr>
+                                <tr class="">
+                                    <td>AAAA</td>
+                                    <td>ระบุชื่อในที่อยู่ IPv6</td>
+                                    <td>การตั้งค่า A เท่านั้นทําให้ผู้ใช้ IPv6 ไม่สามารถเข้าถึงคุณได้</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>CNAME</td>
+                                    <td>ทําให้ชื่อเป็น alias สําหรับชื่ออื่น</td>
+                                    <td>การวางหนึ่งใน apex - โปรโตคอลที่禁止</td>
+                                </tr>
+                                <tr class="">
+                                    <td>MX</td>
+                                    <td>ชื่อเซิร์ฟเวอร์อีเมลและความสําคัญของพวกเขา</td>
+                                    <td>การเข้าสู่ IP แทนชื่อโฮสต์; การเปลี่ยนความสําคัญ</td>
+                                </tr>
+
+                                <tr>
+                                    <td>TXT</td>
+                                    <td>มีสายการตรวจสอบ (SPF, DKIM, ACME)</td>
+                                    <td>รายชื่อ SPF มากมายซึ่งละลายการรับรอง</td>
+                                </tr>
+                                <tr>
+                                    <td>NS</td>
+                                    <td>ชื่อที่เป็นผู้รับอนุญาตสําหรับโดเมน</td>
+                                    <td>การแก้ไข NS ในทั้งผู้เข้าสู่ระบบและโฮสต์ DNS, การขัดแย้ง</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>สองบันทึก DNS ที่พบและโหมดความล้มเหลวที่กําหนดเอง ข้อ จํากัด CNAME เป็นระดับโปรโตคอลและไม่สามารถทํางานรอบ ๆ</figcaption>
+                </figure>
+
+
+
+                <!-- Why -->
+                <h2>ทําไม Apex ไม่สามารถใช้ CNAME</h2>
+                <p>นี่คือคนที่ถูก จํากัด ที่พบมากที่สุดและมันไม่ใช่ปัญหาการกําหนดค่า - มันเป็นพฤติกรรมที่ระบุ:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>CNAME ไม่สามารถร่วมกันกับบันทึกอื่น ๆ</strong>
+                        <span>ข้อมูลจําเพาะ DNS ต้องการว่าถ้าชื่อมี CNAME มันไม่สามารถมีประเภทบันทึกอื่น ๆ ที่ชื่อเดียวกัน กฎนั้นเองง่ายปัญหาคือวิธีที่มันเข้ากันกับสิ่งที่โดเมน apex จําเป็นต้องมี</span>
+                    </li>
+                    <li>
+                        <strong>A apex ไม่จําเป็นต้องมี SOA และ NS ไฟล์</strong>
+                        <span>การปรับแต่งของแต่ละโดเมน (<code>example.com</code> ตัวเธอเอง) ต้องมี SOA และ NS ไฟล์ - นี่คือสิ่งที่ทําให้มันสามารถแก้ไขได้ เนื่องจากแอปเปิ้ลมีอยู่เสมอกฎก่อนหน้านี้หมายความว่า CNAME ไม่สามารถเพิ่มได้ ทั้งสองไม่สามารถมีอยู่ร่วมกันได้</span>
+                    </li>
+                    <li>
+                        <strong>ดังนั้นการระบุแอปเปิ้ลในชื่อต้องการทางเลือก</strong>
+                        <span>ผู้ให้บริการ DNS ส่วนใหญ่มี ALIAS, ANAME หรือ ”CNAME flattening” - โดยภายนอกมันดูเหมือนเป็น A record แต่ผู้ให้บริการแก้ชื่อเป้าหมายด้านหลังของสถานการณ์และคืน IP ของมันปัจจุบัน ผลกระทบจะใกล้เคียงกับ CNAME ในขณะที่ยังคงปฏิบัติตาม หมายเหตุนี้คือ <strong>ไม่ใช่คุณสมบัติมาตรฐาน</strong> — ชื่อและพฤติกรรมแตกต่างกันในแต่ละผู้ให้บริการดังนั้นตรวจสอบอีกครั้งเมื่อเปลี่ยน</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>TTL: ปรับแต่งก่อนการเปลี่ยนแปลง</h2>
+                <p>TTL (Time To Live) เป็นวิธีที่คุณบอกทุกตัวแก้ปัญหาในโลกว่าระยะเวลานี้สามารถถูกบันทึกไว้ ตั้ง 3600 และสําหรับชั่วโมงต่อไปใด ๆ โซลูชันที่ถามแล้วจะไม่ถามอีกครั้ง - มันให้บริการคําตอบที่ซ่อนอยู่</p>
+                <p>ดังนั้นเมื่อการเปลี่ยนแปลงไม่ปรากฏขึ้นที่จะมีผลเหตุผลโดยทั่วไปไม่ได้เป็น ”การส่งเสริมใช้เวลา” มันคือว่า <strong>TTL ของบันทึกเก่าไม่ได้สิ้นสุด</strong>. และที่สําคัญ: ลด TTL ตอนนี้ก็ช้าเกินไปเพราะตัวแก้ปัญหาคัดลอกจะถือได้ TTL ที่มีผลเมื่อพวกเขาจับมัน</p>
+
+                <aside class="callout">
+                    <p>การรักษา TTL เป็นสิ่งที่ต้องวางแผนไปข้างหน้า หากการย้ายเข้าถึงลด TTL <strong>至少 1 ปี TTL ก่อน</strong> การเปลี่ยนแปลง (พูด 3600 ลงไป 300) เมื่อ cache เก่าหมดอายุและทุกคนถือรุ่น TTL ตั้นให้ทําการเปลี่ยนแปลงจริง - และตอนนี้มันจะเกิดขึ้นในเวลาห้านาที เพิ่ม TTL อีกครั้งเมื่อสิ่งมีเสถียรเพื่อหลีกเลี่ยงโหลดการสอบถามที่ไม่จําเป็น</p>
+                </aside>
+
+                <p>ในทางปฏิบัติการบันทึกที่เปลี่ยนแปลงอย่างน้อย (MX, NS) สามารถนํา TTLs ยาวในขณะที่บันทึกที่คุณอาจต้องเปลี่ยนในความเร็ว (บันทึก A ที่จุดเริ่มต้น) ค่าใช้จ่ายในการเก็บรั้น มันเป็นข้อต่อระหว่างความเสถียรและความยืดหยุ่นโดยไม่มีคําตอบที่ถูกต้องเดียว</p>
+
+                <!-- Why manual fails -->
+                <h2>สองช่องทางปฏิบัติใน TXT Records</h2>
+                <p>TXT เป็นประเภทที่ใหญ่ที่สุดเพราะมันเป็นสถานที่ที่ทุกชนิดของข้อมูลการตรวจสอบสิ้นสุด: การรับรองการครอบครองโดเมน SPF, DKIM, DMARC และ ACME DNS-01 หมายเลขที่กําหนดใช้ในการอัตโนมัติใบรับรอง รูปแบบที่แตกต่างกันทั้งหมดแบ่งปันชื่อเดียว</p>
+                <p>หลักการแรกคือ <strong>SPF จะต้องเป็นรายชื่อเดียว</strong>. เพิ่มรายชื่อ SPF ที่สองสําหรับบริการอีเมลใหม่ไม่หมายความว่าทั้งสองจะใช้ - การรับรองเพียงแค่ล้มเหลว วัตถุทั้งหมดรวมอยู่ในรายชื่อเดียว ประการที่สองคือ <strong>การรับรองการรับรอง TXT รายชื่อจะเปลี่ยนแปลงอย่างแพร่หลาย</strong>ดังนั้นโดยไม่ต้องใช้ API ของผู้ให้บริการ DNS คุณไม่สามารถอัตโนมัติได้ และตามอายุการใช้งานของใบรับรองจะสั้นลงซึ่งจะกลายเป็นงานมือหลายครั้งต่อปี</p>
+
+                <!-- How to respond -->
+                <h2>สามประการปฏิบัติ</h2>
+                <p>ติดตั้งเหล่านี้ก่อนการกําหนดค่าอะไร:</p>
+
+                <h3>1. IP ของเป้าหมายจะเปลี่ยนแปลงหรือไม่</h3>
+                <p>หากต้องการใช้ CNAME ที่หมายถึงชื่อโฮสต์ของผู้ให้บริการและให้พวกเขาจัดการ IP; ใช้บันทึก Aเท่านั้นเมื่อไม่ สิ่งนี้เป็นสิ่งสําคัญมากสําหรับ CDN และ Cloud Load Balancers ซึ่ง IPs จะคาดว่าจะย้าย - การเข้ารหัสอย่างหนัก A Record ที่มันทําให้เกิดข้อผิดพลาดที่ระเบิดในเวลาที่ไม่คาดคิด</p>
+
+                <h3>2. บ่อยครั้งที่การเปลี่ยนแปลงรายชื่อนี้จะเปลี่ยนแปลงอย่างไร</h3>
+                <p>นี่คือสิ่งที่กําหนด TTL บันทึกที่สัมผัสน้อยใช้ค่าที่ยาวนาน (3600+) สิ่งที่คุณอาจต้องเปลี่ยนอย่างรวดเร็วใช้ค่าที่สั้นขึ้น (ประมาณ 300) จุดหมายคือ <strong>ปรับแต่งสั้นก่อนที่คุณต้องการสั้น</strong>ไม่ใช่ในช่วงเหตุการณ์</p>
+
+                <h3>3. ผู้ที่เป็นผู้รับผิดชอบสําหรับโดเมนนี้</h3>
+                <p>NS records จะตัดสินใจว่าใครตอบคําถาม ข้อผิดพลาดทั่วไป: NS ไฟล์ที่แก้ไขครั้งหนึ่งในผู้จัดจําหน่ายและอีกครั้งในแผงผู้ให้บริการ DNS ซึ่งทําให้ทั้งสองไม่สม่ําเสมอ สิ่งที่เกิดขึ้นคือสําเนาของบันทึก - ที่กําหนดไว้ในบันทึกของคุณ นี้บิดยากที่สุดเมื่อถ่ายโอนโดเมนหรือเปลี่ยนผู้ให้บริการ DNS</p>
+
+                <!-- Checklist -->
+                <h2>3 สิ่งที่ต้องตรวจสอบก่อนที่จะเปลี่ยนอะไร</h2>
+                <p>สามเหล่านี้ช่วยประหยัดเวลาการลบอย่างมาก:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>ตรวจสอบ TTL ปัจจุบัน</strong>
+                        <span>มันกําหนดการรอสูงสุดของคุณ หากมันเป็น 86400 (วัน) และคุณไม่ได้ลดลงในอนาคตเตรียมที่จะรอวัน — มากกว่าครั้งที่ทําความสะอาดเบราว์เซอร์จะไม่ช่วย</span>
+                    </li>
+                    <li>
+                        <strong>ตรวจสอบชั้นที่คุณแก้ไข</strong>
+                        <span>ผู้ลงทะเบียนโฮสต์ DNS และ CDN สามารถนําเสนอแผง ”ตั้งค่า DNS” แต่ละคน ตรวจสอบที่ NS จุดแรกเท่านั้นที่การตั้งค่าของผู้ให้บริการจะมีผล การแก้ไขที่ผู้ให้บริการที่ไม่เป็นอํานาจไม่ได้ส่งผลไม่ว่าคุณพยายามหลายครั้ง</span>
+                    </li>
+                    <li>
+                        <strong>ตรวจสอบกับเซิร์ฟเวอร์ที่รับรอง</strong>
+                        <span><code>dig @authoritative-server name TYPE</code> ค้นหาเซิร์ฟเวอร์ที่รับรองโดยตรงผ่านการเก็บข้อมูลแต่ละ cache และยืนยันทันทีว่าบันทึกนั้นถูกต้องหรือไม่ หากคําตอบที่รับรองถูกต้อง แต่ที่อื่น ๆ เป็นสแตนเลสคุณเพียงแค่รอ TTL</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>ในคํานวณ</h2>
+                <p>การรอการเปลี่ยนแปลง DNS ไม่เป็นความลับ - การรอคือ TTL ที่คุณตั้งค่า เมื่อมันชัดเจนแล้วคําสั่งการย้ายที่ถูกต้องจะทําตาม: <strong>ลด TTL, รอระยะเวลาเก่าแล้วทําการเปลี่ยนแปลง</strong> การปรับ TTL จากนั้นไม่ได้ทําอะไรสําหรับการเปลี่ยนแปลงที่คุณกําลังทําในขณะนี้</p>
+                <p>สิ่งอื่นที่ควรเก็บไว้คือ apex ไม่สามารถใช้ CNAME นี่คือระดับโปรโตคอล ผู้ให้บริการของ ALIAS และคุณสมบัติที่ให้มีประสิทธิภาพเป็นงานทํางานของตัวเองไม่ใช่มาตรฐาน เมื่อเลือกผู้ให้บริการ DNS ทั้งคุณสมบัติและความพร้อมใช้งาน API - ข้อกําหนดสําหรับการอัตโนมัติใบรับรอง - ก็คุ้มค่าที่จะยืนยัน</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>หลักสูตร</h3>
+                    <ul>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener">IETF RFC 1034 - ชื่อโดเมน: แนวคิดและเครื่องมือ</a></li>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc2181" target="_blank" rel="noopener">IETF RFC 2181 — คําอธิบายเกี่ยวกับข้อกําหนด DNS</a></li>
+                        <li><a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener">IETF RFC 7208 - หลักการนโยบายผู้ส่ง (SPF)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>บริการที่เกี่ยวข้องและอ่าน</h2>
+                <p class="article-related-desc">หน้าเหล่านี้เชื่อมต่อโดยตรงกับหัวข้อด้านบน</p>
+                <div class="related-grid">
+                    <a href="/th/blog/domain-name-guide/" class="related-card">
+                        <h3>คุณไม่ซื้อโดเมน</h3>
+                        <p>การปรับปรุงราคาล็อคการถ่ายโอนและระยะเวลาการคืนเงิน</p>
+                    </a>
+                    <a href="/th/blog/acme-challenge-types/" class="related-card">
+                        <h3>การเลือก ACME Challenge</h3>
+                        <p>ทําไม API DNS เป็นข้อกําหนดที่จําเป็นสําหรับการอัตโนมัติใบรับรอง</p>
+                    </a>
+                    <a href="/th/blog/domain-hijacking-protection/" class="related-card">
+                        <h3>การป้องกันโดเมน</h3>
+                        <p>การเปลี่ยนแปลงบันทึก NS เป็นหนึ่งในสัญญาณที่ชัดเจนที่สุดของการลอก</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>ไม่มี API DNS ดังนั้นใบรับรองจะได้รับการปรับปรุงด้วยมือหรือไม่</h2>
+                <p>พื้นที่การอัตโนมัติของ Kineticlinks SSL รวมการรับรอง DNS กับการกดหลายแกนดังนั้นบันทึก TXT สําหรับการรับรองไม่ใช่หนึ่งที่คุณแก้ไขทุกครั้ง</p>
+                <div class="hero-actions">
+                    <a href="/th/ssl/" class="btn btn-primary">ค้นหาแพลตฟอร์ม SSL</a>
+                    <a href="/th/blog/" class="btn btn-secondary">กลับไปบทความทั้งหมด</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>โครงสร้างพื้นฐานสำหรับการให้บริการเว็บไซต์</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/th/cdn/">เครือข่ายการส่งมอบเนื้อหา (CDN)</a>
+                    <a href="/th/vps/">เซิร์ฟเวอร์ส่วนตัวเสมือน (VPS)</a>
+                    <a href="/th/idc/">การก่อสร้าง IDC</a>
+                    <a href="/th/cloud/">โซลูชั่น Cloud Public</a>
+                    <a href="/th/ssl/">จัดการใบรับรอง SSL อัตโนมัติ</a>
+                    <a href="/th/speedtest/">ทดสอบเครือข่ายจีน 3 ค่าย</a>
+                    <a href="/th/icp-check/">ตรวจสอบการจดทะเบียน ICP</a>
+                    <a href="/th/blog/">บทความ</a>
+                    <a href="/th/contact/">ติดต่อเรา</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. สงวนลิขสิทธิ์</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

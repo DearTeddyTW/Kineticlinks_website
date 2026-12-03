@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>SSL Lifetimes Cut to 200 Days | 2026 Schedule & Guide</title>
+    <meta name="title" content="SSL Lifetimes Cut to 200 Days | 2026 Schedule & Guide">
+    <meta name="description" content="TLS certificate lifetimes fall to 200 days in 2026, 100 in 2027 and 47 by 2029. What the schedule means for renewal frequency and manual processes.">
+    <meta name="keywords" content="SSL certificate lifetime, certificate validity reduction, 200 day certificates, 47 day certificates, SC-081, ACME protocol, automatic certificate renewal, SSL certificate management">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/en-sg/blog/ssl-certificate-validity-200-days/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/ssl-certificate-validity-200-days/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/ssl-certificate-validity-200-days/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.kineticlinks.net/en-sg/blog/ssl-certificate-validity-200-days/">
+    <meta property="og:title" content="SSL Lifetimes Cut to 200 Days | 2026 Schedule & Guide">
+    <meta property="og:description" content="TLS certificate lifetimes fall to 200 days in 2026, 100 in 2027 and 47 by 2029. What the schedule means for renewal frequency and manual processes.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="article:published_time" content="2026-08-15">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/en-sg/blog/ssl-certificate-validity-200-days/">
+    <meta property="twitter:title" content="SSL Lifetimes Cut to 200 Days | 2026 Schedule & Guide">
+    <meta property="twitter:description" content="TLS certificate lifetimes fall to 200 days in 2026, 100 in 2027 and 47 by 2029. What the schedule means for renewal frequency and manual processes.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): BlogPosting -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "SSL Certificate Lifetimes Are Now 200 Days — and 47 by 2029. What Should Your Team Do?",
+      "description": "TLS certificate lifetimes fall to 200 days in 2026, 100 in 2027 and 47 by 2029. What the schedule means for renewal frequency and manual processes.",
+      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "datePublished": "2026-08-15",
+      "dateModified": "2026-08-15",
+      "inLanguage": "en-SG",
+      "author": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kineticlinks.net/assets/images/Kineticlinks.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kineticlinks.net/en-sg/blog/ssl-certificate-validity-200-days/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.kineticlinks.net/en-sg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.kineticlinks.net/en-sg/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SSL Certificate Lifetimes Are Now 200 Days — and 47 by 2029. What Should Your Team Do?",
+          "item": "https://www.kineticlinks.net/en-sg/blog/ssl-certificate-validity-200-days/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="a-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="Main navigation">
+            <a href="/en-sg/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/en-sg/">Home</a>
+                <a href="/en-sg/products/">Products &amp; Tools</a>
+                <a href="/en-sg/blog/" aria-current="location">Blog</a>
+                <a href="/en-sg/about/">About</a>
+                <a href="/en-sg/contact/">Contact</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">English (Singapore) <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/ssl-certificate-validity-200-days/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/ssl-certificate-validity-200-days/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/ssl-certificate-validity-200-days/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/ssl-certificate-validity-200-days/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/ssl-certificate-validity-200-days/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/blog/ssl-certificate-validity-200-days/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/ssl-certificate-validity-200-days/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/ssl-certificate-validity-200-days/" lang="en-SG" hreflang="en-SG" aria-current="page">English (Singapore)</a>
+                        <a href="/ms-my/blog/ssl-certificate-validity-200-days/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="Light mode" data-theme-dark="Dark mode" hidden>Light mode</button>
+                <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/en-sg/">Home</a>
+            <span>/</span>
+            <a href="/en-sg/blog/">Blog</a>
+            <span>/</span>
+            <span class="current">SSL Certificate Lifetimes Drop to 200 Days</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <article class="article">
+        <div class="container article-container">
+
+            <!-- The readout this article is about, before the title. The
+                 category used to be a pill here, repeating the breadcrumb;
+                 it is a word in the meta line now. -->
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">Certificate chain (example)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3</code></span></div>
+            <div class="f-row"><span class="f-k">Issued by</span><span class="f-v"><code>GoGetSSL DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">Intermediate</span><span class="f-v"><code>USERTrust RSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">Trust root</span><span class="f-v"><code>Sectigo (AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">Expires</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>A chain is trusted only when it is complete. Miss an intermediate and desktop browsers often fetch it for you while phones and command-line tools do not — which is where “it works on my machine” comes from. Example values.</figcaption>
+    </figure>
+
+            <header class="article-header">
+                <h1>SSL Certificate Lifetimes Are Now 200 Days — and 47 by 2029. What Should Your Team Do?</h1>
+                <div class="article-meta">
+                    <span class="a-cat">Certificate Management</span>
+                    <span>·</span>
+                    <time datetime="2026-08-15">August 15, 2026</time>
+                    <span>·</span>
+                    <span>8 min read</span>
+                </div>
+                <p class="article-lead">As of March 15, 2026, the maximum lifetime for a publicly trusted TLS/SSL certificate has dropped from 398 days to 200. This isn't one certificate authority adjusting its policy — it's an industry-wide requirement ratified by the CA/Browser Forum, with two more reductions already scheduled. For teams still managing certificates by hand, the operational burden is set to multiply over the next three years.</p>
+            </header>
+
+            <div class="article-body">
+
+                <!-- What happened -->
+                <h2>What Changed</h2>
+                <p>The CA/Browser Forum is the industry body of certificate authorities and browser vendors that sets the shared rules for publicly trusted certificates. In April 2025 it ratified Ballot SC-081v3, which established a phased schedule for shortening TLS certificate lifetimes.</p>
+                <p>What makes this significant is that it isn't a commercial decision by any single certificate authority — it's a requirement every publicly trusted CA must follow. In other words, the timeline applies regardless of who you currently buy certificates from, including free services such as Let's Encrypt.</p>
+
+                <!-- Timeline table -->
+                <figure class="data-table-wrap">
+                    <div class="data-table-scroll">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Effective date</th>
+                                    <th>Max lifetime</th>
+                                    <th>What it means</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="">
+                                    <td>Before March 15, 2026</td>
+                                    <td class="num">398 days</td>
+                                    <td>Old rule — roughly one renewal a year</td>
+                                </tr>
+                                <tr class="is-current">
+                                    <td>March 15, 2026</td>
+                                    <td class="num">200 days</td>
+                                    <td>Current rule — about twice a year</td>
+                                </tr>
+                                <tr class="">
+                                    <td>March 15, 2027</td>
+                                    <td class="num">100 days</td>
+                                    <td>Roughly four renewals a year</td>
+                                </tr>
+                                <tr class="">
+                                    <td>March 15, 2029</td>
+                                    <td class="num">47 days</td>
+                                    <td>Roughly eight renewals a year</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <figcaption>The phased reduction schedule set by Ballot SC-081v3. We are currently in the 200-day phase.</figcaption>
+                </figure>
+
+                <p>Worth noting: alongside certificate lifetimes, the reuse period for domain control validation (DCV) is shrinking too. That means it isn't only certificates that need reissuing more often — domain ownership itself must be revalidated more frequently, dropping to 10 days by 2029.</p>
+
+
+                <!-- Why -->
+                <h2>Why Shorten Certificate Lifetimes?</h2>
+                <p>Shorter lifetimes clearly mean more work for operations teams, but there are several concrete security arguments behind the change:</p>
+                <ol class="reason-list">
+                    <li>
+                        <strong>Shrinking the window for key compromise</strong>
+                        <span>When a private key leaks or a certificate is misused, how long an attacker can exploit it depends directly on the certificate's remaining lifetime. Going from 398 days to 47 compresses the worst-case exposure window to roughly one-eighth of what it was.</span>
+                    </li>
+                    <li>
+                        <strong>Reducing reliance on revocation</strong>
+                        <span>In theory a compromised certificate can be revoked via CRL or OCSP, but in practice these mechanisms are not fully reliable — some browsers soft-fail when the check doesn't complete, and network conditions can cause timeouts. Short-lived certificates simply expire, with no dependency on revocation working correctly.</span>
+                    </li>
+                    <li>
+                        <strong>Forcing automation and crypto-agility</strong>
+                        <span>Frequent renewal pushes the whole industry toward automated workflows. This isn't only about the current rules — it's preparation for the eventual migration to post-quantum cryptography, when the industry will need to be able to rotate certificates and algorithms quickly.</span>
+                    </li>
+                </ol>
+
+                <!-- Impact -->
+                <h2>What This Actually Costs You</h2>
+                <p>The impact on operational workload multiplies at each phase. Under the old rules a certificate was renewed roughly once a year. In the 200-day phase that becomes about twice a year; the 100-day phase in 2027 makes it four times; and the 47-day phase in 2029 pushes it to roughly eight times a year.</p>
+                <p>Then multiply that by how many domains you manage. For an organization handling 20 domains and subdomains, the old rules meant about 20 certificate operations a year. In the 47-day phase, that becomes roughly 160 a year — which, done manually, is a certificate task every couple of days.</p>
+
+                <aside class="callout">
+                    <p>In practice, certificate authorities typically issue slightly under the cap (for example 199 days against the 200-day limit) to leave a safety margin. It's also worth not waiting until the final day: starting the renewal when roughly a third of the lifetime remains leaves enough room to handle a failed validation or other surprises.</p>
+                </aside>
+
+                <p>The bigger risk is human error. Certificate management is a classic low-frequency, high-consequence task: it needs no attention at all, right up until a renewal is missed — at which point the site throws browser security warnings, API calls start failing, and payment integrations can break. Multiplying the frequency by eight multiplies the opportunities to get it wrong.</p>
+
+                <!-- Why manual fails -->
+                <h2>Why Manual Processes Won't Hold</h2>
+                <p>A full manual renewal usually involves: logging into the CA portal to submit the request, adding a TXT or CNAME record in DNS for validation, waiting for validation to pass, downloading the certificate files, uploading them to every server or CDN node one at a time, reloading the service configuration, and finally confirming the new certificate is actually being served. When everything goes smoothly, that's roughly 20 to 40 minutes.</p>
+                <p>Multiply that by domain count and renewal frequency and the cost adds up quickly. Worse, this work resists any fixed rhythm — every certificate has its own expiry date scattered across the year, so someone has to keep tracking them. Once a team manages a few dozen domains, simply knowing which certificate expires when becomes a list that needs maintaining in its own right.</p>
+
+                <!-- How to respond -->
+                <h2>How to Respond: Three Layers of Automation</h2>
+                <p>The direction is clear — take the human out of the loop. But automation isn't a single step; it's three layers you can adopt progressively:</p>
+
+                <h3>Layer one: automated issuance and renewal</h3>
+                <p>The ACME protocol (Automatic Certificate Management Environment) lets a server talk directly to a certificate authority to request, validate, and renew automatically. Let's Encrypt with Certbot is the most common pairing, and most hosting control panels now ship something equivalent. This layer solves where the certificate comes from.</p>
+
+                <h3>Layer two: automated domain validation</h3>
+                <p>Among ACME's validation methods, HTTP validation requires exposing a specific path publicly, which isn't always convenient; DNS validation requires adding TXT records dynamically. Creating those records automatically through your DNS provider's API removes the manual login step entirely and makes wildcard certificate automation possible. Given that the DCV reuse period is shrinking too, this layer only grows in importance.</p>
+
+                <h3>Layer three: automated deployment</h3>
+                <p>Obtaining the certificate is only half the job. The genuinely time-consuming part is deployment — pushing the same certificate to multiple servers, multiple CDN nodes, sometimes across different CDN vendors. Without automation here, the time saved in the first two layers gets eaten at the deployment stage. Ideally, a newly issued certificate propagates to every node that needs it and its status is verified automatically.</p>
+
+                <!-- Checklist -->
+                <h2>Three Things to Do Now</h2>
+                <p>If your team hasn't audited its exposure to this change yet, start with these three steps:</p>
+                <ol class="check-list">
+                    <li>
+                        <strong>Inventory your certificates</strong>
+                        <span>List every certificate in use, including the domain, issuing CA, expiry date, where it's deployed (which servers, which CDNs), and who currently owns renewal. Building this list alone tends to surface a few forgotten certificates.</span>
+                    </li>
+                    <li>
+                        <strong>Separate what can be automated from what can't</strong>
+                        <span>Most modern environments can adopt ACME, but some legacy systems, air-gapped networks, or specialized hardware may not support it directly. Flagging these exceptions early is what lets you estimate the extra handling cost — or decide whether the architecture itself should change.</span>
+                    </li>
+                    <li>
+                        <strong>Set up expiry monitoring and alerts</strong>
+                        <span>Even with automation in place, you still need independent monitoring to confirm renewals actually succeeded. Alerting ahead of expiry is the last line of defense against an automated pipeline failing silently.</span>
+                    </li>
+                </ol>
+
+                <!-- Conclusion -->
+                <h2>In Summary</h2>
+                <p>The direction of travel is settled and the dates are known. The 200-day phase might still be survivable with manual effort, but the 100-day phase in 2027 and the 47-day phase in 2029 effectively rule manual management out. Rather than waiting until the workload has already doubled, it's worth using the remaining runway to get automation in place.</p>
+                <p>If you're evaluating certificate automation, or want to understand how to automate deployment as well as issuance, our technical team is happy to talk through your specific setup.</p>
+
+                <!-- Sources -->
+                <div class="article-sources">
+                    <h3>Sources</h3>
+                    <ul>
+                        <li><a href="https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days" target="_blank" rel="noopener">DigiCert — TLS Certificate Lifetimes Will Officially Reduce to 47 Days</a></li>
+                        <li><a href="https://www.sectigo.com/47-day-ssl" target="_blank" rel="noopener">Sectigo — 47-Day SSL Certificate Lifespan Approved: It's Time to Automate</a></li>
+                        <li><a href="https://www.globalsign.com/en/blog/navigating-the-47-day-ssl-tls-certificate-validity-era" target="_blank" rel="noopener">GlobalSign — A Complete 47-day SSL/TLS Certificate Validity Q&A</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Related Pages (contextual internal links) -->
+            <aside class="article-related">
+                <h2>Related Services & Reading</h2>
+                <p class="article-related-desc">These pages connect directly to the topic above</p>
+                <div class="related-grid">
+                    <a href="/en-sg/ssl/" class="related-card">
+                        <h3>SSL Certificate Automation</h3>
+                        <p>DNS validation and multi-CDN push — the three automation layers in practice.</p>
+                    </a>
+                    <a href="/en-sg/blog/certificate-expiry-monitoring/" class="related-card">
+                        <h3>Certificate Expiry Monitoring</h3>
+                        <p>A successful renewal isn't proof — three ways it still breaks, and what to check.</p>
+                    </a>
+                    <a href="/en-sg/cdn/" class="related-card">
+                        <h3>CDN Content Delivery Network</h3>
+                        <p>Issued certificates push straight to CDN nodes, with no manual deploy.</p>
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Article CTA -->
+            <aside class="article-cta">
+                <h2>Stop Relying on Calendar Reminders</h2>
+                <p>The Kineticlinks SSL automation platform combines automatic DNS validation with multi-brand CDN deployment — issuance, validation, and rollout in one pass.</p>
+                <div class="hero-actions">
+                    <a href="/en-sg/ssl/" class="btn btn-primary">Explore the SSL Platform</a>
+                    <a href="/en-sg/blog/" class="btn btn-secondary">Back to all articles</a>
+                </div>
+            </aside>
+
+        </div>
+    </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Building the digital infrastructure of tomorrow.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/en-sg/cdn/">Content Delivery Network (CDN)</a>
+                    <a href="/en-sg/vps/">Virtual Private Server (VPS)</a>
+                    <a href="/en-sg/idc/">IDC Construction</a>
+                    <a href="/en-sg/cloud/">Public Cloud Solutions</a>
+                    <a href="/en-sg/ssl/">Automated SSL Platform</a>
+                    <a href="/en-sg/speedtest/">Global 3-Network Speed Test</a>
+                    <a href="/en-sg/icp-check/">Live ICP filing lookup</a>
+                    <a href="/en-sg/blog/">Blog</a>
+                    <a href="/en-sg/contact/">Contact</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>&copy; 2026 Kineticlinks. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+        <header class="site-intro site-page-intro">
+            <h1>{{ company_pages.contact.title }}</h1>
+            <p>{{ company_pages.contact.intro }}</p>
+        </header>
+
+        <div class="site-contact-grid">
+            <div>
+                <section class="site-panel site-contact-info" aria-labelledby="contact-channels-title">
+                    <h2 id="contact-channels-title">{{ company_pages.contact.channels }}</h2>
+                    <ul>
+                        <li><a class="site-text-link" href="mailto:sales@kineticlinks.net">sales@kineticlinks.net</a></li>
+                        <li><a class="site-text-link" href="https://t.me/Kineticlinks" target="_blank" rel="noopener">{{ contact.telegram }} <span aria-hidden="true">↗</span></a></li>
+                    </ul>
+                    <p class="site-legal-name">{{ company.legal_name }}</p>
+                    <p>{{ company.tax_id }}</p>
+                    <a class="site-text-link" href="{{ lang_path }}about/">{{ company_pages.contact.view_company }} <span aria-hidden="true">→</span></a>
+                </section>
+                <img class="site-paopao-art site-paopao-contact" src="/assets/images/paopao/email-reply.webp" width="648" height="432" alt="{{ company_pages.contact.paopao_alt }}" decoding="async">
+            </div>
+            <section class="site-panel site-contact-panel" aria-labelledby="contact-form-title">
+                <h2 id="contact-form-title">{{ company_pages.contact.form_title }}</h2>
+{{ contact_form }}
+            </section>
+        </div>

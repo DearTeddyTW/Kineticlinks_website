@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>NVMe SSD 기반 VPS - Kineticlinks</title>
+    <meta name="title" content="NVMe SSD 기반 VPS - Kineticlinks">
+    <meta name="description" content="아시아 태평양 지역의 NVMe SSD 기반 가상 서버입니다. 유연한 확장, 스냅샷 백업, 전체 root 권한을 제공합니다.">
+    <meta name="keywords" content="VPS 호스팅, 가상 개인 서버, NVMe SSD VPS, 클라우드 서버, 전용 VPS, VPS Taiwan">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ko/vps/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/vps/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/vps/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/vps/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/vps/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/vps/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/vps/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/vps/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/vps/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/vps/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/vps/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/ko/vps/">
+    <meta property="og:title" content="NVMe SSD 기반 VPS - Kineticlinks">
+    <meta property="og:description" content="아시아 태평양 지역의 NVMe SSD 기반 가상 서버입니다. 유연한 확장, 스냅샷 백업, 전체 root 권한을 제공합니다.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ko/vps/">
+    <meta property="twitter:title" content="NVMe SSD 기반 VPS - Kineticlinks">
+    <meta property="twitter:description" content="아시아 태평양 지역의 NVMe SSD 기반 가상 서버입니다. 유연한 확장, 스냅샷 백업, 전체 root 권한을 제공합니다.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "VPS 호스팅",
+      "name": "NVMe SSD 기반 VPS - Kineticlinks",
+      "description": "아시아 태평양 지역의 NVMe SSD 기반 가상 서버입니다. 유연한 확장, 스냅샷 백업, 전체 root 권한을 제공합니다.",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/ko/vps/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://www.kineticlinks.net/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "서비스",
+          "item": "https://www.kineticlinks.net/ko/products/#enterprise-services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "VPS 호스팅",
+          "item": "https://www.kineticlinks.net/ko/vps/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "VPS와 공유 호스팅의 차이점은 무엇입니까?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공유 호스팅은 여러 사용자가 동일한 하드웨어 자원 폴더에서 추출하여 다른 사이트의 트래픽에 영향을받을 수 있습니다. VPS는 가상화를 사용하여 각 사용자에게 CPU, 메모리 및 저장소의 전용 할당을 제공합니다 - 더 안정적인 성능과 전체 시스템 수준 통제." }
+        },
+        {
+          "@type": "Question",
+          "name": "나중에 VPS 스펙을 업그레이드할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "예 예 비즈니스가 성장하고 더 많은 컴퓨터가 필요하기 때문에 CPU, 메모리 및 디스크 용량을 온라인으로 조정할 수 있으며 대부분의 경우 업그레이드는 퇴근 시간이나 재배치없이 완료됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "VPS에서 데이터 보안은 어떻게 처리되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "각 VPS 예제에는 일정한 자동 백업 및 스냅샷이 포함되어 있으며, 여러 역사적인 복구 포인트를 보존하여 무언가가 잘못되면 빠르게 복구할 수 있으며 운영 장애를 최소화합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "VPS는 데이터베이스를 실행하는 데 적합한가?",
+          "acceptedAnswer": { "@type": "Answer", "text": "너무 많이 그런거야. Kineticlinks VPS는 NVMe SSD에서 완전히 실행되며, 이는 데이터베이스 수요 및 글쓰기 성능에 따라 높은 IOPS 및 낮은 라틴션을 제공합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "서버 관리에 익숙하지 않은 경우에 물건을 설정하는 데 도움이 될 수 있습니까?",
+          "acceptedAnswer": { "@type": "Answer", "text": "예 예 우리의 기술 팀은 초기 환경 설정 및 걷기 단계에 도움을 줄 수 있으며, 지속적인 운영 지원이 필요한 경우 사용자 지정 관리 서비스 배열도 적용할 수 있습니다." }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/pages.css?v=820116a6">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="p-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="주 메뉴">
+            <a href="/ko/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ko/">홈</a>
+                <a href="/ko/products/" aria-current="location">제품 및 도구</a>
+                <a href="/ko/blog/">기술 문서</a>
+                <a href="/ko/about/">회사 소개</a>
+                <a href="/ko/contact/">문의하기</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">한국어 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/vps/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/vps/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/vps/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/vps/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/vps/" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+                        <a href="/th/vps/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/vps/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/vps/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/vps/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="라이트 모드" data-theme-dark="다크 모드" hidden>라이트 모드</button>
+                <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ko/">홈</a>
+            <span>/</span>
+            <a href="/ko/products/#enterprise-services">서비스</a>
+            <span>/</span>
+            <span class="current">VPS 호스팅</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content glass-panel">
+                <h1>VPS 호스팅</h1>
+                <p class="page-hero-subtitle">안정적이고 규모가 높은 응용 프로그램을 위한 전용 자원 및 최고 수준의 성능</p>
+                <p>아시아 태평양 지역의 NVMe SSD 기반 가상 서버입니다. 유연한 확장, 스냅샷 백업, 전체 root 권한을 제공합니다.</p>
+                <div class="hero-actions">
+                    <a href="/ko/contact/" class="btn btn-primary">호스팅 인용문을 요청합니다.</a>
+                    <a href="/ko/products/#enterprise-services" class="btn btn-secondary">다른 서비스 보기</a>
+                </div>
+            </div>
+            <figure class="p-hero-pic">
+                <img src="/assets/a-system-administrator-s-workstation-within-a.jpg" width="1365" height="2048" decoding="async"
+                     alt="데이터 센터 좌석은 흰색 상승 바닥에 검은 꼬리로 묶여있다">
+            </figure>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="section prose-section">
+        <div class="container">
+            <div class="section-header" style="text-align:left; margin-bottom: 2rem;">
+                <h2>VPS는 무엇인가?</h2>
+            </div>
+            <div class="prose glass-panel">
+                <p>VPS(Virtual Private Server)는 가상화를 사용하여 한 개의 물리적 서버를 여러 개의 독립적 인 가상 환경으로 나누어줍니다. 공유 호스팅과는 달리 VPS는 각 사용자에게 CPU 코어, 메모리 및 저장소의 전용 할당을 제공하며, 전체 시스템 제어와 함께 거의 금속 성능을 제공합니다. - 자신의 물리적 서버를 설치하는 비용의 일부입니다.</p>
+                <p>Kineticlinks VPS 사례는 NVMe SSD 스토리지에서 완전히 실행되며, 읽기/ 쓰기 속도에서 전통적인 SATA SSD 및 HDD를 훨씬 뛰어 넘으며, 데이터베이스 요청, 페이지 순서 및 응용 프로그램 작업로드에 대한 응답 시간을 줄이기 위해 현대 고속 시계 CPU와 함께 조정됩니다. 각 계획은 CPU, 메모리 및 디스크 공간의 온라인 스케일링을 지원하여 트래픽 성장을 멈추지 않고 일치합니다.</p>
+                <p>데이터 손실 위험을 최소화하기 위해 각 VPS 예제에는 일정한 자동 백업 및 스냅샷이 포함되어 있으며, 여러 복구 포인트를 유지하여 사고 후에 빠르게 복구 할 수 있습니다. - 팀이 일상적인 인프라 보존 대신 제품을 구축하는 데 집중하도록하십시오.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Use Cases: a two-column list. Three card grids in a row was the
+         template showing; each of these three sections now takes the shape
+         of what it actually holds. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>사용자 사례</h2>
+                <p>개인 프로젝트에서 기업 작업 부하에 이르기까지 VPS는 적절한 양의 컴퓨터 유연성을 제공합니다.</p>
+            </div>
+            <dl class="p-defs">
+                <div class="p-def">
+                    <dt>웹사이트 & 앱 호스팅</dt>
+                    <dd>WordPress, e-commerce 플랫폼 또는 사용자 지정 웹 앱을 사용하여 전용 자원과 안정적인 성능으로 배치하십시오.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>게임 서버 호스팅</dt>
+                    <dd>낮은 라틴스 네트워크는 전용 컴퓨터, 멀티 플레이어 게임 서버에 적합합니다.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>Dev & 테스트 환경</dt>
+                    <dd>개발, 테스트 및 CI/CD 작업 흐름을 위해 빠르게 고립된 환경을 회전하고 눈물로 내려갑니다.</dd>
+                </div>
+                <div class="p-def">
+                    <dt>데이터베이스 및 Backend 서비스</dt>
+                    <dd>NVMe SSD의 높은 IOPS는 데이터베이스-중요한 읽기/ 쓰기 작업로드에 적합합니다.</dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- Differentiators: the heading holds one column, the reasons the
+         other. This is the section with the most to say, so it gets the
+         widest measure on the page. -->
+    <section class="section p-why-section">
+        <div class="container p-why">
+            <div class="p-why-head">
+                <h2>왜 Kineticlinks VPS를 선택해야합니까?</h2>
+                <p>공유 호스팅이나 고속 저장소를 벗어나는 계획과 비교</p>
+            </div>
+            <div class="p-why-list">
+                <div class="p-why-item">
+                    <h3>모든 NVMe SSD 스토리지 라인업</h3>
+                    <p>전통적인 SATA SSD에서 계속 실행되는 계획과는 달리 각 레벨은 디스크 I/O 및 데이터베이스 응답 시간에 의미있는 향상이 있습니다.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>헌신적 자원, 번역 없음</h3>
+                    <p>CPU 및 메모리는 예를 들어 독립적으로 할당되며 공유 호스팅에 일반적인 자원 억제를 피합니다.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>라이브 스케일링, 아무 이민 다운 타임</h3>
+                    <p>비즈니스가 성장하는 동안 온라인 스펙을 조정하십시오, 전통적인 호스트 업그레이드의 재배치 곤경없이.</p>
+                </div>
+                <div class="p-why-item">
+                    <h3>지역 기술 지원</h3>
+                    <p>엔지니어링 팀은 대만과 아시아-태평양 네트워크 조건에 익숙하며 중국어로 실시간 지원을 제공합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Types: four names and a line each, read across. No box
+         around them — they are an index of who this is for, not four
+         separate things to compare. -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>누구를 위한 것인가</h2>
+                <p>다음 유형의 사용자는 VPS 호스팅에서 가장 많이 얻습니다.</p>
+            </div>
+            <ul class="p-who">
+                <li>
+                    <h3>스토어 & SMB</h3>
+                    <p>엘라스틱하게 확장 가능한 호스팅 환경이 필요한 팀은 초기 단계 인프라 비용을 체크 중으로 유지합니다.</p>
+                </li>
+                <li>
+                    <h3>독립 개발자</h3>
+                    <p>기술 사용자는 자신의 응용 프로그램을 실행하고 관리하기 위해 전체 시스템 액세스를 필요로합니다.</p>
+                </li>
+                <li>
+                    <h3>게임 스튜디오</h3>
+                    <p>실제 유연성 및 안정성 요구 사항을 가진 개인 또는 소규모 멀티 플레이어 서버를 호스팅합니다.</p>
+                </li>
+                <li>
+                    <h3>디지털 기관</h3>
+                    <p>고객 프로젝트에 따라 별도의, 전용 호스팅 환경이 필요하는 웹 및 마케팅 기관.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Related Pages (contextual internal links) -->
+    <section class="section related-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>관련 서비스 & 읽기</h2>
+                <p>이 페이지는 위의 주제에 직접 연결됩니다.</p>
+            </div>
+            <div class="related-grid">
+                <a href="/ko/idc/" class="related-card glass-panel">
+                    <span class="related-kicker">서비스</span>
+                    <h3>IDC 데이터 센터 건설</h3>
+                    <p>스케일이 헌신적인 물리적 환경을 요구할 때, 목적을 위해 건설된 시설을 평가하십시오.</p>
+                </a>
+                <a href="/ko/cloud/" class="related-card glass-panel">
+                    <span class="related-kicker">서비스</span>
+                    <h3>공공 클라우드 아키텍처</h3>
+                    <p>여러 클라우드 및 하이브리드 계획은 프레미세스와 공공 클라우드 자원을 다리화합니다.</p>
+                </a>
+                <a href="/ko/cdn/" class="related-card glass-panel">
+                    <span class="related-kicker">서비스</span>
+                    <h3>CDN 콘텐츠 배달 네트워크</h3>
+                    <p>이 서비스와 연결된 글로벌 경계 가속 및 테라비트 DDoS 보호.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" style="background-color: var(--bg-darker);">
+        <div class="container">
+            <div class="section-header">
+                <h2>자주 묻는 질문들</h2>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item glass-panel">
+                    <summary>VPS와 공유 호스팅의 차이점은 무엇입니까?</summary>
+                    <p>공유 호스팅은 여러 사용자가 동일한 하드웨어 자원 폴더에서 추출하여 다른 사이트의 트래픽에 영향을받을 수 있습니다. VPS는 가상화를 사용하여 각 사용자에게 CPU, 메모리 및 저장소의 전용 할당을 제공합니다 - 더 안정적인 성능과 전체 시스템 수준 통제.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>나중에 VPS 스펙을 업그레이드할 수 있나요?</summary>
+                    <p>예 예 비즈니스가 성장하고 더 많은 컴퓨터가 필요하기 때문에 CPU, 메모리 및 디스크 용량을 온라인으로 조정할 수 있으며 대부분의 경우 업그레이드는 퇴근 시간이나 재배치없이 완료됩니다.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>VPS에서 데이터 보안은 어떻게 처리되나요?</summary>
+                    <p>각 VPS 예제에는 일정한 자동 백업 및 스냅샷이 포함되어 있으며, 여러 역사적인 복구 포인트를 보존하여 무언가가 잘못되면 빠르게 복구할 수 있으며 운영 장애를 최소화합니다.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>VPS는 데이터베이스를 실행하는 데 적합한가?</summary>
+                    <p>너무 많이 그런거야. Kineticlinks VPS는 NVMe SSD에서 완전히 실행되며, 이는 데이터베이스 수요 및 글쓰기 성능에 따라 높은 IOPS 및 낮은 라틴션을 제공합니다.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>서버 관리에 익숙하지 않은 경우에 물건을 설정하는 데 도움이 될 수 있습니까?</summary>
+                    <p>예 예 우리의 기술 팀은 초기 환경 설정 및 걷기 단계에 도움을 줄 수 있으며, 지속적인 운영 지원이 필요한 경우 사용자 지정 관리 서비스 배열도 적용할 수 있습니다.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section cta-banner-section">
+        <div class="container">
+            <div class="cta-banner glass-panel">
+                <h2>호스팅을 업그레이드할 준비가 되셨나요?</h2>
+                <p>당신의 성능 요구와 예산을 알려주고, 우리는 당신을 위해 올바른 VPS 계획을 설계 할 것입니다.</p>
+                <a href="/ko/contact/" class="btn btn-primary">우리에게 말해</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>웹 서비스 운영을 위한 네트워크 기반.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ko/cdn/">콘텐츠 배달 네트워크 (CDN)</a>
+                    <a href="/ko/vps/">가상 개인 서버 (VPS)</a>
+                    <a href="/ko/idc/">IDC 건설</a>
+                    <a href="/ko/cloud/">공공 클라우드 솔루션</a>
+                    <a href="/ko/ssl/">SSL 인증서 자동화</a>
+                    <a href="/ko/speedtest/">중국 3대 통신사 속도 측정</a>
+                    <a href="/ko/icp-check/">ICP 등록 조회</a>
+                    <a href="/ko/blog/">기술 문서</a>
+                    <a href="/ko/contact/">문의하기</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="credits">이미지 출처: <a href="https://wordpress.org/photos/photo/61563ef3d9/">&ldquo;A system administrator’s workstation within a data processing centre with rack cabinets and servers inside.&rdquo;</a> by Javier Salinas, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, via WordPress Photo Directory.</p>
+                <p>© 2026 Kineticlinks. 모든 권리 보유.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

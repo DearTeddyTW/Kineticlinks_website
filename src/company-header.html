@@ -1,0 +1,20 @@
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="{{ nav.primary }}">
+            <a href="{{ lang_path }}" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+{{ site_navigation }}
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">{{ current_lang_name }} <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+{{ language_links }}
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="{{ nav.theme_light }}" data-theme-dark="{{ nav.theme_dark }}" hidden>{{ nav.theme_light }}</button>
+                <button class="mobile-menu-btn" type="button" aria-label="{{ nav.menu }}" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>

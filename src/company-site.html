@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ lang_code }}" data-site-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="impact-site-verification" value="f100a9d4-41a4-4849-b313-d45eaec8061c">
+    <title>{{ seo.title }}</title>
+    <meta name="description" content="{{ seo.description }}">
+    <link rel="canonical" href="https://www.kineticlinks.net{{ lang_path }}{{ service_slug_path }}">
+{{ hreflang_links }}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net{{ lang_path }}{{ service_slug_path }}">
+    <meta property="og:title" content="{{ seo.title }}">
+    <meta property="og:description" content="{{ seo.description }}">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seo.title }}">
+    <meta name="twitter:description" content="{{ seo.description }}">
+    <meta name="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+{{ site_structured_data }}
+{{ site_icons }}
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css?v={{ css_v }}">
+{{ site_theme_assets }}
+{{ site_header_css }}{{ paopao_css }}{{ recommendations_css }}{{ analytics }}</head>
+<body class="company-site" id="home">
+    <a class="site-skip" href="{{ lang_path }}{{ service_slug_path }}#main">{{ company_pages.skip }}</a>
+{{ site_header }}
+    <main id="main" class="site-wrap site-main" tabindex="-1">
+{{ site_main }}
+    </main>
+    <footer class="site-footer">
+        <div class="site-wrap site-footer-inner">
+            <a class="logo" href="{{ lang_path }}">Kinetic<span>links</span></a>
+            <div>
+                <a class="site-footer-label" href="{{ lang_path }}about/">{{ company_pages.company_info }}</a>
+                <p>{{ company.legal_name }}</p>
+                <p>{{ company.tax_id }}</p>
+            </div>
+            <div>
+                <span class="site-footer-label">{{ company_pages.company_email }}</span>
+                <a href="mailto:sales@kineticlinks.net">sales@kineticlinks.net</a>
+            </div>
+            <nav aria-label="{{ company_pages.footer_nav }}">
+                <a href="{{ lang_path }}">{{ nav.home }}</a>
+                <a href="{{ lang_path }}products/">{{ nav.products }}</a>
+                <a href="{{ lang_path }}blog/">{{ nav.blog }}</a>
+                <a href="{{ lang_path }}about/">{{ nav.about }}</a>
+                <a href="{{ lang_path }}contact/">{{ nav.contact }}</a>
+            </nav>
+        </div>
+    </footer>
+    <script src="/js/main.js?v={{ js_v }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>기술 블로그 - Kineticlinks</title>
+    <meta name="title" content="기술 블로그 - Kineticlinks">
+    <meta name="description" content="SSL 인증서 자동화, 해외 접속 품질, 도메인 관리 및 데이터센터 운영을 다루는 실무 가이드입니다.">
+    <meta name="keywords" content="IT 기술 블로그, CDN 가이드, VPS 구매 가이드, 클라우드 이주, SSL 인증서 관리, 인프라">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ko/blog/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/blog/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/blog/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/blog/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/blog/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/ko/blog/">
+    <meta property="og:title" content="기술 블로그 - Kineticlinks">
+    <meta property="og:description" content="SSL 인증서 자동화, 해외 접속 품질, 도메인 관리 및 데이터센터 운영을 다루는 실무 가이드입니다.">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ko/blog/">
+    <meta property="twitter:title" content="기술 블로그 - Kineticlinks">
+    <meta property="twitter:description" content="SSL 인증서 자동화, 해외 접속 품질, 도메인 관리 및 데이터센터 운영을 다루는 실무 가이드입니다.">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Blog -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "기술 블로그 - Kineticlinks",
+      "description": "SSL 인증서 자동화, 해외 접속 품질, 도메인 관리 및 데이터센터 운영을 다루는 실무 가이드입니다.",
+      "url": "https://www.kineticlinks.net/ko/blog/",
+      "inLanguage": "ko",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      }
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): ItemList of articles -->
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "url": "https://www.kineticlinks.net/ko/blog/bulk-icp-filing-lookup/",
+      "name": "ICP 파일을 차단하지 않고 대량으로 확인"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "url": "https://www.kineticlinks.net/ko/blog/buying-a-pre-filed-domain/",
+      "name": "사전 지정된 도메인을 구입하기 전에 스스로를 확인해야 할 6가지 사항"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "url": "https://www.kineticlinks.net/ko/blog/icp-lookup-api-accuracy/",
+      "name": "Baidu를 찾는 것은 당신이 관심있는 도메인을 찾는 것을 의미하지 않습니다."
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "url": "https://www.kineticlinks.net/ko/blog/icp-filing-cancelled/",
+      "name": "ICP 파일은 일반적으로 호스트를 변경했기 때문에 취소되며 규칙을 위반했기 때문이 아닙니다."
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "url": "https://www.kineticlinks.net/ko/blog/hong-kong-server-icp-filing/",
+      "name": "홍콩 서버는 ICP 신청이 필요합니까? 제외는 당신이 그것을 구입 한 곳에 관한 것이 아닙니다."
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "url": "https://www.kineticlinks.net/ko/blog/http-caching-headers/",
+      "name": "no-cache는 Cache를 하지 않는다는 것을 의미하지 않습니다 : HTTP 캐시 헤드웨어가 실제로 말하는 것"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "url": "https://www.kineticlinks.net/ko/blog/geodns-resolver-location/",
+      "name": "왜 GeoDNS가 사용자를 잘못된 노드에 보내는가 : 그것은 해결책을 볼 수 있습니다."
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "url": "https://www.kineticlinks.net/ko/blog/free-vs-paid-ssl-certificates/",
+      "name": "무료 vs 지불 인증서 : 그것은 암호화 힘이 아니며, 그것은 야생 카드가 아닙니다"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "url": "https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/",
+      "name": "nginx -t 통과는 인증서가 옳다는 것을 의미하지 않습니다 : 현실에서 구성을 분리하는 세 가지 메커니즘"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "url": "https://www.kineticlinks.net/ko/blog/ocsp-stapling-deprecated/",
+      "name": "아직도 OCSP Stapling을 설정하고 있습니까? 윈도우를 끄고 윈도우를 끄고 윈도우를 끄고"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "url": "https://www.kineticlinks.net/ko/blog/incomplete-certificate-chain/",
+      "name": "그것은 브라우저에서 열립니다, 그래서 인증서가 괜찮습니까? 실종된 중재자 진단"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "url": "https://www.kineticlinks.net/ko/blog/icp-filing-explained/",
+      "name": "ICP 파일링 및 사전 파일링 도메인 : 규칙, 타임 라인 및 실제 위험"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "url": "https://www.kineticlinks.net/ko/blog/dns-record-types/",
+      "name": "왜 DNS 변화가 효과가 없습니까 : 기록 유형, TTL 및 Apex 제한"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "url": "https://www.kineticlinks.net/ko/blog/domain-hijacking-protection/",
+      "name": "당신의 전송 잠금은 납치를 멈추지 않을 것입니다 : 도메인 보안 설정이 실제로 커버하는 것"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "url": "https://www.kineticlinks.net/ko/blog/connection-quality-monitoring/",
+      "name": "한 테스트는 아무것도 증명하지 않습니다 : 왜 국경 품질은 지속적인 모니터링이 필요합니까?"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "url": "https://www.kineticlinks.net/ko/blog/reading-speed-test-results/",
+      "name": "읽기 속도 테스트 결과 : 충분한 범위가 여전히 느린 국경을 느끼는 이유"
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "url": "https://www.kineticlinks.net/ko/blog/acme-challenge-types/",
+      "name": "인증서 자동화가 실제로 붕괴되는 곳 : ACME 도전 유형을 선택하는 방법"
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "url": "https://www.kineticlinks.net/ko/blog/certificate-expiry-monitoring/",
+      "name": "인증서 모니터링 : 성공적인 갱신은 사용자가 새로운 인증서를 얻는 것을 의미하지 않습니다."
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "url": "https://www.kineticlinks.net/ko/blog/domain-transfer-guide/",
+      "name": "도메인을 전송하면 사이트를 떨어 뜨리지 않을 것입니다 : 프로세스, 오스트 코드 및 타이밍"
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "url": "https://www.kineticlinks.net/ko/blog/domain-name-guide/",
+      "name": "당신은 도메인을 구입하지 않습니다, 당신은 그것을 임대 : 갱신, 전송 잠금 및 환불 수수료"
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "url": "https://www.kineticlinks.net/ko/blog/china-network-latency/",
+      "name": "중국과의 관계는 왜 그렇게 느린가? 그것은 단지 화재 벽이 아닙니다."
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "url": "https://www.kineticlinks.net/ko/blog/vps-buying-guide/",
+      "name": "VPS를 선택하는 방법 : 스펙을 읽고, 예산을 설정하고, 트랙을 피하는 방법"
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "url": "https://www.kineticlinks.net/ko/blog/idc-explained/",
+      "name": "IDC란 무엇인가요? 위치, 럭 임대 및 목적을 위해 건설된 시설 비교"
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "url": "https://www.kineticlinks.net/ko/blog/ssl-certificate-validity-200-days/",
+      "name": "SSL 인증 수명은 이제 200 일이며, 2029 년까지 47 일입니다. 당신의 팀이 무엇을 해야 하는가?"
+    }
+  ]
+}
+    </script>
+
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://www.kineticlinks.net/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "기술 문서",
+          "item": "https://www.kineticlinks.net/ko/blog/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/blog.css?v=500a3d44">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="g-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="주 메뉴">
+            <a href="/ko/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ko/">홈</a>
+                <a href="/ko/products/">제품 및 도구</a>
+                <a href="/ko/blog/" aria-current="page">기술 문서</a>
+                <a href="/ko/about/">회사 소개</a>
+                <a href="/ko/contact/">문의하기</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">한국어 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/blog/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/blog/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/blog/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/blog/" lang="ja" hreflang="ja">日本語</a>
+                        <a href="/ko/blog/" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+                        <a href="/th/blog/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/blog/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/blog/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/blog/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="라이트 모드" data-theme-dark="다크 모드" hidden>라이트 모드</button>
+                <button class="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-bar">
+        <div class="container breadcrumb">
+            <a href="/ko/">홈</a>
+            <span>/</span>
+            <span class="current">기술 문서</span>
+        </div>
+    </div>
+
+    <main id="main">
+    <!-- The title block. The badge above it said "技術文章" over a heading
+         that already said "技術文章", so it is gone. -->
+    <section class="g-head">
+        <div class="container">
+            <h1 class="g-enter">기술 블로그</h1>
+            <p class="g-lead g-enter">인프라 노트 전선에서</p>
+            <p>CDN, VPS, 데이터 센터 건설, 클라우드 아키텍처 및 인증서 관리에 대한 실용적인 경험과 산업 발전 - 실제 기술 결정을 내리는 팀을 위해 작성되었습니다.</p>
+        </div>
+    </section>
+
+    <!-- What this site's own platforms return, on the first screen. -->
+    <div class="container">
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">타이페이 → 上海 (예제)</div>
+            <div class="f-row"><span class="f-k">중국 텔레콤</span><span class="f-v"><code>68 ms · 0.0 %</code></span></div>
+            <div class="f-row"><span class="f-k">중국 유니콘</span><span class="f-v"><code>91 ms · 0.2%</code></span></div>
+            <div class="f-row"><span class="f-k">중국 모바일</span><span class="f-v"><code>77 ms · 0.0 %</code></span></div>
+        </div>
+        <figcaption>세 개의 네트워크를 별도로 읽으십시오. 평균은 그들 중 하나에 문제를 숨기고, 방문자는 항상 자신의 만남. 예제 가치</figcaption>
+    </figure>
+    </div>
+
+    <!-- The list: one row per article, the row itself the link. -->
+    <section class="g-list-wrap">
+        <div class="container">
+            <div class="g-list">
+                <a href="/ko/blog/bulk-icp-filing-lookup/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">중국 네트워크</span>
+                        <time datetime="2026-10-05">2026년 10월 5일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>ICP 파일을 차단하지 않고 대량으로 확인</h2>
+                    <p>파일 상태는 경고없이 사라지므로 다시 복구해야합니다. 특정 수의 도메인을 통과, 수동으로 확인 작업을 중단 - 그리고 어려운 부분은 속도 제한 및 오류 세만틱, 속도가 아닙니다.</p>
+                </a>
+                <a href="/ko/blog/buying-a-pre-filed-domain/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">중국 네트워크</span>
+                        <time datetime="2026-10-05">2026년 10월 5일</time>
+                        · 약 10분 소요
+                    </div>
+                    <h2>사전 지정된 도메인을 구입하기 전에 스스로를 확인해야 할 6가지 사항</h2>
+                    <p>사전 파일 도메인 사이의 가격 차이는 드문 경우에 도메인에 관한 것입니다. 그것은 지불의 상태에 관한 것입니다 - 그리고 대부분의 문제는 당신이 지불하기 전에 확인할 수 있습니다.</p>
+                </a>
+                <a href="/ko/blog/icp-lookup-api-accuracy/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">중국 네트워크</span>
+                        <time datetime="2026-09-29">2026년 9월 29일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>Baidu를 찾는 것은 당신이 관심있는 도메인을 찾는 것을 의미하지 않습니다.</h2>
+                    <p>알려진 상태의 열두 개의 도메인, ICP를 파일링 검색 API에 반대합니다. 최악의 실패는 실패가 아닙니다 - 그것은 ICP 번호 필드에 앉아있는 오류 스트립이있는 HTTP 200입니다.</p>
+                </a>
+                <a href="/ko/blog/icp-filing-cancelled/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">중국 네트워크</span>
+                        <time datetime="2026-09-13">2026년 9월 13일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>ICP 파일은 일반적으로 호스트를 변경했기 때문에 취소되며 규칙을 위반했기 때문이 아닙니다.</h2>
+                    <p>호스팅을 이동하고, 오래된 공급자는 액세스 레코드를 취소하고, 새로운 레코드와 함께 액세스를 파일하지 않으며, 제출은 취소를 기다리는 벽돌이됩니다. 사이트는 전체적으로 정상적으로 진행됩니다.</p>
+                </a>
+                <a href="/ko/blog/hong-kong-server-icp-filing/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">중국 네트워크</span>
+                        <time datetime="2026-09-13">2026년 9월 13일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>홍콩 서버는 ICP 신청이 필요합니까? 제외는 당신이 그것을 구입 한 곳에 관한 것이 아닙니다.</h2>
+                    <p>홍콩은 대륙 밖에서 신청 규칙을 설정하므로 신청이 필요하지 않습니다. 그러나 면제는 모든 규정보다 종이 작업을 다루고 있으며, 대륙 노드가 속도로 전환되면 대부분 끊어집니다.</p>
+                </a>
+                <a href="/ko/blog/http-caching-headers/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">네트워크 품질</span>
+                        <time datetime="2026-09-13">2026년 9월 13일</time>
+                        · 약 10분 소요
+                    </div>
+                    <h2>no-cache는 Cache를 하지 않는다는 것을 의미하지 않습니다 : HTTP 캐시 헤드웨어가 실제로 말하는 것</h2>
+                    <p>캐시를 방지하기 위해 캡처가없는 사람들은 실제로 저장소를 허용합니다 - 다시 사용하기 전에 재활용이 필요합니다.</p>
+                </a>
+                <a href="/ko/blog/geodns-resolver-location/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">네트워크 품질</span>
+                        <time datetime="2026-09-13">2026년 9월 13일</time>
+                        · 약 10분 소요
+                    </div>
+                    <h2>왜 GeoDNS가 사용자를 잘못된 노드에 보내는가 : 그것은 해결책을 볼 수 있습니다.</h2>
+                    <p>지리적 경로는 간단하게 들립니다 - 사람들을 가장 가까운 노드로 보내십시오. 그러나 권한이 있는 서버는 반복적인 해결책을 볼 수 있으므로 8.8.8에 있는 사용자는 효과적으로 익명입니다.</p>
+                </a>
+                <a href="/ko/blog/free-vs-paid-ssl-certificates/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">인증서 관리</span>
+                        <time datetime="2026-09-13">2026년 9월 13일</time>
+                        · 약 10분 소요
+                    </div>
+                    <h2>무료 vs 지불 인증서 : 그것은 암호화 힘이 아니며, 그것은 야생 카드가 아닙니다</h2>
+                    <p>”지불 인증서는 더 안전하다”와 ”지불 인증서는 사기”는 모두 잘못된 것입니다. 실제 라인은 인증 수준과 운영 제한이며, 야생 카드는 무료이며 사람들을 놀라게합니다.</p>
+                </a>
+                <a href="/ko/blog/nginx-certificate-configuration/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">인증서 관리</span>
+                        <time datetime="2026-09-12">2026년 9월 12일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>nginx -t 통과는 인증서가 옳다는 것을 의미하지 않습니다 : 현실에서 구성을 분리하는 세 가지 메커니즘</h2>
+                    <p>Config는 편집되고 테스트가 통과되며 사용자는 여전히 오래된 인증서 또는 다른 도메인에 대한 하나를 얻습니다. 문제는 인증서가 아닙니다 - Nginx가 어떻게 충전하고 선택하는지입니다.</p>
+                </a>
+                <a href="/ko/blog/ocsp-stapling-deprecated/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">인증서 관리</span>
+                        <time datetime="2026-09-12">2026년 9월 12일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>아직도 OCSP Stapling을 설정하고 있습니까? 윈도우를 끄고 윈도우를 끄고 윈도우를 끄고</h2>
+                    <p>가이드는 여전히 ssl_stapling을 활성화하도록 말하지만, Let's Encrypt는 2025년 8월에 OCSP 서비스를 폐쇄하고 인증서가 더 이상 URL을 가지고 있지 않습니다.</p>
+                </a>
+                <a href="/ko/blog/incomplete-certificate-chain/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">인증서 관리</span>
+                        <time datetime="2026-09-11">2026년 9월 11일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>그것은 브라우저에서 열립니다, 그래서 인증서가 괜찮습니까? 실종된 중재자 진단</h2>
+                    <p>”내 기계에서 잘 보인다” - 앱이 연결할 수 없으며 API는 인증 오류를 던집니다. 아무도 거짓말하지 않습니다 : 데스크톱 브라우저는 조용히 실종 중간을 수리하고 코드가 아닙니다.</p>
+                </a>
+                <a href="/ko/blog/icp-filing-explained/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">중국 네트워크</span>
+                        <time datetime="2026-09-07">2026년 9월 7일</time>
+                        · 약 10분 소요
+                    </div>
+                    <h2>ICP 파일링 및 사전 파일링 도메인 : 규칙, 타임 라인 및 실제 위험</h2>
+                    <p>파일링은 몇 주가 걸리므로 사전 파일링 도메인에 있는 시장이 존재합니다. 여기 실제 규칙, 주제 교환 규정이 말하는 것, 검증이 실제로 어떻게 작동하는지, 그리고 신청이 필요하지 않을 때는 전혀 있습니다.</p>
+                </a>
+                <a href="/ko/blog/dns-record-types/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">도메인 관리</span>
+                        <time datetime="2026-09-06">2026년 9월 6일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>왜 DNS 변화가 효과가 없습니까 : 기록 유형, TTL 및 Apex 제한</h2>
+                    <p>”침묵의 확산”은 일반적인 설명이지만, 일반적으로 확산은 문제가 아닙니다 - TTL은 처음으로 감소하지 않았으며, 그것을 낮추는 것은 사전에 수행하면 도움이됩니다. 또한, apex 도메인은 CNAME를 사용할 수 없습니다. 이 단계는 프로토콜 수준이다.</p>
+                </a>
+                <a href="/ko/blog/domain-hijacking-protection/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">도메인 관리</span>
+                        <time datetime="2026-09-06">2026년 9월 6일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>당신의 전송 잠금은 납치를 멈추지 않을 것입니다 : 도메인 보안 설정이 실제로 커버하는 것</h2>
+                    <p>대부분의 사람들은 전송 잠금을 허용하고 보호받는 느낌. 그러나 그 잠금은 귀하의 등록 계정 내부에 살고 있으며, 계정을 잡는 공격자는 단순히 그것을 끄는 것입니다.</p>
+                </a>
+                <a href="/ko/blog/connection-quality-monitoring/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">네트워크 품질</span>
+                        <time datetime="2026-09-06">2026년 9월 6일</time>
+                        · 약 8분 소요
+                    </div>
+                    <h2>한 테스트는 아무것도 증명하지 않습니다 : 왜 국경 품질은 지속적인 모니터링이 필요합니까?</h2>
+                    <p>국경을 넘는 문제는 시간에 매일 널리 퍼져 있습니다. 사용자가 불평하고 모든 것이 괜찮은 것처럼 보일 때 테스트 - 그들은 잘못되지 않습니다, 당신은 잘못된 시간에 측정합니다.</p>
+                </a>
+                <a href="/ko/blog/reading-speed-test-results/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">네트워크 품질</span>
+                        <time datetime="2026-09-06">2026년 9월 6일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>읽기 속도 테스트 결과 : 충분한 범위가 여전히 느린 국경을 느끼는 이유</h2>
+                    <p>대부분의 사람들은 속도 테스트를 하나의 숫자로 읽습니다 - Mbps 다운로드. 이것은 국경 서비스를위한 최소한 유용한 숫자입니다. 느린 시간과 패키지 손실은 사용자가 느끼는 것을 결정하고 그 효과가 추가하는 대신 복제됩니다.</p>
+                </a>
+                <a href="/ko/blog/acme-challenge-types/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">인증서 관리</span>
+                        <time datetime="2026-09-06">2026년 9월 6일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>인증서 자동화가 실제로 붕괴되는 곳 : ACME 도전 유형을 선택하는 방법</h2>
+                    <p>사람들은 Certbot을 설치하는 것을 가정한다면 자동화가 완료됩니다. 실제로 그들을 차단하는 것은 잘못된 도전 유형을 선택하는 것입니다 - HTTP-01은 CDN 뒤에 실패하고, 야생 카드 인증서는 전혀 사용할 수 없습니다.</p>
+                </a>
+                <a href="/ko/blog/certificate-expiry-monitoring/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">인증서 관리</span>
+                        <time datetime="2026-08-28">2026년 8월 28일</time>
+                        · 약 8분 소요
+                    </div>
+                    <h2>인증서 모니터링 : 성공적인 갱신은 사용자가 새로운 인증서를 얻는 것을 의미하지 않습니다.</h2>
+                    <p>대부분의 팀은 갱신이 성공적으로 진행되었는지 여부를 모니터링합니다. 실제로 사고를 일으키는 것은 재생 성공하는 동안 인증서는 결코 모든 끝점에 도달하지 않습니다 - 그리고 단지 하나의 종류의 체크 캡처 그것.</p>
+                </a>
+                <a href="/ko/blog/domain-transfer-guide/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">도메인 관리</span>
+                        <time datetime="2026-08-27">2026년 8월 27일</time>
+                        · 약 8분 소요
+                    </div>
+                    <h2>도메인을 전송하면 사이트를 떨어 뜨리지 않을 것입니다 : 프로세스, 오스트 코드 및 타이밍</h2>
+                    <p>많은 사람들이 나쁜 등록을 가지고 머물러 있기 때문에 그들은 전송이 사이트를 깨뜨릴 것이라는 두려움. 그것은 아닙니다 - 사이트가 호스팅되는 곳이 아닌 등록을 관리하는 전송 변경. 이것이 실제 과정이며 언제 그렇게하지 않을 것인가.</p>
+                </a>
+                <a href="/ko/blog/domain-name-guide/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">도메인 관리</span>
+                        <time datetime="2026-08-24">2026년 8월 24일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>당신은 도메인을 구입하지 않습니다, 당신은 그것을 임대 : 갱신, 전송 잠금 및 환불 수수료</h2>
+                    <p>대부분의 사람들은 도메인을 등록하는 것을 이름을 구입하는 것과 같습니다. 그것은 임대입니다 - 그리고 실제로 잘못되는 것은 1 년에 결코 없습니다 : 갱신 가격, 전송 잠금 및 80 달러를 넘어가는 구제 수수료.</p>
+                </a>
+                <a href="/ko/blog/china-network-latency/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">네트워크 아키텍처</span>
+                        <time datetime="2026-08-19">2026년 8월 19일</time>
+                        · 약 10분 소요
+                    </div>
+                    <h2>중국과의 관계는 왜 그렇게 느린가? 그것은 단지 화재 벽이 아닙니다.</h2>
+                    <p>대부분의 사람들은 먼저 큰 화재벽을 비난합니다. 실제로, 늦은 시간과 패키지 손실은 일반적으로 검열과 관련이없는 세 가지 구조 요인에서 비롯됩니다 : 교통사고 병 쇠사슬, 집중 국제 문, 그리고 반환 경로 품질.</p>
+                </a>
+                <a href="/ko/blog/vps-buying-guide/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">호스팅 선택</span>
+                        <time datetime="2026-08-18">2026년 8월 18일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>VPS를 선택하는 방법 : 스펙을 읽고, 예산을 설정하고, 트랙을 피하는 방법</h2>
+                    <p>실제로 공유 호스팅, VPS 및 전용 서버를 구별하는 것은 무엇입니까? CPU와 메모리가 얼마나 필요합니까? 왜 법안은 세 번씩 재개되는가? VPS를 선택하는 반복적인 과정입니다.</p>
+                </a>
+                <a href="/ko/blog/idc-explained/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">데이터 센터</span>
+                        <time datetime="2026-08-18">2026년 8월 18일</time>
+                        · 약 9분 소요
+                    </div>
+                    <h2>IDC란 무엇인가요? 위치, 럭 임대 및 목적을 위해 건설된 시설 비교</h2>
+                    <p>IDC, 좌석 및 레이크 임대는 교환적으로 사용되지만 책임의 한계는 크게 다릅니다. 이것은 IDC가 실제로 무엇인지, Uptime Tier 등급을 읽는 방법, 그리고 시설이 공공 클라우드를 때리는 경우입니다.</p>
+                </a>
+                <a href="/ko/blog/ssl-certificate-validity-200-days/" class="g-row g-enter">
+                    <div class="g-row-meta">
+                        <span class="g-row-cat">인증서 관리</span>
+                        <time datetime="2026-08-15">2026년 8월 15일</time>
+                        · 약 8분 소요
+                    </div>
+                    <h2>SSL 인증 수명은 이제 200 일이며, 2029 년까지 47 일입니다. 당신의 팀이 무엇을 해야 하는가?</h2>
+                    <p>2026년 3월 15일부터 공공적으로 신뢰할 수 있는 TLS 인증서의 최대 수명은 398일에서 200일로 떨어졌으며, 2027년과 2029년까지 두 개의 추가 감소가 예정되어 있다. 이것은 시간표, 그 뒤에있는 논쟁, 그리고 왜 수동 갱신이 다음 단계를 살아남지 않을 것인지입니다.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>웹 서비스 운영을 위한 네트워크 기반.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ko/cdn/">콘텐츠 배달 네트워크 (CDN)</a>
+                    <a href="/ko/vps/">가상 개인 서버 (VPS)</a>
+                    <a href="/ko/idc/">IDC 건설</a>
+                    <a href="/ko/cloud/">공공 클라우드 솔루션</a>
+                    <a href="/ko/ssl/">SSL 인증서 자동화</a>
+                    <a href="/ko/speedtest/">중국 3대 통신사 속도 측정</a>
+                    <a href="/ko/icp-check/">ICP 등록 조회</a>
+                    <a href="/ko/blog/">기술 문서</a>
+                    <a href="/ko/contact/">문의하기</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 모든 권리 보유.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>

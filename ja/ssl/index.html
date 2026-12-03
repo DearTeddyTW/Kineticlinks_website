@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>SSL証明書の自動化 - Kineticlinks</title>
+    <meta name="title" content="SSL証明書の自動化 - Kineticlinks">
+    <meta name="description" content="証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。">
+    <meta name="keywords" content="SSL証明書自動化、証明書管理、自動更新、DVSS、CDNSSLの導入、SSL API、証明書監査、プライベートキー管理">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.kineticlinks.net/ja/ssl/">
+
+    <!-- Hreflang Tags for SEO -->
+    <link rel="alternate" hreflang="zh-TW" href="https://www.kineticlinks.net/ssl/" />
+    <link rel="alternate" hreflang="en" href="https://www.kineticlinks.net/en/ssl/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://www.kineticlinks.net/zh-cn/ssl/" />
+    <link rel="alternate" hreflang="ja" href="https://www.kineticlinks.net/ja/ssl/" />
+    <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/ssl/" />
+    <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/ssl/" />
+    <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/ssl/" />
+    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/ssl/" />
+    <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/ssl/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/ssl/" />
+
+    <!-- Open Graph / Facebook / Line -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.kineticlinks.net/ja/ssl/">
+    <meta property="og:title" content="SSL証明書の自動化 - Kineticlinks">
+    <meta property="og:description" content="証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.kineticlinks.net/ja/ssl/">
+    <meta property="twitter:title" content="SSL証明書の自動化 - Kineticlinks">
+    <meta property="twitter:description" content="証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+
+    <!-- Structured Data (JSON-LD): Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "SSL証明書を自動化し、秘密鍵の保管方法を選択",
+      "name": "SSL証明書の自動化 - Kineticlinks",
+      "description": "証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。",
+      "provider": {
+        "@type": "Organization",
+        "name": "Kineticlinks",
+        "url": "https://www.kineticlinks.net/"
+      },
+      "areaServed": ["TW", "CN", "HK", "Asia"],
+      "url": "https://www.kineticlinks.net/ja/ssl/"
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): WebApplication -->
+    <script type="application/ld+json">
+    {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "SSL証明書を自動化し、秘密鍵の保管方法を選択",
+          "url": "https://app.kineticlinks.net/register",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "description": "証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。",
+          "publisher": {
+                "@type": "Organization",
+                "name": "Kineticlinks",
+                "url": "https://www.kineticlinks.net/"
+          },
+          "mainEntityOfPage": "https://www.kineticlinks.net/ja/ssl/"
+    }
+    </script>
+    <!-- Structured Data (JSON-LD): Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.kineticlinks.net/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "プラットフォーム",
+          "item": "https://www.kineticlinks.net/ja/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SSL証明書を自動化し、秘密鍵の保管方法を選択",
+          "item": "https://www.kineticlinks.net/ja/ssl/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): FAQPage -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "プラットフォームは私のプライベートキーを見ることができますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "どんなモードを選ぶかによって決まります。 プラットフォーム管理キーは生成され、暗号化され、デフォルトでダウンロードできないので、そのアカウントにそれを有効にするために管理者が必要です - その後、すべてのダウンロードが監査ログに書かれます。 あなたを持ち込むCSRで、鍵は決してプラットフォームに到達しません。 エージェントモードでは、エージェントが自分の腕に鍵を生成し、機械に残ります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どのDNSプロバイダーが自動的に認証されるか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "現在10名:GoDaddy、NS1、Namecheap、Cloudflare、AWS Route 53,Tencent DNSPod、Google Cloud DNS、UltraDNS、Constellix、およびAkamai Edge DNS。 リストは成長し続けています - あなたのものがそれにない場合は、手動で確認することができます、またはそれを追加することについて私たちに話します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どのCDNに認証が配布されるのか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "現在7つ:Apeiro8 CDN、Skycloud(CDNRay)、CDNetworks、Alibaba Cloud、Tencent Cloud CDN/EdgeOne、EdgeNext、CDN5。 デポレーションが完了すると、プラットフォームは複数の端のノードから接続してチェーンと証明書が実際に生きていることを確認し、単にAPI通話が成功したことを報告するのではなく、複数の端のノードから接続します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "インターネットからアクセスできないサーバーに配信できますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、オンプレミスエージェントを使用します。 1つのLinuxマシンはエージェントをハブとして実行し、リストされているマシンにSSHを通じて証明書をインストールします。 Windows Server 2022 の Linux ホスト (nginx、 haproxy、Apache) と IIS は両方テストされています; 以前の Windows バージョンはまだ確認されていませんので、最初に破ることを許すことができます。 キーはハブで生成され、ネットワーク内でのみ旅行するだけで、プラットフォームはそれを見ることができません。 エージェントパッケージが署名されているので、ssh-keygen -Y verify で確認できます。 この機能には、企業計画が必要です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "誰が証明書を発行し、ブラウザはそれを信頼するだろうか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "証明書は、GogetSSL DV CAによって発行され、USERTrustを通じて公に信頼されるSectigoの根に連鎖されます。 その根船は、すべての主流のブラウザとオペレーティングシステムの信頼ストアにありますので、誰も何もインストールする必要はありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "請求書はどのように機能するのか。 月額料金はありますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "単一ドメインの証明書は年 US$30 から、ワイルドカード証明書は年 US$90 から。代金はアカウント残高から支払います。有効期間内の再発行は追加料金なしで行えます。 Basicは無料です。Pro（US$20/月）はCDN配備、DNS認証、エッジ確認を自動化し、最大5名で利用できます。Enterprise（US$100/月）はオンプレミスのエージェントと無制限のチームメンバーに対応します。 Proを14日間お試しいただけます。終了後はBasicに切り替わり、自動課金は行われません。"
+      }
+    }
+  ]
+}
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico?v=f7a0a6bc" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/images/favicon-32.png?v=cd9deedf" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=db8c3427" sizes="180x180">
+
+    <!-- Self-hosted fonts (no external font CDN) -->
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
+    <link rel="stylesheet" href="/css/ssl.css?v=920b1ac6">
+    <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <script src="/js/company-site.js?v=89059281"></script>
+    <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
+    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1E2X03M831"></script>
+    <script>
+        // 本機預覽與測試不送資料——同一份建置會在 localhost 執行，
+        // 不擋掉的話每次開發都會在正式資源裡多出假的工作階段。
+        if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1E2X03M831');
+        }
+    </script>
+</head>
+
+<body class="s-page">
+    <header class="navbar site-header">
+        <nav class="site-wrap site-nav" aria-label="メインメニュー">
+            <a href="/ja/" class="logo">Kinetic<span>links</span></a>
+            <div class="nav-links" id="primary-nav">
+                <a href="/ja/">ホーム</a>
+                <a href="/ja/products/" aria-current="location">製品とツール</a>
+                <a href="/ja/blog/">技術記事</a>
+                <a href="/ja/about/">会社情報</a>
+                <a href="/ja/contact/">お問い合わせ</a>
+                <div class="lang-switcher">
+                    <button type="button" class="lang-btn" aria-expanded="false" aria-controls="company-languages">日本語 <span aria-hidden="true">▾</span></button>
+                    <div class="lang-dropdown" id="company-languages">
+                        <a href="/ssl/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+                        <a href="/en/ssl/" lang="en" hreflang="en">English</a>
+                        <a href="/zh-cn/ssl/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+                        <a href="/ja/ssl/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+                        <a href="/ko/ssl/" lang="ko" hreflang="ko">한국어</a>
+                        <a href="/th/ssl/" lang="th" hreflang="th">ไทย</a>
+                        <a href="/vi/ssl/" lang="vi" hreflang="vi">Tiếng Việt</a>
+                        <a href="/en-sg/ssl/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
+                        <a href="/ms-my/ssl/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
+                    </div>
+                </div>
+            </div>
+            <div class="site-nav-actions">
+                <button class="site-theme" type="button" data-site-theme-toggle data-theme-light="ライトモード" data-theme-dark="ダークモード" hidden>ライトモード</button>
+                <button class="mobile-menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Hero: the control that shows where the key lives -->
+    <header class="s-hero">
+        <div class="s-hero-said">
+            <h1 class="s-hero-title"><span>SSL証明書を自動化。</span><span>秘密鍵は自社で保管できます。</span></h1>
+            <p class="s-hero-sentence">プラットフォーム管理、CSRの持ち込み、自社ネットワーク内のエージェントという3つの方法を選択できます。エージェントを使う構成では、秘密鍵を社内で生成し、そのまま保管できます。</p>
+            <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action">アカウントを作成</a>
+            <p class="s-hero-note">最初の証明書が用途に合わない場合は全額返金します。</p>
+        </div>
+
+        <div class="s-hero-stage">
+            <div class="s-key" data-ui data-key-picker>
+                <p class="s-key-label" id="s-key-label">モードを選択して、鍵が実際にどこに住んでいるかを見る</p>
+
+                <div class="s-key-modes" role="radiogroup" aria-labelledby="s-key-label">
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m1" checked
+                               data-where="プラットフォームによって生成され、暗号化されたフィールドに保存" data-path="TLS を使用してプラットフォームからお客様のサーバーへ"
+                               data-reach="デフォルトでダウンロードできない。 管理者は、アカウントのためにそれを有効にする必要があります、その後、すべてのダウンロードは監査記録に書かれています。" data-verdict="プラットフォームが持っている">
+                        <span>プラットフォーム管理</span>
+                    </label>
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m2"
+                               data-where="あなたはそれを生み出し、CSRだけが私たちに届く。" data-path="秘密鍵の転送は行われず、お客様の環境に保持されます"
+                               data-reach="決してプラットフォームに到達しない。" data-verdict="プラットフォームが見えない">
+                        <span>自分のCSRを</span>
+                    </label>
+                    <label class="s-key-mode">
+                        <input type="radio" name="keymode" value="m3"
+                               data-where="エージェントによって生成され、自分の箱に置かれ、そこに保管された。" data-path="社内ネットワーク内でのみ、指定したマシンに SSH で送信"
+                               data-reach="決してアップロードしない" data-verdict="プラットフォームが見えない">
+                        <span>エージェント</span>
+                    </label>
+                </div>
+
+                <dl class="s-key-out" aria-live="polite">
+                    <div class="s-key-row">
+                        <dt>鍵が生成される場所</dt>
+                        <dd data-key-where>プラットフォームによって生成され、暗号化されたフィールドに保存</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>鍵が旅する場所</dt>
+                        <dd data-key-path>TLS を使用してプラットフォームからお客様のサーバーへ</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>プラットフォームが読む</dt>
+                        <dd data-key-reach>デフォルトでダウンロードできない。 管理者は、アカウントのためにそれを有効にする必要があります、その後、すべてのダウンロードは監査記録に書かれています。</dd>
+                    </div>
+                </dl>
+
+                <p class="s-key-verdict" data-key-verdict>プラットフォームが持っている</p>
+                <p class="s-key-plan">エージェントモードは、エンタープライズプランを必要とします。</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- how-it-works: call and response -->
+    <section class="s-flow" aria-labelledby="s-flow-h">
+        <div class="s-wrap">
+            <h2 id="s-flow-h">実際に何をやっているか、一つの実施</h2>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">まず、ドメインを提供します。</p>
+                <div class="s-call"><span class="s-call-label">あなたタイプ</span>example.com</div>
+                <div class="s-resp" data-ui><p>DNS プロバイダーが検出: Cloudflare. _acme-challenge TXT レコードが作成され、拡散するのを待っています。</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">自分自身で問題を解決し、自ら問題を解決する。</p>
+                <div class="s-call"><span class="s-call-label">何もしない</span>待つ</div>
+                <div class="s-resp" data-ui><p>発行証明書(GoGetSSL DV CA) チェーン: ページへ USERTrust to Sectigo. 有効期 2026-10-25 まで 2027-05-13 。</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">最後に、彼自身の仕事を展開し、チェックします。</p>
+                <div class="s-call"><span class="s-call-label">あなたが打ち上げた目標</span>Alibaba Cloud、Tencent Cloud CDN、Apeiro8</div>
+                <div class="s-resp s-resp-wide" data-ui>
+                    <p class="s-resp-title">エドチェック</p>
+                    <ul class="s-edges">
+                        <li><span class="s-edge-cc">TW</span><span class="s-edge-n">台北</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">JP</span><span class="s-edge-n">東京</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">DE</span><span class="s-edge-n">法蘭克福</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">US</span><span class="s-edge-n">弗吉尼亞</span><span class="s-edge-ok">OK</span></li>
+                        <li><span class="s-edge-cc">SG</span><span class="s-edge-n">新加坡</span><span class="s-edge-ok">OK</span></li>
+                    </ul>
+                    <p class="s-resp-note">成功したポンプはそれが機能することを証明するものではありません。 プラットフォームは確認するために複数のエンドノードから接続します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- the chain of trust, in the material it used to be made of -->
+    <section class="s-chain" aria-labelledby="s-chain-h">
+        <div class="s-wrap">
+            <h2 id="s-chain-h">証明書が実際にどんな感じなのか</h2>
+    <figure class="a-frag g-enter" data-ui>
+        <div class="f-panel">
+            <div class="f-head">証明チェーン(例)</div>
+            <div class="f-row"><span class="f-k">example.com</span><span class="f-v"><code>RSA 2048 · TLS 1.3 を参照</code></span></div>
+            <div class="f-row"><span class="f-k">発行された</span><span class="f-v"><code>グーグスル DV CA</code></span></div>
+            <div class="f-row"><span class="f-k">介入</span><span class="f-v"><code>ラストラストRSA CA</code></span></div>
+            <div class="f-row"><span class="f-k">信頼の根</span><span class="f-v"><code>セクティゴ(AAA)</code></span></div>
+            <div class="f-row"><span class="f-k">終了</span><span class="f-v"><code>2027-02-14</code></span></div>
+        </div>
+        <figcaption>チェーンは完成したときにのみ信頼される。 間接とデスクトップブラウザを失うことは、電話やコマンドラインツールができない間に、あなたのためにしばしばそれを捕まえる - 「それは私の機械で動作する」から来る。 例値</figcaption>
+    </figure>
+        </div>
+    </section>
+
+    <!-- proof: the integrations as large tiles -->
+    <section class="s-int" aria-labelledby="s-int-h">
+        <div class="s-wrap">
+            <div class="s-int-head">
+                <h2 id="s-int-h">既に使っているものを達成する</h2>
+                <p>DNSプロバイダーはドメインの完全な認証、CDNターゲットはデロイメントを受け、手動で配布するAPIキーはありません。</p>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">DNS認証 <span class="s-int-count">10</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">GoDaddy</li>
+                    <li class="s-tile">NS1</li>
+                    <li class="s-tile">Namecheap</li>
+                    <li class="s-tile">Cloudflare</li>
+                    <li class="s-tile">AWS Route 53</li>
+                    <li class="s-tile">Tencent DNSPod</li>
+                    <li class="s-tile">Google Cloud DNS</li>
+                    <li class="s-tile">UltraDNS</li>
+                    <li class="s-tile">Constellix</li>
+                    <li class="s-tile">Akamai Edge DNS</li>
+                </ul>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">CDN 開発 <span class="s-int-count">7</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">Apeiro8 CDN</li>
+                    <li class="s-tile">Skycloud CDNRay</li>
+                    <li class="s-tile">CDNetworks</li>
+                    <li class="s-tile">Alibaba Cloud</li>
+                    <li class="s-tile">Tencent Cloud / EdgeOne</li>
+                    <li class="s-tile">EdgeNext</li>
+                    <li class="s-tile">CDN5</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Security -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>セキュリティと統治</h2>
+                <p>今日のプラットフォームは何をやっているのか。 完全な書き込み、まだ欠けているものを含む、プラットフォームのセキュリティページに掲載されます。</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass-panel interactive">
+                    <h3>MFAとサインイン保護</h3>
+                    <p>認証アプリケーションと回復コード; オーナーはチーム全体でそれを要求することができ、アイドルタイムアウトを設定し、どのネットワークがサインアップすることができます。</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>5 役割、指定許可</h3>
+                    <p>オーナー、管理者、運営者、請求者、視聴者。 各 API ルートは、必要な許可を宣言するか、自動テストが構築に失敗するか。</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>火の鍵</h3>
+                    <p>あなたがたが押しつけたものに限定され、創造主の許可を超えることはない;彼らは終了とソースIP範囲を取って、創造主がチームを去ったときに死ぬ。</p>
+                </div>
+                <div class="service-card glass-panel interactive">
+                    <h3>オーダー承認と監査記録</h3>
+                    <p>オペレーターからのオーダーやAPIキーは、まず承認が必要になるかもしれません。 サインイン、許可変更、キーダウンロードは、CSVまたはAPIを介して輸出可能で記録されます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pricing -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>計画と価格</h2>
+                <p>証明書は証明書ごとに価格を付ける;自動化はサブスクリプションと共に</p>
+            </div>
+            <div class="services-grid pricing-grid">
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Basic</h3>
+                    <p class="price"><span class="price-amount">自由</span> <span class="price-unit"></span></p>
+                    <p>証明書の申請と管理ができます。自動化機能は含まれません。お試し期間の終了後は Basic に切り替わります。</p>
+                </div>
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Pro</h3>
+                    <p class="price"><span class="price-amount">US$20</span> <span class="price-unit">/month</span></p>
+                    <p>CDNへの配備、DNS認証、エッジノードでの確認に対応し、最大5名で利用できます。年払いは US$200 で、月払いの2か月分がお得です。</p>
+                </div>
+                <div class="service-card glass-panel interactive price-card">
+                    <h3>Enterprise</h3>
+                    <p class="price"><span class="price-amount">US$100</span> <span class="price-unit">/month</span></p>
+                    <p>Proの機能に加え、オンプレミスのエージェントと無制限のチームメンバーを利用できます。年払いは US$1,000 で、月払いの2か月分がお得です。</p>
+                </div>
+            </div>
+            <div class="glass-panel price-includes">
+                <h3>証明書は各計画で別々に、同じ料金で請求されます。</h3>
+                <ul class="feature-list">
+                    <li>単一ドメインの証明書は年 US$30 から、ワイルドカード証明書は年 US$90 から。代金はアカウント残高から支払います。有効期間内の再発行は追加料金なしで行えます。</li>
+                    <li>GoGetSSL DV CAによって発行され、公に信頼されるセクティゴの根に連鎖</li>
+                    <li>終了期限の追跡、有効期限内での返品は追加料金なしで</li>
+                    <li>複数ドメイン（SAN）や12・24・36か月の期間は個別にお見積もりします。数量割引もあります。</li>
+                    <li>どの計画でも証明書の数についての記録はありません。</li>
+                </ul>
+                <p class="price-note">Proを14日間お試しいただけます。終了後はBasicに切り替わり、自動課金は行われません。 最初の証明書が用途に合わない場合は全額返金します。 残高への入金はTWDまたはUSDの銀行振込（振込手数料は送金者負担）と暗号資産に対応します。台湾の統一発票を発行します。カード決済は準備中です。</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- faq: question index, one answer -->
+    <section class="s-faq" aria-labelledby="s-faq-h">
+        <div class="s-wrap">
+            <h2 id="s-faq-h">よくある質問</h2>
+            <div class="s-faq-grid" data-faq>
+                <details class="s-q" open>
+                    <summary>プラットフォームは私のプライベートキーを見ることができますか?</summary>
+                    <div class="s-a"><p>どんなモードを選ぶかによって決まります。 プラットフォーム管理キーは生成され、暗号化され、デフォルトでダウンロードできないので、そのアカウントにそれを有効にするために管理者が必要です - その後、すべてのダウンロードが監査ログに書かれます。 あなたを持ち込むCSRで、鍵は決してプラットフォームに到達しません。 エージェントモードでは、エージェントが自分の腕に鍵を生成し、機械に残ります。</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>どのDNSプロバイダーが自動的に認証されるか?</summary>
+                    <div class="s-a"><p>現在10名:GoDaddy、NS1、Namecheap、Cloudflare、AWS Route 53,Tencent DNSPod、Google Cloud DNS、UltraDNS、Constellix、およびAkamai Edge DNS。 リストは成長し続けています - あなたのものがそれにない場合は、手動で確認することができます、またはそれを追加することについて私たちに話します。</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>どのCDNに認証が配布されるのか?</summary>
+                    <div class="s-a"><p>現在7つ:Apeiro8 CDN、Skycloud(CDNRay)、CDNetworks、Alibaba Cloud、Tencent Cloud CDN/EdgeOne、EdgeNext、CDN5。 デポレーションが完了すると、プラットフォームは複数の端のノードから接続してチェーンと証明書が実際に生きていることを確認し、単にAPI通話が成功したことを報告するのではなく、複数の端のノードから接続します。</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>インターネットからアクセスできないサーバーに配信できますか?</summary>
+                    <div class="s-a"><p>はい、オンプレミスエージェントを使用します。 1つのLinuxマシンはエージェントをハブとして実行し、リストされているマシンにSSHを通じて証明書をインストールします。 Windows Server 2022 の Linux ホスト (nginx、 haproxy、Apache) と IIS は両方テストされています; 以前の Windows バージョンはまだ確認されていませんので、最初に破ることを許すことができます。 キーはハブで生成され、ネットワーク内でのみ旅行するだけで、プラットフォームはそれを見ることができません。 エージェントパッケージが署名されているので、ssh-keygen -Y verify で確認できます。 この機能には、企業計画が必要です。</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>誰が証明書を発行し、ブラウザはそれを信頼するだろうか?</summary>
+                    <div class="s-a"><p>証明書は、GogetSSL DV CAによって発行され、USERTrustを通じて公に信頼されるSectigoの根に連鎖されます。 その根船は、すべての主流のブラウザとオペレーティングシステムの信頼ストアにありますので、誰も何もインストールする必要はありません。</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>請求書はどのように機能するのか。 月額料金はありますか?</summary>
+                    <div class="s-a"><p>単一ドメインの証明書は年 US$30 から、ワイルドカード証明書は年 US$90 から。代金はアカウント残高から支払います。有効期間内の再発行は追加料金なしで行えます。 Basicは無料です。Pro（US$20/月）はCDN配備、DNS認証、エッジ確認を自動化し、最大5名で利用できます。Enterprise（US$100/月）はオンプレミスのエージェントと無制限のチームメンバーに対応します。 Proを14日間お試しいただけます。終了後はBasicに切り替わり、自動課金は行われません。</p></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- cta -->
+    <section class="s-cta">
+        <div class="s-wrap s-cta-grid">
+            <div class="s-cta-said">
+                <h2>あなたの監査を完了する必要があるか?</h2>
+                <p>プラットフォームのセキュリティ上の書き込みは、私たちが構築していないものを含む公開です。 最初の証明書を要求するアカウントを作成する - 適切でない場合、完全に返済可能 - または単に問い合わせを送信します。</p>
+            </div>
+            <div class="s-cta-act">
+                <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">アカウントを作成する</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Kinetic<span>links</span></h3>
+                    <p>Webサイトの基盤を、運用チームとともに。</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/ja/cdn/">コンテンツ配達ネットワーク(CDN)</a>
+                    <a href="/ja/vps/">仮想プライベートサーバー(VPS)</a>
+                    <a href="/ja/idc/">IDC 建設</a>
+                    <a href="/ja/cloud/">公共のクラウドソリューション</a>
+                    <a href="/ja/ssl/">SSL証明書の自動化</a>
+                    <a href="/ja/speedtest/">中国3大キャリア回線の測定</a>
+                    <a href="/ja/icp-check/">ICP届出情報の照会</a>
+                    <a href="/ja/blog/">技術記事</a>
+                    <a href="/ja/contact/">お問い合わせ</a>
+                    <a href="https://t.me/Kineticlinks" target="_blank" rel="noopener">Telegram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                
+                <p>© 2026 Kineticlinks. 無断転載を禁じます。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js?v=1472438d" defer></script>
+</body>
+
+</html>
