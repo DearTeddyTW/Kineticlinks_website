@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta Tags -->
-    <title>China ICP Filing Lookup for Singapore Teams - Kineticlinks</title>
-    <meta name="title" content="China ICP Filing Lookup for Singapore Teams - Kineticlinks">
-    <meta name="description" content="Check a domain's ICP filing status with China's MIIT in real time: registrant, filing number and approval date, before it breaks something.">
-    <meta name="keywords" content="ICP filing lookup, MIIT filing check, ICP number lookup, China website filing, ICP beian check, China compliance">
+    <title>China ICP Filing Check for Singapore Teams | Kineticlinks</title>
+    <meta name="title" content="China ICP Filing Check for Singapore Teams | Kineticlinks">
+    <meta name="description" content="Check a domain’s China ICP filing number, status and registrant before adding mainland China CDN coverage to a site you operate from Singapore.">
+    <meta name="keywords" content="China ICP filing check, ICP number lookup, ICP filing status, mainland China CDN, domain check, MIIT">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://www.kineticlinks.net/en-sg/icp-check/">
@@ -29,15 +29,15 @@
     <!-- Open Graph / Facebook / Line -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kineticlinks.net/en-sg/icp-check/">
-    <meta property="og:title" content="China ICP Filing Lookup for Singapore Teams - Kineticlinks">
-    <meta property="og:description" content="Check a domain's ICP filing status with China's MIIT in real time: registrant, filing number and approval date, before it breaks something.">
+    <meta property="og:title" content="China ICP Filing Check for Singapore Teams | Kineticlinks">
+    <meta property="og:description" content="Check a domain’s China ICP filing number, status and registrant before adding mainland China CDN coverage to a site you operate from Singapore.">
     <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.kineticlinks.net/en-sg/icp-check/">
-    <meta property="twitter:title" content="China ICP Filing Lookup for Singapore Teams - Kineticlinks">
-    <meta property="twitter:description" content="Check a domain's ICP filing status with China's MIIT in real time: registrant, filing number and approval date, before it breaks something.">
+    <meta property="twitter:title" content="China ICP Filing Check for Singapore Teams | Kineticlinks">
+    <meta property="twitter:description" content="Check a domain’s China ICP filing number, status and registrant before adding mainland China CDN coverage to a site you operate from Singapore.">
     <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Structured Data (JSON-LD): Service -->
@@ -45,9 +45,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "serviceType": "Live ICP Filing Checks",
-      "name": "China ICP Filing Lookup for Singapore Teams - Kineticlinks",
-      "description": "Check a domain's ICP filing status with China's MIIT in real time: registrant, filing number and approval date, before it breaks something.",
+      "serviceType": "China ICP filing lookup",
+      "name": "China ICP Filing Check for Singapore Teams | Kineticlinks",
+      "description": "Check a domain’s China ICP filing number, status and registrant before adding mainland China CDN coverage to a site you operate from Singapore.",
       "provider": {
         "@type": "Organization",
         "name": "Kineticlinks",
@@ -63,12 +63,12 @@
     {
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          "name": "Live ICP Filing Checks",
+          "name": "China ICP filing lookup",
           "url": "https://icp-check.kineticlinks.net/",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript",
-          "description": "Check a domain's ICP filing status with China's MIIT in real time: registrant, filing number and approval date, before it breaks something.",
+          "description": "Check a domain’s China ICP filing number, status and registrant before adding mainland China CDN coverage to a site you operate from Singapore.",
           "publisher": {
                 "@type": "Organization",
                 "name": "Kineticlinks",
@@ -98,7 +98,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Live ICP Filing Checks",
+          "name": "China ICP filing lookup",
           "item": "https://www.kineticlinks.net/en-sg/icp-check/"
         }
       ]
@@ -113,42 +113,50 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "When does a website need an ICP filing?",
+      "name": "What should I check before enabling mainland China CDN coverage?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Whenever your site is served from a server located in mainland China, or you enable mainland Chinese CDN acceleration nodes, a filing is required. If everything is deployed in Hong Kong or elsewhere overseas and no mainland node is involved, a filing is not mandatory."
+        "text": "Check whether the CDN’s acceleration region includes mainland China and whether the domain you plan to accelerate has a valid ICP filing. CDN providers require a valid filing for domains served through their mainland China nodes."
       }
     },
     {
       "@type": "Question",
-      "name": "What does a \"not filed\" result mean?",
+      "name": "What does a “not filed” result mean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It means the MIIT system currently holds no valid filing record for that domain. Until that changes, the domain cannot point at mainland servers or use mainland CDN nodes without the provider blocking access."
+        "text": "The lookup found no valid filing for the domain entered. Check the domain spelling and try again. If your deployment uses mainland China nodes, confirm the next steps with your CDN provider."
       }
     },
     {
       "@type": "Question",
-      "name": "Will I be notified if a filing is cancelled?",
+      "name": "Where can I find the ICP number and registered entity?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cancellations happen during periodic reviews or when details no longer match — a lapsed registrant, a shell filing, contact details that no longer work. The notice does not always arrive in time, which is why checking proactively is worth doing."
+        "text": "Both are shown in the lookup result. If your Singapore team is taking over a regional site, compare the registered entity with the organisation that now operates the domain."
       }
     },
     {
       "@type": "Question",
-      "name": "Is the data returned live?",
+      "name": "How current is the result?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The tool requests and parses the current filing status at query time, so you see the latest MIIT record rather than a cached copy."
+        "text": "The lookup requests the MIIT record when you run the check. Check again before switching providers or transferring a domain."
       }
     },
     {
       "@type": "Question",
-      "name": "If I host overseas but want faster access from China, do I still need a filing?",
+      "name": "Does a Singapore origin need an ICP filing for mainland China CDN?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not if traffic never touches a mainland node — Hong Kong or Asia-Pacific optimised routes (CN2 GIA, 9929) and overseas CDNs are fine. To use mainland edge nodes for acceleration, an ICP filing is required."
+        "text": "A Singapore origin does not remove the filing requirement for a domain served through mainland China CDN nodes. If you select coverage that excludes mainland China, including a Hong Kong or Southeast Asia deployment, confirm the acceleration region and its terms with your provider."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I apply for an ICP filing through the lookup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool checks existing filings. If you need to submit a new filing or update a record, check the process with your hosting provider."
       }
     }
   ]
@@ -226,7 +234,7 @@
             <span>/</span>
             <a href="/en-sg/products/">Platforms</a>
             <span>/</span>
-            <span class="current">Live ICP Filing Checks</span>
+            <span class="current">China ICP filing lookup</span>
         </div>
     </div>
 
@@ -235,11 +243,11 @@
     <section class="page-hero">
         <div class="container">
             <div class="page-hero-content glass-panel">
-                <h1>Live ICP Filing Checks</h1>
-                <p class="page-hero-subtitle">Check in one step whether a domain holds a valid ICP filing, with the registrant name, filing number and approval status</p>
-                <p>The Kineticlinks ICP check tool queries China's Ministry of Industry and Information Technology (MIIT) filing status in real time, so teams deploying mainland nodes, enabling CDN acceleration or taking over a domain can confirm filing validity before it causes an outage.</p>
+                <h1>China ICP filing lookup</h1>
+                <p class="page-hero-subtitle">Check the filing status, number and registered entity for the domain you plan to use.</p>
+                <p>Look up current records from China’s Ministry of Industry and Information Technology (MIIT). If your origin stays in Singapore while you add CDN coverage in mainland China, check the exact domain you plan to add to the CDN.</p>
                 <div class="hero-actions">
-                    <a href="https://icp-check.kineticlinks.net/" target="_blank" rel="noopener" class="btn btn-primary">Check an ICP filing</a>
+                    <a href="https://icp-check.kineticlinks.net/" target="_blank" rel="noopener" class="btn btn-primary">Check a domain’s ICP filing</a>
                     <a href="/en-sg/products/" class="btn btn-secondary">See other platform products</a>
                 </div>
                 <div class="inline-tool" data-inline-tool hidden
@@ -398,8 +406,8 @@
             <div class="related-grid">
                 <a href="/en-sg/blog/icp-filing-explained/" class="related-card glass-panel">
                     <span class="related-kicker">Compliance guide</span>
-                    <h3>ICP filing: the complete guide</h3>
-                    <p>Who needs one, how the process runs, how long it takes, and the common misconceptions.</p>
+                    <h3>What is China ICP filing?</h3>
+                    <p>Read when it applies and what to check before hosting or accelerating a site in mainland China.</p>
                 </a>
                 <a href="/en-sg/blog/icp-filing-cancelled/" class="related-card glass-panel">
                     <span class="related-kicker">Technical article</span>
@@ -423,24 +431,28 @@
             </div>
             <div class="faq-list">
                 <details class="faq-item glass-panel">
-                    <summary>When does a website need an ICP filing?</summary>
-                    <p>Whenever your site is served from a server located in mainland China, or you enable mainland Chinese CDN acceleration nodes, a filing is required. If everything is deployed in Hong Kong or elsewhere overseas and no mainland node is involved, a filing is not mandatory.</p>
+                    <summary>What should I check before enabling mainland China CDN coverage?</summary>
+                    <p>Check whether the CDN’s acceleration region includes mainland China and whether the domain you plan to accelerate has a valid ICP filing. CDN providers require a valid filing for domains served through their mainland China nodes.</p>
                 </details>
                 <details class="faq-item glass-panel">
-                    <summary>What does a "not filed" result mean?</summary>
-                    <p>It means the MIIT system currently holds no valid filing record for that domain. Until that changes, the domain cannot point at mainland servers or use mainland CDN nodes without the provider blocking access.</p>
+                    <summary>What does a “not filed” result mean?</summary>
+                    <p>The lookup found no valid filing for the domain entered. Check the domain spelling and try again. If your deployment uses mainland China nodes, confirm the next steps with your CDN provider.</p>
                 </details>
                 <details class="faq-item glass-panel">
-                    <summary>Will I be notified if a filing is cancelled?</summary>
-                    <p>Cancellations happen during periodic reviews or when details no longer match — a lapsed registrant, a shell filing, contact details that no longer work. The notice does not always arrive in time, which is why checking proactively is worth doing.</p>
+                    <summary>Where can I find the ICP number and registered entity?</summary>
+                    <p>Both are shown in the lookup result. If your Singapore team is taking over a regional site, compare the registered entity with the organisation that now operates the domain.</p>
                 </details>
                 <details class="faq-item glass-panel">
-                    <summary>Is the data returned live?</summary>
-                    <p>Yes. The tool requests and parses the current filing status at query time, so you see the latest MIIT record rather than a cached copy.</p>
+                    <summary>How current is the result?</summary>
+                    <p>The lookup requests the MIIT record when you run the check. Check again before switching providers or transferring a domain.</p>
                 </details>
                 <details class="faq-item glass-panel">
-                    <summary>If I host overseas but want faster access from China, do I still need a filing?</summary>
-                    <p>Not if traffic never touches a mainland node — Hong Kong or Asia-Pacific optimised routes (CN2 GIA, 9929) and overseas CDNs are fine. To use mainland edge nodes for acceleration, an ICP filing is required.</p>
+                    <summary>Does a Singapore origin need an ICP filing for mainland China CDN?</summary>
+                    <p>A Singapore origin does not remove the filing requirement for a domain served through mainland China CDN nodes. If you select coverage that excludes mainland China, including a Hong Kong or Southeast Asia deployment, confirm the acceleration region and its terms with your provider.</p>
+                </details>
+                <details class="faq-item glass-panel">
+                    <summary>Can I apply for an ICP filing through the lookup?</summary>
+                    <p>The tool checks existing filings. If you need to submit a new filing or update a record, check the process with your hosting provider.</p>
                 </details>
             </div>
         </div>
@@ -450,9 +462,9 @@
     <section class="section cta-banner-section">
         <div class="container">
             <div class="cta-banner glass-panel">
-                <h2>Check your domain's filing status</h2>
-                <p>Enter a domain and get its MIIT ICP filing details back in seconds.</p>
-                <a href="https://icp-check.kineticlinks.net/" target="_blank" rel="noopener" class="btn btn-primary">Open the ICP check tool</a>
+                <h2>Check the domain before activating mainland China CDN coverage</h2>
+                <p>Enter the domain you plan to use and review the filing number and registered entity.</p>
+                <a href="https://icp-check.kineticlinks.net/" target="_blank" rel="noopener" class="btn btn-primary">Check a domain’s ICP filing</a>
             </div>
         </div>
     </section>

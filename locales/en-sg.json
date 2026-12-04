@@ -36,17 +36,44 @@
     },
     "cta": {
       "title": "Start managing certificates for your regional sites",
-      "desc": "Create an account and choose a certificate and key storage method for each site you manage."
-    },
-    "related": {
-      "l1_slug": "blog/certificate-expiry-monitoring/",
-      "l1_title": "SSL certificate expiry monitoring",
-      "l1_desc": "Check expiry dates and the certificates your sites are actually serving before renewal is due."
+      "desc": "Create an account and choose a certificate and key storage method for each site you manage. **[SSL certificate expiry monitoring](/en/blog/certificate-expiry-monitoring/)**"
     }
   },
   "icp_check_page": {
     "seo": {
-      "title": "China ICP Filing Lookup for Singapore Teams - Kineticlinks"
+      "title": "China ICP Filing Check for Singapore Teams | Kineticlinks",
+      "description": "Check a domain’s China ICP filing number, status and registrant before adding mainland China CDN coverage to a site you operate from Singapore.",
+      "keywords": "China ICP filing check, ICP number lookup, ICP filing status, mainland China CDN, domain check, MIIT"
+    },
+    "hero": {
+      "title": "China ICP filing lookup",
+      "subtitle": "Check the filing status, number and registered entity for the domain you plan to use.",
+      "desc": "Look up current records from China’s Ministry of Industry and Information Technology (MIIT). If your origin stays in Singapore while you add CDN coverage in mainland China, check the exact domain you plan to add to the CDN.",
+      "cta_primary": "Check a domain’s ICP filing"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "What should I check before enabling mainland China CDN coverage?",
+      "a1": "Check whether the CDN’s acceleration region includes mainland China and whether the domain you plan to accelerate has a valid ICP filing. CDN providers require a valid filing for domains served through their mainland China nodes.",
+      "q2": "What does a “not filed” result mean?",
+      "a2": "The lookup found no valid filing for the domain entered. Check the domain spelling and try again. If your deployment uses mainland China nodes, confirm the next steps with your CDN provider.",
+      "q3": "Where can I find the ICP number and registered entity?",
+      "a3": "Both are shown in the lookup result. If your Singapore team is taking over a regional site, compare the registered entity with the organisation that now operates the domain.",
+      "q4": "How current is the result?",
+      "a4": "The lookup requests the MIIT record when you run the check. Check again before switching providers or transferring a domain.",
+      "q5": "Does a Singapore origin need an ICP filing for mainland China CDN?",
+      "a5": "A Singapore origin does not remove the filing requirement for a domain served through mainland China CDN nodes. If you select coverage that excludes mainland China, including a Hong Kong or Southeast Asia deployment, confirm the acceleration region and its terms with your provider.",
+      "q6": "Can I apply for an ICP filing through the lookup?",
+      "a6": "The tool checks existing filings. If you need to submit a new filing or update a record, check the process with your hosting provider."
+    },
+    "related": {
+      "l1_title": "What is China ICP filing?",
+      "l1_desc": "Read when it applies and what to check before hosting or accelerating a site in mainland China."
+    },
+    "cta": {
+      "title": "Check the domain before activating mainland China CDN coverage",
+      "desc": "Enter the domain you plan to use and review the filing number and registered entity.",
+      "button": "Check a domain’s ICP filing"
     }
   },
   "easm_page": {
