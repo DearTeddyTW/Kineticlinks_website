@@ -81,6 +81,53 @@
       "form_title": "Tell us what you need",
       "service_label": "Service",
       "paopao_alt": "Engineer Paopao wears round glasses and replies to an email on a laptop"
+    },
+    "home": {
+      "hero_line_1": "Automate SSL certificates",
+      "hero_line_2": "From issuance to renewal",
+      "intro": "Buy and manage SSL/TLS certificates in one place. Connect supported DNS and CDN providers to automate domain validation, deployment and renewal before expiry.",
+      "products_cta": "Explore products and tools",
+      "tools": "Domain and network tools",
+      "paopao_notes": "Paopao’s engineering notes",
+      "cert_monitoring": "Certificate expiry monitoring",
+      "dns_records": "DNS records and TTL",
+      "flow": {
+        "title": "SSL automation workflow",
+        "resume": "Play workflow",
+        "pause": "Pause workflow",
+        "example": "Example workflow",
+        "managed": "Platform-managed",
+        "note": "Automated DNS validation, CDN deployment and edge checks depend on your plan and integrations.",
+        "order": {
+          "label": "Order",
+          "title": "Choose a certificate and pay from your balance",
+          "certificate": "Example certificate",
+          "single_domain": "Single-domain DV",
+          "key_mode": "Key mode"
+        },
+        "issue": {
+          "label": "Validate and issue",
+          "title": "The CA issues the certificate after domain validation",
+          "dns": "Connected DNS",
+          "record": "Validation record"
+        },
+        "deploy": {
+          "label": "Deploy and check",
+          "title": "Verify the live certificate from edge nodes",
+          "target": "Deployment target",
+          "cdn": "Tencent Cloud CDN",
+          "check": "Checks",
+          "result": "Certificate chain and live status"
+        },
+        "renew": {
+          "label": "Renew",
+          "title": "Renewal starts 30 days before expiry",
+          "managed_agent": "Managed key or agent",
+          "automatic": "Reissue, redeploy and notify automatically",
+          "own_csr": "Your own CSR",
+          "csr_reminder": "Upload a new CSR when reminded"
+        }
+      }
     }
   },
   "hero": {

@@ -81,6 +81,53 @@
       "form_title": "필요한 내용을 알려주세요",
       "service_label": "서비스 항목",
       "paopao_alt": "둥근 안경을 쓴 엔지니어 파오파오가 노트북에서 이메일에 답장합니다"
+    },
+    "home": {
+      "hero_line_1": "웹사이트 SSL 인증서",
+      "hero_line_2": "발급부터 갱신까지 자동화",
+      "intro": "SSL/TLS 인증서를 한곳에서 구매하고 관리하세요. 지원되는 DNS와 CDN을 연결하면 도메인 검증, 배포, 만료 전 갱신을 자동화할 수 있습니다.",
+      "products_cta": "제품 및 도구 보기",
+      "tools": "도메인 및 네트워크 도구",
+      "paopao_notes": "파오파오의 기술 노트",
+      "cert_monitoring": "인증서 만료 모니터링",
+      "dns_records": "DNS 레코드와 TTL",
+      "flow": {
+        "title": "SSL 자동화 과정",
+        "resume": "자동 재생 시작",
+        "pause": "자동 재생 일시정지",
+        "example": "진행 예시",
+        "managed": "플랫폼 관리",
+        "note": "자동 DNS 검증, CDN 배포, 엣지 점검은 요금제와 연동 설정에 따라 제공됩니다.",
+        "order": {
+          "label": "주문",
+          "title": "인증서를 선택하고 충전 잔액으로 결제",
+          "certificate": "인증서 예시",
+          "single_domain": "단일 도메인 DV",
+          "key_mode": "키 관리 방식"
+        },
+        "issue": {
+          "label": "검증·발급",
+          "title": "도메인을 검증하면 CA가 인증서를 발급",
+          "dns": "연결된 DNS",
+          "record": "검증 레코드"
+        },
+        "deploy": {
+          "label": "배포·확인",
+          "title": "배포 후 엣지 노드에 연결해 적용 상태 확인",
+          "target": "배포 대상",
+          "cdn": "Tencent Cloud CDN",
+          "check": "확인 항목",
+          "result": "인증서 체인 및 적용 상태"
+        },
+        "renew": {
+          "label": "갱신",
+          "title": "만료 30일 전부터 갱신",
+          "managed_agent": "관리 키 또는 에이전트",
+          "automatic": "자동으로 재발급·재배포하고 알림 발송",
+          "own_csr": "직접 만든 CSR",
+          "csr_reminder": "알림을 받으면 새 CSR 제출"
+        }
+      }
     }
   },
   "hero": {

@@ -81,6 +81,53 @@
       "form_title": "Beritahu kami keperluan anda",
       "service_label": "Perkhidmatan",
       "paopao_alt": "Jurutera Paopao memakai cermin mata bulat dan membalas e-mel pada komputer riba"
+    },
+    "home": {
+      "hero_line_1": "Sijil SSL untuk laman web",
+      "hero_line_2": "Pengeluaran dan pembaharuan automatik",
+      "intro": "Beli dan urus sijil SSL/TLS di satu tempat. Sambungkan DNS dan CDN yang disokong untuk mengautomasikan pengesahan, pemasangan dan pembaharuan sebelum tamat tempoh.",
+      "products_cta": "Lihat produk dan alat",
+      "tools": "Alat domain dan rangkaian",
+      "paopao_notes": "Nota teknikal Paopao",
+      "cert_monitoring": "Pantau tarikh tamat sijil",
+      "dns_records": "Rekod DNS dan TTL",
+      "flow": {
+        "title": "Aliran kerja automasi SSL",
+        "resume": "Mainkan aliran kerja",
+        "pause": "Jeda aliran kerja",
+        "example": "Contoh aliran kerja",
+        "managed": "Diurus oleh platform",
+        "note": "Pengesahan DNS automatik, pemasangan pada CDN dan semakan nod bergantung pada pelan dan konfigurasi integrasi.",
+        "order": {
+          "label": "Pesan",
+          "title": "Pilih sijil dan bayar dengan baki akaun",
+          "certificate": "Contoh sijil",
+          "single_domain": "DV satu domain",
+          "key_mode": "Kaedah mengurus kunci"
+        },
+        "issue": {
+          "label": "Sahkan dan keluarkan",
+          "title": "CA mengeluarkan sijil selepas domain disahkan",
+          "dns": "DNS yang disambungkan",
+          "record": "Rekod pengesahan"
+        },
+        "deploy": {
+          "label": "Pasang dan semak",
+          "title": "Semak sijil yang aktif dari nod selepas pemasangan",
+          "target": "Destinasi pemasangan",
+          "cdn": "Tencent Cloud CDN",
+          "check": "Perkara yang disemak",
+          "result": "Rantaian sijil dan status aktif"
+        },
+        "renew": {
+          "label": "Perbaharui",
+          "title": "Pembaharuan bermula 30 hari sebelum tamat tempoh",
+          "managed_agent": "Kunci terurus atau ejen",
+          "automatic": "Keluarkan dan pasang semula secara automatik serta hantar pemberitahuan",
+          "own_csr": "CSR sendiri",
+          "csr_reminder": "Muat naik CSR baharu apabila diingatkan"
+        }
+      }
     }
   },
   "hero": {

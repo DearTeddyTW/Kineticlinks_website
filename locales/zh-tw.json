@@ -81,6 +81,53 @@
       "form_title": "告訴我們你的需求",
       "service_label": "服務項目",
       "paopao_alt": "戴圓眼鏡的工程師泡泡在筆電前回覆電子郵件"
+    },
+    "home": {
+      "hero_line_1": "網站 SSL 憑證",
+      "hero_line_2": "自動簽發與換證",
+      "intro": "集中購買與管理 SSL／TLS 憑證。綁定支援的 DNS 與 CDN 後，平台可自動驗證、部署，並在到期前換證。",
+      "products_cta": "查看產品與工具",
+      "tools": "網域與連線工具",
+      "paopao_notes": "泡泡的工程筆記",
+      "cert_monitoring": "憑證到期監控",
+      "dns_records": "DNS 記錄與 TTL",
+      "flow": {
+        "title": "SSL 自動化流程",
+        "resume": "播放流程",
+        "pause": "暫停播放",
+        "example": "流程示意",
+        "managed": "平台代管",
+        "note": "DNS 自動驗證、CDN 部署與節點巡檢依方案和整合設定提供。",
+        "order": {
+          "label": "選購",
+          "title": "選擇憑證，使用預付餘額下單",
+          "certificate": "憑證範例",
+          "single_domain": "DV 單一網域",
+          "key_mode": "金鑰模式"
+        },
+        "issue": {
+          "label": "驗證與簽發",
+          "title": "驗證網域後，由 CA 簽發憑證",
+          "dns": "已綁定 DNS",
+          "record": "驗證紀錄"
+        },
+        "deploy": {
+          "label": "部署與巡檢",
+          "title": "推送憑證後，從節點實際連線確認",
+          "target": "部署目標",
+          "cdn": "騰訊雲 CDN",
+          "check": "巡檢項目",
+          "result": "憑證鏈與生效狀態"
+        },
+        "renew": {
+          "label": "到期換證",
+          "title": "到期前 30 天處理換證",
+          "managed_agent": "平台代管／Agent",
+          "automatic": "自動重簽、重新部署並通知",
+          "own_csr": "自備 CSR",
+          "csr_reminder": "收到提醒後上傳新 CSR"
+        }
+      }
     }
   },
   "hero": {

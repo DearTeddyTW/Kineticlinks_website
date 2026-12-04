@@ -106,7 +106,6 @@ ARTICLE_FRAGS = {
 # slug: '' means the language's home page. content_key is looked up in the
 # locale JSON and flattened under the "page.*" namespace for service.html.
 PAGES = [
-    {'template': 'src/index.html', 'slug': '', 'content_key': None},
     {'template': 'src/service.html', 'slug': 'cdn', 'content_key': 'cdn_page'},
     {'template': 'src/service.html', 'slug': 'vps', 'content_key': 'vps_page'},
     {'template': 'src/service.html', 'slug': 'idc', 'content_key': 'idc_page'},
@@ -136,13 +135,11 @@ COMPANY_PAGES = [
 ]
 
 
-def pages_for_lang(code):
-    company_pages = [
+def site_pages():
+    return [
         {'template': 'src/company-site.html', 'content_key': None, **page}
         for page in COMPANY_PAGES
-    ]
-    home = company_pages[0] if code == DEFAULT_LANG else PAGES[0]
-    return [home, *company_pages[1:], *PAGES[1:]]
+    ] + PAGES
 
 
 def company_page_seo(translations, slug):
@@ -1050,10 +1047,8 @@ def build():
             translations = merge_locale(load_locale(lang['base_file']), translations)
         locales.append((lang, translations))
 
-    pages_by_lang = {lang['lang_code']: pages_for_lang(lang['lang_code']) for lang in LANGS}
-    template_paths = {
-        page['template'] for pages in pages_by_lang.values() for page in pages
-    } | {page['main'] for page in COMPANY_PAGES}
+    pages = site_pages()
+    template_paths = {page['template'] for page in pages} | {page['main'] for page in COMPANY_PAGES}
     template_paths.update(('src/home-recommendations.html', 'src/contact-form.html',
                            'src/company-structured-data.html', 'src/company-header.html', 'src/404.html'))
     templates = {}
@@ -1086,7 +1081,7 @@ def build():
     page_urls = {}
 
     for lang in LANGS:
-        for page in pages_by_lang[lang['lang_code']]:
+        for page in pages:
             slug_path = f"{page['slug']}/" if page['slug'] else ''
             loc = f"{BASE_URL}{lang['lang_path']}{slug_path}"
             page_urls.setdefault(page['slug'], {})[lang['lang_code']] = loc
@@ -1100,7 +1095,6 @@ def build():
         base_flat['lang_path'] = lang['lang_path']
         base_flat['current_lang_name'] = lang['current_lang_name']
         base_flat['article_list'] = build_article_list(translations, lang['lang_path'])
-        base_flat['homepage_articles'] = build_homepage_articles(translations, lang['lang_path'])
         recommendations = (
             render(templates['src/home-recommendations.html'], base_flat).rstrip() + '\n\n'
             if 'recommendations' in translations else ''
@@ -1127,7 +1121,7 @@ def build():
         base_flat['css_v'] = asset_version('css/style.css')
         base_flat['js_v'] = asset_version('js/main.js')
 
-        for page in pages_by_lang[lang['lang_code']]:
+        for page in pages:
             flat = dict(base_flat)
             slug_path = f"{page['slug']}/" if page['slug'] else ''
             flat['service_slug'] = page['slug']
@@ -1155,9 +1149,6 @@ def build():
             flat['inline_tool'] = ''
             flat['table_col2_class'] = ' class="num"'
             flat['article_lead'] = ''
-            flat['board'] = (build_board(translations, lang['lang_path'])
-                             if page['template'] == 'src/index.html' else '')
-            flat['home_css_v'] = asset_version('css/home.css')
             flat['pages_css_v'] = asset_version('css/pages.css')
             flat['page_pics'] = ''
             flat['hero_pic'] = ''

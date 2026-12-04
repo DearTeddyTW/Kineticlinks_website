@@ -109,6 +109,8 @@
         const flow = document.querySelector('[data-ssl-flow]');
         if (!flow) return;
         const play = flow.querySelector('[data-flow-play]');
+        const resumeLabel = play.getAttribute('aria-label');
+        const pauseLabel = play.dataset.flowPause || '暫停播放';
         const status = flow.querySelector('[data-flow-status]');
         const stepList = flow.querySelector('[data-flow-steps]');
         const steps = [...stepList.querySelectorAll('button')];
@@ -145,7 +147,7 @@
         function updatePlayback(value) {
             playing = value;
             play.toggleAttribute('data-playing', playing);
-            play.setAttribute('aria-label', playing ? '暫停播放' : '播放流程');
+            play.setAttribute('aria-label', playing ? pauseLabel : resumeLabel);
             schedule();
         }
 

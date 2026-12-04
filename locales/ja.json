@@ -81,6 +81,53 @@
       "form_title": "ご相談内容をお聞かせください",
       "service_label": "サービス項目",
       "paopao_alt": "丸い眼鏡をかけたエンジニアのパオパオがノートパソコンでメールに返信しています"
+    },
+    "home": {
+      "hero_line_1": "WebサイトのSSL証明書",
+      "hero_line_2": "発行から更新まで自動化",
+      "intro": "SSL/TLS証明書をまとめて購入・管理できます。対応するDNSとCDNを連携すると、ドメイン認証、配備、有効期限前の更新を自動化できます。",
+      "products_cta": "製品とツールを見る",
+      "tools": "ドメイン・ネットワークツール",
+      "paopao_notes": "パオパオの技術ノート",
+      "cert_monitoring": "証明書の有効期限を監視",
+      "dns_records": "DNSレコードとTTL",
+      "flow": {
+        "title": "SSL自動化の流れ",
+        "resume": "手順を再生",
+        "pause": "再生を一時停止",
+        "example": "手順の例",
+        "managed": "プラットフォーム管理",
+        "note": "DNS認証、CDNへの配備、エッジ拠点での確認は、プランと連携設定によって利用できます。",
+        "order": {
+          "label": "注文",
+          "title": "証明書を選び、残高から支払う",
+          "certificate": "証明書の例",
+          "single_domain": "単一ドメインのDV",
+          "key_mode": "秘密鍵の管理"
+        },
+        "issue": {
+          "label": "認証・発行",
+          "title": "ドメインの認証後にCAが証明書を発行",
+          "dns": "連携中のDNS",
+          "record": "認証用レコード"
+        },
+        "deploy": {
+          "label": "配備・確認",
+          "title": "配備後に各拠点から接続して結果を確認",
+          "target": "配備先",
+          "cdn": "Tencent Cloud CDN",
+          "check": "確認項目",
+          "result": "証明書チェーンと適用状況"
+        },
+        "renew": {
+          "label": "更新",
+          "title": "有効期限の30日前から更新",
+          "managed_agent": "管理鍵またはエージェント",
+          "automatic": "再発行・再配備し、結果を通知",
+          "own_csr": "自社で作成したCSR",
+          "csr_reminder": "通知を受けて新しいCSRを提出"
+        }
+      }
     }
   },
   "hero": {

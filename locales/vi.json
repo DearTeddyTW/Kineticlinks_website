@@ -81,6 +81,53 @@
       "form_title": "Hãy cho chúng tôi biết bạn cần gì",
       "service_label": "Dịch vụ",
       "paopao_alt": "Kỹ sư Paopao đeo kính tròn và trả lời email trên máy tính xách tay"
+    },
+    "home": {
+      "hero_line_1": "Chứng chỉ SSL cho website",
+      "hero_line_2": "Tự động cấp và gia hạn",
+      "intro": "Mua và quản lý chứng chỉ SSL/TLS tại một nơi. Kết nối DNS và CDN được hỗ trợ để tự động xác thực, triển khai và gia hạn trước khi hết hạn.",
+      "products_cta": "Xem sản phẩm và công cụ",
+      "tools": "Công cụ tên miền và kết nối",
+      "paopao_notes": "Ghi chép kỹ thuật của Paopao",
+      "cert_monitoring": "Theo dõi hạn chứng chỉ",
+      "dns_records": "Bản ghi DNS và TTL",
+      "flow": {
+        "title": "Quy trình tự động hóa SSL",
+        "resume": "Phát quy trình",
+        "pause": "Tạm dừng quy trình",
+        "example": "Quy trình mẫu",
+        "managed": "Nền tảng quản lý",
+        "note": "Xác thực DNS tự động, triển khai CDN và kiểm tra tại các nút biên tùy theo gói và cấu hình tích hợp.",
+        "order": {
+          "label": "Đặt mua",
+          "title": "Chọn chứng chỉ và thanh toán bằng số dư",
+          "certificate": "Chứng chỉ mẫu",
+          "single_domain": "DV một tên miền",
+          "key_mode": "Cách quản lý khóa"
+        },
+        "issue": {
+          "label": "Xác thực và cấp",
+          "title": "CA cấp chứng chỉ sau khi xác thực tên miền",
+          "dns": "DNS đã kết nối",
+          "record": "Bản ghi xác thực"
+        },
+        "deploy": {
+          "label": "Triển khai",
+          "title": "Kiểm tra chứng chỉ đang hoạt động từ các nút biên",
+          "target": "Đích triển khai",
+          "cdn": "Tencent Cloud CDN",
+          "check": "Hạng mục kiểm tra",
+          "result": "Chuỗi chứng chỉ và trạng thái áp dụng"
+        },
+        "renew": {
+          "label": "Gia hạn",
+          "title": "Bắt đầu gia hạn 30 ngày trước khi hết hạn",
+          "managed_agent": "Khóa được quản lý hoặc tác nhân",
+          "automatic": "Tự động cấp lại, triển khai lại và gửi thông báo",
+          "own_csr": "CSR tự tạo",
+          "csr_reminder": "Tải CSR mới lên khi được nhắc"
+        }
+      }
     }
   },
   "hero": {

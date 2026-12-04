@@ -81,6 +81,53 @@
       "form_title": "告诉我们你的需求",
       "service_label": "服务项目",
       "paopao_alt": "戴圆眼镜的工程师泡泡在笔记本电脑前回复电子邮件"
+    },
+    "home": {
+      "hero_line_1": "网站 SSL 证书",
+      "hero_line_2": "自动签发与换证",
+      "intro": "集中购买和管理 SSL/TLS 证书。绑定受支持的 DNS 和 CDN 后，平台可自动验证、部署，并在到期前换证。",
+      "products_cta": "查看产品与工具",
+      "tools": "域名与连接工具",
+      "paopao_notes": "泡泡的工程笔记",
+      "cert_monitoring": "证书到期监控",
+      "dns_records": "DNS 记录与 TTL",
+      "flow": {
+        "title": "SSL 自动化流程",
+        "resume": "播放流程",
+        "pause": "暂停播放",
+        "example": "流程示例",
+        "managed": "平台托管",
+        "note": "DNS 自动验证、CDN 部署和节点巡检取决于套餐与集成设置。",
+        "order": {
+          "label": "选购",
+          "title": "选择证书，使用预付余额下单",
+          "certificate": "证书示例",
+          "single_domain": "DV 单域名",
+          "key_mode": "密钥模式"
+        },
+        "issue": {
+          "label": "验证与签发",
+          "title": "验证域名后，由 CA 签发证书",
+          "dns": "已绑定 DNS",
+          "record": "验证记录"
+        },
+        "deploy": {
+          "label": "部署与巡检",
+          "title": "推送证书后，从节点实际连接验证",
+          "target": "部署目标",
+          "cdn": "腾讯云 CDN",
+          "check": "检查项目",
+          "result": "证书链与生效状态"
+        },
+        "renew": {
+          "label": "到期换证",
+          "title": "在到期前 30 天处理换证",
+          "managed_agent": "平台托管或 Agent",
+          "automatic": "自动重新签发、部署并发送通知",
+          "own_csr": "自备 CSR",
+          "csr_reminder": "收到提醒后上传新的 CSR"
+        }
+      }
     }
   },
   "hero": {
