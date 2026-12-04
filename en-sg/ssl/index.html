@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta Tags -->
-    <title>SSL Certificate Automation for Singapore Teams - Kineticlinks</title>
-    <meta name="title" content="SSL Certificate Automation for Singapore Teams - Kineticlinks">
-    <meta name="description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <title>SSL Certificate Auto-Renewal in Singapore | Kineticlinks</title>
+    <meta name="title" content="SSL Certificate Auto-Renewal in Singapore | Kineticlinks">
+    <meta name="description" content="Manage SSL certificates for multiple domains from Singapore. Automate supported DNS validation, CDN deployment and renewal before expiry.">
     <meta name="keywords" content="SSL certificate automation, certificate management, automated renewal, DV SSL, CDN SSL deployment, SSL API, certificate audit, private key management">
 
     <!-- Canonical URL -->
@@ -29,15 +29,15 @@
     <!-- Open Graph / Facebook / Line -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kineticlinks.net/en-sg/ssl/">
-    <meta property="og:title" content="SSL Certificate Automation for Singapore Teams - Kineticlinks">
-    <meta property="og:description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <meta property="og:title" content="SSL Certificate Auto-Renewal in Singapore | Kineticlinks">
+    <meta property="og:description" content="Manage SSL certificates for multiple domains from Singapore. Automate supported DNS validation, CDN deployment and renewal before expiry.">
     <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.kineticlinks.net/en-sg/ssl/">
-    <meta property="twitter:title" content="SSL Certificate Automation for Singapore Teams - Kineticlinks">
-    <meta property="twitter:description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <meta property="twitter:title" content="SSL Certificate Auto-Renewal in Singapore | Kineticlinks">
+    <meta property="twitter:description" content="Manage SSL certificates for multiple domains from Singapore. Automate supported DNS validation, CDN deployment and renewal before expiry.">
     <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Structured Data (JSON-LD): Service -->
@@ -45,9 +45,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "serviceType": "SSL automation. Keep your key.",
-      "name": "SSL Certificate Automation for Singapore Teams - Kineticlinks",
-      "description": "Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.",
+      "serviceType": "SSL certificate auto-renewal for Singapore teams",
+      "name": "SSL Certificate Auto-Renewal in Singapore | Kineticlinks",
+      "description": "Manage SSL certificates for multiple domains from Singapore. Automate supported DNS validation, CDN deployment and renewal before expiry.",
       "provider": {
         "@type": "Organization",
         "name": "Kineticlinks",
@@ -63,12 +63,12 @@
     {
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          "name": "SSL automation. Keep your key.",
+          "name": "SSL certificate auto-renewal for Singapore teams",
           "url": "https://app.kineticlinks.net/register",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript",
-          "description": "Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.",
+          "description": "Manage SSL certificates for multiple domains from Singapore. Automate supported DNS validation, CDN deployment and renewal before expiry.",
           "publisher": {
                 "@type": "Organization",
                 "name": "Kineticlinks",
@@ -98,7 +98,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "SSL automation. Keep your key.",
+          "name": "SSL certificate auto-renewal for Singapore teams",
           "item": "https://www.kineticlinks.net/en-sg/ssl/"
         }
       ]
@@ -113,10 +113,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Can the platform see my private key?",
+      "name": "When are SSL certificates renewed automatically?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That depends which mode you pick. Platform-managed keys are generated and stored encrypted, cannot be downloaded by default, and need an administrator to enable it for that account — after which every download is written to the audit log. With bring-your-own-CSR the key never reaches the platform at all. In agent mode the key is generated by the agent in your own racks and stays on your machine; it is never uploaded."
+        "text": "On supported plans, orders using a platform-managed key or the on-premises agent are reissued 30 days before expiry. The platform redeploys them to the configured targets and sends a notification. For your own CSR, you receive a reminder to upload a new one."
       }
     },
     {
@@ -157,6 +157,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$20/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$100/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the private key stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Platform-managed keys are encrypted in storage, with downloads disabled by default. If an administrator enables downloads, they are recorded in the audit log. With your own CSR or the on-premises agent, the private key stays in your environment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a Singapore IT team manage multiple regional sites together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. For example, when you manage both a Singapore site and a Malaysian storefront, you can keep the orders in one account and configure validation and deployment for each domain. Supported CDN integrations apply the certificate to the configured distribution. If you also need CDN nodes in mainland China, check the relevant domain for an ICP filing before enabling those nodes."
       }
     }
   ]
@@ -231,8 +247,8 @@
     <!-- Hero: the control that shows where the key lives -->
     <header class="s-hero">
         <div class="s-hero-said">
-            <h1 class="s-hero-title"><span>SSL automation.</span><span>Keep your key.</span></h1>
-            <p class="s-hero-sentence">Most certificate platforms ask you to hand the private key over. Here there are three modes, and in one of them the key is generated in your own racks and never uploaded.</p>
+            <h1 class="s-hero-title"><span>SSL certificate auto-renewal</span><span>For teams operating from Singapore</span></h1>
+            <p class="s-hero-sentence">Manage SSL certificates for regional sites from one account. If your Singapore team runs sites across Southeast Asia, you can automate domain validation and certificate deployment across supported DNS and CDN providers. Choose where the private key is kept.</p>
             <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action">Create an account</a>
             <p class="s-hero-note">Your first certificate is fully refundable if it does not suit</p>
         </div>
@@ -448,8 +464,8 @@
             <h2 id="s-faq-h">Frequently asked questions</h2>
             <div class="s-faq-grid" data-faq>
                 <details class="s-q" open>
-                    <summary>Can the platform see my private key?</summary>
-                    <div class="s-a"><p>That depends which mode you pick. Platform-managed keys are generated and stored encrypted, cannot be downloaded by default, and need an administrator to enable it for that account — after which every download is written to the audit log. With bring-your-own-CSR the key never reaches the platform at all. In agent mode the key is generated by the agent in your own racks and stays on your machine; it is never uploaded.</p></div>
+                    <summary>When are SSL certificates renewed automatically?</summary>
+                    <div class="s-a"><p>On supported plans, orders using a platform-managed key or the on-premises agent are reissued 30 days before expiry. The platform redeploys them to the configured targets and sends a notification. For your own CSR, you receive a reminder to upload a new one.</p></div>
                 </details>
                 <details class="s-q">
                     <summary>Which DNS providers can be validated automatically?</summary>
@@ -471,6 +487,14 @@
                     <summary>How does billing work? Is there a monthly fee?</summary>
                     <div class="s-a"><p>Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$20/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$100/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically.</p></div>
                 </details>
+                <details class="s-q">
+                    <summary>Where is the private key stored?</summary>
+                    <div class="s-a"><p>Platform-managed keys are encrypted in storage, with downloads disabled by default. If an administrator enables downloads, they are recorded in the audit log. With your own CSR or the on-premises agent, the private key stays in your environment.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Can a Singapore IT team manage multiple regional sites together?</summary>
+                    <div class="s-a"><p>Yes. For example, when you manage both a Singapore site and a Malaysian storefront, you can keep the orders in one account and configure validation and deployment for each domain. Supported CDN integrations apply the certificate to the configured distribution. If you also need CDN nodes in mainland China, check the relevant domain for an ICP filing before enabling those nodes.</p></div>
+                </details>
             </div>
         </div>
     </section>
@@ -479,8 +503,8 @@
     <section class="s-cta">
         <div class="s-wrap s-cta-grid">
             <div class="s-cta-said">
-                <h2>Need it to pass your audit?</h2>
-                <p>The platform's security write-up is public, including what we have not built. Create an account to request your first certificate — fully refundable if it does not suit — or just send us the questionnaire.</p>
+                <h2>Start managing certificates for your regional sites</h2>
+                <p>Create an account and choose a certificate and key storage method for each site you manage.</p>
             </div>
             <div class="s-cta-act">
                 <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">Create an account</a>

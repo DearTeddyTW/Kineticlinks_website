@@ -689,22 +689,22 @@
   "ssl_page": {
     "platform_url": "https://app.kineticlinks.net/register",
     "seo": {
-      "title": "Automasi sijil SSL - Kineticlinks",
-      "description": "Automatikkan pengeluaran, pemasangan dan pengesahan sijil SSL. Simpan kunci peribadi dalam rangkaian anda jika perlu.",
-      "keywords": "Pengurusan Sijil SSL, Pengurusan Sijil, Pemulihan automatik, DV SSL, Penyebaran SSL CDN, API SSL, Audit Sijil, Pengurusan Kunci Peribadi"
+      "title": "Pembaharuan Automatik Sijil SSL | Kineticlinks",
+      "description": "Urus sijil SSL untuk pelbagai domain. Automatikkan pengesahan DNS, pemasangan pada CDN yang disokong dan pembaharuan sebelum sijil tamat tempoh.",
+      "keywords": "pembaharuan automatik sijil SSL, pengurusan sijil SSL, tamat tempoh sijil SSL, pengesahan DNS, CDN"
     },
     "hero": {
       "badge": "Automasi sijil SSL",
-      "title": "Automasi sijil SSL dengan pilihan storan kunci peribadi",
+      "title": "Pembaharuan automatik sijil SSL",
       "subtitle": "Automatikkan permohonan, pengesahan, pemasangan dan semakan sijil. Anda boleh menyimpan kekunci peribadi dalam infrastruktur sendiri.",
       "desc": "Pilih pengurusan oleh platform, gunakan CSR sendiri atau pasang ejen untuk menjana dan menyimpan kekunci dalam sistem anda. Pengesahan melalui 10 penyedia DNS, pemasangan pada 7 CDN dan semakan selepas pemasangan disokong.",
       "cta_primary": "Cipta akaun",
       "cta_secondary": "Lihat alat lain",
-      "sentence": "Pilih pengurusan oleh platform, gunakan CSR sendiri atau jalankan ejen dalam rangkaian anda. Dalam mod ejen, kunci peribadi dijana dan disimpan dalam rangkaian anda.",
+      "sentence": "Urus sijil SSL untuk beberapa laman web dan subdomain di satu tempat. Automatikkan pengesahan DNS dan pemasangan pada CDN yang disokong, serta pembaharuan sijil yang layak sebelum tamat tempoh. Anda juga boleh menyimpan kunci peribadi dalam rangkaian sendiri.",
       "action": "Cipta akaun",
       "note": "Bayaran untuk sijil pertama boleh dikembalikan sepenuhnya jika tidak sesuai dengan keperluan anda.",
-      "title_l1": "Automasi sijil SSL.",
-      "title_l2": "Simpan kunci peribadi dalam rangkaian anda."
+      "title_l1": "Pembaharuan automatik sijil SSL",
+      "title_l2": "Urus pelbagai domain di satu tempat"
     },
     "overview": {
       "title": "Mengapa Automatik Sijil Bertekanan Pada Kunci Peribadi",
@@ -822,32 +822,34 @@
       "note": "Anda boleh mencuba Pro selama 14 hari. Apabila percubaan tamat, akaun kembali kepada Basic tanpa caj automatik. Bayaran untuk sijil pertama boleh dikembalikan sepenuhnya jika tidak sesuai dengan keperluan anda. Tambah nilai melalui pindahan bank dalam TWD atau USD, dengan yuran pindahan ditanggung oleh pengirim, atau melalui mata wang kripto. Invois seragam Taiwan (統一發票) dikeluarkan. Bayaran kad sedang disediakan."
     },
     "faq": {
-      "title": "Soalan yang kerap ditanya",
-      "q1": "Adakah platform boleh melihat kunci peribadi saya?",
-      "a1": "Ini bergantung kepada mod yang anda pilih. Kunci yang dikendalikan oleh platform dihasilkan dan disimpan secara tersulit, tidak boleh dimuat turun secara lalai, dan memerlukan pentadbir untuk mengaktifkannya untuk akaun itu - selepas itu setiap muat turun ditulis ke log audit. Dengan membawa-dengan-CSR kunci tidak pernah mencapai platform sama sekali. Dalam mod agen, kunci dihasilkan oleh agen dalam rak anda sendiri dan kekal pada mesin anda; ia tidak pernah dimuat naik.",
-      "q2": "Apakah pembekal DNS yang boleh dikonfirmasi secara automatik?",
-      "a2": "Sepuluh pada masa ini: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix dan Akamai Edge DNS. Senarai terus berkembang - jika milik anda tidak di atasnya anda boleh mengesahkan secara manual, atau bercakap dengan kami tentang menambahnya.",
-      "q3": "CDN mana yang boleh diserahkan kepada sijil?",
-      "a3": "Tujuh pada masa ini: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext dan CDN5. Sebaik sahaja pelancaran selesai, platform ini menyambung dari beberapa nod tepi untuk mengesahkan rantaian dan bahawa sijil itu sebenarnya hidup, bukannya hanya melaporkan bahawa panggilan API berjaya.",
-      "q4": "Bolehkah ia digunakan pada pelayan yang tidak boleh diakses dari Internet?",
-      "a4": "Ya, menggunakan agen pada masa yang sama. Satu mesin Linux menjalankan agen sebagai hub dan memasang sijil melalui SSH pada mesin yang anda senarai. Host Linux (nginx, haproxy, Apache) dan IIS pada Windows Server 2022 kedua-duanya telah diuji; versi Windows terdahulu belum disahkan, jadi cuba satu yang anda boleh membenarkan untuk memecahkan terlebih dahulu. Kunci dihasilkan pada hub dan hanya pernah bergerak di dalam rangkaian anda; platform tidak boleh melihatnya. Pakej Agen ditandatangani, jadi anda boleh mengesahkan mereka dengan ssh-keygen -Y verify. Perkhidmatan ini memerlukan rancangan perniagaan.",
-      "q5": "Siapa yang mengeluarkan sijil, dan akan pelayar mempercayai ia?",
-      "a5": "Sijil-sijil yang dikeluarkan oleh GoGetSSL DV CA, rantai melalui USERTrust ke akar Sectigo yang dipercayai secara awam. Ini kapal akar dalam kedai-kedai amanah setiap pelayar utama dan sistem operasi, jadi tiada siapa yang perlu memasang apa-apa.",
-      "q6": "Bagaimanakah pengiraan berfungsi? Adakah terdapat bayaran bulanan?",
-      "a6": "Sijil satu domain bermula pada US$30 setahun dan sijil wildcard pada US$90 setahun. Bayaran ditolak daripada baki akaun. Pengeluaran semula dalam tempoh sah tidak dikenakan caj tambahan. Basic adalah percuma. Pro (US$20 sebulan) menyediakan pemasangan CDN, pengesahan DNS dan semakan nod pinggir untuk sehingga 5 ahli. Enterprise (US$100 sebulan) menambah ejen setempat dan bilangan ahli tanpa had. Anda boleh mencuba Pro selama 14 hari. Apabila percubaan tamat, akaun kembali kepada Basic tanpa caj automatik."
+      "title": "Soalan lazim",
+      "q1": "Bilakah sijil SSL diperbaharui secara automatik?",
+      "a1": "Bagi pelan yang menyokong automasi, sijil yang menggunakan kunci terurus platform atau ejen dalam rangkaian sendiri akan dikeluarkan semula 30 hari sebelum tamat tempoh. Sijil dipasang semula mengikut konfigurasi dan anda akan menerima pemberitahuan. Jika menggunakan CSR sendiri, anda akan diingatkan untuk memuat naik CSR baharu.",
+      "q2": "Di manakah kunci peribadi sijil SSL disimpan?",
+      "a2": "Dalam mod terurus, kunci peribadi disulitkan dan muat turun disekat secara lalai. Jika pentadbir membenarkannya, setiap muat turun direkodkan dalam log audit. Dengan CSR sendiri atau ejen dalam rangkaian anda, kunci peribadi kekal dalam sistem anda.",
+      "q3": "Penyedia DNS manakah yang menyokong pengesahan automatik?",
+      "a3": "Cloudflare, AWS Route 53, Google Cloud DNS, GoDaddy, NS1, Namecheap, Tencent DNSPod, UltraDNS, Constellix dan Akamai Edge DNS disokong. Bagi penyedia lain, anda boleh menambah rekod pengesahan domain secara manual mengikut panduan.",
+      "q4": "Pada CDN manakah sijil SSL boleh dipasang secara automatik?",
+      "a4": "Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN dan EdgeOne, EdgeNext serta CDN5 disokong. Selepas pemasangan, sistem menyemak sijil yang aktif dan rantaian sijil dari beberapa nod.",
+      "q5": "Bolehkah sijil dipasang pada pelayan dalam rangkaian dalaman?",
+      "a5": "Pelan Enterprise menyediakan ejen yang dipasang pada mesin Linux dalam rangkaian anda dan memasang sijil melalui SSH pada pelayan yang ditetapkan. Ia telah diuji dengan Nginx, HAProxy dan Apache pada Linux serta IIS pada Windows Server 2022.",
+      "q6": "Adakah pelayar mempercayai sijil yang dikeluarkan?",
+      "a6": "Sijil DV GoGetSSL dirangkaikan melalui USERTrust kepada sijil akar awam yang dipercayai pelayar dan sistem pengendalian utama.",
+      "q7": "Bagaimanakah harga sijil dan yuran bulanan dikira?",
+      "a7": "Sijil satu domain bermula pada US$30 setahun dan sijil wildcard pada US$90 setahun. Bayaran ditolak daripada baki akaun. Pengeluaran semula dalam tempoh sah tidak dikenakan caj tambahan. Basic adalah percuma. Pro (US$20 sebulan) menyediakan pemasangan CDN, pengesahan DNS dan semakan nod pinggir untuk sehingga 5 ahli. Enterprise (US$100 sebulan) menambah ejen setempat dan bilangan ahli tanpa had. Anda boleh mencuba Pro selama 14 hari. Apabila percubaan tamat, akaun kembali kepada Basic tanpa caj automatik."
     },
     "cta": {
-      "title": "Adakah anda perlu meluluskan audit anda?",
-      "desc": "Penulisan keselamatan platform ini adalah awam, termasuk apa yang kita tidak membina. Mencipta akaun untuk meminta sijil pertama anda - sepenuhnya boleh dikembalikan jika ia tidak sesuai - atau hanya menghantar soal selidik kepada kami.",
-      "button": "Mencipta akaun"
+      "title": "Mula urus sijil SSL",
+      "desc": "Daftar akaun untuk memilih sijil dan cara menyimpan kunci peribadi yang sesuai dengan domain anda.",
+      "button": "Daftar akaun"
     },
     "related": {
       "title": "Bacaan lanjut dan perkhidmatan yang berkaitan",
       "desc": "berkaitan secara langsung dengan topik halaman ini",
-      "l1_slug": "blog/ssl-certificate-validity-200-days/",
+      "l1_slug": "blog/certificate-expiry-monitoring/",
       "l1_kicker": "Artikel Teknikal",
-      "l1_title": "Nilai SSL Berkurangan Ke 200 Hari",
-      "l1_desc": "47 hari sehingga 2029, dan mengapa pengurusan manual berhenti berfungsi sebelum itu.",
+      "l1_title": "Pantau tarikh tamat tempoh sijil SSL",
+      "l1_desc": "Semak tarikh tamat tempoh dan sijil yang digunakan oleh pelayan untuk merancang pembaharuan.",
       "l2_slug": "blog/incomplete-certificate-chain/",
       "l2_kicker": "Artikel Teknikal",
       "l2_title": "Rantaian sijil yang tidak lengkap",

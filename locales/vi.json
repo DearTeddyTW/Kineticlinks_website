@@ -689,22 +689,22 @@
   "ssl_page": {
     "platform_url": "https://app.kineticlinks.net/register",
     "seo": {
-      "title": "Tự động hóa chứng chỉ SSL - Kineticlinks",
-      "description": "Tự động cấp, triển khai và xác minh chứng chỉ SSL. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.",
-      "keywords": "Tự động hóa chứng chỉ SSL, quản lý chứng chỉ, tự động đổi mới, DV SSL, triển khai SSL CDN, API SSL, kiểm toán chứng chỉ, quản lý khóa tư nhân"
+      "title": "Tự động gia hạn và quản lý chứng chỉ SSL | Kineticlinks",
+      "description": "Quản lý chứng chỉ SSL cho nhiều tên miền. Tự động xác thực DNS, triển khai lên CDN được hỗ trợ và gia hạn chứng chỉ đủ điều kiện trước khi hết hạn.",
+      "keywords": "tự động gia hạn chứng chỉ SSL, quản lý chứng chỉ SSL, theo dõi hạn chứng chỉ, xác thực DNS, triển khai CDN"
     },
     "hero": {
       "badge": "Tự động hóa chứng chỉ SSL",
-      "title": "Tự động hóa SSL và chọn nơi lưu khóa riêng",
+      "title": "Tự động gia hạn chứng chỉ SSL",
       "subtitle": "Tự động yêu cầu, xác thực, triển khai và kiểm tra chứng chỉ. Bạn có thể giữ khóa riêng trong hạ tầng của mình.",
       "desc": "Chọn để nền tảng quản lý khóa, dùng CSR của bạn hoặc cài tác nhân để tạo và giữ khóa trong hạ tầng riêng. Hỗ trợ xác thực qua 10 nhà cung cấp DNS, triển khai lên 7 CDN và kiểm tra sau triển khai.",
       "cta_primary": "Tạo tài khoản",
       "cta_secondary": "Xem công cụ khác",
-      "sentence": "Bạn có thể dùng chế độ do nền tảng quản lý, cung cấp CSR của mình hoặc chạy tác nhân trong mạng nội bộ. Chế độ tác nhân tạo và giữ khóa riêng trong mạng của bạn.",
+      "sentence": "Quản lý chứng chỉ SSL của nhiều website và tên miền phụ từ một nơi. Tự động xác thực qua DNS, triển khai lên CDN được hỗ trợ và gia hạn chứng chỉ đủ điều kiện trước khi hết hạn. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.",
       "action": "Tạo tài khoản",
       "note": "Bạn được hoàn tiền toàn bộ cho chứng chỉ đầu tiên nếu chứng chỉ không phù hợp.",
-      "title_l1": "Tự động hóa chứng chỉ SSL.",
-      "title_l2": "Giữ khóa riêng trong mạng nội bộ."
+      "title_l1": "Tự động gia hạn chứng chỉ SSL",
+      "title_l2": "Quản lý nhiều tên miền tại một nơi"
     },
     "overview": {
       "title": "Tại sao chứng nhận tự động hóa đặt cược trên khóa riêng",
@@ -822,32 +822,34 @@
       "note": "Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí. Bạn được hoàn tiền toàn bộ cho chứng chỉ đầu tiên nếu chứng chỉ không phù hợp. Có thể nạp tiền qua chuyển khoản ngân hàng bằng TWD hoặc USD, với phí do người gửi chịu, hoặc bằng tiền mã hóa. Chúng tôi xuất hóa đơn theo mẫu thống nhất của Đài Loan (統一發票). Thanh toán bằng thẻ đang được triển khai."
     },
     "faq": {
-      "title": "Câu hỏi thường xuyên",
-      "q1": "Có thể thấy chìa khóa riêng của tôi không?",
-      "a1": "Điều đó phụ thuộc vào chế độ bạn chọn. Các khóa được quản lý bởi nền tảng được tạo ra và lưu trữ mã hóa, không thể tải về theo mặc định, và cần một người quản trị để kích hoạt cho tài khoản đó - sau đó mỗi tải xuống được viết vào sổ kiểm toán. Với bring-your-own-CSR, chìa khóa không bao giờ đến nền tảng. Trong chế độ đại lý, chìa khóa được tạo ra bởi đại lý trong các đống của riêng bạn và vẫn còn trên máy của bạn; nó không bao giờ được tải lên.",
-      "q2": "Các nhà cung cấp DNS nào có thể được xác nhận tự động?",
-      "a2": "Mười hiện tại: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix và Akamai Edge DNS. Danh sách tiếp tục phát triển - nếu không có của bạn, bạn có thể xác nhận bằng tay hoặc nói chuyện với chúng tôi về việc thêm nó.",
-      "q3": "CDN nào có thể triển khai chứng chỉ?",
-      "a3": "Bảy hiện tại: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext và CDN5. Một khi triển khai kết thúc, nền tảng kết nối từ nhiều nút cạnh để xác nhận chuỗi và rằng chứng chỉ thực sự đang sống, thay vì chỉ báo cáo rằng một cuộc gọi API đã thành công.",
-      "q4": "Nó có thể triển khai trên các máy chủ không thể truy cập từ Internet?",
-      "a4": "Có, sử dụng các đại lý trên. Một máy Linux chạy các đại lý như một trung tâm và cài đặt chứng chỉ qua SSH trên các máy mà bạn liệt kê. Các máy chủ Linux (nginx, haproxy, Apache) và IIS trên Windows Server 2022 đều được thử nghiệm; các phiên bản Windows trước đó vẫn chưa được xác minh, vì vậy hãy thử một bạn có thể tự do phá vỡ đầu tiên. Chìa khóa được tạo ra trên hub và chỉ đi du lịch trong mạng của bạn; nền tảng không thể nhìn thấy nó. Các gói đại lý được ký, vì vậy bạn có thể kiểm tra chúng với ssh-keygen -Y xác minh. Chức năng này đòi hỏi kế hoạch doanh nghiệp.",
-      "q5": "Ai sẽ phát hành chứng chỉ, và các trình duyệt sẽ tin tưởng nó?",
-      "a5": "Các chứng chỉ được phát hành bởi GoGetSSL DV CA, kết nối thông qua USERTrust đến một nguồn Sectigo được tin cậy công khai. Nó root ship trong các cửa hàng tin cậy của mỗi trình duyệt chính thống và hệ điều hành, vì vậy không ai phải cài đặt bất cứ điều gì.",
-      "q6": "Kế toán làm việc như thế nào? Có phí hàng tháng không?",
-      "a6": "Chứng chỉ một tên miền từ US$30 mỗi năm, chứng chỉ wildcard từ US$90 mỗi năm. Chi phí trừ vào số dư tài khoản. Cấp lại trong thời hạn hiệu lực không mất thêm phí. Basic miễn phí. Pro (US$20 mỗi tháng) hỗ trợ triển khai CDN, xác thực DNS và kiểm tra nút biên cho tối đa 5 thành viên. Enterprise (US$100 mỗi tháng) bổ sung tác nhân tại chỗ và số thành viên không giới hạn. Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí."
+      "title": "Câu hỏi thường gặp",
+      "q1": "Chứng chỉ SSL được tự động gia hạn khi nào?",
+      "a1": "Với gói có tính năng tự động hóa, đơn dùng khóa do nền tảng quản lý hoặc dùng tác nhân nội bộ được cấp lại chứng chỉ trước khi hết hạn 30 ngày. Hệ thống triển khai lại đến các đích đã cấu hình và gửi thông báo. Nếu dùng CSR tự tạo, bạn sẽ nhận nhắc nhở để tải CSR mới lên trước khi hết hạn.",
+      "q2": "Khóa riêng của chứng chỉ SSL được lưu ở đâu?",
+      "a2": "Ở chế độ do nền tảng quản lý, khóa được mã hóa và mặc định không tải xuống được. Nếu quản trị viên bật quyền tải xuống, mỗi lần tải sẽ được ghi vào nhật ký kiểm toán. Khi nộp CSR tự tạo hoặc dùng tác nhân nội bộ, bạn giữ khóa riêng trong hệ thống của mình.",
+      "q3": "Những nhà cung cấp DNS nào hỗ trợ xác thực tự động?",
+      "a3": "Hỗ trợ Cloudflare, AWS Route 53, Google Cloud DNS, GoDaddy, NS1, Namecheap, Tencent DNSPod, UltraDNS, Constellix và Akamai Edge DNS. Với nhà cung cấp khác, bạn có thể tự thêm bản ghi xác thực theo hướng dẫn.",
+      "q4": "Có thể tự động triển khai chứng chỉ SSL lên CDN nào?",
+      "a4": "Hỗ trợ Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN và EdgeOne, EdgeNext và CDN5. Sau khi triển khai, hệ thống kết nối từ nhiều nút biên để kiểm tra chứng chỉ đã có hiệu lực và chuỗi chứng chỉ đã đầy đủ.",
+      "q5": "Có thể triển khai chứng chỉ cho máy chủ nội bộ không?",
+      "a5": "Gói Enterprise hỗ trợ tác nhân cài trên một máy Linux trong mạng nội bộ để triển khai qua SSH đến các máy chủ được chỉ định. Đã kiểm thử với Nginx, HAProxy, Apache trên Linux và IIS trên Windows Server 2022.",
+      "q6": "Trình duyệt có tin cậy chứng chỉ được cấp không?",
+      "a6": "Chứng chỉ DV do GoGetSSL cấp nối qua USERTrust tới chứng chỉ gốc công khai được các trình duyệt và hệ điều hành phổ biến tin cậy.",
+      "q7": "Chi phí chứng chỉ và phí theo gói được tính thế nào?",
+      "a7": "Chứng chỉ một tên miền từ US$30 mỗi năm, chứng chỉ wildcard từ US$90 mỗi năm. Chi phí trừ vào số dư tài khoản. Cấp lại trong thời hạn hiệu lực không mất thêm phí. Basic miễn phí. Pro (US$20 mỗi tháng) hỗ trợ triển khai CDN, xác thực DNS và kiểm tra nút biên cho tối đa 5 thành viên. Enterprise (US$100 mỗi tháng) bổ sung tác nhân tại chỗ và số thành viên không giới hạn. Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí."
     },
     "cta": {
-      "title": "Bạn cần phải vượt qua kiểm toán của mình?",
-      "desc": "Tải về bảo mật của nền tảng là công khai, bao gồm những gì chúng tôi chưa xây dựng. Tạo một tài khoản để yêu cầu chứng chỉ đầu tiên của bạn - hoàn toàn có thể hoàn lại nếu không phù hợp - hoặc chỉ cần gửi cho chúng tôi câu hỏi.",
+      "title": "Bắt đầu quản lý chứng chỉ SSL",
+      "desc": "Tạo tài khoản để chọn chứng chỉ và cách lưu khóa riêng phù hợp với các tên miền bạn quản lý.",
       "button": "Tạo tài khoản"
     },
     "related": {
       "title": "Đọc thêm và các dịch vụ liên quan",
       "desc": "liên quan trực tiếp đến chủ đề của trang này",
-      "l1_slug": "blog/ssl-certificate-validity-200-days/",
+      "l1_slug": "blog/certificate-expiry-monitoring/",
       "l1_kicker": "Bài viết kỹ thuật",
-      "l1_title": "SSL có hiệu lực giảm xuống 200 ngày",
-      "l1_desc": "47 ngày cho đến năm 2029 và tại sao quản lý thủ công ngừng hoạt động trước đó.",
+      "l1_title": "Theo dõi ngày hết hạn chứng chỉ SSL",
+      "l1_desc": "Cách kiểm tra ngày hết hạn và chứng chỉ máy chủ đang dùng để chuẩn bị gia hạn.",
       "l2_slug": "blog/incomplete-certificate-chain/",
       "l2_kicker": "Bài viết kỹ thuật",
       "l2_title": "Chứng chỉ chuỗi không hoàn chỉnh",

@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta Tags -->
-    <title>Automasi sijil SSL - Kineticlinks</title>
-    <meta name="title" content="Automasi sijil SSL - Kineticlinks">
-    <meta name="description" content="Automatikkan pengeluaran, pemasangan dan pengesahan sijil SSL. Simpan kunci peribadi dalam rangkaian anda jika perlu.">
-    <meta name="keywords" content="Pengurusan Sijil SSL, Pengurusan Sijil, Pemulihan automatik, DV SSL, Penyebaran SSL CDN, API SSL, Audit Sijil, Pengurusan Kunci Peribadi">
+    <title>Pembaharuan Automatik Sijil SSL | Kineticlinks</title>
+    <meta name="title" content="Pembaharuan Automatik Sijil SSL | Kineticlinks">
+    <meta name="description" content="Urus sijil SSL untuk pelbagai domain. Automatikkan pengesahan DNS, pemasangan pada CDN yang disokong dan pembaharuan sebelum sijil tamat tempoh.">
+    <meta name="keywords" content="pembaharuan automatik sijil SSL, pengurusan sijil SSL, tamat tempoh sijil SSL, pengesahan DNS, CDN">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://www.kineticlinks.net/ms-my/ssl/">
@@ -29,15 +29,15 @@
     <!-- Open Graph / Facebook / Line -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kineticlinks.net/ms-my/ssl/">
-    <meta property="og:title" content="Automasi sijil SSL - Kineticlinks">
-    <meta property="og:description" content="Automatikkan pengeluaran, pemasangan dan pengesahan sijil SSL. Simpan kunci peribadi dalam rangkaian anda jika perlu.">
+    <meta property="og:title" content="Pembaharuan Automatik Sijil SSL | Kineticlinks">
+    <meta property="og:description" content="Urus sijil SSL untuk pelbagai domain. Automatikkan pengesahan DNS, pemasangan pada CDN yang disokong dan pembaharuan sebelum sijil tamat tempoh.">
     <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.kineticlinks.net/ms-my/ssl/">
-    <meta property="twitter:title" content="Automasi sijil SSL - Kineticlinks">
-    <meta property="twitter:description" content="Automatikkan pengeluaran, pemasangan dan pengesahan sijil SSL. Simpan kunci peribadi dalam rangkaian anda jika perlu.">
+    <meta property="twitter:title" content="Pembaharuan Automatik Sijil SSL | Kineticlinks">
+    <meta property="twitter:description" content="Urus sijil SSL untuk pelbagai domain. Automatikkan pengesahan DNS, pemasangan pada CDN yang disokong dan pembaharuan sebelum sijil tamat tempoh.">
     <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Structured Data (JSON-LD): Service -->
@@ -45,9 +45,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "serviceType": "Automasi sijil SSL dengan pilihan storan kunci peribadi",
-      "name": "Automasi sijil SSL - Kineticlinks",
-      "description": "Automatikkan pengeluaran, pemasangan dan pengesahan sijil SSL. Simpan kunci peribadi dalam rangkaian anda jika perlu.",
+      "serviceType": "Pembaharuan automatik sijil SSL",
+      "name": "Pembaharuan Automatik Sijil SSL | Kineticlinks",
+      "description": "Urus sijil SSL untuk pelbagai domain. Automatikkan pengesahan DNS, pemasangan pada CDN yang disokong dan pembaharuan sebelum sijil tamat tempoh.",
       "provider": {
         "@type": "Organization",
         "name": "Kineticlinks",
@@ -63,12 +63,12 @@
     {
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          "name": "Automasi sijil SSL dengan pilihan storan kunci peribadi",
+          "name": "Pembaharuan automatik sijil SSL",
           "url": "https://app.kineticlinks.net/register",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript",
-          "description": "Automatikkan pengeluaran, pemasangan dan pengesahan sijil SSL. Simpan kunci peribadi dalam rangkaian anda jika perlu.",
+          "description": "Urus sijil SSL untuk pelbagai domain. Automatikkan pengesahan DNS, pemasangan pada CDN yang disokong dan pembaharuan sebelum sijil tamat tempoh.",
           "publisher": {
                 "@type": "Organization",
                 "name": "Kineticlinks",
@@ -98,7 +98,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Automasi sijil SSL dengan pilihan storan kunci peribadi",
+          "name": "Pembaharuan automatik sijil SSL",
           "item": "https://www.kineticlinks.net/ms-my/ssl/"
         }
       ]
@@ -113,47 +113,55 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Adakah platform boleh melihat kunci peribadi saya?",
+      "name": "Bilakah sijil SSL diperbaharui secara automatik?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ini bergantung kepada mod yang anda pilih. Kunci yang dikendalikan oleh platform dihasilkan dan disimpan secara tersulit, tidak boleh dimuat turun secara lalai, dan memerlukan pentadbir untuk mengaktifkannya untuk akaun itu - selepas itu setiap muat turun ditulis ke log audit. Dengan membawa-dengan-CSR kunci tidak pernah mencapai platform sama sekali. Dalam mod agen, kunci dihasilkan oleh agen dalam rak anda sendiri dan kekal pada mesin anda; ia tidak pernah dimuat naik."
+        "text": "Bagi pelan yang menyokong automasi, sijil yang menggunakan kunci terurus platform atau ejen dalam rangkaian sendiri akan dikeluarkan semula 30 hari sebelum tamat tempoh. Sijil dipasang semula mengikut konfigurasi dan anda akan menerima pemberitahuan. Jika menggunakan CSR sendiri, anda akan diingatkan untuk memuat naik CSR baharu."
       }
     },
     {
       "@type": "Question",
-      "name": "Apakah pembekal DNS yang boleh dikonfirmasi secara automatik?",
+      "name": "Di manakah kunci peribadi sijil SSL disimpan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sepuluh pada masa ini: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix dan Akamai Edge DNS. Senarai terus berkembang - jika milik anda tidak di atasnya anda boleh mengesahkan secara manual, atau bercakap dengan kami tentang menambahnya."
+        "text": "Dalam mod terurus, kunci peribadi disulitkan dan muat turun disekat secara lalai. Jika pentadbir membenarkannya, setiap muat turun direkodkan dalam log audit. Dengan CSR sendiri atau ejen dalam rangkaian anda, kunci peribadi kekal dalam sistem anda."
       }
     },
     {
       "@type": "Question",
-      "name": "CDN mana yang boleh diserahkan kepada sijil?",
+      "name": "Penyedia DNS manakah yang menyokong pengesahan automatik?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tujuh pada masa ini: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext dan CDN5. Sebaik sahaja pelancaran selesai, platform ini menyambung dari beberapa nod tepi untuk mengesahkan rantaian dan bahawa sijil itu sebenarnya hidup, bukannya hanya melaporkan bahawa panggilan API berjaya."
+        "text": "Cloudflare, AWS Route 53, Google Cloud DNS, GoDaddy, NS1, Namecheap, Tencent DNSPod, UltraDNS, Constellix dan Akamai Edge DNS disokong. Bagi penyedia lain, anda boleh menambah rekod pengesahan domain secara manual mengikut panduan."
       }
     },
     {
       "@type": "Question",
-      "name": "Bolehkah ia digunakan pada pelayan yang tidak boleh diakses dari Internet?",
+      "name": "Pada CDN manakah sijil SSL boleh dipasang secara automatik?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ya, menggunakan agen pada masa yang sama. Satu mesin Linux menjalankan agen sebagai hub dan memasang sijil melalui SSH pada mesin yang anda senarai. Host Linux (nginx, haproxy, Apache) dan IIS pada Windows Server 2022 kedua-duanya telah diuji; versi Windows terdahulu belum disahkan, jadi cuba satu yang anda boleh membenarkan untuk memecahkan terlebih dahulu. Kunci dihasilkan pada hub dan hanya pernah bergerak di dalam rangkaian anda; platform tidak boleh melihatnya. Pakej Agen ditandatangani, jadi anda boleh mengesahkan mereka dengan ssh-keygen -Y verify. Perkhidmatan ini memerlukan rancangan perniagaan."
+        "text": "Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN dan EdgeOne, EdgeNext serta CDN5 disokong. Selepas pemasangan, sistem menyemak sijil yang aktif dan rantaian sijil dari beberapa nod."
       }
     },
     {
       "@type": "Question",
-      "name": "Siapa yang mengeluarkan sijil, dan akan pelayar mempercayai ia?",
+      "name": "Bolehkah sijil dipasang pada pelayan dalam rangkaian dalaman?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sijil-sijil yang dikeluarkan oleh GoGetSSL DV CA, rantai melalui USERTrust ke akar Sectigo yang dipercayai secara awam. Ini kapal akar dalam kedai-kedai amanah setiap pelayar utama dan sistem operasi, jadi tiada siapa yang perlu memasang apa-apa."
+        "text": "Pelan Enterprise menyediakan ejen yang dipasang pada mesin Linux dalam rangkaian anda dan memasang sijil melalui SSH pada pelayan yang ditetapkan. Ia telah diuji dengan Nginx, HAProxy dan Apache pada Linux serta IIS pada Windows Server 2022."
       }
     },
     {
       "@type": "Question",
-      "name": "Bagaimanakah pengiraan berfungsi? Adakah terdapat bayaran bulanan?",
+      "name": "Adakah pelayar mempercayai sijil yang dikeluarkan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sijil DV GoGetSSL dirangkaikan melalui USERTrust kepada sijil akar awam yang dipercayai pelayar dan sistem pengendalian utama."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimanakah harga sijil dan yuran bulanan dikira?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Sijil satu domain bermula pada US$30 setahun dan sijil wildcard pada US$90 setahun. Bayaran ditolak daripada baki akaun. Pengeluaran semula dalam tempoh sah tidak dikenakan caj tambahan. Basic adalah percuma. Pro (US$20 sebulan) menyediakan pemasangan CDN, pengesahan DNS dan semakan nod pinggir untuk sehingga 5 ahli. Enterprise (US$100 sebulan) menambah ejen setempat dan bilangan ahli tanpa had. Anda boleh mencuba Pro selama 14 hari. Apabila percubaan tamat, akaun kembali kepada Basic tanpa caj automatik."
@@ -231,8 +239,8 @@
     <!-- Hero: the control that shows where the key lives -->
     <header class="s-hero">
         <div class="s-hero-said">
-            <h1 class="s-hero-title"><span>Automasi sijil SSL.</span><span>Simpan kunci peribadi dalam rangkaian anda.</span></h1>
-            <p class="s-hero-sentence">Pilih pengurusan oleh platform, gunakan CSR sendiri atau jalankan ejen dalam rangkaian anda. Dalam mod ejen, kunci peribadi dijana dan disimpan dalam rangkaian anda.</p>
+            <h1 class="s-hero-title"><span>Pembaharuan automatik sijil SSL</span><span>Urus pelbagai domain di satu tempat</span></h1>
+            <p class="s-hero-sentence">Urus sijil SSL untuk beberapa laman web dan subdomain di satu tempat. Automatikkan pengesahan DNS dan pemasangan pada CDN yang disokong, serta pembaharuan sijil yang layak sebelum tamat tempoh. Anda juga boleh menyimpan kunci peribadi dalam rangkaian sendiri.</p>
             <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action">Cipta akaun</a>
             <p class="s-hero-note">Bayaran untuk sijil pertama boleh dikembalikan sepenuhnya jika tidak sesuai dengan keperluan anda.</p>
         </div>
@@ -445,30 +453,34 @@
     <!-- faq: question index, one answer -->
     <section class="s-faq" aria-labelledby="s-faq-h">
         <div class="s-wrap">
-            <h2 id="s-faq-h">Soalan yang kerap ditanya</h2>
+            <h2 id="s-faq-h">Soalan lazim</h2>
             <div class="s-faq-grid" data-faq>
                 <details class="s-q" open>
-                    <summary>Adakah platform boleh melihat kunci peribadi saya?</summary>
-                    <div class="s-a"><p>Ini bergantung kepada mod yang anda pilih. Kunci yang dikendalikan oleh platform dihasilkan dan disimpan secara tersulit, tidak boleh dimuat turun secara lalai, dan memerlukan pentadbir untuk mengaktifkannya untuk akaun itu - selepas itu setiap muat turun ditulis ke log audit. Dengan membawa-dengan-CSR kunci tidak pernah mencapai platform sama sekali. Dalam mod agen, kunci dihasilkan oleh agen dalam rak anda sendiri dan kekal pada mesin anda; ia tidak pernah dimuat naik.</p></div>
+                    <summary>Bilakah sijil SSL diperbaharui secara automatik?</summary>
+                    <div class="s-a"><p>Bagi pelan yang menyokong automasi, sijil yang menggunakan kunci terurus platform atau ejen dalam rangkaian sendiri akan dikeluarkan semula 30 hari sebelum tamat tempoh. Sijil dipasang semula mengikut konfigurasi dan anda akan menerima pemberitahuan. Jika menggunakan CSR sendiri, anda akan diingatkan untuk memuat naik CSR baharu.</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>Apakah pembekal DNS yang boleh dikonfirmasi secara automatik?</summary>
-                    <div class="s-a"><p>Sepuluh pada masa ini: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix dan Akamai Edge DNS. Senarai terus berkembang - jika milik anda tidak di atasnya anda boleh mengesahkan secara manual, atau bercakap dengan kami tentang menambahnya.</p></div>
+                    <summary>Di manakah kunci peribadi sijil SSL disimpan?</summary>
+                    <div class="s-a"><p>Dalam mod terurus, kunci peribadi disulitkan dan muat turun disekat secara lalai. Jika pentadbir membenarkannya, setiap muat turun direkodkan dalam log audit. Dengan CSR sendiri atau ejen dalam rangkaian anda, kunci peribadi kekal dalam sistem anda.</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>CDN mana yang boleh diserahkan kepada sijil?</summary>
-                    <div class="s-a"><p>Tujuh pada masa ini: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext dan CDN5. Sebaik sahaja pelancaran selesai, platform ini menyambung dari beberapa nod tepi untuk mengesahkan rantaian dan bahawa sijil itu sebenarnya hidup, bukannya hanya melaporkan bahawa panggilan API berjaya.</p></div>
+                    <summary>Penyedia DNS manakah yang menyokong pengesahan automatik?</summary>
+                    <div class="s-a"><p>Cloudflare, AWS Route 53, Google Cloud DNS, GoDaddy, NS1, Namecheap, Tencent DNSPod, UltraDNS, Constellix dan Akamai Edge DNS disokong. Bagi penyedia lain, anda boleh menambah rekod pengesahan domain secara manual mengikut panduan.</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>Bolehkah ia digunakan pada pelayan yang tidak boleh diakses dari Internet?</summary>
-                    <div class="s-a"><p>Ya, menggunakan agen pada masa yang sama. Satu mesin Linux menjalankan agen sebagai hub dan memasang sijil melalui SSH pada mesin yang anda senarai. Host Linux (nginx, haproxy, Apache) dan IIS pada Windows Server 2022 kedua-duanya telah diuji; versi Windows terdahulu belum disahkan, jadi cuba satu yang anda boleh membenarkan untuk memecahkan terlebih dahulu. Kunci dihasilkan pada hub dan hanya pernah bergerak di dalam rangkaian anda; platform tidak boleh melihatnya. Pakej Agen ditandatangani, jadi anda boleh mengesahkan mereka dengan ssh-keygen -Y verify. Perkhidmatan ini memerlukan rancangan perniagaan.</p></div>
+                    <summary>Pada CDN manakah sijil SSL boleh dipasang secara automatik?</summary>
+                    <div class="s-a"><p>Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN dan EdgeOne, EdgeNext serta CDN5 disokong. Selepas pemasangan, sistem menyemak sijil yang aktif dan rantaian sijil dari beberapa nod.</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>Siapa yang mengeluarkan sijil, dan akan pelayar mempercayai ia?</summary>
-                    <div class="s-a"><p>Sijil-sijil yang dikeluarkan oleh GoGetSSL DV CA, rantai melalui USERTrust ke akar Sectigo yang dipercayai secara awam. Ini kapal akar dalam kedai-kedai amanah setiap pelayar utama dan sistem operasi, jadi tiada siapa yang perlu memasang apa-apa.</p></div>
+                    <summary>Bolehkah sijil dipasang pada pelayan dalam rangkaian dalaman?</summary>
+                    <div class="s-a"><p>Pelan Enterprise menyediakan ejen yang dipasang pada mesin Linux dalam rangkaian anda dan memasang sijil melalui SSH pada pelayan yang ditetapkan. Ia telah diuji dengan Nginx, HAProxy dan Apache pada Linux serta IIS pada Windows Server 2022.</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>Bagaimanakah pengiraan berfungsi? Adakah terdapat bayaran bulanan?</summary>
+                    <summary>Adakah pelayar mempercayai sijil yang dikeluarkan?</summary>
+                    <div class="s-a"><p>Sijil DV GoGetSSL dirangkaikan melalui USERTrust kepada sijil akar awam yang dipercayai pelayar dan sistem pengendalian utama.</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>Bagaimanakah harga sijil dan yuran bulanan dikira?</summary>
                     <div class="s-a"><p>Sijil satu domain bermula pada US$30 setahun dan sijil wildcard pada US$90 setahun. Bayaran ditolak daripada baki akaun. Pengeluaran semula dalam tempoh sah tidak dikenakan caj tambahan. Basic adalah percuma. Pro (US$20 sebulan) menyediakan pemasangan CDN, pengesahan DNS dan semakan nod pinggir untuk sehingga 5 ahli. Enterprise (US$100 sebulan) menambah ejen setempat dan bilangan ahli tanpa had. Anda boleh mencuba Pro selama 14 hari. Apabila percubaan tamat, akaun kembali kepada Basic tanpa caj automatik.</p></div>
                 </details>
             </div>
@@ -479,11 +491,11 @@
     <section class="s-cta">
         <div class="s-wrap s-cta-grid">
             <div class="s-cta-said">
-                <h2>Adakah anda perlu meluluskan audit anda?</h2>
-                <p>Penulisan keselamatan platform ini adalah awam, termasuk apa yang kita tidak membina. Mencipta akaun untuk meminta sijil pertama anda - sepenuhnya boleh dikembalikan jika ia tidak sesuai - atau hanya menghantar soal selidik kepada kami.</p>
+                <h2>Mula urus sijil SSL</h2>
+                <p>Daftar akaun untuk memilih sijil dan cara menyimpan kunci peribadi yang sesuai dengan domain anda.</p>
             </div>
             <div class="s-cta-act">
-                <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">Mencipta akaun</a>
+                <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">Daftar akaun</a>
             </div>
         </div>
     </section>

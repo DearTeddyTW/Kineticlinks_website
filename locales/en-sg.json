@@ -17,7 +17,31 @@
   },
   "ssl_page": {
     "seo": {
-      "title": "SSL Certificate Automation for Singapore Teams - Kineticlinks"
+      "title": "SSL Certificate Auto-Renewal in Singapore | Kineticlinks",
+      "description": "Manage SSL certificates for multiple domains from Singapore. Automate supported DNS validation, CDN deployment and renewal before expiry."
+    },
+    "hero": {
+      "title": "SSL certificate auto-renewal for Singapore teams",
+      "title_l1": "SSL certificate auto-renewal",
+      "title_l2": "For teams operating from Singapore",
+      "sentence": "Manage SSL certificates for regional sites from one account. If your Singapore team runs sites across Southeast Asia, you can automate domain validation and certificate deployment across supported DNS and CDN providers. Choose where the private key is kept."
+    },
+    "faq": {
+      "q1": "When are SSL certificates renewed automatically?",
+      "a1": "On supported plans, orders using a platform-managed key or the on-premises agent are reissued 30 days before expiry. The platform redeploys them to the configured targets and sends a notification. For your own CSR, you receive a reminder to upload a new one.",
+      "q7": "Where is the private key stored?",
+      "a7": "Platform-managed keys are encrypted in storage, with downloads disabled by default. If an administrator enables downloads, they are recorded in the audit log. With your own CSR or the on-premises agent, the private key stays in your environment.",
+      "q8": "Can a Singapore IT team manage multiple regional sites together?",
+      "a8": "Yes. For example, when you manage both a Singapore site and a Malaysian storefront, you can keep the orders in one account and configure validation and deployment for each domain. Supported CDN integrations apply the certificate to the configured distribution. If you also need CDN nodes in mainland China, check the relevant domain for an ICP filing before enabling those nodes."
+    },
+    "cta": {
+      "title": "Start managing certificates for your regional sites",
+      "desc": "Create an account and choose a certificate and key storage method for each site you manage."
+    },
+    "related": {
+      "l1_slug": "blog/certificate-expiry-monitoring/",
+      "l1_title": "SSL certificate expiry monitoring",
+      "l1_desc": "Check expiry dates and the certificates your sites are actually serving before renewal is due."
     }
   },
   "icp_check_page": {

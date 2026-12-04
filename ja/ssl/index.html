@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta Tags -->
-    <title>SSL証明書の自動化 - Kineticlinks</title>
-    <meta name="title" content="SSL証明書の自動化 - Kineticlinks">
-    <meta name="description" content="証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。">
-    <meta name="keywords" content="SSL証明書自動化、証明書管理、自動更新、DVSS、CDNSSLの導入、SSL API、証明書監査、プライベートキー管理">
+    <title>SSL証明書の自動更新・一元管理 | Kineticlinks</title>
+    <meta name="title" content="SSL証明書の自動更新・一元管理 | Kineticlinks">
+    <meta name="description" content="複数ドメインのSSL証明書を一元管理。対応DNSでの認証やCDNへの導入を自動化し、対象の証明書を有効期限前に更新できます。">
+    <meta name="keywords" content="SSL証明書の自動更新、SSL証明書管理、有効期限、DNS認証、CDN、秘密鍵">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://www.kineticlinks.net/ja/ssl/">
@@ -29,15 +29,15 @@
     <!-- Open Graph / Facebook / Line -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kineticlinks.net/ja/ssl/">
-    <meta property="og:title" content="SSL証明書の自動化 - Kineticlinks">
-    <meta property="og:description" content="証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。">
+    <meta property="og:title" content="SSL証明書の自動更新・一元管理 | Kineticlinks">
+    <meta property="og:description" content="複数ドメインのSSL証明書を一元管理。対応DNSでの認証やCDNへの導入を自動化し、対象の証明書を有効期限前に更新できます。">
     <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.kineticlinks.net/ja/ssl/">
-    <meta property="twitter:title" content="SSL証明書の自動化 - Kineticlinks">
-    <meta property="twitter:description" content="証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。">
+    <meta property="twitter:title" content="SSL証明書の自動更新・一元管理 | Kineticlinks">
+    <meta property="twitter:description" content="複数ドメインのSSL証明書を一元管理。対応DNSでの認証やCDNへの導入を自動化し、対象の証明書を有効期限前に更新できます。">
     <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Structured Data (JSON-LD): Service -->
@@ -45,9 +45,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "serviceType": "SSL証明書を自動化し、秘密鍵の保管方法を選択",
-      "name": "SSL証明書の自動化 - Kineticlinks",
-      "description": "証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。",
+      "serviceType": "SSL証明書の自動更新",
+      "name": "SSL証明書の自動更新・一元管理 | Kineticlinks",
+      "description": "複数ドメインのSSL証明書を一元管理。対応DNSでの認証やCDNへの導入を自動化し、対象の証明書を有効期限前に更新できます。",
       "provider": {
         "@type": "Organization",
         "name": "Kineticlinks",
@@ -63,12 +63,12 @@
     {
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          "name": "SSL証明書を自動化し、秘密鍵の保管方法を選択",
+          "name": "SSL証明書の自動更新",
           "url": "https://app.kineticlinks.net/register",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript",
-          "description": "証明書の発行・配備・確認を自動化。秘密鍵の保管場所を選べる、運用チーム向けSSL証明書管理。",
+          "description": "複数ドメインのSSL証明書を一元管理。対応DNSでの認証やCDNへの導入を自動化し、対象の証明書を有効期限前に更新できます。",
           "publisher": {
                 "@type": "Organization",
                 "name": "Kineticlinks",
@@ -98,7 +98,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "SSL証明書を自動化し、秘密鍵の保管方法を選択",
+          "name": "SSL証明書の自動更新",
           "item": "https://www.kineticlinks.net/ja/ssl/"
         }
       ]
@@ -113,47 +113,55 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "プラットフォームは私のプライベートキーを見ることができますか?",
+      "name": "SSL証明書はいつ自動更新されますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "どんなモードを選ぶかによって決まります。 プラットフォーム管理キーは生成され、暗号化され、デフォルトでダウンロードできないので、そのアカウントにそれを有効にするために管理者が必要です - その後、すべてのダウンロードが監査ログに書かれます。 あなたを持ち込むCSRで、鍵は決してプラットフォームに到達しません。 エージェントモードでは、エージェントが自分の腕に鍵を生成し、機械に残ります。"
+        "text": "対象プランでは、プラットフォーム管理の秘密鍵や自社ネットワーク内のエージェントを使う注文は、有効期限の30日前に証明書を再発行します。設定済みの配備先に再導入し、結果を通知します。自社で作成したCSRを使う場合は、期限前の通知を受けて新しいCSRをアップロードします。"
       }
     },
     {
       "@type": "Question",
-      "name": "どのDNSプロバイダーが自動的に認証されるか?",
+      "name": "秘密鍵はどこに保管されますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "現在10名:GoDaddy、NS1、Namecheap、Cloudflare、AWS Route 53,Tencent DNSPod、Google Cloud DNS、UltraDNS、Constellix、およびAkamai Edge DNS。 リストは成長し続けています - あなたのものがそれにない場合は、手動で確認することができます、またはそれを追加することについて私たちに話します。"
+        "text": "プラットフォーム管理では秘密鍵を暗号化して保管し、初期状態ではダウンロードできません。管理者が許可した場合はダウンロードを監査ログに記録します。自社で作成したCSRを提出する方法と、エージェントで自社内に秘密鍵を生成・保管する方法では、秘密鍵をプラットフォームに渡す必要はありません。"
       }
     },
     {
       "@type": "Question",
-      "name": "どのCDNに認証が配布されるのか?",
+      "name": "DNS認証を自動化できるサービスは？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "現在7つ:Apeiro8 CDN、Skycloud(CDNRay)、CDNetworks、Alibaba Cloud、Tencent Cloud CDN/EdgeOne、EdgeNext、CDN5。 デポレーションが完了すると、プラットフォームは複数の端のノードから接続してチェーンと証明書が実際に生きていることを確認し、単にAPI通話が成功したことを報告するのではなく、複数の端のノードから接続します。"
+        "text": "Cloudflare、AWS Route 53、Google Cloud DNS、GoDaddy、NS1、Namecheap、Tencent DNSPod、UltraDNS、Constellix、Akamai Edge DNSに対応します。未対応のDNSでは、案内に沿って認証用レコードを手動で追加できます。"
       }
     },
     {
       "@type": "Question",
-      "name": "インターネットからアクセスできないサーバーに配信できますか?",
+      "name": "どのCDNにSSL証明書を自動で導入できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい、オンプレミスエージェントを使用します。 1つのLinuxマシンはエージェントをハブとして実行し、リストされているマシンにSSHを通じて証明書をインストールします。 Windows Server 2022 の Linux ホスト (nginx、 haproxy、Apache) と IIS は両方テストされています; 以前の Windows バージョンはまだ確認されていませんので、最初に破ることを許すことができます。 キーはハブで生成され、ネットワーク内でのみ旅行するだけで、プラットフォームはそれを見ることができません。 エージェントパッケージが署名されているので、ssh-keygen -Y verify で確認できます。 この機能には、企業計画が必要です。"
+        "text": "Apeiro8 CDN、Skycloud（CDNRay）、CDNetworks、Alibaba Cloud、Tencent Cloud CDN／EdgeOne、EdgeNext、CDN5に対応します。導入後は複数のエッジ拠点から証明書の適用状況とチェーンを確認します。"
       }
     },
     {
       "@type": "Question",
-      "name": "誰が証明書を発行し、ブラウザはそれを信頼するだろうか?",
+      "name": "インターネットに公開していないサーバーにも配備できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "証明書は、GogetSSL DV CAによって発行され、USERTrustを通じて公に信頼されるSectigoの根に連鎖されます。 その根船は、すべての主流のブラウザとオペレーティングシステムの信頼ストアにありますので、誰も何もインストールする必要はありません。"
+        "text": "Enterpriseのオンプレミスエージェントを使えます。ネットワーク内のLinuxマシンにエージェントを置き、指定したホストにSSHで配備します。LinuxのNginx、HAProxy、Apacheと、Windows Server 2022のIISで動作を確認しています。"
       }
     },
     {
       "@type": "Question",
-      "name": "請求書はどのように機能するのか。 月額料金はありますか?",
+      "name": "発行された証明書はブラウザーで信頼されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GoGetSSLのDV証明書は、USERTrustのチェーンを通じて公開ルートに接続します。一般的なブラウザーやOSはこのルートを信頼しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "証明書の料金と月額プランの違いは？",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "単一ドメインの証明書は年 US$30 から、ワイルドカード証明書は年 US$90 から。代金はアカウント残高から支払います。有効期間内の再発行は追加料金なしで行えます。 Basicは無料です。Pro（US$20/月）はCDN配備、DNS認証、エッジ確認を自動化し、最大5名で利用できます。Enterprise（US$100/月）はオンプレミスのエージェントと無制限のチームメンバーに対応します。 Proを14日間お試しいただけます。終了後はBasicに切り替わり、自動課金は行われません。"
@@ -231,8 +239,8 @@
     <!-- Hero: the control that shows where the key lives -->
     <header class="s-hero">
         <div class="s-hero-said">
-            <h1 class="s-hero-title"><span>SSL証明書を自動化。</span><span>秘密鍵は自社で保管できます。</span></h1>
-            <p class="s-hero-sentence">プラットフォーム管理、CSRの持ち込み、自社ネットワーク内のエージェントという3つの方法を選択できます。エージェントを使う構成では、秘密鍵を社内で生成し、そのまま保管できます。</p>
+            <h1 class="s-hero-title"><span>SSL証明書の自動更新</span><span>複数ドメインを一元管理</span></h1>
+            <p class="s-hero-sentence">複数のWebサイトやサブドメインのSSL証明書を一か所で管理できます。対応DNSでの認証、CDNへの導入、有効期限前の更新を自動化。秘密鍵を自社のネットワークに保管する構成も選べます。</p>
             <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action">アカウントを作成</a>
             <p class="s-hero-note">最初の証明書が用途に合わない場合は全額返金します。</p>
         </div>
@@ -448,27 +456,31 @@
             <h2 id="s-faq-h">よくある質問</h2>
             <div class="s-faq-grid" data-faq>
                 <details class="s-q" open>
-                    <summary>プラットフォームは私のプライベートキーを見ることができますか?</summary>
-                    <div class="s-a"><p>どんなモードを選ぶかによって決まります。 プラットフォーム管理キーは生成され、暗号化され、デフォルトでダウンロードできないので、そのアカウントにそれを有効にするために管理者が必要です - その後、すべてのダウンロードが監査ログに書かれます。 あなたを持ち込むCSRで、鍵は決してプラットフォームに到達しません。 エージェントモードでは、エージェントが自分の腕に鍵を生成し、機械に残ります。</p></div>
+                    <summary>SSL証明書はいつ自動更新されますか？</summary>
+                    <div class="s-a"><p>対象プランでは、プラットフォーム管理の秘密鍵や自社ネットワーク内のエージェントを使う注文は、有効期限の30日前に証明書を再発行します。設定済みの配備先に再導入し、結果を通知します。自社で作成したCSRを使う場合は、期限前の通知を受けて新しいCSRをアップロードします。</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>どのDNSプロバイダーが自動的に認証されるか?</summary>
-                    <div class="s-a"><p>現在10名:GoDaddy、NS1、Namecheap、Cloudflare、AWS Route 53,Tencent DNSPod、Google Cloud DNS、UltraDNS、Constellix、およびAkamai Edge DNS。 リストは成長し続けています - あなたのものがそれにない場合は、手動で確認することができます、またはそれを追加することについて私たちに話します。</p></div>
+                    <summary>秘密鍵はどこに保管されますか？</summary>
+                    <div class="s-a"><p>プラットフォーム管理では秘密鍵を暗号化して保管し、初期状態ではダウンロードできません。管理者が許可した場合はダウンロードを監査ログに記録します。自社で作成したCSRを提出する方法と、エージェントで自社内に秘密鍵を生成・保管する方法では、秘密鍵をプラットフォームに渡す必要はありません。</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>どのCDNに認証が配布されるのか?</summary>
-                    <div class="s-a"><p>現在7つ:Apeiro8 CDN、Skycloud(CDNRay)、CDNetworks、Alibaba Cloud、Tencent Cloud CDN/EdgeOne、EdgeNext、CDN5。 デポレーションが完了すると、プラットフォームは複数の端のノードから接続してチェーンと証明書が実際に生きていることを確認し、単にAPI通話が成功したことを報告するのではなく、複数の端のノードから接続します。</p></div>
+                    <summary>DNS認証を自動化できるサービスは？</summary>
+                    <div class="s-a"><p>Cloudflare、AWS Route 53、Google Cloud DNS、GoDaddy、NS1、Namecheap、Tencent DNSPod、UltraDNS、Constellix、Akamai Edge DNSに対応します。未対応のDNSでは、案内に沿って認証用レコードを手動で追加できます。</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>インターネットからアクセスできないサーバーに配信できますか?</summary>
-                    <div class="s-a"><p>はい、オンプレミスエージェントを使用します。 1つのLinuxマシンはエージェントをハブとして実行し、リストされているマシンにSSHを通じて証明書をインストールします。 Windows Server 2022 の Linux ホスト (nginx、 haproxy、Apache) と IIS は両方テストされています; 以前の Windows バージョンはまだ確認されていませんので、最初に破ることを許すことができます。 キーはハブで生成され、ネットワーク内でのみ旅行するだけで、プラットフォームはそれを見ることができません。 エージェントパッケージが署名されているので、ssh-keygen -Y verify で確認できます。 この機能には、企業計画が必要です。</p></div>
+                    <summary>どのCDNにSSL証明書を自動で導入できますか？</summary>
+                    <div class="s-a"><p>Apeiro8 CDN、Skycloud（CDNRay）、CDNetworks、Alibaba Cloud、Tencent Cloud CDN／EdgeOne、EdgeNext、CDN5に対応します。導入後は複数のエッジ拠点から証明書の適用状況とチェーンを確認します。</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>誰が証明書を発行し、ブラウザはそれを信頼するだろうか?</summary>
-                    <div class="s-a"><p>証明書は、GogetSSL DV CAによって発行され、USERTrustを通じて公に信頼されるSectigoの根に連鎖されます。 その根船は、すべての主流のブラウザとオペレーティングシステムの信頼ストアにありますので、誰も何もインストールする必要はありません。</p></div>
+                    <summary>インターネットに公開していないサーバーにも配備できますか？</summary>
+                    <div class="s-a"><p>Enterpriseのオンプレミスエージェントを使えます。ネットワーク内のLinuxマシンにエージェントを置き、指定したホストにSSHで配備します。LinuxのNginx、HAProxy、Apacheと、Windows Server 2022のIISで動作を確認しています。</p></div>
                 </details>
                 <details class="s-q">
-                    <summary>請求書はどのように機能するのか。 月額料金はありますか?</summary>
+                    <summary>発行された証明書はブラウザーで信頼されますか？</summary>
+                    <div class="s-a"><p>GoGetSSLのDV証明書は、USERTrustのチェーンを通じて公開ルートに接続します。一般的なブラウザーやOSはこのルートを信頼しています。</p></div>
+                </details>
+                <details class="s-q">
+                    <summary>証明書の料金と月額プランの違いは？</summary>
                     <div class="s-a"><p>単一ドメインの証明書は年 US$30 から、ワイルドカード証明書は年 US$90 から。代金はアカウント残高から支払います。有効期間内の再発行は追加料金なしで行えます。 Basicは無料です。Pro（US$20/月）はCDN配備、DNS認証、エッジ確認を自動化し、最大5名で利用できます。Enterprise（US$100/月）はオンプレミスのエージェントと無制限のチームメンバーに対応します。 Proを14日間お試しいただけます。終了後はBasicに切り替わり、自動課金は行われません。</p></div>
                 </details>
             </div>
@@ -479,11 +491,11 @@
     <section class="s-cta">
         <div class="s-wrap s-cta-grid">
             <div class="s-cta-said">
-                <h2>あなたの監査を完了する必要があるか?</h2>
-                <p>プラットフォームのセキュリティ上の書き込みは、私たちが構築していないものを含む公開です。 最初の証明書を要求するアカウントを作成する - 適切でない場合、完全に返済可能 - または単に問い合わせを送信します。</p>
+                <h2>SSL証明書の管理を始める</h2>
+                <p>アカウントを作成し、管理するドメインに合った証明書と秘密鍵の保管方法を選べます。</p>
             </div>
             <div class="s-cta-act">
-                <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">アカウントを作成する</a>
+                <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">アカウントを作成</a>
             </div>
         </div>
     </section>
