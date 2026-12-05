@@ -3,7 +3,8 @@ import hashlib
 import json
 import re
 import os
-import subprocess
+from pathlib import Path
+from sitemap_dates import page_revision
 import unicodedata
 
 BASE_URL = "https://www.kineticlinks.net"
@@ -55,7 +56,6 @@ LANGS = [
     {'file': 'ko.json', 'lang_code': 'ko', 'lang_path': '/ko/', 'current_lang_name': '한국어'},
     {'file': 'th.json', 'lang_code': 'th', 'lang_path': '/th/', 'current_lang_name': 'ไทย'},
     {'file': 'vi.json', 'lang_code': 'vi', 'lang_path': '/vi/', 'current_lang_name': 'Tiếng Việt'},
-    {'file': 'en-sg.json', 'base_file': 'en.json', 'lang_code': 'en-SG', 'lang_path': '/en-sg/', 'current_lang_name': 'English (Singapore)'},
     {'file': 'ms-my.json', 'lang_code': 'ms-MY', 'lang_path': '/ms-my/', 'current_lang_name': 'Bahasa Melayu (Malaysia)'},
 ]
 DEFAULT_LANG = LANGS[0]['lang_code']
@@ -106,7 +106,6 @@ ARTICLE_FRAGS = {
 # slug: '' means the language's home page. content_key is looked up in the
 # locale JSON and flattened under the "page.*" namespace for service.html.
 PAGES = [
-    {'template': 'src/index.html', 'slug': '', 'content_key': None},
     {'template': 'src/service.html', 'slug': 'cdn', 'content_key': 'cdn_page'},
     {'template': 'src/service.html', 'slug': 'vps', 'content_key': 'vps_page'},
     {'template': 'src/service.html', 'slug': 'idc', 'content_key': 'idc_page'},
@@ -136,13 +135,11 @@ COMPANY_PAGES = [
 ]
 
 
-def pages_for_lang(code):
-    company_pages = [
+def site_pages():
+    return [
         {'template': 'src/company-site.html', 'content_key': None, **page}
         for page in COMPANY_PAGES
-    ]
-    home = company_pages[0] if code == DEFAULT_LANG else PAGES[0]
-    return [home, *company_pages[1:], *PAGES[1:]]
+    ] + PAGES
 
 
 def company_page_seo(translations, slug):
@@ -361,30 +358,6 @@ def build_subject_frag(pic_key, translations):
         '        <figcaption>%s</figcaption>\n'
         '    </figure>\n'
         % (html_escape(t.get('head', '')), body, html_escape(t.get('cap', ''))))
-
-
-def git_last_modified(path):
-    """Date of the last commit that changed this file, or None if unknown."""
-    try:
-        r = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path],
-                           capture_output=True, text=True, timeout=10)
-        return r.stdout.strip() or None
-    except Exception:
-        return None
-
-
-def resolve_lastmod(out_path, new_html):
-    """Report when this page's content actually changed, not when it was built.
-
-    If this build produces different HTML, the page changed today. Otherwise
-    keep the date of the commit that last touched it, so unchanged pages don't
-    keep claiming to be fresh on every rebuild.
-    """
-    if os.path.exists(out_path):
-        with open(out_path, 'r', encoding='utf-8') as f:
-            if f.read() == new_html:
-                return git_last_modified(out_path) or TODAY
-    return TODAY
 
 
 def build_homepage_articles(translations, lang_path, limit=3):
@@ -1043,6 +1016,8 @@ def company_navigation(slug, lang_path, navigation, *, section=None):
 
 
 def build():
+    revision_file = Path("src/sitemap-lastmod.json")
+    revisions = json.loads(revision_file.read_text(encoding="utf-8"))
     locales = []
     for lang in LANGS:
         translations = load_locale(lang['file'])
@@ -1050,10 +1025,8 @@ def build():
             translations = merge_locale(load_locale(lang['base_file']), translations)
         locales.append((lang, translations))
 
-    pages_by_lang = {lang['lang_code']: pages_for_lang(lang['lang_code']) for lang in LANGS}
-    template_paths = {
-        page['template'] for pages in pages_by_lang.values() for page in pages
-    } | {page['main'] for page in COMPANY_PAGES}
+    pages = site_pages()
+    template_paths = {page['template'] for page in pages} | {page['main'] for page in COMPANY_PAGES}
     template_paths.update(('src/home-recommendations.html', 'src/contact-form.html',
                            'src/company-structured-data.html', 'src/company-header.html', 'src/404.html'))
     templates = {}
@@ -1086,7 +1059,7 @@ def build():
     page_urls = {}
 
     for lang in LANGS:
-        for page in pages_by_lang[lang['lang_code']]:
+        for page in pages:
             slug_path = f"{page['slug']}/" if page['slug'] else ''
             loc = f"{BASE_URL}{lang['lang_path']}{slug_path}"
             page_urls.setdefault(page['slug'], {})[lang['lang_code']] = loc
@@ -1100,7 +1073,6 @@ def build():
         base_flat['lang_path'] = lang['lang_path']
         base_flat['current_lang_name'] = lang['current_lang_name']
         base_flat['article_list'] = build_article_list(translations, lang['lang_path'])
-        base_flat['homepage_articles'] = build_homepage_articles(translations, lang['lang_path'])
         recommendations = (
             render(templates['src/home-recommendations.html'], base_flat).rstrip() + '\n\n'
             if 'recommendations' in translations else ''
@@ -1127,9 +1099,10 @@ def build():
         base_flat['css_v'] = asset_version('css/style.css')
         base_flat['js_v'] = asset_version('js/main.js')
 
-        for page in pages_by_lang[lang['lang_code']]:
+        for page in pages:
             flat = dict(base_flat)
             slug_path = f"{page['slug']}/" if page['slug'] else ''
+            flat['article_slug'] = page['slug'].removeprefix('blog/')
             flat['service_slug'] = page['slug']
             flat['service_slug_path'] = slug_path
             alternates = page_urls[page['slug']]
@@ -1155,9 +1128,6 @@ def build():
             flat['inline_tool'] = ''
             flat['table_col2_class'] = ' class="num"'
             flat['article_lead'] = ''
-            flat['board'] = (build_board(translations, lang['lang_path'])
-                             if page['template'] == 'src/index.html' else '')
-            flat['home_css_v'] = asset_version('css/home.css')
             flat['pages_css_v'] = asset_version('css/pages.css')
             flat['page_pics'] = ''
             flat['hero_pic'] = ''
@@ -1254,7 +1224,17 @@ def build():
                     version = asset_version('css/paopao.css')
                     flat['paopao_css'] = f'    <link rel="stylesheet" href="/css/paopao.css?v={version}">\n'
                 if page['slug']:
-                    flat['site_structured_data'] = ''
+                    page_schema = {
+                        '@context': 'https://schema.org',
+                        '@type': {'about': 'AboutPage', 'contact': 'ContactPage', 'products': 'CollectionPage'}[page['slug']],
+                        'url': BASE_URL + lang['lang_path'] + slug_path,
+                        'name': flat['seo.title'],
+                        'description': flat['seo.description'],
+                        'inLanguage': lang['lang_code'],
+                        'publisher': {'@type': 'Organization', 'name': translations['company']['legal_name'], 'url': BASE_URL + '/'},
+                    }
+                    schema_json = json.dumps(page_schema, ensure_ascii=False).replace('<', '\\u003c')
+                    flat['site_structured_data'] = f'<script type="application/ld+json">{schema_json}</script>'
                 if page['slug'] == 'contact':
                     flat['contact_form'] = render(templates['src/contact-form.html'], flat).rstrip()
                 flat['site_main'] = render(templates[page['main']], flat).rstrip()
@@ -1268,6 +1248,10 @@ def build():
             out_html = out_html.replace(
                 '{{ credits }}', build_credits(out_html, lang['lang_code']))
 
+            out_path = f"{lang['lang_path'].lstrip('/')}{slug_path}index.html"
+            lastmod = page_revision(revisions, out_path, out_html, page['slug'], TODAY)
+            out_html = out_html.replace('{{ article_lastmod }}', lastmod)
+
             # 未被取代的佔位符代表該語言少了對應內容。頁面仍會產生、仍回
             # 200，只是滿版的 {{ }}——所以必須在這裡擋下，而不是靠事後檢查。
             leftover = re.findall(r'\{\{\s*[\w.]+\s*\}\}', out_html)
@@ -1276,12 +1260,9 @@ def build():
                     f"{out_label} 有 {len(leftover)} 個未取代的佔位符，"
                     f"例如 {leftover[0]}——該語言可能缺少 '{page['content_key']}'")
 
-            out_path = f"{lang['lang_path'].lstrip('/')}{slug_path}index.html"
             out_dir = os.path.dirname(out_path)
             if out_dir:
                 os.makedirs(out_dir, exist_ok=True)
-
-            lastmod = resolve_lastmod(out_path, out_html)
 
             with open(out_path, 'w', encoding='utf-8') as f:
                 f.write(out_html)
@@ -1304,6 +1285,7 @@ def build():
             })
 
     build_sitemap(sitemap_urls)
+    revision_file.write_text(json.dumps(revisions, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     default_lang, default_translations = locales[0]
     default_navigation = default_translations['nav']
     not_found_header = render(header_template, {

@@ -18,18 +18,24 @@
     "theme_dark": "Chế độ tối"
   },
   "company_pages": {
+    "illustrations": {
+      "engineer": "Kỹ sư Paopao bên bàn phím",
+      "ssl": "Paopao kiểm tra chứng chỉ SSL",
+      "icp": "Paopao kiểm tra hồ sơ ICP",
+      "easm": "Paopao xem báo cáo phơi lộ tên miền",
+      "speed": "Paopao so sánh tốc độ của ba nhà mạng"
+    },
     "skip": "Chuyển đến nội dung chính",
     "footer_nav": "Điều hướng cuối trang",
     "company_info": "Thông tin công ty",
     "company_email": "Email công ty",
     "products": {
       "intro": "Công cụ quản lý chứng chỉ và tên miền, cùng dịch vụ mạng doanh nghiệp và kết nối xuyên biên giới.",
+      "guidance": "Chọn SSL để gia hạn chứng chỉ HTTPS hoặc ICP để tra cứu hồ sơ tại Trung Quốc đại lục. Dùng EASM để xem mức độ phơi lộ của tên miền, hoặc đo tốc độ để so sánh kết nối giữa các nhà mạng.",
       "categories": "Danh mục sản phẩm",
       "pagination": "Phân trang sản phẩm",
       "prev": "Trang trước",
       "next": "Trang sau",
-      "certs_title": "Chứng chỉ và hồ sơ ICP",
-      "certs_desc": "Quản lý chứng chỉ HTTPS và kiểm tra hồ sơ ICP trước khi triển khai tại Trung Quốc đại lục.",
       "ssl_desc": "Mua và quản lý chứng chỉ SSL/TLS cho nhiều tên miền ở cùng một nơi.",
       "ssl_dns": "Hỗ trợ xác minh DNS tự động và triển khai lên CDN",
       "ssl_modes": "Dùng chế độ do nền tảng quản lý, CSR riêng hoặc tác nhân trong mạng nội bộ",
@@ -38,14 +44,11 @@
       "icp_record": "Đối chiếu số hồ sơ, chủ thể đăng ký và trạng thái",
       "icp_deploy": "Kiểm tra trước khi triển khai tại Trung Quốc đại lục",
       "icp_link": "Xem tra cứu hồ sơ ICP",
-      "tools_title": "Kiểm tra tên miền và kết nối",
-      "tools_desc": "Tìm tài sản công khai trên tên miền hoặc so sánh chất lượng kết nối giữa các nhà mạng.",
-      "tools_tab": "Kiểm tra và đo tốc độ",
       "easm_desc": "Kiểm tra miễn phí rủi ro của tên miền từ thông tin công khai.",
       "easm_checks": "Kiểm tra tên miền phụ, chứng chỉ TLS và xác thực email",
       "easm_results": "Xem kết quả theo mức độ rủi ro",
       "easm_link": "Xem đánh giá EASM",
-      "speed_mark": "3 mạng",
+      "speed_tab": "Đo tốc độ",
       "speed_desc": "Đo kết nối từ nhiều khu vực để xác định điểm nghẽn của mạng xuyên biên giới.",
       "speed_carriers": "Xem riêng kết quả của China Telecom, China Unicom và China Mobile",
       "speed_metrics": "So sánh độ trễ, biến động độ trễ và tỷ lệ mất gói",
@@ -63,6 +66,7 @@
     "about": {
       "title": "Giới thiệu Kineticlinks",
       "intro": "Chúng tôi vận hành công cụ tự động hóa SSL và tra cứu ICP tại Đài Loan, đồng thời cung cấp dịch vụ tích hợp mạng doanh nghiệp và đám mây.",
+      "guidance": "Dùng công cụ trực tuyến để quản lý chứng chỉ hoặc tra cứu hồ sơ ICP. Nếu triển khai dịch vụ xuyên biên giới, hãy cho chúng tôi biết vị trí máy chủ và khu vực của người dùng để cùng chọn địa điểm phù hợp.",
       "work": "Công việc của chúng tôi",
       "tools": "Công cụ tự vận hành",
       "tools_desc": "Chúng tôi phát triển và vận hành công cụ tự động hóa SSL, tra cứu ICP, đánh giá bề mặt tấn công EASM và đo tốc độ ba nhà mạng.",
@@ -81,11 +85,59 @@
     "contact": {
       "title": "Liên hệ Kineticlinks",
       "intro": "Trao đổi với chúng tôi về SSL, hồ sơ ICP, đánh giá bề mặt tấn công của tên miền hoặc mạng doanh nghiệp.",
+      "guidance": "Hãy cung cấp tên miền, dịch vụ đang dùng và thời hạn mong muốn. Nếu gặp sự cố kết nối, vui lòng ghi rõ thời điểm và khu vực bị ảnh hưởng.",
       "channels": "Thông tin liên hệ",
       "view_company": "Xem thông tin công ty",
       "form_title": "Hãy cho chúng tôi biết bạn cần gì",
       "service_label": "Dịch vụ",
       "paopao_alt": "Kỹ sư Paopao đeo kính tròn và trả lời email trên máy tính xách tay"
+    },
+    "home": {
+      "hero_line_1": "Chứng chỉ SSL cho website",
+      "hero_line_2": "Tự động cấp và gia hạn",
+      "intro": "Mua và quản lý chứng chỉ SSL/TLS tại một nơi. Kết nối DNS và CDN được hỗ trợ để tự động xác thực, triển khai và gia hạn trước khi hết hạn.",
+      "products_cta": "Xem sản phẩm và công cụ",
+      "tools": "Công cụ tên miền và kết nối",
+      "paopao_notes": "Ghi chép kỹ thuật của Paopao",
+      "cert_monitoring": "Theo dõi hạn chứng chỉ",
+      "dns_records": "Bản ghi DNS và TTL",
+      "flow": {
+        "title": "Quy trình tự động hóa SSL",
+        "resume": "Phát quy trình",
+        "pause": "Tạm dừng quy trình",
+        "example": "Quy trình mẫu",
+        "managed": "Nền tảng quản lý",
+        "note": "Xác thực DNS tự động, triển khai CDN và kiểm tra tại các nút biên tùy theo gói và cấu hình tích hợp.",
+        "order": {
+          "label": "Đặt mua",
+          "title": "Chọn chứng chỉ và thanh toán bằng số dư",
+          "certificate": "Chứng chỉ mẫu",
+          "single_domain": "DV một tên miền",
+          "key_mode": "Cách quản lý khóa"
+        },
+        "issue": {
+          "label": "Xác thực và cấp",
+          "title": "CA cấp chứng chỉ sau khi xác thực tên miền",
+          "dns": "DNS đã kết nối",
+          "record": "Bản ghi xác thực"
+        },
+        "deploy": {
+          "label": "Triển khai",
+          "title": "Kiểm tra chứng chỉ đang hoạt động từ các nút biên",
+          "target": "Đích triển khai",
+          "cdn": "Tencent Cloud CDN",
+          "check": "Hạng mục kiểm tra",
+          "result": "Chuỗi chứng chỉ và trạng thái áp dụng"
+        },
+        "renew": {
+          "label": "Gia hạn",
+          "title": "Bắt đầu gia hạn 30 ngày trước khi hết hạn",
+          "managed_agent": "Khóa được quản lý hoặc tác nhân",
+          "automatic": "Tự động cấp lại, triển khai lại và gửi thông báo",
+          "own_csr": "CSR tự tạo",
+          "csr_reminder": "Tải CSR mới lên khi được nhắc"
+        }
+      }
     }
   },
   "hero": {
@@ -694,22 +746,22 @@
   "ssl_page": {
     "platform_url": "https://app.kineticlinks.net/register",
     "seo": {
-      "title": "Tự động hóa chứng chỉ SSL - Kineticlinks",
-      "description": "Tự động cấp, triển khai và xác minh chứng chỉ SSL. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.",
-      "keywords": "Tự động hóa chứng chỉ SSL, quản lý chứng chỉ, tự động đổi mới, DV SSL, triển khai SSL CDN, API SSL, kiểm toán chứng chỉ, quản lý khóa tư nhân"
+      "title": "Tự động gia hạn và quản lý chứng chỉ SSL | Kineticlinks",
+      "description": "Quản lý chứng chỉ SSL cho nhiều tên miền. Tự động xác thực DNS, triển khai lên CDN được hỗ trợ và gia hạn chứng chỉ đủ điều kiện trước khi hết hạn.",
+      "keywords": "tự động gia hạn chứng chỉ SSL, quản lý chứng chỉ SSL, theo dõi hạn chứng chỉ, xác thực DNS, triển khai CDN"
     },
     "hero": {
       "badge": "Tự động hóa chứng chỉ SSL",
-      "title": "Tự động hóa SSL và chọn nơi lưu khóa riêng",
+      "title": "Tự động gia hạn chứng chỉ SSL",
       "subtitle": "Tự động yêu cầu, xác thực, triển khai và kiểm tra chứng chỉ. Bạn có thể giữ khóa riêng trong hạ tầng của mình.",
       "desc": "Chọn để nền tảng quản lý khóa, dùng CSR của bạn hoặc cài tác nhân để tạo và giữ khóa trong hạ tầng riêng. Hỗ trợ xác thực qua 10 nhà cung cấp DNS, triển khai lên 7 CDN và kiểm tra sau triển khai.",
       "cta_primary": "Tạo tài khoản",
       "cta_secondary": "Xem công cụ khác",
-      "sentence": "Bạn có thể dùng chế độ do nền tảng quản lý, cung cấp CSR của mình hoặc chạy tác nhân trong mạng nội bộ. Chế độ tác nhân tạo và giữ khóa riêng trong mạng của bạn.",
+      "sentence": "Quản lý chứng chỉ SSL của nhiều website và tên miền phụ từ một nơi. Tự động xác thực qua DNS, triển khai lên CDN được hỗ trợ và gia hạn chứng chỉ đủ điều kiện trước khi hết hạn. Bạn có thể chọn giữ khóa riêng trong mạng nội bộ.",
       "action": "Tạo tài khoản",
       "note": "Bạn được hoàn tiền toàn bộ cho chứng chỉ đầu tiên nếu chứng chỉ không phù hợp.",
-      "title_l1": "Tự động hóa chứng chỉ SSL.",
-      "title_l2": "Giữ khóa riêng trong mạng nội bộ."
+      "title_l1": "Tự động gia hạn chứng chỉ SSL",
+      "title_l2": "Quản lý nhiều tên miền tại một nơi"
     },
     "overview": {
       "title": "Tại sao chứng nhận tự động hóa đặt cược trên khóa riêng",
@@ -827,23 +879,25 @@
       "note": "Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí. Bạn được hoàn tiền toàn bộ cho chứng chỉ đầu tiên nếu chứng chỉ không phù hợp. Có thể nạp tiền qua chuyển khoản ngân hàng bằng TWD hoặc USD, với phí do người gửi chịu, hoặc bằng tiền mã hóa. Chúng tôi xuất hóa đơn theo mẫu thống nhất của Đài Loan (統一發票). Thanh toán bằng thẻ đang được triển khai."
     },
     "faq": {
-      "title": "Câu hỏi thường xuyên",
-      "q1": "Có thể thấy chìa khóa riêng của tôi không?",
-      "a1": "Điều đó phụ thuộc vào chế độ bạn chọn. Các khóa được quản lý bởi nền tảng được tạo ra và lưu trữ mã hóa, không thể tải về theo mặc định, và cần một người quản trị để kích hoạt cho tài khoản đó - sau đó mỗi tải xuống được viết vào sổ kiểm toán. Với bring-your-own-CSR, chìa khóa không bao giờ đến nền tảng. Trong chế độ đại lý, chìa khóa được tạo ra bởi đại lý trong các đống của riêng bạn và vẫn còn trên máy của bạn; nó không bao giờ được tải lên.",
-      "q2": "Các nhà cung cấp DNS nào có thể được xác nhận tự động?",
-      "a2": "Mười hiện tại: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix và Akamai Edge DNS. Danh sách tiếp tục phát triển - nếu không có của bạn, bạn có thể xác nhận bằng tay hoặc nói chuyện với chúng tôi về việc thêm nó.",
-      "q3": "CDN nào có thể triển khai chứng chỉ?",
-      "a3": "Bảy hiện tại: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext và CDN5. Một khi triển khai kết thúc, nền tảng kết nối từ nhiều nút cạnh để xác nhận chuỗi và rằng chứng chỉ thực sự đang sống, thay vì chỉ báo cáo rằng một cuộc gọi API đã thành công.",
-      "q4": "Nó có thể triển khai trên các máy chủ không thể truy cập từ Internet?",
-      "a4": "Có, sử dụng các đại lý trên. Một máy Linux chạy các đại lý như một trung tâm và cài đặt chứng chỉ qua SSH trên các máy mà bạn liệt kê. Các máy chủ Linux (nginx, haproxy, Apache) và IIS trên Windows Server 2022 đều được thử nghiệm; các phiên bản Windows trước đó vẫn chưa được xác minh, vì vậy hãy thử một bạn có thể tự do phá vỡ đầu tiên. Chìa khóa được tạo ra trên hub và chỉ đi du lịch trong mạng của bạn; nền tảng không thể nhìn thấy nó. Các gói đại lý được ký, vì vậy bạn có thể kiểm tra chúng với ssh-keygen -Y xác minh. Chức năng này đòi hỏi kế hoạch doanh nghiệp.",
-      "q5": "Ai sẽ phát hành chứng chỉ, và các trình duyệt sẽ tin tưởng nó?",
-      "a5": "Các chứng chỉ được phát hành bởi GoGetSSL DV CA, kết nối thông qua USERTrust đến một nguồn Sectigo được tin cậy công khai. Nó root ship trong các cửa hàng tin cậy của mỗi trình duyệt chính thống và hệ điều hành, vì vậy không ai phải cài đặt bất cứ điều gì.",
-      "q6": "Kế toán làm việc như thế nào? Có phí hàng tháng không?",
-      "a6": "Chứng chỉ một tên miền từ US$30 mỗi năm, chứng chỉ wildcard từ US$90 mỗi năm. Chi phí trừ vào số dư tài khoản. Cấp lại trong thời hạn hiệu lực không mất thêm phí. Basic miễn phí. Pro (US$20 mỗi tháng) hỗ trợ triển khai CDN, xác thực DNS và kiểm tra nút biên cho tối đa 5 thành viên. Enterprise (US$100 mỗi tháng) bổ sung tác nhân tại chỗ và số thành viên không giới hạn. Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí."
+      "title": "Câu hỏi thường gặp",
+      "q1": "Chứng chỉ SSL được tự động gia hạn khi nào?",
+      "a1": "Với gói có tính năng tự động hóa, đơn dùng khóa do nền tảng quản lý hoặc dùng tác nhân nội bộ được cấp lại chứng chỉ trước khi hết hạn 30 ngày. Hệ thống triển khai lại đến các đích đã cấu hình và gửi thông báo. Nếu dùng CSR tự tạo, bạn sẽ nhận nhắc nhở để tải CSR mới lên trước khi hết hạn.",
+      "q2": "Khóa riêng của chứng chỉ SSL được lưu ở đâu?",
+      "a2": "Ở chế độ do nền tảng quản lý, khóa được mã hóa và mặc định không tải xuống được. Nếu quản trị viên bật quyền tải xuống, mỗi lần tải sẽ được ghi vào nhật ký kiểm toán. Khi nộp CSR tự tạo hoặc dùng tác nhân nội bộ, bạn giữ khóa riêng trong hệ thống của mình.",
+      "q3": "Những nhà cung cấp DNS nào hỗ trợ xác thực tự động?",
+      "a3": "Hỗ trợ Cloudflare, AWS Route 53, Google Cloud DNS, GoDaddy, NS1, Namecheap, Tencent DNSPod, UltraDNS, Constellix và Akamai Edge DNS. Với nhà cung cấp khác, bạn có thể tự thêm bản ghi xác thực theo hướng dẫn.",
+      "q4": "Có thể tự động triển khai chứng chỉ SSL lên CDN nào?",
+      "a4": "Hỗ trợ Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN và EdgeOne, EdgeNext và CDN5. Sau khi triển khai, hệ thống kết nối từ nhiều nút biên để kiểm tra chứng chỉ đã có hiệu lực và chuỗi chứng chỉ đã đầy đủ.",
+      "q5": "Có thể triển khai chứng chỉ cho máy chủ nội bộ không?",
+      "a5": "Gói Enterprise hỗ trợ tác nhân cài trên một máy Linux trong mạng nội bộ để triển khai qua SSH đến các máy chủ được chỉ định. Đã kiểm thử với Nginx, HAProxy, Apache trên Linux và IIS trên Windows Server 2022.",
+      "q6": "Trình duyệt có tin cậy chứng chỉ được cấp không?",
+      "a6": "Chứng chỉ DV do GoGetSSL cấp nối qua USERTrust tới chứng chỉ gốc công khai được các trình duyệt và hệ điều hành phổ biến tin cậy.",
+      "q7": "Chi phí chứng chỉ và phí theo gói được tính thế nào?",
+      "a7": "Chứng chỉ một tên miền từ US$30 mỗi năm, chứng chỉ wildcard từ US$90 mỗi năm. Chi phí trừ vào số dư tài khoản. Cấp lại trong thời hạn hiệu lực không mất thêm phí. Basic miễn phí. Pro (US$20 mỗi tháng) hỗ trợ triển khai CDN, xác thực DNS và kiểm tra nút biên cho tối đa 5 thành viên. Enterprise (US$100 mỗi tháng) bổ sung tác nhân tại chỗ và số thành viên không giới hạn. Bạn có thể dùng thử Pro trong 14 ngày. Hết thời gian dùng thử, tài khoản chuyển về Basic và hệ thống không tự động tính phí."
     },
     "cta": {
-      "title": "Bạn cần phải vượt qua kiểm toán của mình?",
-      "desc": "Tải về bảo mật của nền tảng là công khai, bao gồm những gì chúng tôi chưa xây dựng. Tạo một tài khoản để yêu cầu chứng chỉ đầu tiên của bạn - hoàn toàn có thể hoàn lại nếu không phù hợp - hoặc chỉ cần gửi cho chúng tôi câu hỏi.",
+      "title": "Bắt đầu quản lý chứng chỉ SSL",
+      "desc": "Tạo tài khoản để chọn chứng chỉ và cách lưu khóa riêng phù hợp với các tên miền bạn quản lý. **[Theo dõi ngày hết hạn chứng chỉ SSL](/en/blog/certificate-expiry-monitoring/)**",
       "button": "Tạo tài khoản"
     },
     "related": {
@@ -1078,15 +1132,15 @@
   "icp_check_page": {
     "platform_url": "https://icp-check.kineticlinks.net/",
     "seo": {
-      "title": "Tra cứu hồ sơ ICP tại Trung Quốc - Kineticlinks",
-      "description": "Kiểm tra tình trạng đăng ký ICP của tên miền tại Trung Quốc, gồm số đăng ký, chủ thể đăng ký và thông tin phê duyệt.",
-      "keywords": "ICP đăng ký tìm kiếm, MIIT đăng ký kiểm tra, ICP số tìm kiếm, Trung Quốc đăng ký trang web, ICP chi phí kiểm tra, Trung Quốc tuân thủ"
+      "title": "Tra cứu đăng ký và số ICP Trung Quốc | Kineticlinks",
+      "description": "Tra cứu trạng thái, số đăng ký ICP và chủ thể đứng tên theo tên miền trước khi dùng máy chủ hoặc CDN tại Trung Quốc đại lục.",
+      "keywords": "tra cứu ICP Trung Quốc, kiểm tra số ICP, tra cứu hồ sơ ICP, CDN Trung Quốc đại lục, tên miền, MIIT"
     },
     "hero": {
       "badge": "Tra cứu ICP theo thời gian thực",
-      "title": "Tra cứu hồ sơ ICP",
-      "subtitle": "Kiểm tra hiệu lực hồ sơ ICP của tên miền, tên chủ thể, số đăng ký và trạng thái phê duyệt trong một lần tra cứu.",
-      "desc": "Tra cứu trạng thái hồ sơ từ Bộ Công nghiệp và Công nghệ Thông tin Trung Quốc (MIIT) theo thời gian thực. Kiểm tra trước khi triển khai nút tại Trung Quốc đại lục, bật CDN hoặc tiếp nhận tên miền.",
+      "title": "Tra cứu hồ sơ ICP Trung Quốc",
+      "subtitle": "Nhập tên miền để kiểm tra trạng thái hồ sơ, số đăng ký ICP và chủ thể đứng tên.",
+      "desc": "Tra cứu dữ liệu theo thời gian thực từ Bộ Công nghiệp và Công nghệ Thông tin Trung Quốc (MIIT). Nếu máy chủ gốc của bạn đặt tại Việt Nam và bạn định bật CDN tại Trung Quốc đại lục, hãy kiểm tra tên miền sẽ dùng cho CDN trước khi triển khai.",
       "cta_primary": "Tra cứu hồ sơ ICP",
       "cta_secondary": "Xem công cụ khác"
     },
@@ -1157,30 +1211,32 @@
       }
     },
     "faq": {
-      "title": "Câu hỏi thường xuyên",
-      "q1": "Khi nào một trang web cần đăng ký ICP?",
-      "a1": "Bất cứ khi nào trang web của bạn được phục vụ từ một máy chủ nằm ở Trung Quốc lục địa, hoặc bạn bật các nút tăng tốc CDN lục địa Trung Quốc, một đăng ký là cần thiết. Nếu mọi thứ được triển khai ở Hồng Kông hoặc ở bất kỳ nơi nào khác ở nước ngoài và không có nút lục địa nào liên quan, thì việc nộp đơn không phải là bắt buộc.",
-      "q2": "Kết quả “không được đăng ký” có nghĩa là gì?",
-      "a2": "Điều này có nghĩa là hệ thống MIIT hiện không giữ hồ sơ đăng ký hợp lệ cho tên miền đó. Cho đến khi những thay đổi đó, miền không thể chỉ ra các máy chủ lục địa hoặc sử dụng các nút CDN lục địa mà không có nhà cung cấp chặn truy cập.",
-      "q3": "Tôi sẽ được thông báo nếu một bản đăng ký bị hủy?",
-      "a3": "Việc hủy bỏ xảy ra trong quá trình đánh giá thường xuyên hoặc khi các chi tiết không còn phù hợp - một người đăng ký bị tắt, một hồ sơ shell, chi tiết liên hệ không còn hoạt động. Thông báo không phải lúc nào cũng đến kịp thời, đó là lý do tại sao kiểm tra proactively là đáng để làm.",
-      "q4": "Dữ liệu đã được trả lại trực tiếp?",
-      "a4": "Có Công cụ yêu cầu và đánh dấu tình trạng đăng ký hiện tại tại thời điểm truy vấn, vì vậy bạn sẽ thấy hồ sơ MIIT mới nhất thay vì một bản sao được cache.",
-      "q5": "Nếu tôi đang lưu trữ ở nước ngoài nhưng muốn truy cập nhanh hơn từ Trung Quốc, tôi vẫn cần đăng ký?",
-      "a5": "Không phải nếu giao thông không bao giờ chạm vào một nút lục địa - Hong Kong hoặc các tuyến đường tối ưu hóa Châu Á-Thái Bình Dương (CN2 GIA, 9929) và CDN nước ngoài là tốt. Để sử dụng các nút biên giới lục địa để tăng tốc, một ICP đăng ký là cần thiết."
+      "title": "Câu hỏi thường gặp",
+      "q1": "Cần kiểm tra gì trước khi bật CDN tại Trung Quốc đại lục?",
+      "a1": "Kiểm tra vùng phủ của CDN có bao gồm Trung Quốc đại lục hay không và tên miền dùng cho CDN đã có hồ sơ ICP hợp lệ chưa. Nhà cung cấp CDN yêu cầu hồ sơ hợp lệ khi bạn chọn vùng phủ có Trung Quốc đại lục.",
+      "q2": "Kết quả không tìm thấy hồ sơ ICP có nghĩa là gì?",
+      "a2": "Không tìm thấy hồ sơ hợp lệ cho tên miền đã nhập. Hãy kiểm tra chính tả của tên miền rồi tra cứu lại. Nếu định triển khai tại Trung Quốc đại lục, hãy hỏi nhà cung cấp CDN về thủ tục đăng ký.",
+      "q3": "Xem số ICP và chủ thể đứng tên ở đâu?",
+      "a3": "Hai thông tin này hiển thị trong kết quả tra cứu. Khi nhận chuyển nhượng tên miền, hãy đối chiếu chủ thể đứng tên với đơn vị đang vận hành website.",
+      "q4": "Thông tin trong kết quả được cập nhật vào lúc nào?",
+      "a4": "Công cụ lấy thông tin từ MIIT tại thời điểm tra cứu. Bạn có thể tra cứu lại khi đổi đơn vị đứng tên hoặc nhà cung cấp dịch vụ.",
+      "q5": "Máy chủ tại Việt Nam dùng CDN Trung Quốc có cần hồ sơ ICP không?",
+      "a5": "Nếu vùng CDN bao gồm Trung Quốc đại lục, hãy kiểm tra hồ sơ của tên miền dùng cho CDN dù máy chủ gốc đặt tại Việt Nam. Nếu chỉ dùng các nút ngoài Trung Quốc đại lục, hãy xác nhận phạm vi và điều kiện với nhà cung cấp.",
+      "q6": "Tôi có thể nộp hồ sơ ICP qua công cụ này không?",
+      "a6": "Công cụ dùng để tra cứu hồ sơ hiện có. Để đăng ký mới hoặc cập nhật thông tin, hãy kiểm tra thủ tục với nhà cung cấp dịch vụ lưu trữ."
     },
     "cta": {
-      "title": "Kiểm tra tình trạng đăng ký của miền của bạn",
-      "desc": "Nhập một miền và nhận được chi tiết MIIT ICP của nó gửi lại trong vài giây.",
-      "button": "Mở công cụ kiểm tra ICP"
+      "title": "Kiểm tra hồ sơ ICP trước khi triển khai tại Trung Quốc đại lục",
+      "desc": "Nhập tên miền dự định sử dụng để xem số đăng ký và chủ thể đứng tên.",
+      "button": "Tra cứu hồ sơ ICP"
     },
     "related": {
       "title": "Đọc thêm và các dịch vụ liên quan",
       "desc": "liên quan trực tiếp đến chủ đề của trang này",
       "l1_slug": "blog/icp-filing-explained/",
       "l1_kicker": "Hướng dẫn tuân thủ",
-      "l1_title": "ICP đăng ký: Hướng dẫn đầy đủ",
-      "l1_desc": "Ai cần một, cách quá trình chạy, nó mất bao lâu, và những sai lầm phổ biến.",
+      "l1_title": "Hồ sơ ICP Trung Quốc là gì?",
+      "l1_desc": "Tìm hiểu khi nào cần kiểm tra ICP và nên chuẩn bị gì trước khi đăng ký.",
       "l2_slug": "blog/icp-filing-cancelled/",
       "l2_kicker": "Bài viết kỹ thuật",
       "l2_title": "Tại sao các bản ghi ICP bị hủy",
@@ -2327,7 +2383,7 @@
     "cta": {
       "href": "ssl/",
       "title": "Nếu việc triển khai là vấn đề, không phải chứng chỉ",
-      "desc": "Các nền tảng SSL Kineticlinks kết hợp xác thực DNS với nhiều thương hiệu CDN push. Từ $ 30 mỗi miền, mỗi tính năng nền tảng bao gồm.",
+      "desc": "Chứng chỉ SSL cho một tên miền có giá từ 30 USD mỗi năm. Phí thuê bao tự động hóa được tính riêng. Gói Pro có giá 20 USD mỗi tháng, bao gồm tự động xác thực DNS và triển khai chứng chỉ lên CDN.",
       "button": "Khám phá nền tảng SSL"
     },
     "related": {

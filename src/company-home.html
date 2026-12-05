@@ -1,84 +1,82 @@
         <div class="site-hero">
             <div class="site-intro">
-                <h1>網站 SSL 憑證<br class="site-hero-break">自動簽發與換證</h1>
-                <p>集中購買與管理 SSL／TLS 憑證。綁定支援的 DNS 與 CDN 後，平台可自動驗證、部署，並在到期前換證。</p>
+                <h1>{{ company_pages.home.hero_line_1 }}<br class="site-hero-break"> {{ company_pages.home.hero_line_2 }}</h1>
+                <p>{{ company_pages.home.intro }}</p>
                 <div class="site-actions">
-                    <a class="site-button site-button-primary" href="/products/" id="services">查看產品與工具</a>
-                    <a class="site-button site-button-secondary" href="/contact/" id="contact">聯絡我們</a>
+                    <a class="site-button site-button-primary" href="{{ lang_path }}products/" id="services">{{ company_pages.home.products_cta }}</a>
+                    <a class="site-button site-button-secondary" href="{{ lang_path }}contact/" id="contact">{{ nav.contact }}</a>
                 </div>
-                <p class="site-identity" id="about">
-                    <a href="/about/">公司登記資訊</a> <span>{{ company.tax_id }}</span>
-                </p>
             </div>
             <section class="site-flow site-panel" aria-labelledby="site-flow-title" data-ssl-flow>
                 <header class="site-flow-heading">
-                    <h2 id="site-flow-title">SSL 自動化流程</h2>
-                    <button class="site-flow-play" type="button" aria-label="播放流程" data-flow-play hidden></button>
+                    <h2 id="site-flow-title">{{ company_pages.home.flow.title }}</h2>
+                    <button class="site-flow-play" type="button" aria-label="{{ company_pages.home.flow.resume }}"
+                        data-flow-pause="{{ company_pages.home.flow.pause }}" data-flow-play hidden></button>
                 </header>
                 <div class="site-flow-domain">
-                    <code>example.com</code><span>流程示意</span>
+                    <code>example.com</code><span>{{ company_pages.home.flow.example }}</span>
                 </div>
                 <ol class="site-flow-steps" data-flow-steps hidden>
-                    <li><button type="button" aria-current="step" aria-controls="ssl-example-order">選購</button></li>
-                    <li><button type="button" aria-controls="ssl-example-issue">驗證與簽發</button></li>
-                    <li><button type="button" aria-controls="ssl-example-deploy">部署與巡檢</button></li>
-                    <li><button type="button" aria-controls="ssl-example-renew">到期換證</button></li>
+                    <li><button type="button" aria-current="step" aria-controls="ssl-example-order">{{ company_pages.home.flow.order.label }}</button></li>
+                    <li><button type="button" aria-controls="ssl-example-issue">{{ company_pages.home.flow.issue.label }}</button></li>
+                    <li><button type="button" aria-controls="ssl-example-deploy">{{ company_pages.home.flow.deploy.label }}</button></li>
+                    <li><button type="button" aria-controls="ssl-example-renew">{{ company_pages.home.flow.renew.label }}</button></li>
                 </ol>
                 <div class="site-flow-results">
                     <section class="site-flow-result" id="ssl-example-order" data-flow-result>
-                        <h3>選擇憑證，使用預付餘額下單</h3>
+                        <h3>{{ company_pages.home.flow.order.title }}</h3>
                         <dl>
-                            <div><dt>憑證範例</dt><dd>DV 單一網域</dd></div>
-                            <div><dt>金鑰模式</dt><dd>平台代管</dd></div>
+                            <div><dt>{{ company_pages.home.flow.order.certificate }}</dt><dd>{{ company_pages.home.flow.order.single_domain }}</dd></div>
+                            <div><dt>{{ company_pages.home.flow.order.key_mode }}</dt><dd>{{ company_pages.home.flow.managed }}</dd></div>
                         </dl>
                     </section>
                     <section class="site-flow-result" id="ssl-example-issue" data-flow-result hidden>
-                        <h3>驗證網域後，由 CA 簽發憑證</h3>
+                        <h3>{{ company_pages.home.flow.issue.title }}</h3>
                         <dl>
-                            <div><dt>已綁定 DNS</dt><dd>Cloudflare</dd></div>
-                            <div><dt>驗證紀錄</dt><dd><code>_acme-challenge</code> TXT</dd></div>
+                            <div><dt>{{ company_pages.home.flow.issue.dns }}</dt><dd>Cloudflare</dd></div>
+                            <div><dt>{{ company_pages.home.flow.issue.record }}</dt><dd><code>_acme-challenge</code> TXT</dd></div>
                         </dl>
                     </section>
                     <section class="site-flow-result" id="ssl-example-deploy" data-flow-result hidden>
-                        <h3>推送憑證後，從節點實際連線確認</h3>
+                        <h3>{{ company_pages.home.flow.deploy.title }}</h3>
                         <dl>
-                            <div><dt>部署目標</dt><dd>騰訊雲 CDN</dd></div>
-                            <div><dt>巡檢項目</dt><dd>憑證鏈與生效狀態</dd></div>
+                            <div><dt>{{ company_pages.home.flow.deploy.target }}</dt><dd>{{ company_pages.home.flow.deploy.cdn }}</dd></div>
+                            <div><dt>{{ company_pages.home.flow.deploy.check }}</dt><dd>{{ company_pages.home.flow.deploy.result }}</dd></div>
                         </dl>
                     </section>
                     <section class="site-flow-result" id="ssl-example-renew" data-flow-result hidden>
-                        <h3>到期前 30 天處理換證</h3>
+                        <h3>{{ company_pages.home.flow.renew.title }}</h3>
                         <dl>
-                            <div><dt>平台代管／Agent</dt><dd>自動重簽、重新部署並通知</dd></div>
-                            <div><dt>自備 CSR</dt><dd>收到提醒後上傳新 CSR</dd></div>
+                            <div><dt>{{ company_pages.home.flow.renew.managed_agent }}</dt><dd>{{ company_pages.home.flow.renew.automatic }}</dd></div>
+                            <div><dt>{{ company_pages.home.flow.renew.own_csr }}</dt><dd>{{ company_pages.home.flow.renew.csr_reminder }}</dd></div>
                         </dl>
                     </section>
                 </div>
-                <p class="site-flow-note">DNS 自動驗證、CDN 部署與節點巡檢依方案和整合設定提供。</p>
+                <p class="site-flow-note">{{ company_pages.home.flow.note }}</p>
                 <p class="site-sr-only" role="status" data-flow-status></p>
-                <a href="/ssl/" class="site-text-link">查看 SSL 產品說明 <span aria-hidden="true">→</span></a>
+                <a href="{{ lang_path }}ssl/" class="site-text-link">{{ company_pages.products.ssl_link }} <span aria-hidden="true">→</span></a>
             </section>
         </div>
 
         <section class="site-home-resources" id="platforms" aria-labelledby="home-tools-title">
-            <h2 id="home-tools-title">網域與連線工具</h2>
+            <h2 id="home-tools-title">{{ company_pages.home.tools }}</h2>
             <ul class="site-inline-links">
-                <li><a class="site-text-link" href="/icp-check/">ICP 備案查詢 <span aria-hidden="true">→</span></a></li>
-                <li><a class="site-text-link" href="/easm/">EASM 曝險評估 <span aria-hidden="true">→</span></a></li>
-                <li><a class="site-text-link" href="/speedtest/">三網測速 <span aria-hidden="true">→</span></a></li>
+                <li><a class="site-text-link" href="{{ lang_path }}icp-check/">{{ board.icp_name }} <span aria-hidden="true">→</span></a></li>
+                <li><a class="site-text-link" href="{{ lang_path }}easm/">{{ board.audit_name }} <span aria-hidden="true">→</span></a></li>
+                <li><a class="site-text-link" href="{{ lang_path }}speedtest/">{{ company_pages.products.speed_tab }} <span aria-hidden="true">→</span></a></li>
             </ul>
         </section>
 
 {{ homepage_recommendations }}        <section class="site-home-resources" id="paopao-notes" aria-labelledby="home-articles-title">
             <div class="site-panel site-paopao">
                 <div>
-                    <p class="site-paopao-label">技術文章</p>
-                    <h2 id="home-articles-title">泡泡的工程筆記</h2>
+                    <p class="site-paopao-label">{{ nav.blog }}</p>
+                    <h2 id="home-articles-title">{{ company_pages.home.paopao_notes }}</h2>
                     <ul class="site-inline-links">
-                        <li><a class="site-text-link" href="/blog/certificate-expiry-monitoring/">憑證到期監控</a></li>
-                        <li><a class="site-text-link" href="/blog/dns-record-types/">DNS 記錄與 TTL</a></li>
+                        <li><a class="site-text-link" href="{{ lang_path }}blog/certificate-expiry-monitoring/">{{ company_pages.home.cert_monitoring }}</a></li>
+                        <li><a class="site-text-link" href="{{ lang_path }}blog/dns-record-types/">{{ company_pages.home.dns_records }}</a></li>
                     </ul>
                 </div>
-                <img class="site-paopao-art" src="/assets/images/paopao/engineer.webp" width="400" height="400" alt="" loading="lazy" decoding="async">
+                <img class="site-paopao-art" src="/assets/images/paopao/engineer.webp" width="400" height="400" alt="{{ company_pages.illustrations.engineer }}" loading="lazy" decoding="async">
             </div>
         </section>

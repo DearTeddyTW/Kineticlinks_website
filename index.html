@@ -14,7 +14,6 @@
     <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/" />
     <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/" />
     <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/" />
-    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/" />
     <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/" />
     <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/" />
     <meta property="og:type" content="website">
@@ -80,10 +79,10 @@
     <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
-    <script src="/js/company-site.js?v=89059281"></script>
+    <script src="/js/company-site.js?v=913daa01"></script>
     <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
 
-    <link rel="stylesheet" href="/css/company-site.css?v=a1630dc5">
+    <link rel="stylesheet" href="/css/company-site.css?v=a7e43bb1">
     <link rel="stylesheet" href="/css/paopao.css?v=c835b29a">
     <link rel="stylesheet" href="/css/recommendations.css?v=82a4a549">
     <!-- Analytics -->
@@ -120,7 +119,6 @@
                         <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
                         <a href="/th/" lang="th" hreflang="th">ไทย</a>
                         <a href="/vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
-                        <a href="/en-sg/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
                         <a href="/ms-my/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
                     </div>
                 </div>
@@ -136,20 +134,18 @@
     <main id="main" class="site-wrap site-main" tabindex="-1">
         <div class="site-hero">
             <div class="site-intro">
-                <h1>網站 SSL 憑證<br class="site-hero-break">自動簽發與換證</h1>
+                <h1>網站 SSL 憑證<br class="site-hero-break"> 自動簽發與換證</h1>
                 <p>集中購買與管理 SSL／TLS 憑證。綁定支援的 DNS 與 CDN 後，平台可自動驗證、部署，並在到期前換證。</p>
                 <div class="site-actions">
                     <a class="site-button site-button-primary" href="/products/" id="services">查看產品與工具</a>
                     <a class="site-button site-button-secondary" href="/contact/" id="contact">聯絡我們</a>
                 </div>
-                <p class="site-identity" id="about">
-                    <a href="/about/">公司登記資訊</a> <span>統一編號 61933373</span>
-                </p>
             </div>
             <section class="site-flow site-panel" aria-labelledby="site-flow-title" data-ssl-flow>
                 <header class="site-flow-heading">
                     <h2 id="site-flow-title">SSL 自動化流程</h2>
-                    <button class="site-flow-play" type="button" aria-label="播放流程" data-flow-play hidden></button>
+                    <button class="site-flow-play" type="button" aria-label="播放流程"
+                        data-flow-pause="暫停播放" data-flow-play hidden></button>
                 </header>
                 <div class="site-flow-domain">
                     <code>example.com</code><span>流程示意</span>
@@ -192,7 +188,7 @@
                 </div>
                 <p class="site-flow-note">DNS 自動驗證、CDN 部署與節點巡檢依方案和整合設定提供。</p>
                 <p class="site-sr-only" role="status" data-flow-status></p>
-                <a href="/ssl/" class="site-text-link">查看 SSL 產品說明 <span aria-hidden="true">→</span></a>
+                <a href="/ssl/" class="site-text-link">前往 SSL 憑證自動化 <span aria-hidden="true">→</span></a>
             </section>
         </div>
 
@@ -242,14 +238,14 @@
                         <li><a class="site-text-link" href="/blog/dns-record-types/">DNS 記錄與 TTL</a></li>
                     </ul>
                 </div>
-                <img class="site-paopao-art" src="/assets/images/paopao/engineer.webp" width="400" height="400" alt="" loading="lazy" decoding="async">
+                <img class="site-paopao-art" src="/assets/images/paopao/engineer.webp" width="400" height="400" alt="工程師泡泡趴在鍵盤前" loading="lazy" decoding="async">
             </div>
         </section>
     </main>
     <footer class="site-footer">
         <div class="site-wrap site-footer-inner">
             <a class="logo" href="/">Kinetic<span>links</span></a>
-            <div>
+            <div id="about">
                 <a class="site-footer-label" href="/about/">公司資訊</a>
                 <p>一隻小貓貓數位科技有限公司</p>
                 <p>統一編號 61933373</p>

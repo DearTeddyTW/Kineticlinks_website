@@ -18,21 +18,21 @@ The main pages of this site.
 
 ## Platforms we operate
 
-- [SSL Automation](https://www.kineticlinks.net/en/ssl/): Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.
-- [ICP Filing Lookup](https://www.kineticlinks.net/en/icp-check/): Check a domain's ICP filing status with China's MIIT in real time: registrant, filing number and approval date, before it breaks something.
+- [SSL Automation with On-Premises Keys](https://www.kineticlinks.net/en/ssl/): Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.
+- [ICP Filing Lookup: Check MIIT Status](https://www.kineticlinks.net/en/icp-check/): Check a domain's ICP filing status with China's MIIT in real time: registrant, filing number and approval date, before it breaks something.
 - [EASM Exposure Assessment](https://www.kineticlinks.net/en/easm/): Run a free EASM domain security check. Review public subdomains, TLS certificates, HTTP security headers and email authentication in a risk-ranked report.
 - [China 3-Network Speed Test](https://www.kineticlinks.net/en/speedtest/): Free web speed test with China Telecom, Unicom and Mobile measured separately. Diagnose TTFB, DNS and CDN bottlenecks, with a commercial API for scheduling.
 
 ## Services we resell
 
 - [CDN Network](https://www.kineticlinks.net/en/cdn/): Cross-border latency and traffic spikes: upstream global nodes, smart routing and terabit DDoS scrubbing, deployable offshore without triggering ICP filing.
-- [VPS Hosting](https://www.kineticlinks.net/en/vps/): NVMe SSD virtual private servers with elastic scaling, snapshot backups and full root access. Deployed across Asia-Pacific for low-latency delivery.
-- [Data Centre Buildout and Colocation](https://www.kineticlinks.net/en/idc/): Buildout covers procurement, architecture and deployment. Colocation puts your servers in a rack. The facility is upstream’s; the planning is ours.
+- [NVMe SSD VPS Hosting](https://www.kineticlinks.net/en/vps/): NVMe SSD virtual private servers with elastic scaling, snapshot backups and full root access. Deployed across Asia-Pacific for low-latency delivery.
+- [Data Centre Buildout & Colocation](https://www.kineticlinks.net/en/idc/): Buildout covers procurement, architecture and deployment. Colocation puts your servers in a rack. The facility is upstream’s; the planning is ours.
 - [Public Cloud Architecture](https://www.kineticlinks.net/en/cloud/): AWS, GCP and Azure architecture planning, hybrid and multi-cloud design, and migration consulting that maps dependencies before anything moves.
 
 ## Articles
 
-- [Technical Blog](https://www.kineticlinks.net/en/blog/): Practical notes on infrastructure: certificate automation, cross-border network quality, domain management and data center operations.
+- [CDN, VPS & Cloud Engineering Blog](https://www.kineticlinks.net/en/blog/): Practical notes on infrastructure: certificate automation, cross-border network quality, domain management and data center operations.
 - [Checking ICP Filings in Bulk Without Getting Blocked](https://www.kineticlinks.net/en/blog/bulk-icp-filing-lookup/): Filing status disappears without warning, so it has to be rechecked. Past a certain number of domains, checking by hand stops working — and the hard part is rate limits and error semantics, not speed.
 - [Six Things to Check Yourself Before Buying a Pre-Filed Domain](https://www.kineticlinks.net/en/blog/buying-a-pre-filed-domain/): The price gap between pre-filed domains is rarely about the domain. It is about the state of the filing — and most of what matters can be checked before you pay.
 - [Finding Baidu Doesn't Mean Finding the Domain You Care About](https://www.kineticlinks.net/en/blog/icp-lookup-api-accuracy/): Nineteen domains of known status, run against an ICP filing lookup API. The worst failure isn't a miss — it's HTTP 200 with the error string sitting in the ICP number field.
@@ -66,5 +66,4 @@ The main pages of this site.
 - 한국어: https://www.kineticlinks.net/ko/llms.txt
 - ไทย: https://www.kineticlinks.net/th/llms.txt
 - Tiếng Việt: https://www.kineticlinks.net/vi/llms.txt
-- English (Singapore): https://www.kineticlinks.net/en-sg/llms.txt
 - Bahasa Melayu (Malaysia): https://www.kineticlinks.net/ms-my/llms.txt

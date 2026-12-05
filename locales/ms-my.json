@@ -18,18 +18,24 @@
     "theme_dark": "Mod gelap"
   },
   "company_pages": {
+    "illustrations": {
+      "engineer": "Jurutera Paopao di papan kekunci",
+      "ssl": "Paopao menyemak sijil SSL",
+      "icp": "Paopao menyemak pendaftaran ICP",
+      "easm": "Paopao membaca laporan pendedahan domain",
+      "speed": "Paopao membandingkan keputusan ujian kelajuan tiga pengendali"
+    },
     "skip": "Langkau ke kandungan utama",
     "footer_nav": "Navigasi pengaki",
     "company_info": "Maklumat syarikat",
     "company_email": "E-mel syarikat",
     "products": {
       "intro": "Alat untuk sijil laman web dan domain, serta rangkaian perusahaan dan sambungan rentas sempadan.",
+      "guidance": "Pilih SSL untuk memperbaharui sijil HTTPS atau ICP untuk menyemak pendaftaran di tanah besar China. Gunakan EASM untuk menyemak pendedahan domain atau ujian kelajuan untuk membandingkan sambungan antara pengendali.",
       "categories": "Kategori produk",
       "pagination": "Halaman produk",
       "prev": "Halaman sebelumnya",
       "next": "Halaman seterusnya",
-      "certs_title": "Sijil dan pendaftaran ICP",
-      "certs_desc": "Urus sijil HTTPS dan semak pendaftaran ICP sebelum menggunakan nod di tanah besar China.",
       "ssl_desc": "Beli dan urus sijil SSL/TLS untuk beberapa domain di satu tempat.",
       "ssl_dns": "Pengesahan DNS dan pelaksanaan CDN automatik",
       "ssl_modes": "Kunci terurus, CSR sendiri atau ejen dalam rangkaian dalaman",
@@ -38,14 +44,11 @@
       "icp_record": "Sahkan nombor pendaftaran, pihak berdaftar dan status",
       "icp_deploy": "Buat semakan sebelum menggunakan nod di tanah besar China",
       "icp_link": "Terokai semakan ICP",
-      "tools_title": "Semakan domain dan ujian sambungan",
-      "tools_desc": "Semak aset domain yang boleh dilihat umum atau bandingkan kualiti sambungan antara penyedia.",
-      "tools_tab": "Semakan dan ujian kelajuan",
       "easm_desc": "Semak risiko domain secara percuma berdasarkan maklumat awam.",
       "easm_checks": "Semak subdomain, sijil TLS dan pengesahan e-mel",
       "easm_results": "Lihat dapatan mengikut tahap risiko",
       "easm_link": "Terokai penilaian EASM",
-      "speed_mark": "3 ISP",
+      "speed_tab": "Ujian kelajuan",
       "speed_desc": "Uji sambungan dari beberapa wilayah untuk mengenal pasti kesesakan rangkaian rentas sempadan.",
       "speed_carriers": "Lihat hasil China Telecom, China Unicom dan China Mobile secara berasingan",
       "speed_metrics": "Bandingkan kependaman, variasi kependaman dan kehilangan paket",
@@ -63,6 +66,7 @@
     "about": {
       "title": "Tentang Kineticlinks",
       "intro": "Kami mengendalikan alat automasi SSL dan semakan ICP di Taiwan serta menyediakan penyepaduan rangkaian perusahaan dan awan.",
+      "guidance": "Gunakan alat dalam talian untuk mengurus sijil atau menyemak pendaftaran ICP. Bagi pelaksanaan rentas sempadan, beritahu kami lokasi pelayan dan pengguna anda supaya kita boleh memilih lokasi yang sesuai.",
       "work": "Bidang kerja kami",
       "tools": "Alat yang kami kendalikan",
       "tools_desc": "Kami membangunkan dan mengendalikan automasi SSL, semakan ICP, penilaian pendedahan EASM dan ujian kelajuan tiga rangkaian.",
@@ -81,11 +85,59 @@
     "contact": {
       "title": "Hubungi Kineticlinks",
       "intro": "Hubungi kami untuk pertanyaan tentang SSL, ICP, penilaian pendedahan domain atau rangkaian perusahaan.",
+      "guidance": "Sertakan nama domain, perkhidmatan yang digunakan dan tarikh sasaran. Untuk masalah sambungan, nyatakan masa kejadian dan kawasan yang terjejas.",
       "channels": "Maklumat hubungan",
       "view_company": "Lihat maklumat syarikat",
       "form_title": "Beritahu kami keperluan anda",
       "service_label": "Perkhidmatan",
       "paopao_alt": "Jurutera Paopao memakai cermin mata bulat dan membalas e-mel pada komputer riba"
+    },
+    "home": {
+      "hero_line_1": "Sijil SSL untuk laman web",
+      "hero_line_2": "Pengeluaran dan pembaharuan automatik",
+      "intro": "Beli dan urus sijil SSL/TLS di satu tempat. Sambungkan DNS dan CDN yang disokong untuk mengautomasikan pengesahan, pemasangan dan pembaharuan sebelum tamat tempoh.",
+      "products_cta": "Lihat produk dan alat",
+      "tools": "Alat domain dan rangkaian",
+      "paopao_notes": "Nota teknikal Paopao",
+      "cert_monitoring": "Pantau tarikh tamat sijil",
+      "dns_records": "Rekod DNS dan TTL",
+      "flow": {
+        "title": "Aliran kerja automasi SSL",
+        "resume": "Mainkan aliran kerja",
+        "pause": "Jeda aliran kerja",
+        "example": "Contoh aliran kerja",
+        "managed": "Diurus oleh platform",
+        "note": "Pengesahan DNS automatik, pemasangan pada CDN dan semakan nod bergantung pada pelan dan konfigurasi integrasi.",
+        "order": {
+          "label": "Pesan",
+          "title": "Pilih sijil dan bayar dengan baki akaun",
+          "certificate": "Contoh sijil",
+          "single_domain": "DV satu domain",
+          "key_mode": "Kaedah mengurus kunci"
+        },
+        "issue": {
+          "label": "Sahkan dan keluarkan",
+          "title": "CA mengeluarkan sijil selepas domain disahkan",
+          "dns": "DNS yang disambungkan",
+          "record": "Rekod pengesahan"
+        },
+        "deploy": {
+          "label": "Pasang dan semak",
+          "title": "Semak sijil yang aktif dari nod selepas pemasangan",
+          "target": "Destinasi pemasangan",
+          "cdn": "Tencent Cloud CDN",
+          "check": "Perkara yang disemak",
+          "result": "Rantaian sijil dan status aktif"
+        },
+        "renew": {
+          "label": "Perbaharui",
+          "title": "Pembaharuan bermula 30 hari sebelum tamat tempoh",
+          "managed_agent": "Kunci terurus atau ejen",
+          "automatic": "Keluarkan dan pasang semula secara automatik serta hantar pemberitahuan",
+          "own_csr": "CSR sendiri",
+          "csr_reminder": "Muat naik CSR baharu apabila diingatkan"
+        }
+      }
     }
   },
   "hero": {
@@ -694,22 +746,22 @@
   "ssl_page": {
     "platform_url": "https://app.kineticlinks.net/register",
     "seo": {
-      "title": "Automasi sijil SSL - Kineticlinks",
-      "description": "Automatikkan pengeluaran, pemasangan dan pengesahan sijil SSL. Simpan kunci peribadi dalam rangkaian anda jika perlu.",
-      "keywords": "Pengurusan Sijil SSL, Pengurusan Sijil, Pemulihan automatik, DV SSL, Penyebaran SSL CDN, API SSL, Audit Sijil, Pengurusan Kunci Peribadi"
+      "title": "Pembaharuan Automatik Sijil SSL | Kineticlinks",
+      "description": "Urus sijil SSL untuk pelbagai domain. Automatikkan pengesahan DNS, pemasangan pada CDN yang disokong dan pembaharuan sebelum sijil tamat tempoh.",
+      "keywords": "pembaharuan automatik sijil SSL, pengurusan sijil SSL, tamat tempoh sijil SSL, pengesahan DNS, CDN"
     },
     "hero": {
       "badge": "Automasi sijil SSL",
-      "title": "Automasi sijil SSL dengan pilihan storan kunci peribadi",
+      "title": "Pembaharuan automatik sijil SSL",
       "subtitle": "Automatikkan permohonan, pengesahan, pemasangan dan semakan sijil. Anda boleh menyimpan kekunci peribadi dalam infrastruktur sendiri.",
       "desc": "Pilih pengurusan oleh platform, gunakan CSR sendiri atau pasang ejen untuk menjana dan menyimpan kekunci dalam sistem anda. Pengesahan melalui 10 penyedia DNS, pemasangan pada 7 CDN dan semakan selepas pemasangan disokong.",
       "cta_primary": "Cipta akaun",
       "cta_secondary": "Lihat alat lain",
-      "sentence": "Pilih pengurusan oleh platform, gunakan CSR sendiri atau jalankan ejen dalam rangkaian anda. Dalam mod ejen, kunci peribadi dijana dan disimpan dalam rangkaian anda.",
+      "sentence": "Urus sijil SSL untuk beberapa laman web dan subdomain di satu tempat. Automatikkan pengesahan DNS dan pemasangan pada CDN yang disokong, serta pembaharuan sijil yang layak sebelum tamat tempoh. Anda juga boleh menyimpan kunci peribadi dalam rangkaian sendiri.",
       "action": "Cipta akaun",
       "note": "Bayaran untuk sijil pertama boleh dikembalikan sepenuhnya jika tidak sesuai dengan keperluan anda.",
-      "title_l1": "Automasi sijil SSL.",
-      "title_l2": "Simpan kunci peribadi dalam rangkaian anda."
+      "title_l1": "Pembaharuan automatik sijil SSL",
+      "title_l2": "Urus pelbagai domain di satu tempat"
     },
     "overview": {
       "title": "Mengapa Automatik Sijil Bertekanan Pada Kunci Peribadi",
@@ -827,24 +879,26 @@
       "note": "Anda boleh mencuba Pro selama 14 hari. Apabila percubaan tamat, akaun kembali kepada Basic tanpa caj automatik. Bayaran untuk sijil pertama boleh dikembalikan sepenuhnya jika tidak sesuai dengan keperluan anda. Tambah nilai melalui pindahan bank dalam TWD atau USD, dengan yuran pindahan ditanggung oleh pengirim, atau melalui mata wang kripto. Invois seragam Taiwan (統一發票) dikeluarkan. Bayaran kad sedang disediakan."
     },
     "faq": {
-      "title": "Soalan yang kerap ditanya",
-      "q1": "Adakah platform boleh melihat kunci peribadi saya?",
-      "a1": "Ini bergantung kepada mod yang anda pilih. Kunci yang dikendalikan oleh platform dihasilkan dan disimpan secara tersulit, tidak boleh dimuat turun secara lalai, dan memerlukan pentadbir untuk mengaktifkannya untuk akaun itu - selepas itu setiap muat turun ditulis ke log audit. Dengan membawa-dengan-CSR kunci tidak pernah mencapai platform sama sekali. Dalam mod agen, kunci dihasilkan oleh agen dalam rak anda sendiri dan kekal pada mesin anda; ia tidak pernah dimuat naik.",
-      "q2": "Apakah pembekal DNS yang boleh dikonfirmasi secara automatik?",
-      "a2": "Sepuluh pada masa ini: GoDaddy, NS1, Namecheap, Cloudflare, AWS Route 53, Tencent DNSPod, Google Cloud DNS, UltraDNS, Constellix dan Akamai Edge DNS. Senarai terus berkembang - jika milik anda tidak di atasnya anda boleh mengesahkan secara manual, atau bercakap dengan kami tentang menambahnya.",
-      "q3": "CDN mana yang boleh diserahkan kepada sijil?",
-      "a3": "Tujuh pada masa ini: Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN / EdgeOne, EdgeNext dan CDN5. Sebaik sahaja pelancaran selesai, platform ini menyambung dari beberapa nod tepi untuk mengesahkan rantaian dan bahawa sijil itu sebenarnya hidup, bukannya hanya melaporkan bahawa panggilan API berjaya.",
-      "q4": "Bolehkah ia digunakan pada pelayan yang tidak boleh diakses dari Internet?",
-      "a4": "Ya, menggunakan agen pada masa yang sama. Satu mesin Linux menjalankan agen sebagai hub dan memasang sijil melalui SSH pada mesin yang anda senarai. Host Linux (nginx, haproxy, Apache) dan IIS pada Windows Server 2022 kedua-duanya telah diuji; versi Windows terdahulu belum disahkan, jadi cuba satu yang anda boleh membenarkan untuk memecahkan terlebih dahulu. Kunci dihasilkan pada hub dan hanya pernah bergerak di dalam rangkaian anda; platform tidak boleh melihatnya. Pakej Agen ditandatangani, jadi anda boleh mengesahkan mereka dengan ssh-keygen -Y verify. Perkhidmatan ini memerlukan rancangan perniagaan.",
-      "q5": "Siapa yang mengeluarkan sijil, dan akan pelayar mempercayai ia?",
-      "a5": "Sijil-sijil yang dikeluarkan oleh GoGetSSL DV CA, rantai melalui USERTrust ke akar Sectigo yang dipercayai secara awam. Ini kapal akar dalam kedai-kedai amanah setiap pelayar utama dan sistem operasi, jadi tiada siapa yang perlu memasang apa-apa.",
-      "q6": "Bagaimanakah pengiraan berfungsi? Adakah terdapat bayaran bulanan?",
-      "a6": "Sijil satu domain bermula pada US$30 setahun dan sijil wildcard pada US$90 setahun. Bayaran ditolak daripada baki akaun. Pengeluaran semula dalam tempoh sah tidak dikenakan caj tambahan. Basic adalah percuma. Pro (US$20 sebulan) menyediakan pemasangan CDN, pengesahan DNS dan semakan nod pinggir untuk sehingga 5 ahli. Enterprise (US$100 sebulan) menambah ejen setempat dan bilangan ahli tanpa had. Anda boleh mencuba Pro selama 14 hari. Apabila percubaan tamat, akaun kembali kepada Basic tanpa caj automatik."
+      "title": "Soalan lazim",
+      "q1": "Bilakah sijil SSL diperbaharui secara automatik?",
+      "a1": "Bagi pelan yang menyokong automasi, sijil yang menggunakan kunci terurus platform atau ejen dalam rangkaian sendiri akan dikeluarkan semula 30 hari sebelum tamat tempoh. Sijil dipasang semula mengikut konfigurasi dan anda akan menerima pemberitahuan. Jika menggunakan CSR sendiri, anda akan diingatkan untuk memuat naik CSR baharu.",
+      "q2": "Di manakah kunci peribadi sijil SSL disimpan?",
+      "a2": "Dalam mod terurus, kunci peribadi disulitkan dan muat turun disekat secara lalai. Jika pentadbir membenarkannya, setiap muat turun direkodkan dalam log audit. Dengan CSR sendiri atau ejen dalam rangkaian anda, kunci peribadi kekal dalam sistem anda.",
+      "q3": "Penyedia DNS manakah yang menyokong pengesahan automatik?",
+      "a3": "Cloudflare, AWS Route 53, Google Cloud DNS, GoDaddy, NS1, Namecheap, Tencent DNSPod, UltraDNS, Constellix dan Akamai Edge DNS disokong. Bagi penyedia lain, anda boleh menambah rekod pengesahan domain secara manual mengikut panduan.",
+      "q4": "Pada CDN manakah sijil SSL boleh dipasang secara automatik?",
+      "a4": "Apeiro8 CDN, Skycloud (CDNRay), CDNetworks, Alibaba Cloud, Tencent Cloud CDN dan EdgeOne, EdgeNext serta CDN5 disokong. Selepas pemasangan, sistem menyemak sijil yang aktif dan rantaian sijil dari beberapa nod.",
+      "q5": "Bolehkah sijil dipasang pada pelayan dalam rangkaian dalaman?",
+      "a5": "Pelan Enterprise menyediakan ejen yang dipasang pada mesin Linux dalam rangkaian anda dan memasang sijil melalui SSH pada pelayan yang ditetapkan. Ia telah diuji dengan Nginx, HAProxy dan Apache pada Linux serta IIS pada Windows Server 2022.",
+      "q6": "Adakah pelayar mempercayai sijil yang dikeluarkan?",
+      "a6": "Sijil DV GoGetSSL dirangkaikan melalui USERTrust kepada sijil akar awam yang dipercayai pelayar dan sistem pengendalian utama.",
+      "q7": "Bagaimanakah harga sijil dan yuran bulanan dikira?",
+      "a7": "Sijil satu domain bermula pada US$30 setahun dan sijil wildcard pada US$90 setahun. Bayaran ditolak daripada baki akaun. Pengeluaran semula dalam tempoh sah tidak dikenakan caj tambahan. Basic adalah percuma. Pro (US$20 sebulan) menyediakan pemasangan CDN, pengesahan DNS dan semakan nod pinggir untuk sehingga 5 ahli. Enterprise (US$100 sebulan) menambah ejen setempat dan bilangan ahli tanpa had. Anda boleh mencuba Pro selama 14 hari. Apabila percubaan tamat, akaun kembali kepada Basic tanpa caj automatik."
     },
     "cta": {
-      "title": "Adakah anda perlu meluluskan audit anda?",
-      "desc": "Penulisan keselamatan platform ini adalah awam, termasuk apa yang kita tidak membina. Mencipta akaun untuk meminta sijil pertama anda - sepenuhnya boleh dikembalikan jika ia tidak sesuai - atau hanya menghantar soal selidik kepada kami.",
-      "button": "Mencipta akaun"
+      "title": "Mula urus sijil SSL",
+      "desc": "Daftar akaun untuk memilih sijil dan cara menyimpan kunci peribadi yang sesuai dengan domain anda. **[Pantau tarikh tamat tempoh sijil SSL](/en/blog/certificate-expiry-monitoring/)**",
+      "button": "Daftar akaun"
     },
     "related": {
       "title": "Bacaan lanjut dan perkhidmatan yang berkaitan",
@@ -1078,15 +1132,15 @@
   "icp_check_page": {
     "platform_url": "https://icp-check.kineticlinks.net/",
     "seo": {
-      "title": "Semakan pendaftaran ICP di China - Kineticlinks",
-      "description": "Semak status pendaftaran ICP bagi domain di China, termasuk nombor pendaftaran, pemilik dan kelulusan.",
-      "keywords": "ICP mengemukakan pencarian, pemeriksaan MIIT mengemukakan, ICP nombor pencarian, China laman web mengemukakan, pemeriksaan ICP beian, China pematuhan"
+      "title": "Semak Pendaftaran dan Nombor ICP China | Kineticlinks",
+      "description": "Semak status, nombor dan nama pemegang pendaftaran ICP bagi domain sebelum menggunakan pelayan atau CDN di tanah besar China.",
+      "keywords": "semak pendaftaran ICP China, semak nombor ICP, rekod ICP China, CDN tanah besar China, domain, MIIT"
     },
     "hero": {
       "badge": "Semakan ICP masa nyata",
-      "title": "Semakan pendaftaran ICP",
-      "subtitle": "Semak kesahan pendaftaran ICP, nama pendaftar, nombor pendaftaran dan status kelulusan dalam satu carian.",
-      "desc": "Semak rekod daripada Kementerian Industri dan Teknologi Maklumat China (MIIT) secara masa nyata sebelum memasang nod di tanah besar China, mengaktifkan CDN atau mengambil alih domain.",
+      "title": "Semakan pendaftaran ICP China",
+      "subtitle": "Masukkan nama domain untuk menyemak status, nombor dan nama pemegang pendaftaran ICP.",
+      "desc": "Semak rekod Kementerian Industri dan Teknologi Maklumat China (MIIT) dalam masa nyata. Jika pelayan asal anda berada di Malaysia dan anda mahu menggunakan CDN di tanah besar China, semak domain yang akan digunakan terlebih dahulu.",
       "cta_primary": "Semak pendaftaran ICP",
       "cta_secondary": "Lihat alat lain"
     },
@@ -1157,30 +1211,32 @@
       }
     },
     "faq": {
-      "title": "Soalan yang kerap ditanya",
-      "q1": "Bilakah laman web memerlukan pendaftaran ICP?",
-      "a1": "Setiap kali laman web anda disajikan daripada pelayan yang terletak di benua China, atau anda mengaktifkan nod kelajuan CDN benua China, pendaftaran diperlukan. Sekiranya segala-galanya didistribusikan di Hong Kong atau di tempat lain di luar negara dan tiada nod daratan yang terlibat, pendaftaran tidak wajib.",
-      "q2": "Apa yang dimaksudkan dengan hasil ”tidak dimasukkan”?",
-      "a2": "Ini bermakna sistem MIIT pada masa ini tidak mempunyai rekod pendaftaran yang sah untuk domain itu. Sehingga perubahan itu, domain tidak boleh menunjuk kepada pelayan daratan atau menggunakan nod CDN daratan tanpa pembekal menghalang akses.",
-      "q3": "Adakah saya akan dimaklumkan jika permohonan dibatalkan?",
-      "a3": "Pembatalan berlaku semasa ulasan berterusan atau apabila butiran tidak lagi sepadan - pendaftaran yang terlepas, pendaftaran shell, butiran kenalan yang tidak lagi berfungsi. Pemberitahuan tidak selalu datang tepat pada masanya, itulah sebabnya pemeriksaan proaktif bernilai.",
-      "q4": "Adakah data dikembalikan secara langsung?",
-      "a4": "Ya ya . Alat ini meminta dan memotong status pendaftaran semasa pada masa pertanyaan, jadi anda melihat rekod MIIT terkini daripada salinan tersembunyi.",
-      "q5": "Jika saya menginap di luar negara tetapi mahu akses yang lebih cepat dari China, adakah saya masih memerlukan pendaftaran?",
-      "a5": "Bukan jika trafik tidak pernah menyentuh nod daratan - Hong Kong atau laluan optimis Asia-Pasifik (CN2 GIA, 9929) dan CDN luar negara adalah baik. Untuk menggunakan nod sempadan daratan untuk kelajuan, pendaftaran ICP diperlukan."
+      "title": "Soalan lazim",
+      "q1": "Apakah yang perlu disemak sebelum menggunakan CDN di tanah besar China?",
+      "a1": "Pastikan sama ada liputan CDN merangkumi tanah besar China dan sama ada domain yang akan digunakan mempunyai pendaftaran ICP yang sah. Penyedia CDN memerlukan pendaftaran yang sah apabila liputan termasuk tanah besar China.",
+      "q2": "Apakah maksud keputusan tiada pendaftaran ICP?",
+      "a2": "Tiada rekod pendaftaran yang sah ditemui untuk domain yang dimasukkan. Semak ejaan domain dan cuba lagi. Jika anda bercadang untuk menggunakan CDN di tanah besar China, semak tatacara pendaftaran dengan penyedia CDN.",
+      "q3": "Di manakah nombor dan nama pemegang pendaftaran dipaparkan?",
+      "a3": "Maklumat ini dipaparkan dalam hasil semakan. Sebelum mengambil alih domain, padankan nama pemegang pendaftaran dengan pihak yang mengendalikan laman tersebut.",
+      "q4": "Bilakah rekod pendaftaran disemak?",
+      "a4": "Alat ini mendapatkan maklumat daripada MIIT ketika anda membuat semakan. Semak semula apabila pemegang pendaftaran atau penyedia perkhidmatan bertukar.",
+      "q5": "Jika pelayan asal di Malaysia, adakah semakan ICP masih diperlukan?",
+      "a5": "Jika anda mengaktifkan nod CDN di tanah besar China, semak pendaftaran domain CDN walaupun pelayan asal berada di Malaysia. Jika anda menggunakan nod di luar tanah besar China sahaja, sahkan liputan dan syarat dengan penyedia CDN.",
+      "q6": "Bolehkah saya memohon pendaftaran ICP melalui alat ini?",
+      "a6": "Alat ini menyemak rekod sedia ada. Untuk pendaftaran baharu atau perubahan maklumat, semak tatacara dengan penyedia pengehosan anda."
     },
     "cta": {
-      "title": "Semak status pendaftaran domain anda",
-      "desc": "Masukkan domain dan dapatkan maklumat MIIT ICP yang diserahkan kembali dalam beberapa saat.",
-      "button": "Membuka alat pemeriksaan ICP"
+      "title": "Semak pendaftaran ICP sebelum mengaktifkan CDN di tanah besar China",
+      "desc": "Masukkan domain yang akan digunakan untuk menyemak nombor dan nama pemegang pendaftaran.",
+      "button": "Semak pendaftaran ICP"
     },
     "related": {
       "title": "Bacaan lanjut dan perkhidmatan yang berkaitan",
       "desc": "berkaitan secara langsung dengan topik halaman ini",
       "l1_slug": "blog/icp-filing-explained/",
       "l1_kicker": "Panduan Kepatuhan",
-      "l1_title": "ICP pendaftaran: panduan lengkap",
-      "l1_desc": "Siapa yang memerlukan satu, bagaimana proses berjalan, berapa lama ia mengambil masa, dan kesilapan biasa.",
+      "l1_title": "Apakah pendaftaran ICP China?",
+      "l1_desc": "Ketahui bila pendaftaran ICP perlu disemak dan perkara yang perlu disediakan sebelum memohon.",
       "l2_slug": "blog/icp-filing-cancelled/",
       "l2_kicker": "Artikel Teknikal",
       "l2_title": "Mengapa ICP fail dibatalkan",
@@ -2327,7 +2383,7 @@
     "cta": {
       "href": "ssl/",
       "title": "Jika pengenalan adalah masalah, bukan sijil",
-      "desc": "Platform SSL Kineticlinks menggabungkan pengesahan DNS dengan CDN push pelbagai jenama. Dari $ 30 per domain, setiap ciri platform termasuk.",
+      "desc": "Harga sijil SSL untuk satu domain bermula pada US$30 setahun. Langganan automasi dicaj secara berasingan. Pelan Pro berharga US$20 sebulan dan merangkumi pengesahan DNS serta pemasangan sijil pada CDN secara automatik.",
       "button": "Menjelajahi Platform SSL"
     },
     "related": {

@@ -17,17 +17,73 @@
   },
   "ssl_page": {
     "seo": {
-      "title": "SSL Certificate Automation for Singapore Teams - Kineticlinks"
+      "title": "SSL Certificate Auto-Renewal in Singapore | Kineticlinks",
+      "description": "Manage SSL certificates for multiple domains from Singapore. Automate supported DNS validation, CDN deployment and renewal before expiry."
+    },
+    "hero": {
+      "title": "SSL certificate auto-renewal for Singapore teams",
+      "title_l1": "SSL certificate auto-renewal",
+      "title_l2": "For teams operating from Singapore",
+      "sentence": "Manage SSL certificates for regional sites from one account. If your Singapore team runs sites across Southeast Asia, you can automate domain validation and certificate deployment across supported DNS and CDN providers. Choose where the private key is kept."
+    },
+    "faq": {
+      "q1": "When are SSL certificates renewed automatically?",
+      "a1": "On supported plans, orders using a platform-managed key or the on-premises agent are reissued 30 days before expiry. The platform redeploys them to the configured targets and sends a notification. For your own CSR, you receive a reminder to upload a new one.",
+      "q7": "Where is the private key stored?",
+      "a7": "Platform-managed keys are encrypted in storage, with downloads disabled by default. If an administrator enables downloads, they are recorded in the audit log. With your own CSR or the on-premises agent, the private key stays in your environment.",
+      "q8": "Can a Singapore IT team manage multiple regional sites together?",
+      "a8": "Yes. For example, when you manage both a Singapore site and a Malaysian storefront, you can keep the orders in one account and configure validation and deployment for each domain. Supported CDN integrations apply the certificate to the configured distribution. If you also need CDN nodes in mainland China, check the relevant domain for an ICP filing before enabling those nodes."
+    },
+    "cta": {
+      "title": "Start managing certificates for your regional sites",
+      "desc": "Create an account and choose a certificate and key storage method for each site you manage. **[SSL certificate expiry monitoring](/en/blog/certificate-expiry-monitoring/)**"
     }
   },
   "icp_check_page": {
     "seo": {
-      "title": "China ICP Filing Lookup for Singapore Teams - Kineticlinks"
+      "title": "China ICP Filing Check for Singapore Teams | Kineticlinks",
+      "description": "Check a domain’s China ICP filing number, status and registrant before adding mainland China CDN coverage to a site you operate from Singapore.",
+      "keywords": "China ICP filing check, ICP number lookup, ICP filing status, mainland China CDN, domain check, MIIT"
+    },
+    "hero": {
+      "title": "China ICP filing lookup",
+      "subtitle": "Check the filing status, number and registered entity for the domain you plan to use.",
+      "desc": "Look up current records from China’s Ministry of Industry and Information Technology (MIIT). If your origin stays in Singapore while you add CDN coverage in mainland China, check the exact domain you plan to add to the CDN.",
+      "cta_primary": "Check a domain’s ICP filing"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "What should I check before enabling mainland China CDN coverage?",
+      "a1": "Check whether the CDN’s acceleration region includes mainland China and whether the domain you plan to accelerate has a valid ICP filing. CDN providers require a valid filing for domains served through their mainland China nodes.",
+      "q2": "What does a “not filed” result mean?",
+      "a2": "The lookup found no valid filing for the domain entered. Check the domain spelling and try again. If your deployment uses mainland China nodes, confirm the next steps with your CDN provider.",
+      "q3": "Where can I find the ICP number and registered entity?",
+      "a3": "Both are shown in the lookup result. If your Singapore team is taking over a regional site, compare the registered entity with the organisation that now operates the domain.",
+      "q4": "How current is the result?",
+      "a4": "The lookup requests the MIIT record when you run the check. Check again before switching providers or transferring a domain.",
+      "q5": "Does a Singapore origin need an ICP filing for mainland China CDN?",
+      "a5": "A Singapore origin does not remove the filing requirement for a domain served through mainland China CDN nodes. If you select coverage that excludes mainland China, including a Hong Kong or Southeast Asia deployment, confirm the acceleration region and its terms with your provider.",
+      "q6": "Can I apply for an ICP filing through the lookup?",
+      "a6": "The tool checks existing filings. If you need to submit a new filing or update a record, check the process with your hosting provider."
+    },
+    "related": {
+      "l1_title": "What is China ICP filing?",
+      "l1_desc": "Read when it applies and what to check before hosting or accelerating a site in mainland China."
+    },
+    "cta": {
+      "title": "Check the domain before activating mainland China CDN coverage",
+      "desc": "Enter the domain you plan to use and review the filing number and registered entity.",
+      "button": "Check a domain’s ICP filing"
     }
   },
   "easm_page": {
     "seo": {
       "title": "EASM Domain Exposure Check for Singapore - Kineticlinks"
+    }
+  },
+  "company_pages": {
+    "home": {
+      "intro": "Manage SSL/TLS certificates for sites across Asia from one account. Connect supported DNS and CDN providers to automate domain validation, deployment and renewal before expiry."
     }
   }
 }

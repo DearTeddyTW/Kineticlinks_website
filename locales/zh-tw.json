@@ -18,18 +18,24 @@
     "theme_dark": "切換深色"
   },
   "company_pages": {
+    "illustrations": {
+      "engineer": "工程師泡泡趴在鍵盤前",
+      "ssl": "泡泡檢查 SSL 憑證",
+      "icp": "泡泡核對 ICP 備案資料",
+      "easm": "泡泡查看網域曝險報告",
+      "speed": "泡泡比較三網測速結果"
+    },
     "skip": "跳到主要內容",
     "footer_nav": "頁尾導覽",
     "company_info": "公司資訊",
     "company_email": "公司信箱",
     "products": {
       "intro": "從網站憑證與網域管理，到企業網路與跨境連線。",
+      "guidance": "要更新 HTTPS 憑證，請選 SSL；要確認中國大陸備案狀態，請選 ICP。EASM 用來檢視網域對外曝險，三網測速則比較不同電信商的連線品質。",
       "categories": "產品分類",
       "pagination": "產品分頁",
       "prev": "上一頁",
       "next": "下一頁",
-      "certs_title": "憑證與備案",
-      "certs_desc": "管理網站的 HTTPS 憑證，也能在部署中國境內節點前查核 ICP 備案。",
       "ssl_desc": "集中購買與管理多個網域的 SSL／TLS 憑證。",
       "ssl_dns": "支援 DNS 自動驗證與 CDN 部署",
       "ssl_modes": "平台代管、自備 CSR 或內網 Agent",
@@ -38,14 +44,11 @@
       "icp_record": "核對備案號、主體與備案狀態",
       "icp_deploy": "部署中國境內節點前先確認",
       "icp_link": "前往 ICP 備案查詢",
-      "tools_title": "網域健檢與連線測試",
-      "tools_desc": "從外部檢查網域曝險，或比較不同電信網路的連線品質。",
-      "tools_tab": "健檢與測速",
       "easm_desc": "免費健檢網域，從公開資訊找出對外暴露的風險。",
       "easm_checks": "檢查子網域、TLS 憑證與郵件驗證",
       "easm_results": "依風險等級整理健檢結果",
       "easm_link": "前往 EASM 曝險評估",
-      "speed_mark": "三網",
+      "speed_tab": "三網測速",
       "speed_desc": "從不同地區測試連線，辨識跨境網路的瓶頸。",
       "speed_carriers": "分開看中國電信、聯通與移動的結果",
       "speed_metrics": "比較延遲、抖動與封包遺失",
@@ -63,6 +66,7 @@
     "about": {
       "title": "關於 Kineticlinks",
       "intro": "我們在台灣營運 SSL 憑證自動化與 ICP 備案查詢工具，並提供企業網路與雲端整合服務。",
+      "guidance": "查憑證或備案時，可以直接使用我們的線上工具。若要跨境部署，請提供目前機房和訪客所在地，方便我們一起評估節點。",
       "work": "我們負責的工作",
       "tools": "自營工具",
       "tools_desc": "我們開發與營運 SSL 憑證自動化、ICP 備案查詢、EASM 曝險評估和三網測速。",
@@ -81,11 +85,59 @@
     "contact": {
       "title": "聯絡 Kineticlinks",
       "intro": "SSL、ICP、網域曝險評估與企業網路諮詢。",
+      "guidance": "詢問時可附上網域、使用的服務和希望完成的時間。遇到連線問題，也請說明發生時間與受影響的地區。",
       "channels": "公司聯絡方式",
       "view_company": "查看公司資訊",
       "form_title": "告訴我們你的需求",
       "service_label": "服務項目",
       "paopao_alt": "戴圓眼鏡的工程師泡泡在筆電前回覆電子郵件"
+    },
+    "home": {
+      "hero_line_1": "網站 SSL 憑證",
+      "hero_line_2": "自動簽發與換證",
+      "intro": "集中購買與管理 SSL／TLS 憑證。綁定支援的 DNS 與 CDN 後，平台可自動驗證、部署，並在到期前換證。",
+      "products_cta": "查看產品與工具",
+      "tools": "網域與連線工具",
+      "paopao_notes": "泡泡的工程筆記",
+      "cert_monitoring": "憑證到期監控",
+      "dns_records": "DNS 記錄與 TTL",
+      "flow": {
+        "title": "SSL 自動化流程",
+        "resume": "播放流程",
+        "pause": "暫停播放",
+        "example": "流程示意",
+        "managed": "平台代管",
+        "note": "DNS 自動驗證、CDN 部署與節點巡檢依方案和整合設定提供。",
+        "order": {
+          "label": "選購",
+          "title": "選擇憑證，使用預付餘額下單",
+          "certificate": "憑證範例",
+          "single_domain": "DV 單一網域",
+          "key_mode": "金鑰模式"
+        },
+        "issue": {
+          "label": "驗證與簽發",
+          "title": "驗證網域後，由 CA 簽發憑證",
+          "dns": "已綁定 DNS",
+          "record": "驗證紀錄"
+        },
+        "deploy": {
+          "label": "部署與巡檢",
+          "title": "推送憑證後，從節點實際連線確認",
+          "target": "部署目標",
+          "cdn": "騰訊雲 CDN",
+          "check": "巡檢項目",
+          "result": "憑證鏈與生效狀態"
+        },
+        "renew": {
+          "label": "到期換證",
+          "title": "到期前 30 天處理換證",
+          "managed_agent": "平台代管／Agent",
+          "automatic": "自動重簽、重新部署並通知",
+          "own_csr": "自備 CSR",
+          "csr_reminder": "收到提醒後上傳新 CSR"
+        }
+      }
     }
   },
   "hero": {
@@ -2327,7 +2379,7 @@
     "cta": {
       "href": "ssl/",
       "title": "如果卡住的是部署而不是憑證",
-      "desc": "Kineticlinks SSL 平台整合 DNS 驗證與多品牌 CDN 推播，單網域 US$30 起，含平台全部功能。",
+      "desc": "單網域 SSL 憑證每年 US$30 起，自動化訂閱另計。Pro 方案每月 US$20，包含 DNS 自動驗證與 CDN 自動部署。",
       "button": "了解 SSL 自動化平台"
     },
     "related": {
