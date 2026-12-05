@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta Tags -->
-    <title>Nginx Certificate Mistakes | Why nginx -t Passing Isn't Enough</title>
-    <meta name="title" content="Nginx Certificate Mistakes | Why nginx -t Passing Isn't Enough">
+    <title>Nginx Certificate Errors That nginx -t Can Miss</title>
+    <meta name="title" content="Nginx Certificate Errors That nginx -t Can Miss">
     <meta name="description" content="nginx -t validates syntax and key pairing only. The stale certificate held in memory, how SNI and default_server pick a certificate, and why file order matters.">
     <meta name="keywords" content="nginx certificate configuration, nginx -t, ssl_certificate, default_server, SNI, nginx reload, certificate order">
 
@@ -22,24 +22,25 @@
     <link rel="alternate" hreflang="ko" href="https://www.kineticlinks.net/ko/blog/nginx-certificate-configuration/" />
     <link rel="alternate" hreflang="th" href="https://www.kineticlinks.net/th/blog/nginx-certificate-configuration/" />
     <link rel="alternate" hreflang="vi" href="https://www.kineticlinks.net/vi/blog/nginx-certificate-configuration/" />
-    <link rel="alternate" hreflang="en-SG" href="https://www.kineticlinks.net/en-sg/blog/nginx-certificate-configuration/" />
     <link rel="alternate" hreflang="ms-MY" href="https://www.kineticlinks.net/ms-my/blog/nginx-certificate-configuration/" />
     <link rel="alternate" hreflang="x-default" href="https://www.kineticlinks.net/blog/nginx-certificate-configuration/" />
 
     <!-- Open Graph / Facebook / Line -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://www.kineticlinks.net/en/blog/nginx-certificate-configuration/">
-    <meta property="og:title" content="Nginx Certificate Mistakes | Why nginx -t Passing Isn't Enough">
+    <meta property="og:title" content="Nginx Certificate Errors That nginx -t Can Miss">
     <meta property="og:description" content="nginx -t validates syntax and key pairing only. The stale certificate held in memory, how SNI and default_server pick a certificate, and why file order matters.">
-    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="og:image" content="https://www.kineticlinks.net/assets/images/share/nginx-certificate-configuration.jpg">
+    <meta property="article:modified_time" content="2026-10-25">
+    <meta property="og:image:alt" content="Nginx Certificate Errors That nginx -t Can Miss">
     <meta property="article:published_time" content="2026-09-12">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.kineticlinks.net/en/blog/nginx-certificate-configuration/">
-    <meta property="twitter:title" content="Nginx Certificate Mistakes | Why nginx -t Passing Isn't Enough">
+    <meta property="twitter:title" content="Nginx Certificate Errors That nginx -t Can Miss">
     <meta property="twitter:description" content="nginx -t validates syntax and key pairing only. The stale certificate held in memory, how SNI and default_server pick a certificate, and why file order matters.">
-    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
+    <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/share/nginx-certificate-configuration.jpg">
 
     <!-- Structured Data (JSON-LD): BlogPosting -->
     <script type="application/ld+json">
@@ -48,9 +49,9 @@
       "@type": "BlogPosting",
       "headline": "nginx -t Passing Doesn't Mean the Certificate Is Right: Three Mechanisms That Decouple Config From Reality",
       "description": "nginx -t validates syntax and key pairing only. The stale certificate held in memory, how SNI and default_server pick a certificate, and why file order matters.",
-      "image": "https://www.kineticlinks.net/assets/images/og-image.jpg",
+      "image": "https://www.kineticlinks.net/assets/images/share/nginx-certificate-configuration.jpg",
       "datePublished": "2026-09-12",
-      "dateModified": "2026-09-12",
+      "dateModified": "2026-10-25",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -150,7 +151,6 @@
                         <a href="/ko/blog/nginx-certificate-configuration/" lang="ko" hreflang="ko">한국어</a>
                         <a href="/th/blog/nginx-certificate-configuration/" lang="th" hreflang="th">ไทย</a>
                         <a href="/vi/blog/nginx-certificate-configuration/" lang="vi" hreflang="vi">Tiếng Việt</a>
-                        <a href="/en-sg/blog/nginx-certificate-configuration/" lang="en-SG" hreflang="en-SG">English (Singapore)</a>
                         <a href="/ms-my/blog/nginx-certificate-configuration/" lang="ms-MY" hreflang="ms-MY">Bahasa Melayu (Malaysia)</a>
                     </div>
                 </div>

@@ -18,12 +18,20 @@
     "theme_dark": "Mod gelap"
   },
   "company_pages": {
+    "illustrations": {
+      "engineer": "Jurutera Paopao di papan kekunci",
+      "ssl": "Paopao menyemak sijil SSL",
+      "icp": "Paopao menyemak pendaftaran ICP",
+      "easm": "Paopao membaca laporan pendedahan domain",
+      "speed": "Paopao membandingkan keputusan ujian kelajuan tiga pengendali"
+    },
     "skip": "Langkau ke kandungan utama",
     "footer_nav": "Navigasi pengaki",
     "company_info": "Maklumat syarikat",
     "company_email": "E-mel syarikat",
     "products": {
       "intro": "Alat untuk sijil laman web dan domain, serta rangkaian perusahaan dan sambungan rentas sempadan.",
+      "guidance": "Pilih SSL untuk memperbaharui sijil HTTPS atau ICP untuk menyemak pendaftaran di tanah besar China. Gunakan EASM untuk menyemak pendedahan domain atau ujian kelajuan untuk membandingkan sambungan antara pengendali.",
       "categories": "Kategori produk",
       "pagination": "Halaman produk",
       "prev": "Halaman sebelumnya",
@@ -58,6 +66,7 @@
     "about": {
       "title": "Tentang Kineticlinks",
       "intro": "Kami mengendalikan alat automasi SSL dan semakan ICP di Taiwan serta menyediakan penyepaduan rangkaian perusahaan dan awan.",
+      "guidance": "Gunakan alat dalam talian untuk mengurus sijil atau menyemak pendaftaran ICP. Bagi pelaksanaan rentas sempadan, beritahu kami lokasi pelayan dan pengguna anda supaya kita boleh memilih lokasi yang sesuai.",
       "work": "Bidang kerja kami",
       "tools": "Alat yang kami kendalikan",
       "tools_desc": "Kami membangunkan dan mengendalikan automasi SSL, semakan ICP, penilaian pendedahan EASM dan ujian kelajuan tiga rangkaian.",
@@ -76,6 +85,7 @@
     "contact": {
       "title": "Hubungi Kineticlinks",
       "intro": "Hubungi kami untuk pertanyaan tentang SSL, ICP, penilaian pendedahan domain atau rangkaian perusahaan.",
+      "guidance": "Sertakan nama domain, perkhidmatan yang digunakan dan tarikh sasaran. Untuk masalah sambungan, nyatakan masa kejadian dan kawasan yang terjejas.",
       "channels": "Maklumat hubungan",
       "view_company": "Lihat maklumat syarikat",
       "form_title": "Beritahu kami keperluan anda",
@@ -2373,7 +2383,7 @@
     "cta": {
       "href": "ssl/",
       "title": "Jika pengenalan adalah masalah, bukan sijil",
-      "desc": "Platform SSL Kineticlinks menggabungkan pengesahan DNS dengan CDN push pelbagai jenama. Dari $ 30 per domain, setiap ciri platform termasuk.",
+      "desc": "Harga sijil SSL untuk satu domain bermula pada US$30 setahun. Langganan automasi dicaj secara berasingan. Pelan Pro berharga US$20 sebulan dan merangkumi pengesahan DNS serta pemasangan sijil pada CDN secara automatik.",
       "button": "Menjelajahi Platform SSL"
     },
     "related": {

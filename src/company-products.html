@@ -1,6 +1,7 @@
         <header class="site-intro site-products-intro">
             <h1>{{ nav.products }}</h1>
             <p>{{ company_pages.products.intro }}</p>
+            <p>{{ company_pages.products.guidance }}</p>
         </header>
 
         <section class="site-products site-product-deck" aria-label="{{ company_pages.products.categories }}" data-product-deck>
@@ -18,7 +19,7 @@
                             </ul>
                             <a class="site-button site-button-primary" href="{{ lang_path }}ssl/">{{ company_pages.products.ssl_link }}</a>
                         </div>
-                        <img class="site-product-art" src="/assets/images/paopao/product-ssl.webp" width="640" height="640" alt="" decoding="async">
+                        <img class="site-product-art" src="/assets/images/paopao/product-ssl.webp" width="640" height="640" alt="{{ company_pages.illustrations.ssl }}" decoding="async">
                     </div>
                 </section>
                 <section class="site-product-slide" id="icp-check" aria-labelledby="icp-check-title" data-product-slide>
@@ -34,7 +35,7 @@
                             </ul>
                             <a class="site-button site-button-primary" href="{{ lang_path }}icp-check/">{{ company_pages.products.icp_link }}</a>
                         </div>
-                        <img class="site-product-art" src="/assets/images/paopao/product-icp.webp" width="640" height="640" alt="" decoding="async">
+                        <img class="site-product-art" src="/assets/images/paopao/product-icp.webp" width="640" height="640" alt="{{ company_pages.illustrations.icp }}" decoding="async">
                     </div>
                 </section>
                 <section class="site-product-slide" id="easm" aria-labelledby="easm-title" data-product-slide data-product-alias="diagnostic-tools">
@@ -50,7 +51,7 @@
                             </ul>
                             <a class="site-button site-button-primary" href="{{ lang_path }}easm/">{{ company_pages.products.easm_link }}</a>
                         </div>
-                        <img class="site-product-art" src="/assets/images/paopao/product-easm.webp" width="640" height="640" alt="" decoding="async">
+                        <img class="site-product-art" src="/assets/images/paopao/product-easm.webp" width="640" height="640" alt="{{ company_pages.illustrations.easm }}" decoding="async">
                     </div>
                 </section>
                 <section class="site-product-slide" id="speedtest" aria-labelledby="speedtest-title" data-product-slide>
@@ -66,7 +67,7 @@
                             </ul>
                             <a class="site-button site-button-primary" href="{{ lang_path }}speedtest/">{{ company_pages.products.speed_link }}</a>
                         </div>
-                        <img class="site-product-art" src="/assets/images/paopao/product-speed.webp" width="640" height="640" alt="" decoding="async">
+                        <img class="site-product-art" src="/assets/images/paopao/product-speed.webp" width="640" height="640" alt="{{ company_pages.illustrations.speed }}" decoding="async">
                     </div>
                 </section>
                 <section class="site-product-slide" id="enterprise-services" aria-labelledby="enterprise-title" data-product-slide>

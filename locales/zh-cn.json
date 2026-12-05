@@ -18,12 +18,20 @@
     "theme_dark": "切换深色"
   },
   "company_pages": {
+    "illustrations": {
+      "engineer": "工程师泡泡趴在键盘前",
+      "ssl": "泡泡检查 SSL 证书",
+      "icp": "泡泡核对 ICP 备案资料",
+      "easm": "泡泡查看域名暴露面报告",
+      "speed": "泡泡比较三网测速结果"
+    },
     "skip": "跳到主要内容",
     "footer_nav": "页脚导航",
     "company_info": "公司信息",
     "company_email": "公司邮箱",
     "products": {
       "intro": "从网站证书和域名管理，到企业网络和跨境连接。",
+      "guidance": "更新 HTTPS 证书请选择 SSL，查询中国大陆备案状态请选择 ICP。EASM 用于评估域名对外暴露情况，三网测速可比较不同运营商的连接质量。",
       "categories": "产品分类",
       "pagination": "产品分页",
       "prev": "上一页",
@@ -58,6 +66,7 @@
     "about": {
       "title": "关于 Kineticlinks",
       "intro": "我们在台湾运营 SSL 证书自动化和 ICP 备案查询工具，并提供企业网络与云集成服务。",
+      "guidance": "查询证书或备案时，可以直接使用我们的在线工具。如需跨境部署，请提供当前机房和访客所在地区，方便我们一起评估节点。",
       "work": "我们的工作",
       "tools": "自营工具",
       "tools_desc": "我们开发和运营 SSL 自动化、ICP 备案查询、EASM 曝险评估和三网测速。",
@@ -76,6 +85,7 @@
     "contact": {
       "title": "联系 Kineticlinks",
       "intro": "欢迎咨询 SSL、ICP 备案、域名曝险评估或企业网络。",
+      "guidance": "咨询时可附上域名、使用的服务和计划完成的时间。遇到连接问题，请说明发生时间和受影响的地区。",
       "channels": "公司联系方式",
       "view_company": "查看公司信息",
       "form_title": "告诉我们你的需求",
@@ -2369,7 +2379,7 @@
     "cta": {
       "href": "ssl/",
       "title": "如果卡住的是部署而不是证书",
-      "desc": "Kineticlinks SSL 平台整合 DNS 验证与多品牌 CDN 推送，单域名 US$30 起，含平台全部功能。",
+      "desc": "单域名 SSL 证书每年 US$30 起，自动化订阅单独计费。Pro 方案每月 US$20，包含 DNS 自动验证和 CDN 自动部署。",
       "button": "了解 SSL 自动化平台"
     },
     "related": {

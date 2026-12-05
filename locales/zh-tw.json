@@ -18,12 +18,20 @@
     "theme_dark": "切換深色"
   },
   "company_pages": {
+    "illustrations": {
+      "engineer": "工程師泡泡趴在鍵盤前",
+      "ssl": "泡泡檢查 SSL 憑證",
+      "icp": "泡泡核對 ICP 備案資料",
+      "easm": "泡泡查看網域曝險報告",
+      "speed": "泡泡比較三網測速結果"
+    },
     "skip": "跳到主要內容",
     "footer_nav": "頁尾導覽",
     "company_info": "公司資訊",
     "company_email": "公司信箱",
     "products": {
       "intro": "從網站憑證與網域管理，到企業網路與跨境連線。",
+      "guidance": "要更新 HTTPS 憑證，請選 SSL；要確認中國大陸備案狀態，請選 ICP。EASM 用來檢視網域對外曝險，三網測速則比較不同電信商的連線品質。",
       "categories": "產品分類",
       "pagination": "產品分頁",
       "prev": "上一頁",
@@ -58,6 +66,7 @@
     "about": {
       "title": "關於 Kineticlinks",
       "intro": "我們在台灣營運 SSL 憑證自動化與 ICP 備案查詢工具，並提供企業網路與雲端整合服務。",
+      "guidance": "查憑證或備案時，可以直接使用我們的線上工具。若要跨境部署，請提供目前機房和訪客所在地，方便我們一起評估節點。",
       "work": "我們負責的工作",
       "tools": "自營工具",
       "tools_desc": "我們開發與營運 SSL 憑證自動化、ICP 備案查詢、EASM 曝險評估和三網測速。",
@@ -76,6 +85,7 @@
     "contact": {
       "title": "聯絡 Kineticlinks",
       "intro": "SSL、ICP、網域曝險評估與企業網路諮詢。",
+      "guidance": "詢問時可附上網域、使用的服務和希望完成的時間。遇到連線問題，也請說明發生時間與受影響的地區。",
       "channels": "公司聯絡方式",
       "view_company": "查看公司資訊",
       "form_title": "告訴我們你的需求",
@@ -2369,7 +2379,7 @@
     "cta": {
       "href": "ssl/",
       "title": "如果卡住的是部署而不是憑證",
-      "desc": "Kineticlinks SSL 平台整合 DNS 驗證與多品牌 CDN 推播，單網域 US$30 起，含平台全部功能。",
+      "desc": "單網域 SSL 憑證每年 US$30 起，自動化訂閱另計。Pro 方案每月 US$20，包含 DNS 自動驗證與 CDN 自動部署。",
       "button": "了解 SSL 自動化平台"
     },
     "related": {

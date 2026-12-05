@@ -18,12 +18,20 @@
     "theme_dark": "Chế độ tối"
   },
   "company_pages": {
+    "illustrations": {
+      "engineer": "Kỹ sư Paopao bên bàn phím",
+      "ssl": "Paopao kiểm tra chứng chỉ SSL",
+      "icp": "Paopao kiểm tra hồ sơ ICP",
+      "easm": "Paopao xem báo cáo phơi lộ tên miền",
+      "speed": "Paopao so sánh tốc độ của ba nhà mạng"
+    },
     "skip": "Chuyển đến nội dung chính",
     "footer_nav": "Điều hướng cuối trang",
     "company_info": "Thông tin công ty",
     "company_email": "Email công ty",
     "products": {
       "intro": "Công cụ quản lý chứng chỉ và tên miền, cùng dịch vụ mạng doanh nghiệp và kết nối xuyên biên giới.",
+      "guidance": "Chọn SSL để gia hạn chứng chỉ HTTPS hoặc ICP để tra cứu hồ sơ tại Trung Quốc đại lục. Dùng EASM để xem mức độ phơi lộ của tên miền, hoặc đo tốc độ để so sánh kết nối giữa các nhà mạng.",
       "categories": "Danh mục sản phẩm",
       "pagination": "Phân trang sản phẩm",
       "prev": "Trang trước",
@@ -58,6 +66,7 @@
     "about": {
       "title": "Giới thiệu Kineticlinks",
       "intro": "Chúng tôi vận hành công cụ tự động hóa SSL và tra cứu ICP tại Đài Loan, đồng thời cung cấp dịch vụ tích hợp mạng doanh nghiệp và đám mây.",
+      "guidance": "Dùng công cụ trực tuyến để quản lý chứng chỉ hoặc tra cứu hồ sơ ICP. Nếu triển khai dịch vụ xuyên biên giới, hãy cho chúng tôi biết vị trí máy chủ và khu vực của người dùng để cùng chọn địa điểm phù hợp.",
       "work": "Công việc của chúng tôi",
       "tools": "Công cụ tự vận hành",
       "tools_desc": "Chúng tôi phát triển và vận hành công cụ tự động hóa SSL, tra cứu ICP, đánh giá bề mặt tấn công EASM và đo tốc độ ba nhà mạng.",
@@ -76,6 +85,7 @@
     "contact": {
       "title": "Liên hệ Kineticlinks",
       "intro": "Trao đổi với chúng tôi về SSL, hồ sơ ICP, đánh giá bề mặt tấn công của tên miền hoặc mạng doanh nghiệp.",
+      "guidance": "Hãy cung cấp tên miền, dịch vụ đang dùng và thời hạn mong muốn. Nếu gặp sự cố kết nối, vui lòng ghi rõ thời điểm và khu vực bị ảnh hưởng.",
       "channels": "Thông tin liên hệ",
       "view_company": "Xem thông tin công ty",
       "form_title": "Hãy cho chúng tôi biết bạn cần gì",
@@ -2373,7 +2383,7 @@
     "cta": {
       "href": "ssl/",
       "title": "Nếu việc triển khai là vấn đề, không phải chứng chỉ",
-      "desc": "Các nền tảng SSL Kineticlinks kết hợp xác thực DNS với nhiều thương hiệu CDN push. Từ $ 30 mỗi miền, mỗi tính năng nền tảng bao gồm.",
+      "desc": "Chứng chỉ SSL cho một tên miền có giá từ 30 USD mỗi năm. Phí thuê bao tự động hóa được tính riêng. Gói Pro có giá 20 USD mỗi tháng, bao gồm tự động xác thực DNS và triển khai chứng chỉ lên CDN.",
       "button": "Khám phá nền tảng SSL"
     },
     "related": {

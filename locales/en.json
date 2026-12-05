@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "SSL Certificate Automation & ICP Filing Lookup - Kineticlinks",
+    "title": "SSL Automation & ICP Filing Lookup | Kineticlinks",
     "description": "Automate SSL certificate issuance and deployment, check China ICP filings in real time, and run free domain security checks with Kineticlinks.",
     "keywords": "Kineticlinks, SSL certificate automation, ICP filing lookup, domain security check, China network speed test, CDN, cross-border networks"
   },
@@ -18,12 +18,20 @@
     "theme_dark": "Dark mode"
   },
   "company_pages": {
+    "illustrations": {
+      "engineer": "Engineer PowPow at the keyboard",
+      "ssl": "PowPow checks an SSL certificate",
+      "icp": "PowPow reviews an ICP filing",
+      "easm": "PowPow reviews a domain exposure report",
+      "speed": "PowPow compares three carriers’ speed test results"
+    },
     "skip": "Skip to main content",
     "footer_nav": "Footer navigation",
     "company_info": "Company information",
     "company_email": "Company email",
     "products": {
       "intro": "Tools for website certificates and domains, plus enterprise networking and cross-border connectivity.",
+      "guidance": "Choose SSL to renew an HTTPS certificate or ICP to check a mainland China filing. Use EASM to review external domain exposure or the speed test to compare connectivity across carriers.",
       "categories": "Product categories",
       "pagination": "Product pages",
       "prev": "Previous page",
@@ -58,6 +66,7 @@
     "about": {
       "title": "About Kineticlinks",
       "intro": "We operate SSL certificate automation and ICP filing tools in Taiwan and provide enterprise networking and cloud integration.",
+      "guidance": "Use our online tools to check a filing or manage a certificate. For a cross-border deployment, tell us where your servers and visitors are located so we can discuss suitable regions.",
       "work": "What we do",
       "tools": "Tools we operate",
       "tools_desc": "We build and operate SSL automation, ICP filing lookup, EASM exposure assessment and a three-network speed test.",
@@ -76,6 +85,7 @@
     "contact": {
       "title": "Contact Kineticlinks",
       "intro": "Talk to us about SSL, ICP filing, domain exposure assessment or enterprise networking.",
+      "guidance": "Include your domain, the service you use and your target date. For connectivity issues, tell us when the problem occurred and which regions were affected.",
       "channels": "Contact details",
       "view_company": "View company information",
       "form_title": "Tell us what you need",
@@ -369,7 +379,7 @@
   },
   "vps_page": {
     "seo": {
-      "title": "VPS Hosting | High-Performance NVMe SSD Servers - Kineticlinks",
+      "title": "NVMe SSD VPS Hosting | Kineticlinks",
       "description": "NVMe SSD virtual private servers with elastic scaling, snapshot backups and full root access. Deployed across Asia-Pacific for low-latency delivery.",
       "keywords": "VPS hosting, virtual private server, NVMe SSD VPS, cloud server, dedicated VPS, VPS Taiwan"
     },
@@ -490,7 +500,7 @@
   },
   "idc_page": {
     "seo": {
-      "title": "Data Centre Buildout and Colocation | Rack Space - Kineticlinks",
+      "title": "Data Centre Buildout & Colocation | Kineticlinks",
       "description": "Buildout covers procurement, architecture and deployment. Colocation puts your servers in a rack. The facility is upstream’s; the planning is ours.",
       "keywords": "IDC data center, data center buildout, colocation services, BGP dual-line network, enterprise data center, data center Taiwan"
     },
@@ -736,7 +746,7 @@
   "ssl_page": {
     "platform_url": "https://app.kineticlinks.net/register",
     "seo": {
-      "title": "SSL Automation | Keys Can Stay On Your Own Network - Kineticlinks",
+      "title": "SSL Automation with On-Premises Keys | Kineticlinks",
       "description": "Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.",
       "keywords": "SSL certificate automation, certificate management, automated renewal, DV SSL, CDN SSL deployment, SSL API, certificate audit, private key management"
     },
@@ -1120,7 +1130,7 @@
   "icp_check_page": {
     "platform_url": "https://icp-check.kineticlinks.net/",
     "seo": {
-      "title": "ICP Filing Lookup | Live MIIT Filing Status Check - Kineticlinks",
+      "title": "ICP Filing Lookup: Check MIIT Status | Kineticlinks",
       "description": "Check a domain's ICP filing status with China's MIIT in real time: registrant, filing number and approval date, before it breaks something.",
       "keywords": "ICP filing lookup, MIIT filing check, ICP number lookup, China website filing, ICP beian check, China compliance"
     },
@@ -1257,7 +1267,7 @@
     "read_more": "Read the full article",
     "back": "Back to all articles",
     "seo": {
-      "title": "Technical Blog | CDN, VPS & Cloud Architecture Notes - Kineticlinks",
+      "title": "CDN, VPS & Cloud Engineering Blog | Kineticlinks",
       "description": "Practical notes on infrastructure: certificate automation, cross-border network quality, domain management and data center operations.",
       "keywords": "IT technical blog, CDN guide, VPS buying guide, cloud migration, SSL certificate management, infrastructure"
     },
@@ -1385,7 +1395,7 @@
     "disclosure": "Kineticlinks runs an ICP filing lookup service, currently as a web tool; API access is by enquiry. The approach described here applies to any data source including one you build yourself. Nothing below claims our service suits you better — your own testing should decide that.",
     "lead": "A cancelled filing notifies nobody. The site keeps serving until, one day, the hosting provider blocks it — that is the subject of [why filings get cancelled](/en/blog/icp-filing-cancelled/), and the only defence is checking on a schedule.\n\nWith a handful of domains, checking by hand is fine. With one hundred or five hundred — a managed client portfolio, your own domain assets, a batch under evaluation — opening a lookup page for each one stops being realistic.\n\nAt that point the problem has nothing to do with whether the data is accurate. It is **how to get through a whole batch, repeatedly, without being cut off**.",
     "seo": {
-      "title": "Checking ICP Filings in Bulk: Hundreds of Domains - Kineticlinks",
+      "title": "Bulk ICP Filing Checks for Hundreds of Domains",
       "description": "Checking hundreds of domains for ICP filing status by hand does not scale. Rate limits, caching, detecting changes, and when to build versus buy.",
       "keywords": "ICP filing API, bulk ICP lookup, beian monitoring, ICP filing status API, batch domain filing check"
     },
@@ -1512,7 +1522,7 @@
     "disclosure": "Kineticlinks sells pre-filed domains, so read this as a piece with a stake in the outcome. The checks below apply to every seller including us — use the same standard on anything we offer. Nothing here is legal advice; whether an arrangement suits your situation is a question for your own counsel.",
     "lead": "Quotes for pre-filed domains vary enormously, and the difference is rarely the domain. It is **the state of the filing**.\n\nTwo listings can both say \"filed\" while one is a shell that will be cleared at the next review and the other is a live record with a functioning registrant and hosting relationship behind it. You cannot tell those apart from the screenshot a seller sends you — a screenshot only proves what was true the moment it was taken.\n\nMost of the difference, though, you can establish yourself before paying, at no cost.",
     "seo": {
-      "title": "Buying a Pre-Filed Domain: Six Checks Before You Pay - Kineticlinks",
+      "title": "Buying a Pre-Filed Domain: Six Checks Before You Pay",
       "description": "Six checks before you buy a domain with a Chinese ICP filing: does the record exist, whose entity holds it, and is hosting still attached?",
       "keywords": "pre-filed domain, buy ICP filed domain, ICP beian domain, pre-filed domain purchase, China domain filing, ICP filing lookup"
     },
@@ -1643,7 +1653,7 @@
     "disclosure": "One of the tools compared here is the ICP filing lookup service Kineticlinks builds and operates, and we designed and ran the test ourselves. Treat this as a published method rather than a neutral review. The sample, the calls and the comparison endpoint are all described below, so you can re-run it with domains whose status you already know. If your results differ, we would like to hear about it.",
     "lead": "The instinctive way to check whether an ICP filing lookup tool works is to throw `baidu.com` at it. It comes back with a filing number, so the tool looks fine.\n\nThat test has almost no discriminating power. The situations where you actually need a filing status — sizing up a pre-filed domain before buying it, confirming a hosting relationship is still active, checking what a counterparty told you — never involve Baidu. They involve domains you have never heard of. We ran 19 domains of known status through two tools, and the finding worth writing up isn't which one had better coverage. It's **a failure mode that quietly writes wrong data into your database**.",
     "seo": {
-      "title": "ICP Lookup API Test: Finding Baidu Proves Nothing - Kineticlinks",
+      "title": "ICP Lookup API Accuracy Test | Kineticlinks",
       "description": "Nineteen domains of known status run against an ICP filing lookup API. The worst failure is not a miss: it is HTTP 200 with the error string in the ICP field.",
       "keywords": "ICP filing lookup, ICP filing API, MIIT filing check, ICP number lookup, beian lookup API, pre-filed domain"
     },
@@ -1892,7 +1902,7 @@
     "disclosure": "",
     "lead": "\"Hong Kong servers need no ICP filing\" is true, and frequently read as a blanket pass. In practice **the trigger is where your servers and nodes sit, not who you bought them from** — hosting in Hong Kong genuinely requires no filing, but enabling a mainland CDN node for speed brings the requirement straight back. Here's where the exemption actually ends, why it doesn't exempt you from everything, and a separate confusion worth clearing up: no filing has nothing to do with being fast.",
     "seo": {
-      "title": "Do Hong Kong Servers Need ICP Filing? Where the Exemption Ends",
+      "title": "When Do Hong Kong Servers Need ICP Filing?",
       "description": "Hong Kong sits outside mainland filing rules. But the exemption depends on whether any mainland node is in the path, not where the server was bought.",
       "keywords": "Hong Kong server ICP filing, no filing required, overseas server, mainland CDN node, CN2, cross-border deployment"
     },
@@ -2148,7 +2158,7 @@
     "disclosure": "",
     "lead": "A GeoDNS configuration screen makes it look as though the system knows where users are. In reality **the authoritative server never sees the user** — only the recursive resolver asking on their behalf. When the two are co-located it works well; when they aren't, users in Taiwan get routed to a US node and nothing in your logs looks wrong. Here's what each steering method actually uses, when it misjudges, and why ECS isn't a complete fix.",
     "seo": {
-      "title": "GeoDNS Limitations | Resolver Location and EDNS Client Subnet",
+      "title": "GeoDNS, Resolver Location and EDNS Client Subnet",
       "description": "GeoDNS routes on resolver location, not the user's. What each steering method uses, how public DNS breaks it, and what ECS does and doesn't fix.",
       "keywords": "GeoDNS, geographic routing, EDNS Client Subnet, ECS, DNS traffic steering, latency routing, health checks, failover"
     },
@@ -2369,7 +2379,7 @@
     "cta": {
       "href": "ssl/",
       "title": "If Deployment Is the Problem, Not the Certificate",
-      "desc": "The Kineticlinks SSL platform combines DNS validation with multi-brand CDN push. From US$30 per domain, every platform feature included.",
+      "desc": "Single-domain SSL certificates start at US$30 per year. Automation is billed separately. The Pro plan costs US$20 per month and includes automated DNS validation and CDN deployment.",
       "button": "Explore the SSL Platform"
     },
     "related": {
@@ -2400,7 +2410,7 @@
     "disclosure": "",
     "lead": "`nginx -t` prints `test is successful`, so the certificate configuration must be fine. Its scope is narrower than most people assume, though: **it checks syntax and verifies that the certificate and private key are a pair, but it cannot tell you which certificate users will actually receive**. Three Nginx-specific mechanisms sit in between, and each can separate \"the config is correct\" from \"users get the right certificate\".",
     "seo": {
-      "title": "Nginx Certificate Mistakes | Why nginx -t Passing Isn't Enough",
+      "title": "Nginx Certificate Errors That nginx -t Can Miss",
       "description": "nginx -t validates syntax and key pairing only. The stale certificate held in memory, how SNI and default_server pick a certificate, and why file order matters.",
       "keywords": "nginx certificate configuration, nginx -t, ssl_certificate, default_server, SNI, nginx reload, certificate order"
     },
@@ -2522,7 +2532,7 @@
     "disclosure": "",
     "lead": "If your Nginx config contains `ssl_stapling on;` and your certificate comes from Let's Encrypt, **that line has done nothing since May 2025**. Certificates no longer carry an OCSP URL, so the server has nothing to query and nothing to staple. This isn't a misconfiguration — the mechanism was retired. Here's what happened, what to check, and how revocation works now.",
     "seo": {
-      "title": "Is OCSP Stapling Still Needed? After Let's Encrypt Ended Support",
+      "title": "OCSP Stapling After Let's Encrypt Ended Support",
       "description": "Let's Encrypt shut down OCSP in August 2025 and the CA/Browser Forum made it optional before that. The four revocation mechanisms and what to check.",
       "keywords": "OCSP stapling, ssl_stapling, OCSP Must-Staple, CRL, certificate revocation, Let's Encrypt, CRLSets"
     },
@@ -2771,7 +2781,7 @@
     "disclosure": "",
     "lead": "\"The site needs to launch in China, but filing takes weeks\" is the first obstacle most cross-border projects hit. Hence a market in \"pre-filed domains\". The arithmetic doesn't work, though: <strong>regulations require that a change of filing subject means cancelling the existing filing and submitting a new application</strong>. Done properly, a purchased filing evaporates on transfer. Here are the actual rules, including when no filing is needed at all.",
     "seo": {
-      "title": "ICP Filing Explained | Rules, Timelines and Pre-Filed Domains",
+      "title": "ICP Filing: Rules, Timelines and Pre-Filed Domains",
       "description": "Who needs ICP filing, how long review takes, what the subject-change rule requires, and the conditions under which overseas nodes need no filing at all.",
       "keywords": "ICP filing, ICP beian, pre-filed domain, commercial ICP licence, public security filing, Hong Kong server, mainland CDN node"
     },
@@ -3150,7 +3160,7 @@
     "disclosure": "",
     "lead": "\"Users say it's unusable in the evening, but every test I run looks fine.\" This is the most common dispute in cross-border services, and usually neither side is wrong — <strong>cross-border quality varies substantially by hour</strong>, and a daytime measurement says nothing about the evening. A single test answers \"how is this second\", when the question you need answered is \"what are users actually getting\". Only continuous monitoring closes that gap.",
     "seo": {
-      "title": "Monitoring Cross-Border Connectivity | Why One Test Isn't Enough",
+      "title": "Monitoring Cross-Border Connectivity Over Time",
       "description": "Cross-border faults are time-of-day, so testing after a complaint finds nothing. What continuous monitoring catches that a single check structurally cannot.",
       "keywords": "connectivity monitoring, cross-border network monitoring, three-network monitoring, speed test API, peak hour congestion, packet loss monitoring"
     },
@@ -3519,7 +3529,7 @@
     "lead": "Once ACME automation is in place, most people stop thinking about certificates. Certificate incidents don't disappear though — they change shape: the renewal log says success, the CA portal shows issued, and users still get a browser warning. The reason is that <strong>a successful renewal and a certificate actually being served are two independent things</strong>, and most monitoring only watches the first.",
     "disclosure": "",
     "seo": {
-      "title": "Certificate Expiry Monitoring | Why Auto-Renewal Still Breaks",
+      "title": "Certificate Expiry Monitoring and Auto-Renewal Failures",
       "description": "A successful renewal doesn't mean users receive the new certificate. Three ways it still breaks, tiered alert thresholds, and the only check that proves it.",
       "keywords": "certificate expiry monitoring, SSL certificate monitoring, certificate alerts, auto-renewal failure, certificate deployment, TLS monitoring"
     },
@@ -4126,7 +4136,7 @@
     "excerpt": "What actually separates shared hosting, VPS, and dedicated servers? How much CPU and memory do you need? And why does the bill triple at renewal? A repeatable process for choosing a VPS.",
     "lead": "\"How many cores and how much RAM should I get?\" is the most common question when choosing a VPS, and the hardest to answer directly — because it depends on what you run, what your traffic looks like, and how much of your own time you want to spend on operations. This guide avoids brand comparisons and instead separates the decision into three dimensions: specs, budget, and contract terms.",
     "seo": {
-      "title": "How to Choose a VPS | Specs, Budget & Renewal Traps - Kineticlinks",
+      "title": "How to Choose a VPS: Specs, Budget and Renewal Costs",
       "description": "How to read VPS specifications, set a realistic budget, and spot the traps: renewal pricing, oversold resources and bandwidth measured in ways that mislead.",
       "keywords": "how to choose a VPS, VPS buying guide, VPS specs, VPS renewal price, shared hosting vs VPS, VPS hosting comparison"
     },
