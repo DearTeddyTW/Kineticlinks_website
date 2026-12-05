@@ -1,0 +1,39 @@
+name: Purge changed Pages URLs
+on:
+  workflow_run:
+    workflows: ["pages build and deployment", "pages-build-deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+
+concurrency:
+  group: purge-production-pages
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find published revision and purge changed pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CF_ZONE_ID: ${{ vars.CF_ZONE_ID }}
+          CF_PURGE_TOKEN: ${{ secrets.CF_PURGE_TOKEN }}
+          INITIAL_REVISION: ${{ vars.CF_PURGE_INITIAL_REVISION }}
+        run: python3 .github/scripts/purge_pages.py
+      - name: Record completed revision
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-purge-${{ env.PUBLISHED_SHA }}
+          path: ${{ runner.temp }}/purged-revision
+          overwrite: true
