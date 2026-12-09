@@ -4,7 +4,9 @@ import json
 import re
 import os
 from pathlib import Path
+from pseo_ssl import REPORT_PATH, build_ssl_reports
 from sitemap_dates import page_revision
+from site_sitemap import write_sitemaps
 import unicodedata
 
 BASE_URL = "https://www.kineticlinks.net"
@@ -1027,7 +1029,7 @@ def build():
 
     pages = site_pages()
     template_paths = {page['template'] for page in pages} | {page['main'] for page in COMPANY_PAGES}
-    template_paths.update(('src/home-recommendations.html', 'src/contact-form.html',
+    template_paths.update(('src/home-recommendations.html', 'src/contact-form.html', 'src/ssl-tools.html', 'src/ssl-report.html',
                            'src/company-structured-data.html', 'src/company-header.html', 'src/404.html'))
     templates = {}
     for path in template_paths:
@@ -1080,6 +1082,12 @@ def build():
         base_flat['homepage_recommendations'] = recommendations
         base_flat['blog_recommendation_link'] = ''
         base_flat['recommendations_css'] = ''
+        base_flat['robots_meta'] = ''
+        base_flat['page_script'] = ''
+        base_flat['ssl_tools_link'] = (
+            f'                            <a class="site-text-link" href="{REPORT_PATH}">免費 SSL 憑證檢測</a>\n'
+            if is_default else ''
+        )
         base_flat['site_theme_assets'] = site_theme_assets
         base_flat['site_header_css'] = site_header_css
         base_flat['site_icons'] = site_icons
@@ -1284,10 +1292,41 @@ def build():
                 'lastmod': lastmod,
             })
 
-    build_sitemap(sitemap_urls)
-    revision_file.write_text(json.dumps(revisions, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     default_lang, default_translations = locales[0]
     default_navigation = default_translations['nav']
+    tool_header = render(header_template, {
+        **flatten_dict(default_navigation, parent_key='nav'),
+        'lang_path': default_lang['lang_path'],
+        'current_lang_name': default_lang['current_lang_name'],
+        'site_navigation': company_navigation('tools/ssl-check', default_lang['lang_path'], default_navigation, section='products'),
+        'language_links': language_links('products/', None),
+    }).rstrip()
+
+    ssl_tracking_script = (
+        f'    <script src="/js/ssl-check.js?v={asset_version("js/ssl-check.js")}" defer></script>\n'
+    )
+
+    def render_ssl_page(path, template, title, description, robots, schema, values):
+        shell_values = {
+            **flatten_dict(default_translations['company'], parent_key='company'),
+            **flatten_dict(default_navigation, parent_key='nav'),
+            **flatten_dict(default_translations['company_pages'], parent_key='company_pages'),
+            'lang_code': DEFAULT_LANG, 'lang_path': default_lang['lang_path'],
+            'service_slug_path': path.lstrip('/'),
+            'seo.title': html_escape(title), 'seo.description': html_escape(description),
+            'robots_meta': f'    <meta name="robots" content="{robots}">\n',
+            'hreflang_links': '', 'site_structured_data': schema, 'site_icons': site_icons,
+            'site_theme_assets': site_theme_assets, 'site_header_css': site_header_css,
+            'site_header': tool_header, 'css_v': asset_version('css/style.css'), 'js_v': asset_version('js/main.js'),
+            'analytics': build_analytics_snippet(), 'paopao_css': '', 'recommendations_css': '',
+            'page_script': ssl_tracking_script,
+            'site_main': render(templates[template], values).rstrip(),
+        }
+        return render(templates['src/company-site.html'], shell_values)
+
+    sitemap_urls.extend(build_ssl_reports(Path('.'), BASE_URL, render_ssl_page))
+    build_sitemap(sitemap_urls)
+    revision_file.write_text(json.dumps(revisions, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     not_found_header = render(header_template, {
         **flatten_dict(default_navigation, parent_key='nav'),
         'lang_path': default_lang['lang_path'],
@@ -1397,28 +1436,8 @@ def build_llms_txt(lang, translations, page_urls):
 
 
 def build_sitemap(urls):
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>']
-    lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')
-    lines.append('        xmlns:xhtml="http://www.w3.org/1999/xhtml">')
-
-    for entry in urls:
-        lines.append('  <url>')
-        lines.append(f"    <loc>{entry['loc']}</loc>")
-        for hreflang, href in entry['alternates'].items():
-            lines.append(f'    <xhtml:link rel="alternate" hreflang="{hreflang}" href="{href}" />')
-        default_href = entry['alternates'][DEFAULT_LANG]
-        lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{default_href}" />')
-        lines.append(f"    <lastmod>{entry['lastmod']}</lastmod>")
-        lines.append('    <changefreq>monthly</changefreq>')
-        lines.append(f"    <priority>{entry['priority']}</priority>")
-        lines.append('  </url>')
-
-    lines.append('</urlset>')
-
-    with open('sitemap.xml', 'w', encoding='utf-8') as f:
-        f.write('\n'.join(lines) + '\n')
-
-    print('Generated sitemap.xml')
+    for path in write_sitemaps(urls, Path('.'), BASE_URL, DEFAULT_LANG):
+        print(f'Generated {path}')
 
 
 if __name__ == '__main__':

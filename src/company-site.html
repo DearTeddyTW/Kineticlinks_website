@@ -6,7 +6,7 @@
     <meta name="impact-site-verification" value="f100a9d4-41a4-4849-b313-d45eaec8061c">
     <title>{{ seo.title }}</title>
     <meta name="description" content="{{ seo.description }}">
-    <link rel="canonical" href="https://www.kineticlinks.net{{ lang_path }}{{ service_slug_path }}">
+{{ robots_meta }}    <link rel="canonical" href="https://www.kineticlinks.net{{ lang_path }}{{ service_slug_path }}">
 {{ hreflang_links }}
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kineticlinks.net{{ lang_path }}{{ service_slug_path }}">
@@ -52,5 +52,5 @@
         </div>
     </footer>
     <script src="/js/main.js?v={{ js_v }}" defer></script>
-</body>
+{{ page_script }}</body>
 </html>

@@ -1,0 +1,26 @@
+        <header class="site-intro site-page-intro">
+            <h1>免費 SSL 憑證到期查詢</h1>
+            <p>查網站目前提供的 HTTPS 憑證，確認到期日和憑證鏈。換證或切換 CDN 後，也能再查一次，確認訪客實際拿到哪張憑證。</p>
+            <div class="site-actions">
+                <a class="site-button site-button-primary" href="{{ live_tool }}" data-ssl-check-source="ssl_check">開啟免費 SSL 檢測</a>
+                <a class="site-button site-button-secondary" href="{{ preview_path }}">{{ preview_label }}</a>
+            </div>
+        </header>
+        <section class="site-panel site-company-details" aria-labelledby="ssl-check-steps">
+            <h2 id="ssl-check-steps">如何檢查 SSL 憑證</h2>
+            <dl>
+                <div><dt>輸入網站網域</dt><dd>使用訪客實際開啟的主機名稱，例如 <code>www.kineticlinks.net</code>。有使用 <code>www</code> 或其他子網域的網站，應分別確認。</dd></div>
+                <div><dt>查看到期日與驗證結果</dt><dd>先看憑證何時到期、是否涵蓋該主機名稱，再確認瀏覽器能否信任完整的憑證鏈。</dd></div>
+                <div><dt>換證後再次檢查</dt><dd>換證或切換 CDN 後，再查一次對外的網址。核對到期日與驗證結果，確認新的憑證已生效。</dd></div>
+            </dl>
+        </section>
+        <section class="site-home-resources" aria-labelledby="ssl-check-maintenance">
+            <h2 id="ssl-check-maintenance">查完憑證後怎麼處理</h2>
+            <ul class="site-inline-links">
+                <li><a class="site-text-link" href="/blog/certificate-expiry-monitoring/">追蹤憑證到期與實際生效狀態 →</a></li>
+                <li><a class="site-text-link" href="/blog/incomplete-certificate-chain/">排查憑證鏈不完整 →</a></li>
+                <li><a class="site-text-link" href="/ssl/">自動簽發、部署與換證 →</a></li>
+            </ul>
+        </section>
+{{ published_reports }}
+{{ report_faq }}

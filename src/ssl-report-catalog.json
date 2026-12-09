@@ -1,0 +1,16 @@
+[
+  {
+    "hostname": "www.kineticlinks.net",
+    "checked_at": 1796807420,
+    "expires_at": 1799399420,
+    "approved_at": 1796807420,
+    "status": "complete",
+    "tls_status": "valid",
+    "tls_not_after": 1803428955,
+    "dns_status": "resolved",
+    "registration_status": "unknown",
+    "registration_source": "unknown",
+    "suggest_cdn": false,
+    "public_summary": "這次從 Kineticlinks 官網的公開 HTTPS 入口查詢，憑證通過主機名稱與信任鏈驗證。若官網之後換證或切換 CDN，請用即時檢測重新核對對外網址實際提供的憑證與到期日。"
+  }
+]

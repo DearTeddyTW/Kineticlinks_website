@@ -1,0 +1,22 @@
+        <header class="site-intro site-page-intro">
+            <a class="site-text-link" href="/tools/ssl-check/">返回 SSL 檢測工具</a>
+            <h1 style="overflow-wrap: anywhere">{{ hostname }} 的 SSL 與網域健康報告</h1>
+            <p>{{ report_notice }}</p>
+            <a class="site-text-link" href="{{ live_tool }}" data-ssl-check-source="ssl_report">查詢目前的 SSL 憑證 →</a>
+        </header>
+        <section class="site-panel site-company-details" aria-labelledby="ssl-check-result">
+            <h2 id="ssl-check-result">檢測結果</h2>
+            <dl>
+{{ report_results }}
+            </dl>
+{{ report_summary }}
+        </section>
+        <section class="site-home-resources" aria-labelledby="ssl-check-action">
+            <h2 id="ssl-check-action">{{ action_title }}</h2>
+            <p>{{ action_copy }}</p>
+            <div class="site-actions">
+                <a class="site-button site-button-primary" href="{{ action_url }}"{{ action_rel }}>{{ action_label }}</a>
+            </div>
+{{ affiliate_disclosure }}
+        </section>
+{{ report_faq }}
