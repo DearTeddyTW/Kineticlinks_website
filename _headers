@@ -1,0 +1,24 @@
+# Cloudflare Pages response headers.
+#
+# HSTS is NOT set here: the zone already sends
+# `strict-transport-security: max-age=15552000`, and a second copy from the
+# origin would duplicate the header. Raising its max-age or adding
+# includeSubDomains is a zone setting, not this file.
+#
+# The two script hashes below are the site's only executable inline scripts —
+# the GA4 bootstrap on every page, and its 404.html variant. JSON-LD is left
+# unhashed on purpose: `script-src` does not apply to
+# `<script type="application/ld+json">` (verified in a browser against an
+# enforcing policy, with an unhashed script as the control), so the 675
+# structured-data blocks need nothing here.
+#
+# Editing either inline script changes its hash and CSP will then block it,
+# silently taking analytics with it. .github/workflows/csp-hashes.yml
+# recomputes both hashes on every push and fails if this file is out of date.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://api.web3forms.com; script-src 'self' 'sha256-zY2ujU+RwWxdRpqjQc70yGy9l8WBrsz3UoCIAKPtZg0=' 'sha256-Som4DoIF95FtWRm/+JudPOslXf7VRiN/26uAIoSAKGU=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://icp-check.kineticlinks.net https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; upgrade-insecure-requests
