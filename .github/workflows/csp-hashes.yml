@@ -1,0 +1,32 @@
+name: CSP hashes
+
+# A hash-based CSP breaks silently: edit the GA4 bootstrap by one character and
+# the browser refuses to run it, so analytics stops with nothing visibly wrong.
+# This runs before Pages deploys anything, so a stale _headers is caught here
+# rather than in production.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "_headers"
+      - ".github/scripts/check_csp_hashes.py"
+      - ".github/workflows/csp-hashes.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: _headers covers every inline script
+        run: python3 .github/scripts/check_csp_hashes.py
