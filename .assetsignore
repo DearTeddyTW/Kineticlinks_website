@@ -21,6 +21,11 @@ __pycache__
 locales
 src
 
+# Internal notes and a database schema, not pages. Jekyll was rendering
+# pseo/README.md into a 14 KB web page at /pseo/ on the old host.
+*.md
+*.sql
+
 # Only GitHub Pages reads this. Kept in the repository so the old host keeps
 # working until the DNS cutover, but it is not a page.
 CNAME
