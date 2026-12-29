@@ -1,0 +1,14 @@
+{
+  // The site is plain static files committed to the repository -- build_i18n.py
+  // writes the finished pages into the root -- so there is no build step and no
+  // Worker script, only assets.
+  "name": "kineticlinks-website",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": ".",
+    // Without this, an unknown path returns 404 with an empty body. GitHub Pages
+    // served 404.html, and so should this. There is no dashboard equivalent --
+    // https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/
+    "not_found_handling": "404-page"
+  }
+}
