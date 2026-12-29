@@ -1,0 +1,26 @@
+# Files in this repository that are not part of the site.
+#
+# GitHub Pages hid most of these by accident -- Jekyll skips dot-directories and
+# underscore-prefixed paths. Workers Assets uploads whatever it is given, so the
+# exclusions have to be written down. Checked against the built site: nothing
+# below is linked from any page or listed in sitemap.xml.
+#
+# The repository is public, so none of this is secret; serving it from the site
+# is just a wider surface than the site needs.
+
+.claude
+.github
+.wrangler
+.gitignore
+__pycache__
+
+# Build inputs. build_i18n.py reads locales/ and src/ and writes the finished
+# pages into the repository root; the sources themselves are not pages.
+# /src/ssl.html was reachable on the old host, which is how this was noticed.
+*.py
+locales
+src
+
+# Only GitHub Pages reads this. Kept in the repository so the old host keeps
+# working until the DNS cutover, but it is not a page.
+CNAME
