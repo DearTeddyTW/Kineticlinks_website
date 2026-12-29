@@ -1,0 +1,12 @@
+# Cloudflare redirects. One rule per line: from, to, status.
+#
+# /en-sg/ existed because GitHub Pages cannot redirect: each of its 37 paths
+# was a page whose only job was to bounce the visitor to the matching /en/
+# page with a <meta refresh>. Cloudflare can do it properly, so the pages are
+# gone and this is a real 301 -- which is also what search engines want, and
+# what a meta refresh only approximates.
+#
+# :splat carries the rest of the path through, so /en-sg/blog/foo/ lands on
+# /en/blog/foo/ rather than the English home page. Checked before writing it:
+# all 37 of those paths exist under /en/.
+/en-sg/*  /en/:splat  301
