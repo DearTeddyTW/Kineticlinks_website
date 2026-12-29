@@ -15,8 +15,26 @@
 # Editing either inline script changes its hash and CSP will then block it,
 # silently taking analytics with it. .github/workflows/csp-hashes.yml
 # recomputes both hashes on every push and fails if this file is out of date.
+#
+# `no-transform` on Cache-Control is load-bearing, not caching advice. Cloudflare
+# injects its JavaScript Detections script inline into every HTML response on this
+# zone, and that script cannot be allowed by the policy above: it embeds the
+# per-request ray id and a timestamp, so its hash differs on every response, and
+# the nonce Cloudflare would otherwise copy out of this header cannot be unique
+# per response in a static file. On Bot Fight Mode the feature cannot be turned
+# off either. `no-transform` is the documented way to stop the injection:
+# https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/
+#
+# It also means the HTML a browser receives is byte-for-byte the HTML in this
+# repository, which is what the hashes above and the CI check both assume. The
+# cost is Cloudflare's bot-detection signal (js_detection.passed reads `missing`)
+# and the email-address obfuscation that rewrote mailto: links on the old host.
+#
+# The rest of the Cache-Control value is what Workers Assets already sends; only
+# the directive is added.
 
 /*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
