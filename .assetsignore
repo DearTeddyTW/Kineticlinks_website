@@ -14,6 +14,9 @@
 .gitignore
 __pycache__
 
+# Read by the build, not by visitors.
+wrangler.jsonc
+
 # Build inputs. build_i18n.py reads locales/ and src/ and writes the finished
 # pages into the repository root; the sources themselves are not pages.
 # /src/ssl.html was reachable on the old host, which is how this was noticed.
