@@ -803,7 +803,7 @@ def build_integration_tiles(page_content):
     if not it:
         return ''
     blocks = []
-    for key, label_key in (('dns', 'dns_label'), ('cdn', 'cdn_label')):
+    for key in ('dns', 'cdn', 'agent'):
         names = it.get(key) or []
         if not names:
             continue
@@ -811,7 +811,7 @@ def build_integration_tiles(page_content):
             f'                    <li class="s-tile">{html_escape(n)}</li>' for n in names)
         blocks.append(
             f'            <div class="s-int-set">\n'
-            f'                <h3 class="s-int-label">{it.get(label_key, "")} '
+            f'                <h3 class="s-int-label">{it[f"{key}_label"]} '
             f'<span class="s-int-count">{len(names)}</span></h3>\n'
             f'                <ul class="s-tiles">\n{tiles}\n                </ul>\n'
             f'            </div>')
@@ -890,6 +890,19 @@ def build_security_section(page_content):
 """
 
 
+def ssl_twd_prices(pricing):
+    """Render both product-page locales from one snapshot of the public SSL price list."""
+    amounts = json.loads(Path('src/ssl-prices-twd.json').read_text(encoding='utf-8'))
+    prices = {key: f'NT${amount:,}' for key, amount in amounts.items()}
+    formatted = dict(pricing)
+    for key in ('p2', 'p3'):
+        plan = pricing[key]
+        formatted[key] = {**plan, 'price': plan['price'].format_map(prices),
+                          'desc': plan['desc'].format_map(prices)}
+    formatted['i1'] = pricing['i1'].format_map(prices)
+    return formatted
+
+
 def build_pricing_section(page_content, lang_path):
     """Render the pricing block only for pages that define prices.
 
@@ -914,9 +927,16 @@ def build_pricing_section(page_content, lang_path):
     while f'i{m}' in pricing:
         items.append(f'<li>{pricing[f"i{m}"]}</li>')
         m += 1
+    catalog_label = pricing.get('catalog_label')
+    section_id = ' id="pricing"' if catalog_label else ''
+    catalog_link = (
+        '<p class="tls-catalog"><a href="https://app.kineticlinks.net/pricing">'
+        f'{html_escape(catalog_label)} <span aria-hidden="true">↗</span></a></p>'
+        if catalog_label else ''
+    )
     return f"""
     <!-- Pricing -->
-    <section class="section">
+    <section class="section"{section_id}>
         <div class="container">
             <div class="section-header">
                 <h2>{pricing['title']}</h2>
@@ -930,7 +950,7 @@ def build_pricing_section(page_content, lang_path):
                 <ul class="feature-list">
                     {chr(10).join('                    ' + i for i in items).strip()}
                 </ul>
-                <p class="price-note">{pricing['note']}</p>
+                <p class="price-note">{pricing['note']}</p>{catalog_link}
             </div>
         </div>
     </section>
@@ -1030,7 +1050,8 @@ def build():
     pages = site_pages()
     template_paths = {page['template'] for page in pages} | {page['main'] for page in COMPANY_PAGES}
     template_paths.update(('src/home-recommendations.html', 'src/contact-form.html', 'src/ssl-tools.html', 'src/ssl-report.html',
-                           'src/company-structured-data.html', 'src/company-header.html', 'src/404.html'))
+                           'src/company-structured-data.html', 'src/company-header.html', 'src/404.html',
+                           'src/ssl-opening.html', 'src/ssl-product-opening.html', 'src/ssl-key-picker.html'))
     templates = {}
     for path in template_paths:
         with open(path, encoding='utf-8') as source:
@@ -1038,6 +1059,7 @@ def build():
 
     theme_css = asset_version('css/site-theme.css')
     theme_js = asset_version('js/company-site.js')
+    ssl_product_version = asset_version('css/ssl-product.css')
     site_theme_assets = (
         f'    <script src="/js/company-site.js?v={theme_js}"></script>\n'
         f'    <link rel="stylesheet" href="/css/site-theme.css?v={theme_css}">\n'
@@ -1162,6 +1184,9 @@ def build():
 
             if page['content_key']:
                 page_content = translations.get(page['content_key'], {})
+                ssl_product = page['slug'] == 'ssl' and 'tls' in page_content
+                if ssl_product:
+                    page_content = {**page_content, 'pricing': ssl_twd_prices(page_content['pricing'])}
                 flat.update(flatten_dict(page_content, parent_key='page', lang_path=lang['lang_path']))
                 for slot, key in (('table_intro', 'intro'), ('table_note', 'p3')):
                     text = flat.get('page.s1.%s' % key)
@@ -1209,6 +1234,18 @@ def build():
                 flat['integration_tiles'] = build_integration_tiles(page_content)
                 flat['flow_edges'] = build_flow_edges(page_content)
                 flat['faq_index'] = build_faq_index(page_content)
+                if page['slug'] == 'ssl':
+                    flat['ssl_product_css'] = (
+                        f'    <link rel="stylesheet" href="/css/ssl-product.css?v={ssl_product_version}">\n'
+                        if ssl_product else ''
+                    )
+                    flat['ssl_product_class'] = ' tls-product' if ssl_product else ''
+                    flat['ssl_main_open'] = '    <main>\n' if ssl_product else ''
+                    flat['ssl_main_close'] = '    </main>\n\n' if ssl_product else ''
+                    flat['ssl_integrations_id'] = ' id="integrations"' if ssl_product else ''
+                    flat['ssl_key_picker'] = render(templates['src/ssl-key-picker.html'], flat).rstrip()
+                    opening = 'src/ssl-product-opening.html' if ssl_product else 'src/ssl-opening.html'
+                    flat['ssl_opening'] = render(templates[opening], flat)
                 flat['page_pics'] = build_page_pics(page_content)
                 flat['hero_pic'] = build_hero_pic(page_content)
                 flat['faq_items'] = build_faq_items(page_content)

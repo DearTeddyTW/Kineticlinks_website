@@ -746,22 +746,22 @@
   "ssl_page": {
     "platform_url": "https://app.kineticlinks.net/register",
     "seo": {
-      "title": "SSL 憑證自動化平台｜私鑰可留在你的內網 - Kineticlinks",
-      "description": "三種私鑰模式由你決定金鑰放哪裡，整合 10 家 DNS 自動驗證與 7 家 CDN 自動部署，部署後再由節點巡檢確認裝對了沒有。含兩步驟驗證、角色權限與稽核紀錄。",
+      "title": "Kineticlinks TLS｜SSL 憑證自動化平台",
+      "description": "集中管理 SSL/TLS 憑證。自動完成 DNS 驗證、憑證部署與生效檢查，支援多家 CDN 與內網 Agent。",
       "keywords": "SSL 憑證自動化, SSL 憑證管理, 憑證自動續簽, DV SSL, CDN SSL 憑證, SSL API, 憑證稽核, 私鑰管理"
     },
     "hero": {
-      "badge": "SSL 憑證自動化平台",
-      "title": "憑證自動化，私鑰不必交出去",
+      "badge": "SSL/TLS 憑證自動化平台",
+      "title": "Kineticlinks TLS",
       "subtitle": "從申請、驗證、部署到事後巡檢，整條流程自動化；而最敏感的那把金鑰，可以完全不經過我們",
       "desc": "多數憑證平台要你把私鑰交出去。Kineticlinks 提供三種模式：平台代管、自備 CSR、以及由你機房裡的 Agent 產生金鑰並留在原地。搭配 10 家 DNS 自動驗證、7 家 CDN 自動部署，以及部署後的節點巡檢，整個流程不需要人工上傳任何檔案。",
       "cta_primary": "建立帳號",
       "cta_secondary": "查看其他平台產品",
-      "sentence": "多數憑證平台要你把私鑰交給它們保管。這裡有三種模式，其中一種的金鑰在你自己的機房產生，永遠不上傳。",
-      "action": "建立帳號",
+      "sentence": "自動完成 DNS 驗證，將同一張憑證部署到多家 CDN 或內網伺服器，並確認端點已開始提供新憑證。",
+      "action": "開始使用",
       "note": "首張憑證不符合需求可全額退費",
-      "title_l1": "憑證自動化，",
-      "title_l2": "私鑰不必交出去"
+      "title_l1": "從憑證簽發到部署生效",
+      "title_l2": "一個平台看得見"
     },
     "overview": {
       "title": "為什麼憑證自動化會卡在私鑰這一關",
@@ -851,32 +851,32 @@
     },
     "pricing": {
       "title": "方案與價格",
-      "desc": "憑證依張計價，自動化功能依訂閱方案提供",
+      "desc": "憑證按張計費，自動化功能依訂閱方案提供。所有金額皆為新台幣。",
       "p1": {
         "name": "Basic",
         "price": "免費",
         "unit": "",
-        "desc": "憑證照常申請與管理，自動化功能不含。新帳號試用到期後的預設方案。"
+        "desc": "申請與管理憑證，適合自行驗證及部署。"
       },
       "p2": {
         "name": "Pro",
-        "price": "US$20",
+        "price": "{pro_monthly}",
         "unit": "／月",
-        "desc": "CDN 自動部署、DNS 自動驗證、節點巡檢，團隊上限 5 位成員。年繳 US$200，等於省兩個月。"
+        "desc": "包含 DNS 自動驗證、CDN 部署與節點巡檢。最多 5 位成員、25 張有效憑證，年繳 {pro_yearly}。"
       },
       "p3": {
         "name": "Enterprise",
-        "price": "US$100",
+        "price": "{enterprise_monthly}",
         "unit": "／月",
-        "desc": "Pro 的全部功能，加上內網代理程式與不限成員數。年繳 US$1,000，等於省兩個月。"
+        "desc": "包含 Pro 功能及內網 Agent，成員與有效憑證數不限，年繳 {enterprise_yearly}。"
       },
       "includes_title": "憑證另外計價，三種方案相同",
-      "i1": "單一網域憑證 US$30 起／年，萬用字元憑證 US$90 起／年，從帳戶餘額扣款",
+      "i1": "單一網域憑證每年 {single_domain_yearly} 起，萬用字元憑證每年 {wildcard_yearly} 起。",
       "i2": "憑證由 GoGetSSL DV CA 簽發，信任鏈上溯至 Sectigo 公開信任根憑證",
       "i3": "憑證到期追蹤，效期內重簽不另外收費",
       "i4": "多網域（SAN）與 12／24／36 個月多年期可另行報價，網域數量多有折扣",
-      "i5": "所有方案的憑證張數都不限",
-      "note": "14 天 Pro 試用到期後自動轉為 Basic，不會自動扣款。首張憑證若不符合需求可全額退費。平台儲值可用台幣或美金匯款，開立統一發票，匯款手續費由匯款方負擔；也支援加密貨幣。信用卡付款正在申請中。"
+      "note": "實際價格與適用方案以平台價目表為準。",
+      "catalog_label": "查看平台即時價目表"
     },
     "faq": {
       "title": "常見問題",
@@ -891,11 +891,11 @@
       "q5": "這張憑證是誰簽發的？主流瀏覽器都會信任嗎？",
       "a5": "憑證由 GoGetSSL 的 DV CA 簽發，信任鏈往上經 USERTrust 連到 Sectigo 的公開信任根憑證——該根憑證已內建於所有主流瀏覽器與作業系統的信任庫，不需使用者額外安裝任何東西。",
       "q6": "收費方式是什麼？有月費嗎？",
-      "a6": "憑證依張計價，單一網域 US$30 起／年、萬用字元 US$90 起／年，效期內重簽不加價，從帳戶餘額扣款。自動化功能則依訂閱方案：Basic 免費但不含自動化；Pro US$20／月提供 CDN 自動部署、DNS 自動驗證與節點巡檢，團隊上限 5 人；Enterprise US$100／月再加上內網代理程式與不限成員。新帳號註冊即享 14 天 Pro 試用，到期自動轉為 Basic，不會自動扣款。"
+      "a6": "Basic 可免費管理憑證。Pro 與 Enterprise 包含自動化功能，憑證另依類型與效期計費。各方案與憑證的台幣價格請見本頁的方案與價格區塊。"
     },
     "cta": {
-      "title": "想先確認它能不能通過你們的稽核？",
-      "desc": "平台的安全性說明是公開的，包含我們還沒做到的部分。建立帳號即可申請第一張憑證，首張不符合需求可全額退費；有資安問卷要填也歡迎直接找我們。",
+      "title": "開始管理你的憑證",
+      "desc": "加入第一個網域，選擇驗證方式與部署目標。",
       "button": "建立帳號"
     },
     "related": {
@@ -959,8 +959,8 @@
       "s3_resp_note": "推送成功不等於裝對了。平台從多個邊緣節點實際連線確認。"
     },
     "integrations": {
-      "title": "它接得到你已經在用的東西",
-      "desc": "DNS 自動完成網域驗證，CDN 自動接收部署，都不需要你手動散布 API 金鑰。",
+      "title": "支援的 DNS 與部署目標",
+      "desc": "選擇已整合的 DNS 服務商完成網域驗證，並將憑證部署到 CDN 或內網伺服器。",
       "dns_label": "DNS 自動驗證",
       "cdn_label": "CDN 自動部署",
       "dns": [
@@ -983,6 +983,13 @@
         "騰訊雲 CDN／EdgeOne",
         "EdgeNext",
         "CDN5"
+      ],
+      "agent_label": "內網 Agent",
+      "agent": [
+        "nginx",
+        "Apache HTTP Server",
+        "HAProxy",
+        "Microsoft IIS"
       ]
     },
     "pics": {
@@ -994,6 +1001,42 @@
     "credits": {},
     "frag": {
       "title": "一張憑證實際長什麼樣"
+    },
+    "tls": {
+      "navigation": "產品導覽",
+      "workflow": "部署流程",
+      "integrations": "支援清單",
+      "sign_in": "登入控制台",
+      "workflow_action": "查看部署流程",
+      "console": "部署控制台",
+      "sample": "示範資料",
+      "domain": "憑證網域",
+      "verified": "部署已驗證",
+      "target": "部署目標",
+      "endpoint": "端點檢查",
+      "target_1": "阿里雲 CDN",
+      "target_2": "騰訊雲 EdgeOne",
+      "passed": "已生效",
+      "result": "所有部署目標均已提供新憑證。",
+      "workflow_title": "一張憑證怎麼部署",
+      "step_dns": {
+        "title": "驗證網域",
+        "desc": "連接 DNS 服務商，由平台建立驗證紀錄並等待生效。"
+      },
+      "step_issue": {
+        "title": "簽發或續期",
+        "desc": "驗證通過後申請憑證，也可追蹤效期並依設定續期。"
+      },
+      "step_deploy": {
+        "title": "部署到指定目標",
+        "desc": "選擇多個 CDN，或透過內網 Agent 安裝到伺服器。"
+      },
+      "step_check": {
+        "title": "確認憑證生效",
+        "desc": "部署後從邊緣節點檢查公開端點，確認實際提供的憑證及信任鏈。"
+      },
+      "keys_title": "選擇私鑰的保管方式",
+      "keys_desc": "平台代管、自備 CSR，或由內網 Agent 產生並保留私鑰。切換下方選項，查看每種方式的金鑰去向。"
     }
   },
   "speedtest_page": {

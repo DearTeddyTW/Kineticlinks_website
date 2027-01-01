@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Primary Meta Tags -->
-    <title>SSL Automation with On-Premises Keys | Kineticlinks</title>
-    <meta name="title" content="SSL Automation with On-Premises Keys | Kineticlinks">
-    <meta name="description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <title>Kineticlinks TLS | SSL Certificate Automation</title>
+    <meta name="title" content="Kineticlinks TLS | SSL Certificate Automation">
+    <meta name="description" content="Manage SSL/TLS certificates in one place. Automate DNS validation, deploy to multiple CDNs and on-premises servers, and verify live endpoints.">
     <meta name="keywords" content="SSL certificate automation, certificate management, automated renewal, DV SSL, CDN SSL deployment, SSL API, certificate audit, private key management">
 
     <!-- Canonical URL -->
@@ -28,15 +28,15 @@
     <!-- Open Graph / Facebook / Line -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kineticlinks.net/en/ssl/">
-    <meta property="og:title" content="SSL Automation with On-Premises Keys | Kineticlinks">
-    <meta property="og:description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <meta property="og:title" content="Kineticlinks TLS | SSL Certificate Automation">
+    <meta property="og:description" content="Manage SSL/TLS certificates in one place. Automate DNS validation, deploy to multiple CDNs and on-premises servers, and verify live endpoints.">
     <meta property="og:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.kineticlinks.net/en/ssl/">
-    <meta property="twitter:title" content="SSL Automation with On-Premises Keys | Kineticlinks">
-    <meta property="twitter:description" content="Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.">
+    <meta property="twitter:title" content="Kineticlinks TLS | SSL Certificate Automation">
+    <meta property="twitter:description" content="Manage SSL/TLS certificates in one place. Automate DNS validation, deploy to multiple CDNs and on-premises servers, and verify live endpoints.">
     <meta property="twitter:image" content="https://www.kineticlinks.net/assets/images/og-image.jpg">
 
     <!-- Structured Data (JSON-LD): Service -->
@@ -44,9 +44,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "serviceType": "SSL automation. Keep your key.",
-      "name": "SSL Automation with On-Premises Keys | Kineticlinks",
-      "description": "Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.",
+      "serviceType": "Kineticlinks TLS",
+      "name": "Kineticlinks TLS | SSL Certificate Automation",
+      "description": "Manage SSL/TLS certificates in one place. Automate DNS validation, deploy to multiple CDNs and on-premises servers, and verify live endpoints.",
       "provider": {
         "@type": "Organization",
         "name": "Kineticlinks",
@@ -62,12 +62,12 @@
     {
           "@context": "https://schema.org",
           "@type": "WebApplication",
-          "name": "SSL automation. Keep your key.",
+          "name": "Kineticlinks TLS",
           "url": "https://app.kineticlinks.net/register",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Any",
           "browserRequirements": "Requires JavaScript",
-          "description": "Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.",
+          "description": "Manage SSL/TLS certificates in one place. Automate DNS validation, deploy to multiple CDNs and on-premises servers, and verify live endpoints.",
           "publisher": {
                 "@type": "Organization",
                 "name": "Kineticlinks",
@@ -97,7 +97,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "SSL automation. Keep your key.",
+          "name": "Kineticlinks TLS",
           "item": "https://www.kineticlinks.net/en/ssl/"
         }
       ]
@@ -155,7 +155,7 @@
       "name": "How does billing work? Is there a monthly fee?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$20/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$100/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically."
+        "text": "Basic includes free certificate management. Pro and Enterprise include automation. Certificates are charged separately by type and term. See Plans and pricing on this page for NT$ amounts."
       }
     }
   ]
@@ -175,6 +175,7 @@
     <link rel="stylesheet" href="/css/style.css?v=2c28dc8b">
     <link rel="stylesheet" href="/css/ssl.css?v=920b1ac6">
     <link rel="stylesheet" href="/css/frag.css?v=75480844">
+    <link rel="stylesheet" href="/css/ssl-product.css?v=d6b7c649">
     <script src="/js/company-site.js?v=913daa01"></script>
     <link rel="stylesheet" href="/css/site-theme.css?v=3b27f6a7">
     <link rel="stylesheet" href="/css/company-site.css?v=a7e43bb1">
@@ -192,7 +193,7 @@
     </script>
 </head>
 
-<body class="s-page">
+<body class="s-page tls-product">
     <header class="navbar site-header">
         <nav class="site-wrap site-nav" aria-label="Main navigation">
             <a href="/en/" class="logo">Kinetic<span>links</span></a>
@@ -226,16 +227,65 @@
     </header>
 
 
-    <!-- Hero: the control that shows where the key lives -->
-    <header class="s-hero">
-        <div class="s-hero-said">
-            <h1 class="s-hero-title"><span>SSL automation.</span><span>Keep your key.</span></h1>
-            <p class="s-hero-sentence">Most certificate platforms ask you to hand the private key over. Here there are three modes, and in one of them the key is generated in your own racks and never uploaded.</p>
-            <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action">Create an account</a>
-            <p class="s-hero-note">Your first certificate is fully refundable if it does not suit</p>
+    <main>
+    <nav class="tls-nav s-wrap" aria-label="Product navigation">
+        <a class="tls-brand" href="/en/ssl/#product">Kineticlinks <span>TLS</span></a>
+        <div class="tls-nav-links">
+            <a href="/en/ssl/#deployment">Deployment</a>
+            <a href="/en/ssl/#integrations">Integrations</a>
+            <a href="/en/ssl/#pricing">Plans and pricing</a>
+        </div>
+        <a class="tls-sign-in" href="https://app.kineticlinks.net/login">Sign in</a>
+    </nav>
+
+    <header class="tls-hero s-wrap" id="product">
+        <div class="tls-hero-copy">
+            <p class="tls-category">SSL/TLS certificate automation</p>
+            <h1>Issue. Deploy.<br>Verify what’s live.</h1>
+            <p class="tls-hero-summary">Automate DNS validation, deploy the same certificate across CDNs or on-premises servers, and check which certificate your endpoints actually serve.</p>
+            <div class="tls-actions">
+                <a class="s-action" href="https://app.kineticlinks.net/register">Get started <span aria-hidden="true">↗</span></a>
+                <a class="tls-secondary" href="/en/ssl/#deployment">See how it works <span aria-hidden="true">↓</span></a>
+            </div>
         </div>
 
-        <div class="s-hero-stage">
+        <figure class="tls-console">
+            <figcaption class="tls-console-header">
+                <span><span class="tls-console-mark" aria-hidden="true">TLS</span> Deployment console</span>
+                <span class="tls-sample">Sample data</span>
+            </figcaption>
+            <div class="tls-domain">
+                <div><p>Certificate domain</p><strong>app.example.com</strong></div>
+                <span class="tls-verified"><i aria-hidden="true"></i>Deployment verified</span>
+            </div>
+            <div class="tls-console-label"><span>Deployment target</span><span>Endpoint check</span></div>
+            <ul class="tls-targets">
+                <li><span>Alibaba Cloud CDN</span><span class="tls-pass"><span aria-hidden="true">✓</span> Live</span></li>
+                <li><span>Tencent Cloud EdgeOne</span><span class="tls-pass"><span aria-hidden="true">✓</span> Live</span></li>
+                <li><span>Apeiro8 CDN</span><span class="tls-pass"><span aria-hidden="true">✓</span> Live</span></li>
+            </ul>
+            <p class="tls-console-result">All deployment targets are serving the new certificate.</p>
+        </figure>
+    </header>
+
+    <section class="tls-workflow" id="deployment" aria-labelledby="tls-workflow-heading">
+        <div class="s-wrap">
+            <h2 id="tls-workflow-heading">How one certificate goes live</h2>
+            <ol class="tls-steps">
+                <li><h3>Validate the domain</h3><p>Connect your DNS provider so the platform can create and check the validation record.</p></li>
+                <li><h3>Issue or renew</h3><p>Request the certificate after validation, then track expiration and renew according to your settings.</p></li>
+                <li><h3>Deploy to your targets</h3><p>Select multiple CDN providers or use the on-premises agent to install the certificate on your servers.</p></li>
+                <li><h3>Verify what’s live</h3><p>Check public endpoints from edge locations and confirm which certificate and trust chain they serve.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="tls-keys" aria-labelledby="tls-keys-heading">
+        <div class="s-wrap tls-keys-grid">
+            <div>
+                <h2 id="tls-keys-heading">Choose where your private key lives</h2>
+                <p>Use a platform-managed key, bring your own CSR, or generate and keep the key on your on-premises agent. Select a mode to see where its key goes.</p>
+            </div>
             <div class="s-key" data-ui data-key-picker>
                 <p class="s-key-label" id="s-key-label">Pick a mode and see where the key actually lives</p>
 
@@ -279,41 +329,6 @@
                 <p class="s-key-plan">Agent mode requires the Enterprise plan</p>
             </div>
         </div>
-    </header>
-
-    <!-- how-it-works: call and response -->
-    <section class="s-flow" aria-labelledby="s-flow-h">
-        <div class="s-wrap">
-            <h2 id="s-flow-h">What one deployment actually does</h2>
-
-            <div class="s-xchg">
-                <p class="s-xchg-lead">First, give it a domain.</p>
-                <div class="s-call"><span class="s-call-label">you type</span>example.com</div>
-                <div class="s-resp" data-ui><p>DNS provider detected: Cloudflare. _acme-challenge TXT record created, waiting to propagate.</p></div>
-            </div>
-
-            <div class="s-xchg">
-                <p class="s-xchg-lead">Then it validates and issues on its own.</p>
-                <div class="s-call"><span class="s-call-label">you do nothing</span>waiting</div>
-                <div class="s-resp" data-ui><p>Certificate issued (GoGetSSL DV CA). Chain: leaf to USERTrust to Sectigo. Valid 2026-10-25 through 2027-05-13.</p></div>
-            </div>
-
-            <div class="s-xchg">
-                <p class="s-xchg-lead">Last, it deploys and checks its own work.</p>
-                <div class="s-call"><span class="s-call-label">the targets you ticked</span>Alibaba Cloud, Tencent Cloud CDN, Apeiro8</div>
-                <div class="s-resp s-resp-wide" data-ui>
-                    <p class="s-resp-title">Edge checks</p>
-                    <ul class="s-edges">
-                        <li><span class="s-edge-cc">TW</span><span class="s-edge-n">台北</span><span class="s-edge-ok">OK</span></li>
-                        <li><span class="s-edge-cc">JP</span><span class="s-edge-n">東京</span><span class="s-edge-ok">OK</span></li>
-                        <li><span class="s-edge-cc">DE</span><span class="s-edge-n">法蘭克福</span><span class="s-edge-ok">OK</span></li>
-                        <li><span class="s-edge-cc">US</span><span class="s-edge-n">弗吉尼亞</span><span class="s-edge-ok">OK</span></li>
-                        <li><span class="s-edge-cc">SG</span><span class="s-edge-n">新加坡</span><span class="s-edge-ok">OK</span></li>
-                    </ul>
-                    <p class="s-resp-note">A successful push is not proof it works. The platform connects from several edge nodes to confirm.</p>
-                </div>
-            </div>
-        </div>
     </section>
 
     <!-- the chain of trust, in the material it used to be made of -->
@@ -335,11 +350,11 @@
     </section>
 
     <!-- proof: the integrations as large tiles -->
-    <section class="s-int" aria-labelledby="s-int-h">
+    <section class="s-int" id="integrations" aria-labelledby="s-int-h">
         <div class="s-wrap">
             <div class="s-int-head">
-                <h2 id="s-int-h">It reaches what you already use</h2>
-                <p>DNS providers complete domain validation, CDN targets receive deployments, with no API keys to distribute by hand.</p>
+                <h2 id="s-int-h">Supported DNS and deployment targets</h2>
+                <p>Choose an integrated DNS provider for domain validation and deploy your certificates to CDNs or servers on your network.</p>
             </div>
             <div class="s-int-set">
                 <h3 class="s-int-label">DNS validation <span class="s-int-count">10</span></h3>
@@ -366,6 +381,15 @@
                     <li class="s-tile">Tencent Cloud / EdgeOne</li>
                     <li class="s-tile">EdgeNext</li>
                     <li class="s-tile">CDN5</li>
+                </ul>
+            </div>
+            <div class="s-int-set">
+                <h3 class="s-int-label">On-premises agent <span class="s-int-count">4</span></h3>
+                <ul class="s-tiles">
+                    <li class="s-tile">nginx</li>
+                    <li class="s-tile">Apache HTTP Server</li>
+                    <li class="s-tile">HAProxy</li>
+                    <li class="s-tile">Microsoft IIS</li>
                 </ul>
             </div>
         </div>
@@ -402,39 +426,38 @@
 
 
     <!-- Pricing -->
-    <section class="section">
+    <section class="section" id="pricing">
         <div class="container">
             <div class="section-header">
                 <h2>Plans and pricing</h2>
-                <p>Certificates are priced per certificate; automation comes with a subscription</p>
+                <p>Pay per certificate and choose a subscription for automation. All prices are in New Taiwan dollars.</p>
             </div>
             <div class="services-grid pricing-grid">
                 <div class="service-card glass-panel interactive price-card">
                     <h3>Basic</h3>
                     <p class="price"><span class="price-amount">Free</span> <span class="price-unit"></span></p>
-                    <p>Request and manage certificates as normal; automation not included. This is where accounts land when the trial ends.</p>
+                    <p>Request and manage certificates with manual validation and deployment.</p>
                 </div>
                 <div class="service-card glass-panel interactive price-card">
                     <h3>Pro</h3>
-                    <p class="price"><span class="price-amount">US$20</span> <span class="price-unit">/month</span></p>
-                    <p>CDN deployment, DNS validation and edge checks, with up to 5 team members. US$200 billed yearly — two months free.</p>
+                    <p class="price"><span class="price-amount">NT$660</span> <span class="price-unit">/month</span></p>
+                    <p>Automated DNS validation, CDN deployment and edge checks. Up to 5 members and 25 active certificates. NT$6,600 per year.</p>
                 </div>
                 <div class="service-card glass-panel interactive price-card">
                     <h3>Enterprise</h3>
-                    <p class="price"><span class="price-amount">US$100</span> <span class="price-unit">/month</span></p>
-                    <p>Everything in Pro, plus the on-premise agent and unlimited team members. US$1,000 billed yearly — two months free.</p>
+                    <p class="price"><span class="price-amount">NT$3,300</span> <span class="price-unit">/month</span></p>
+                    <p>Adds the on-premises agent, with unlimited members and active certificates. NT$33,000 per year.</p>
                 </div>
             </div>
             <div class="glass-panel price-includes">
                 <h3>Certificates are charged separately, at the same rate on every plan</h3>
                 <ul class="feature-list">
-                    <li>Single-domain certificates from US$30/year, wildcards from US$90/year, drawn from your account balance</li>
+                    <li>Single-domain certificates from NT$990 per year. Wildcard certificates from NT$2,970 per year.</li>
                     <li>Issued by the GoGetSSL DV CA, chaining to a publicly trusted Sectigo root</li>
                     <li>Expiry tracking, with reissues inside the validity period at no extra charge</li>
                     <li>Multi-domain (SAN) and 12/24/36-month terms quoted on request, with volume discounts</li>
-                    <li>No cap on the number of certificates on any plan</li>
                 </ul>
-                <p class="price-note">The 14-day Pro trial drops to Basic when it ends; nothing is charged automatically. Your first certificate is fully refundable if it does not suit. Top-ups accept bank transfer in TWD or USD, with the sender covering transfer fees, or cryptocurrency; Taiwanese uniform invoices (統一發票) are issued. Card payment is being set up.</p>
+                <p class="price-note">See the platform price list for current pricing and plan availability.</p><p class="tls-catalog"><a href="https://app.kineticlinks.net/pricing">View current platform pricing <span aria-hidden="true">↗</span></a></p>
             </div>
         </div>
     </section>
@@ -494,7 +517,7 @@
                 </details>
                 <details class="s-q">
                     <summary>How does billing work? Is there a monthly fee?</summary>
-                    <div class="s-a"><p>Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$20/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$100/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically.</p></div>
+                    <div class="s-a"><p>Basic includes free certificate management. Pro and Enterprise include automation. Certificates are charged separately by type and term. See Plans and pricing on this page for NT$ amounts.</p></div>
                 </details>
             </div>
         </div>
@@ -504,14 +527,16 @@
     <section class="s-cta">
         <div class="s-wrap s-cta-grid">
             <div class="s-cta-said">
-                <h2>Need it to pass your audit?</h2>
-                <p>The platform's security write-up is public, including what we have not built. Create an account to request your first certificate — fully refundable if it does not suit — or just send us the questionnaire.</p>
+                <h2>Manage your first certificate</h2>
+                <p>Add a domain, then choose how to validate it and where to deploy the certificate.</p>
             </div>
             <div class="s-cta-act">
                 <a href="https://app.kineticlinks.net/register" target="_blank" rel="noopener" class="s-action s-action-lg">Create an account</a>
             </div>
         </div>
     </section>
+
+    </main>
 
     <!-- Footer -->
     <footer>

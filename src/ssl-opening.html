@@ -1,0 +1,43 @@
+    <!-- Hero: the control that shows where the key lives -->
+    <header class="s-hero">
+        <div class="s-hero-said">
+            <h1 class="s-hero-title"><span>{{ page.hero.title_l1 }}</span><span>{{ page.hero.title_l2 }}</span></h1>
+            <p class="s-hero-sentence">{{ page.hero.sentence }}</p>
+            <a href="{{ page.platform_url }}" target="_blank" rel="noopener" class="s-action">{{ page.hero.action }}</a>
+            <p class="s-hero-note">{{ page.hero.note }}</p>
+        </div>
+
+        <div class="s-hero-stage">
+{{ ssl_key_picker }}
+        </div>
+    </header>
+
+    <!-- how-it-works: call and response -->
+    <section class="s-flow" aria-labelledby="s-flow-h">
+        <div class="s-wrap">
+            <h2 id="s-flow-h">{{ page.flow.title }}</h2>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">{{ page.flow.s1_lead }}</p>
+                <div class="s-call"><span class="s-call-label">{{ page.flow.s1_call_label }}</span>{{ page.flow.s1_call }}</div>
+                <div class="s-resp" data-ui><p>{{ page.flow.s1_resp }}</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">{{ page.flow.s2_lead }}</p>
+                <div class="s-call"><span class="s-call-label">{{ page.flow.s2_call_label }}</span>{{ page.flow.s2_call }}</div>
+                <div class="s-resp" data-ui><p>{{ page.flow.s2_resp }}</p></div>
+            </div>
+
+            <div class="s-xchg">
+                <p class="s-xchg-lead">{{ page.flow.s3_lead }}</p>
+                <div class="s-call"><span class="s-call-label">{{ page.flow.s3_call_label }}</span>{{ page.flow.s3_call }}</div>
+                <div class="s-resp s-resp-wide" data-ui>
+                    <p class="s-resp-title">{{ page.flow.s3_resp_title }}</p>
+{{ flow_edges }}
+                    <p class="s-resp-note">{{ page.flow.s3_resp_note }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+

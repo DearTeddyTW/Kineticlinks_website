@@ -93,80 +93,13 @@
     <link rel="stylesheet" href="/css/style.css?v={{ css_v }}">
     <link rel="stylesheet" href="/css/ssl.css?v={{ ssl_css_v }}">
     <link rel="stylesheet" href="/css/frag.css?v={{ frag_css_v }}">
-{{ site_theme_assets }}{{ site_header_css }}{{ analytics }}</head>
+{{ ssl_product_css }}{{ site_theme_assets }}{{ site_header_css }}{{ analytics }}</head>
 
-<body class="s-page">
+<body class="s-page{{ ssl_product_class }}">
 {{ site_header }}
 
 
-    <!-- Hero: the control that shows where the key lives -->
-    <header class="s-hero">
-        <div class="s-hero-said">
-            <h1 class="s-hero-title"><span>{{ page.hero.title_l1 }}</span><span>{{ page.hero.title_l2 }}</span></h1>
-            <p class="s-hero-sentence">{{ page.hero.sentence }}</p>
-            <a href="{{ page.platform_url }}" target="_blank" rel="noopener" class="s-action">{{ page.hero.action }}</a>
-            <p class="s-hero-note">{{ page.hero.note }}</p>
-        </div>
-
-        <div class="s-hero-stage">
-            <div class="s-key" data-ui data-key-picker>
-                <p class="s-key-label" id="s-key-label">{{ page.picker.label }}</p>
-
-                <div class="s-key-modes" role="radiogroup" aria-labelledby="s-key-label">
-{{ picker_modes }}
-                </div>
-
-                <dl class="s-key-out" aria-live="polite">
-                    <div class="s-key-row">
-                        <dt>{{ page.picker.f_where }}</dt>
-                        <dd data-key-where>{{ page.picker.m1.where }}</dd>
-                    </div>
-                    <div class="s-key-row">
-                        <dt>{{ page.picker.f_path }}</dt>
-                        <dd data-key-path>{{ page.picker.m1.path }}</dd>
-                    </div>
-                    <div class="s-key-row">
-                        <dt>{{ page.picker.f_reach }}</dt>
-                        <dd data-key-reach>{{ page.picker.m1.reach }}</dd>
-                    </div>
-                </dl>
-
-                <p class="s-key-verdict" data-key-verdict>{{ page.picker.m1.verdict }}</p>
-                <p class="s-key-plan">{{ page.picker.plan_note }}</p>
-            </div>
-        </div>
-    </header>
-
-    <!-- how-it-works: call and response -->
-    <section class="s-flow" aria-labelledby="s-flow-h">
-        <div class="s-wrap">
-            <h2 id="s-flow-h">{{ page.flow.title }}</h2>
-
-            <div class="s-xchg">
-                <p class="s-xchg-lead">{{ page.flow.s1_lead }}</p>
-                <div class="s-call"><span class="s-call-label">{{ page.flow.s1_call_label }}</span>{{ page.flow.s1_call }}</div>
-                <div class="s-resp" data-ui><p>{{ page.flow.s1_resp }}</p></div>
-            </div>
-
-            <div class="s-xchg">
-                <p class="s-xchg-lead">{{ page.flow.s2_lead }}</p>
-                <div class="s-call"><span class="s-call-label">{{ page.flow.s2_call_label }}</span>{{ page.flow.s2_call }}</div>
-                <div class="s-resp" data-ui><p>{{ page.flow.s2_resp }}</p></div>
-            </div>
-
-            <div class="s-xchg">
-                <p class="s-xchg-lead">{{ page.flow.s3_lead }}</p>
-                <div class="s-call"><span class="s-call-label">{{ page.flow.s3_call_label }}</span>{{ page.flow.s3_call }}</div>
-                <div class="s-resp s-resp-wide" data-ui>
-                    <p class="s-resp-title">{{ page.flow.s3_resp_title }}</p>
-{{ flow_edges }}
-                    <p class="s-resp-note">{{ page.flow.s3_resp_note }}</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- the chain of trust, in the material it used to be made of -->
+{{ ssl_main_open }}{{ ssl_opening }}    <!-- the chain of trust, in the material it used to be made of -->
     <section class="s-chain" aria-labelledby="s-chain-h">
         <div class="s-wrap">
             <h2 id="s-chain-h">{{ page.frag.title }}</h2>
@@ -174,7 +107,7 @@
     </section>
 
     <!-- proof: the integrations as large tiles -->
-    <section class="s-int" aria-labelledby="s-int-h">
+    <section class="s-int"{{ ssl_integrations_id }} aria-labelledby="s-int-h">
         <div class="s-wrap">
             <div class="s-int-head">
                 <h2 id="s-int-h">{{ page.integrations.title }}</h2>
@@ -237,7 +170,7 @@
         </div>
     </section>
 
-    <!-- Footer -->
+{{ ssl_main_close }}    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
