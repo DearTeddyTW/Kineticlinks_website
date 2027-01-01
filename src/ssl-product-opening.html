@@ -1,0 +1,62 @@
+    <nav class="tls-nav s-wrap" aria-label="{{ page.tls.navigation }}">
+        <a class="tls-brand" href="{{ lang_path }}ssl/#product">Kineticlinks <span>TLS</span></a>
+        <div class="tls-nav-links">
+            <a href="{{ lang_path }}ssl/#deployment">{{ page.tls.workflow }}</a>
+            <a href="{{ lang_path }}ssl/#integrations">{{ page.tls.integrations }}</a>
+            <a href="{{ lang_path }}ssl/#pricing">{{ page.pricing.title }}</a>
+        </div>
+        <a class="tls-sign-in" href="https://app.kineticlinks.net/login">{{ page.tls.sign_in }}</a>
+    </nav>
+
+    <header class="tls-hero s-wrap" id="product">
+        <div class="tls-hero-copy">
+            <p class="tls-category">{{ page.hero.badge }}</p>
+            <h1>{{ page.hero.title_l1 }}<br>{{ page.hero.title_l2 }}</h1>
+            <p class="tls-hero-summary">{{ page.hero.sentence }}</p>
+            <div class="tls-actions">
+                <a class="s-action" href="{{ page.platform_url }}">{{ page.hero.action }} <span aria-hidden="true">↗</span></a>
+                <a class="tls-secondary" href="{{ lang_path }}ssl/#deployment">{{ page.tls.workflow_action }} <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+
+        <figure class="tls-console">
+            <figcaption class="tls-console-header">
+                <span><span class="tls-console-mark" aria-hidden="true">TLS</span> {{ page.tls.console }}</span>
+                <span class="tls-sample">{{ page.tls.sample }}</span>
+            </figcaption>
+            <div class="tls-domain">
+                <div><p>{{ page.tls.domain }}</p><strong>app.example.com</strong></div>
+                <span class="tls-verified"><i aria-hidden="true"></i>{{ page.tls.verified }}</span>
+            </div>
+            <div class="tls-console-label"><span>{{ page.tls.target }}</span><span>{{ page.tls.endpoint }}</span></div>
+            <ul class="tls-targets">
+                <li><span>{{ page.tls.target_1 }}</span><span class="tls-pass"><span aria-hidden="true">✓</span> {{ page.tls.passed }}</span></li>
+                <li><span>{{ page.tls.target_2 }}</span><span class="tls-pass"><span aria-hidden="true">✓</span> {{ page.tls.passed }}</span></li>
+                <li><span>Apeiro8 CDN</span><span class="tls-pass"><span aria-hidden="true">✓</span> {{ page.tls.passed }}</span></li>
+            </ul>
+            <p class="tls-console-result">{{ page.tls.result }}</p>
+        </figure>
+    </header>
+
+    <section class="tls-workflow" id="deployment" aria-labelledby="tls-workflow-heading">
+        <div class="s-wrap">
+            <h2 id="tls-workflow-heading">{{ page.tls.workflow_title }}</h2>
+            <ol class="tls-steps">
+                <li><h3>{{ page.tls.step_dns.title }}</h3><p>{{ page.tls.step_dns.desc }}</p></li>
+                <li><h3>{{ page.tls.step_issue.title }}</h3><p>{{ page.tls.step_issue.desc }}</p></li>
+                <li><h3>{{ page.tls.step_deploy.title }}</h3><p>{{ page.tls.step_deploy.desc }}</p></li>
+                <li><h3>{{ page.tls.step_check.title }}</h3><p>{{ page.tls.step_check.desc }}</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="tls-keys" aria-labelledby="tls-keys-heading">
+        <div class="s-wrap tls-keys-grid">
+            <div>
+                <h2 id="tls-keys-heading">{{ page.tls.keys_title }}</h2>
+                <p>{{ page.tls.keys_desc }}</p>
+            </div>
+{{ ssl_key_picker }}
+        </div>
+    </section>
+

@@ -8,3 +8,17 @@ outreach/
 
 # 設計檢查器的截圖，數千個檔案，不進 repo
 .taste-skill/
+
+# wrangler 的本機快取
+.wrangler/
+
+# Python 的編譯快取。build_i18n.py 每跑一次就重生，
+# 追蹤它只會讓工作目錄永遠顯示有改動。
+__pycache__/
+
+# 工作用目錄。這是公開 repo，以下都不該被 git add -A 掃進去：
+# design/ 是吉祥物原圖與 logo 原稿，output/ 是名片等印刷成品，
+# work/ 是改版草稿與設定備份。三者都只在本機，記得另外備份。
+design/
+output/
+work/

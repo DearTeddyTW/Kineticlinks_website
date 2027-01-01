@@ -1,0 +1,25 @@
+            <div class="s-key" data-ui data-key-picker>
+                <p class="s-key-label" id="s-key-label">{{ page.picker.label }}</p>
+
+                <div class="s-key-modes" role="radiogroup" aria-labelledby="s-key-label">
+{{ picker_modes }}
+                </div>
+
+                <dl class="s-key-out" aria-live="polite">
+                    <div class="s-key-row">
+                        <dt>{{ page.picker.f_where }}</dt>
+                        <dd data-key-where>{{ page.picker.m1.where }}</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>{{ page.picker.f_path }}</dt>
+                        <dd data-key-path>{{ page.picker.m1.path }}</dd>
+                    </div>
+                    <div class="s-key-row">
+                        <dt>{{ page.picker.f_reach }}</dt>
+                        <dd data-key-reach>{{ page.picker.m1.reach }}</dd>
+                    </div>
+                </dl>
+
+                <p class="s-key-verdict" data-key-verdict>{{ page.picker.m1.verdict }}</p>
+                <p class="s-key-plan">{{ page.picker.plan_note }}</p>
+            </div>

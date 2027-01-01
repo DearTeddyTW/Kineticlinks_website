@@ -746,22 +746,22 @@
   "ssl_page": {
     "platform_url": "https://app.kineticlinks.net/register",
     "seo": {
-      "title": "SSL Automation with On-Premises Keys | Kineticlinks",
-      "description": "Three private-key modes, ten DNS providers for automated validation, seven CDN deploy targets, and edge checks after deployment. With MFA, roles and audit logs.",
+      "title": "Kineticlinks TLS | SSL Certificate Automation",
+      "description": "Manage SSL/TLS certificates in one place. Automate DNS validation, deploy to multiple CDNs and on-premises servers, and verify live endpoints.",
       "keywords": "SSL certificate automation, certificate management, automated renewal, DV SSL, CDN SSL deployment, SSL API, certificate audit, private key management"
     },
     "hero": {
-      "badge": "SSL certificate automation",
-      "title": "SSL automation. Keep your key.",
+      "badge": "SSL/TLS certificate automation",
+      "title": "Kineticlinks TLS",
       "subtitle": "Request, validate, deploy and verify without touching a file — while the most sensitive piece never has to reach us",
       "desc": "Most certificate platforms ask you to hand over the private key. Kineticlinks offers three modes: platform-managed, bring your own CSR, or an agent in your own racks that generates the key and keeps it there. With ten DNS providers for automated validation, seven CDN deploy targets, and edge checks once deployment finishes.",
       "cta_primary": "Create an account",
       "cta_secondary": "See other platform products",
-      "sentence": "Most certificate platforms ask you to hand the private key over. Here there are three modes, and in one of them the key is generated in your own racks and never uploaded.",
-      "action": "Create an account",
+      "sentence": "Automate DNS validation, deploy the same certificate across CDNs or on-premises servers, and check which certificate your endpoints actually serve.",
+      "action": "Get started",
       "note": "Your first certificate is fully refundable if it does not suit",
-      "title_l1": "SSL automation.",
-      "title_l2": "Keep your key."
+      "title_l1": "Issue. Deploy.",
+      "title_l2": "Verify what’s live."
     },
     "overview": {
       "title": "Why certificate automation stalls on the private key",
@@ -851,32 +851,32 @@
     },
     "pricing": {
       "title": "Plans and pricing",
-      "desc": "Certificates are priced per certificate; automation comes with a subscription",
+      "desc": "Pay per certificate and choose a subscription for automation. All prices are in New Taiwan dollars.",
       "p1": {
         "name": "Basic",
         "price": "Free",
         "unit": "",
-        "desc": "Request and manage certificates as normal; automation not included. This is where accounts land when the trial ends."
+        "desc": "Request and manage certificates with manual validation and deployment."
       },
       "p2": {
         "name": "Pro",
-        "price": "US$20",
+        "price": "{pro_monthly}",
         "unit": "/month",
-        "desc": "CDN deployment, DNS validation and edge checks, with up to 5 team members. US$200 billed yearly — two months free."
+        "desc": "Automated DNS validation, CDN deployment and edge checks. Up to 5 members and 25 active certificates. {pro_yearly} per year."
       },
       "p3": {
         "name": "Enterprise",
-        "price": "US$100",
+        "price": "{enterprise_monthly}",
         "unit": "/month",
-        "desc": "Everything in Pro, plus the on-premise agent and unlimited team members. US$1,000 billed yearly — two months free."
+        "desc": "Adds the on-premises agent, with unlimited members and active certificates. {enterprise_yearly} per year."
       },
       "includes_title": "Certificates are charged separately, at the same rate on every plan",
-      "i1": "Single-domain certificates from US$30/year, wildcards from US$90/year, drawn from your account balance",
+      "i1": "Single-domain certificates from {single_domain_yearly} per year. Wildcard certificates from {wildcard_yearly} per year.",
       "i2": "Issued by the GoGetSSL DV CA, chaining to a publicly trusted Sectigo root",
       "i3": "Expiry tracking, with reissues inside the validity period at no extra charge",
       "i4": "Multi-domain (SAN) and 12/24/36-month terms quoted on request, with volume discounts",
-      "i5": "No cap on the number of certificates on any plan",
-      "note": "The 14-day Pro trial drops to Basic when it ends; nothing is charged automatically. Your first certificate is fully refundable if it does not suit. Top-ups accept bank transfer in TWD or USD, with the sender covering transfer fees, or cryptocurrency; Taiwanese uniform invoices (統一發票) are issued. Card payment is being set up."
+      "note": "See the platform price list for current pricing and plan availability.",
+      "catalog_label": "View current platform pricing"
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -891,11 +891,11 @@
       "q5": "Who issues the certificate, and will browsers trust it?",
       "a5": "Certificates are issued by the GoGetSSL DV CA, chaining up through USERTrust to a publicly trusted Sectigo root. That root ships in the trust stores of every mainstream browser and operating system, so nobody has to install anything.",
       "q6": "How does billing work? Is there a monthly fee?",
-      "a6": "Certificates are priced individually — from US$30/year for a single domain, from US$90/year for a wildcard — drawn from your account balance, with reissues inside the validity period free. Automation is what the subscription buys: Basic is free but includes none of it; Pro at US$20/month adds CDN deployment, DNS validation and edge checks with up to 5 members; Enterprise at US$100/month adds the on-premise agent and unlimited members. New accounts get 14 days of Pro and then fall back to Basic, with nothing charged automatically."
+      "a6": "Basic includes free certificate management. Pro and Enterprise include automation. Certificates are charged separately by type and term. See Plans and pricing on this page for NT$ amounts."
     },
     "cta": {
-      "title": "Need it to pass your audit?",
-      "desc": "The platform's security write-up is public, including what we have not built. Create an account to request your first certificate — fully refundable if it does not suit — or just send us the questionnaire.",
+      "title": "Manage your first certificate",
+      "desc": "Add a domain, then choose how to validate it and where to deploy the certificate.",
       "button": "Create an account"
     },
     "related": {
@@ -959,8 +959,8 @@
       "s3_resp_note": "A successful push is not proof it works. The platform connects from several edge nodes to confirm."
     },
     "integrations": {
-      "title": "It reaches what you already use",
-      "desc": "DNS providers complete domain validation, CDN targets receive deployments, with no API keys to distribute by hand.",
+      "title": "Supported DNS and deployment targets",
+      "desc": "Choose an integrated DNS provider for domain validation and deploy your certificates to CDNs or servers on your network.",
       "dns_label": "DNS validation",
       "cdn_label": "CDN deployment",
       "dns": [
@@ -983,6 +983,13 @@
         "Tencent Cloud / EdgeOne",
         "EdgeNext",
         "CDN5"
+      ],
+      "agent_label": "On-premises agent",
+      "agent": [
+        "nginx",
+        "Apache HTTP Server",
+        "HAProxy",
+        "Microsoft IIS"
       ]
     },
     "pics": {
@@ -994,6 +1001,42 @@
     "credits": {},
     "frag": {
       "title": "What a certificate actually looks like"
+    },
+    "tls": {
+      "navigation": "Product navigation",
+      "workflow": "Deployment",
+      "integrations": "Integrations",
+      "sign_in": "Sign in",
+      "workflow_action": "See how it works",
+      "console": "Deployment console",
+      "sample": "Sample data",
+      "domain": "Certificate domain",
+      "verified": "Deployment verified",
+      "target": "Deployment target",
+      "endpoint": "Endpoint check",
+      "target_1": "Alibaba Cloud CDN",
+      "target_2": "Tencent Cloud EdgeOne",
+      "passed": "Live",
+      "result": "All deployment targets are serving the new certificate.",
+      "workflow_title": "How one certificate goes live",
+      "step_dns": {
+        "title": "Validate the domain",
+        "desc": "Connect your DNS provider so the platform can create and check the validation record."
+      },
+      "step_issue": {
+        "title": "Issue or renew",
+        "desc": "Request the certificate after validation, then track expiration and renew according to your settings."
+      },
+      "step_deploy": {
+        "title": "Deploy to your targets",
+        "desc": "Select multiple CDN providers or use the on-premises agent to install the certificate on your servers."
+      },
+      "step_check": {
+        "title": "Verify what’s live",
+        "desc": "Check public endpoints from edge locations and confirm which certificate and trust chain they serve."
+      },
+      "keys_title": "Choose where your private key lives",
+      "keys_desc": "Use a platform-managed key, bring your own CSR, or generate and keep the key on your on-premises agent. Select a mode to see where its key goes."
     }
   },
   "speedtest_page": {
