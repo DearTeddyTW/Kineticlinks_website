@@ -29,6 +29,10 @@ src
 *.md
 *.sql
 
+# Archived copies of the Cloudflare Workers that serve other hostnames. They
+# are reference copies, not part of this site, and must never be served from it.
+workers
+
 # Only GitHub Pages reads this. Kept in the repository so the old host keeps
 # working until the DNS cutover, but it is not a page.
 CNAME
